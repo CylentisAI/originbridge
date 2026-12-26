@@ -69,11 +69,7 @@ app.add_middleware(
 
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-if (SUBMISSION_DIR / "deck").exists():
-    app.mount("/deck/engine", StaticFiles(directory=str(SUBMISSION_DIR / "deck" / "engine")), name="deck-engine")
-    app.mount("/deck/assets", StaticFiles(directory=str(SUBMISSION_DIR / "deck" / "assets")), name="deck-thumb-assets")
-    app.mount("/deck/proof", StaticFiles(directory=str(SUBMISSION_DIR / "deck" / "proof")), name="deck-proof")
-elif (SUBMISSION_DIR / "assets").exists():
+if (SUBMISSION_DIR / "assets").exists():
     app.mount("/deck/assets", StaticFiles(directory=str(SUBMISSION_DIR / "assets")), name="deck-assets")
 
 
@@ -139,9 +135,6 @@ def deck_redirect():
 
 @app.get("/deck/")
 def pitch_deck():
-    studio_deck = SUBMISSION_DIR / "deck" / "index.html"
-    if studio_deck.exists():
-        return FileResponse(studio_deck)
     deck_path = SUBMISSION_DIR / "pitch_deck.html"
     if not deck_path.exists():
         raise HTTPException(status_code=404, detail="Pitch deck not found.")
@@ -149,11 +142,11 @@ def pitch_deck():
 
 
 @app.get("/deck/frames")
-def pitch_deck_frames():
-    p = SUBMISSION_DIR / "deck" / "frames.html"
-    if not p.exists():
-        raise HTTPException(status_code=404, detail="Deck frames viewer not found.")
-    return FileResponse(p)
+@app.get("/deck-preview")
+@app.get("/deck-preview/")
+@app.get("/deck-preview/frames")
+def deck_frames_redirect():
+    return RedirectResponse(url="/deck/")
 
 
 @app.get("/deck/OriginBridge_Pitch_Deck.pdf")
@@ -164,21 +157,13 @@ def pitch_deck_pdf():
     return FileResponse(p, media_type="application/pdf", filename="OriginBridge_Pitch_Deck.pdf")
 
 
-@app.get("/deck/{filename}")
-def pitch_deck_file(filename: str):
-    if filename not in ("scenes.js", "deck-assets.js", "index.html", "frames.html"):
-        raise HTTPException(status_code=404, detail="File not found.")
-    p = SUBMISSION_DIR / "deck" / filename
+@app.get("/teleprompter")
+@app.get("/teleprompter/")
+def filming_teleprompter():
+    p = SUBMISSION_DIR / "teleprompter.html"
     if not p.exists():
-        raise HTTPException(status_code=404, detail="File not found.")
+        raise HTTPException(status_code=404, detail="Teleprompter not found.")
     return FileResponse(p)
-
-
-@app.get("/deck-preview")
-@app.get("/deck-preview/")
-@app.get("/deck-preview/frames")
-def deck_preview_redirect():
-    return RedirectResponse(url="/deck/frames")
 
 
 @app.get("/api/health")
