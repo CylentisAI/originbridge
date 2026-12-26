@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OriginBridge — Open UAE CEPA Origin &amp; Local Sourcing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111315'/%3E%3Cpath d='M16 7l9 4.5-9 4.5-9-4.5L16 7zm-9 9.5l9 4.5 9-4.5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261226b" />
+</head>
+<body>
+  <!-- SLIM TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <span class="brand-name">OriginBridge</span>
+        <span class="sep">/</span>
+        <span class="brand-tag">UAE Trade Deals &amp; Local Sourcing</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="util-btn util-btn-agent" id="btn-open-agent-desk">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp Rescue Agent
+      </button>
+      <button class="util-btn" id="btn-open-triage">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Product Code Check
+      </button>
+      <button class="util-btn" id="btn-open-protocol">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Connect AI / API
+      </button>
+      <button class="util-btn" id="btn-open-verifier">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Verify Digital Seal
+      </button>
+      <button class="util-btn" id="btn-open-benchmark">
+        <span class="dot dot-emerald"></span>
+        <span id="bm-nav-label">AI Accuracy Test</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3-PANE BORDERLESS OPERATING WORKSPACE -->
+  <div class="app-shell">
+    <!-- LEFT RAIL: SHIPMENTS QUEUE -->
+    <aside class="rail-left">
+      <div class="rail-top">
+        <button class="btn-drop" id="btn-open-drop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Import Cost Sheet or Note
+        </button>
+      </div>
+
+      <div class="rail-section-label">Sample Dubai Shipments</div>
+      <div class="queue-list" id="queue-list"></div>
+
+      <div class="rail-foot">
+        <div class="rail-stat"><span class="dot dot-emerald"></span><span id="stat-corridors">20 Active UAE Trade Deals</span></div>
+        <div class="rail-stat muted" id="stat-suppliers">20 Verified UAE Factories · <a href="https://github.com/CylentisAI/originbridge" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-underline-offset:2px;">MIT Source ↗</a></div>
+      </div>
+    </aside>
+
+    <!-- CENTER CANVAS: CORRIDOR, DUTY LEVER, ORIGIN BAR & INTERACTIVE BOM -->
+    <main class="canvas-center" id="canvas-center">
+      <div class="empty-canvas">Loading Dubai export corridor…</div>
+    </main>
+
+    <!-- RIGHT RAIL: CONTEXTUAL DECISION, UAE SUPPLIERS, RFQ OR SIGNED DOSSIER -->
+    <aside class="rail-right" id="rail-right">
+      <div class="empty-canvas">Select a shipment to inspect actions.</div>
+    </aside>
+  </div>
+
+  <!-- SLIDE-OVER: EDIT SHIPMENT PARAMETERS (NEVER HOGS MAIN SCREEN) -->
+  <div class="overlay hidden" id="edit-overlay">
+    <div class="slideover">
+      <div class="modal-head">
+        <div>
+          <h3>Shipment &amp; Customs Details</h3>
+          <p class="muted">Change destination country, product code, price, or factory step to recalculate live.</p>
+        </div>
+        <button class="icon-btn" data-close="edit-overlay">✕</button>
+      </div>
+      <div class="slideover-body">
+        <label class="field">
+          <span>Destination Trade Deal</span>
+          <select id="e-corridor">
+            <option value="UAE-IN">UAE → India Trade Deal (In force May 2022)</option>
+            <option value="UAE-AU">UAE → Australia Trade Deal (In force Oct 2025)</option>
+            <option value="UAE-TR">UAE → Türkiye Trade Deal (In force Sep 2023)</option>
+            <option value="UAE-ID">UAE → Indonesia Trade Deal (In force Sep 2023)</option>
+          </select>
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span>Customs Product Code (HS)</span>
+            <input type="text" id="e-hs" class="mono" />
+          </label>
+          <label class="field">
+            <span>Shipments Per Year</span>
+            <input type="number" id="e-annual" class="mono" min="1" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Export Product Name</span>
+          <input type="text" id="e-product" />
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span>Export Price at Port — FOB (AED)</span>
+            <input type="number" id="e-fob" class="mono" step="1000" />
+          </label>
+          <label class="field">
+            <span>Factory-Gate Price — Ex-Works (AED)</span>
+            <input type="number" id="e-exw" class="mono" step="1000" placeholder="Optional" />
+          </label>
+        </div>
+        <label class="field">
+          <span>UAE Factory Labor + Overhead (AED)</span>
+          <input type="number" id="e-labor" class="mono" step="1000" />
+        </label>
+        <label class="field">
+          <span>Work Done Inside the UAE</span>
+          <select id="e-op">
+            <option value="chemical_formulation_blending">Chemical Formulation &amp; Blending</option>
+            <option value="machining_assembly_testing">Precision Machining, Assembly &amp; Testing</option>
+            <option value="extrusion_fabrication">Extrusion &amp; Structural Fabrication</option>
+            <option value="roasting_conching_processing">Roasting, Conching &amp; Food Processing</option>
+            <option value="substantial_manufacturing">General Full Manufacturing</option>
+            <option value="simple_repackaging_labeling">Simple Repackaging &amp; Labeling Only (Not Eligible)</option>
+            <option value="simple_dilution_mixing">Simple Dilution / Mixing Only (Not Eligible)</option>
+            <option value="simple_sorting_washing">Simple Sorting / Washing Only (Not Eligible)</option>
+            <option value="simple_assembly_disassembly">Basic Screwdriver Assembly / Disassembly (Not Eligible)</option>
+            <option value="simple_combining_sets">Combining Imported Items Into Gift Sets (Not Eligible)</option>
+            <option value="simple_preservation_freezing_drying">Simple Freezing / Chilling / Drying Only (Not Eligible)</option>
+            <option value="simple_cutting_slicing_peeling">Simple Cutting / Slicing / Peeling / Grinding (Not Eligible)</option>
+            <option value="simple_painting_polishing_ironing">Simple Painting / Polishing / Pressing (Not Eligible)</option>
+            <option value="simple_slaughter_of_animals">Simple Slaughter of Animals (Not Eligible)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>UAE Exporter Name</span>
+          <input type="text" id="e-exporter" />
+        </label>
+        <label class="field">
+          <span>Free Zone / Industrial Park</span>
+          <input type="text" id="e-zone" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="edit-overlay">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-shipment">Apply &amp; Recalculate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DROP BOM (CSV / EXCEL) OR PASTE WHATSAPP / INVOICE NOTE -->
+  <div class="overlay hidden" id="drop-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3>Import Any Product Cost Sheet, Invoice, or WhatsApp Note</h3>
+          <p class="muted">Drop ugly multi-tab Excel sheets (English or Arabic headers, mixed currencies), PDFs, Word docs, WhatsApp chats, JSON, or paper invoice photos. Blank countries are held for you, never guessed.</p>
+        </div>
+        <button class="icon-btn" data-close="drop-overlay">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div id="upload-feedback" class="hidden"></div>
+        <label class="dropzone" id="file-dropzone">
+          <input type="file" id="bom-file-input" accept=".csv,.tsv,.xlsx,.xlsm,.pdf,.docx,.txt,.eml,.json,.jpg,.jpeg,.png,.webp" hidden />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div><strong>Drop Excel, CSV, PDF, Word, WhatsApp .txt, JSON, or Invoice Photo</strong> or click to browse</div>
+          <span class="muted">Auto-finds header rows, skips Subtotal/Total rows, converts USD/EUR/CNY/INR/GBP to AED, and reads English + Arabic</span>
+        </label>
+
+        <div class="divider-label"><span>OR PASTE ENGLISH / ARABIC WHATSAPP OR EMAIL TEXT</span></div>
+
+        <textarea id="messy-note-input" rows="5" placeholder="Example: Shipping skincare serum code 3304.99 to Mumbai India, value AED 580,000. Peptide base €42k from France; Pump bottles $32k from Ningbo; Oud oil AED 54k from UAE..."></textarea>
+
+        <div class="row-between">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="use-live-llm" checked />
+            <span>Use AI to read messy text (never guesses missing countries)</span>
+          </label>
+          <button class="btn btn-ghost btn-sm" id="btn-sample-note">Fill Arabic/English Sample</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="drop-overlay">Cancel</button>
+        <button class="btn btn-primary" id="btn-parse-note">Read &amp; Check Origin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONNECT AI / DEVELOPER API / OPEN RULE-PACKS -->
+  <div class="overlay hidden" id="protocol-overlay">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>Connect AI Assistants, Shipping Software &amp; Open Treaty Rules</h3>
+          <p class="muted">Plug OriginBridge into ChatGPT, Claude, CargoWise, SAP, Odoo, or host privately in your own UAE cloud.</p>
+        </div>
+        <button class="icon-btn" data-close="protocol-overlay">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="mtab active" data-ptab="mcp">ChatGPT / Claude Plug-In (MCP)</button>
+        <button class="mtab" data-ptab="rest">Web API &amp; Self-Host</button>
+        <button class="mtab" data-ptab="rulepack">Open Treaty Rule-Packs (JSON)</button>
+      </div>
+      <div class="modal-body" id="protocol-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: STANDALONE DIGITAL SEAL VERIFIER -->
+  <div class="overlay hidden" id="verifier-overlay">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>Verify Tamper-Proof Origin Receipt</h3>
+          <p class="muted">Offline signature check for Dubai Chamber officers, overseas buyers, and customs auditors. Even a 1-digit edit is caught immediately.</p>
+        </div>
+        <button class="icon-btn" data-close="verifier-overlay">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div id="verify-banner" class="hidden"></div>
+        <div class="two-col">
+          <label class="field">
+            <span>Origin Evidence Summary</span>
+            <textarea id="v-dossier" rows="12" class="mono" placeholder="Sign a qualifying shipment to load it here, or paste any saved summary..."></textarea>
+          </label>
+          <div class="stack">
+            <label class="field">
+              <span>Digital Signature Receipt (JSON)</span>
+              <textarea id="v-receipt" rows="7" class="mono"></textarea>
+            </label>
+            <label class="field">
+              <span>Public Verification Key</span>
+              <input type="text" id="v-pubkey" class="mono" />
+            </label>
+            <label class="field">
+              <span>Expected Cost-Sheet Fingerprint</span>
+              <input type="text" id="v-bomhash" class="mono" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btn-modal-tamper">Edit 1 Digit (Tamper Test)</button>
+        <button class="btn btn-primary" id="btn-modal-verify">Verify Digital Seal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRODUCT CODE CHECK & EXCLUSION GUARD -->
+  <div class="overlay hidden" id="triage-overlay">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>Product Code Check &amp; Excluded-Item Guard</h3>
+          <p class="muted">Type any product in plain English to see matching customs codes and catch excluded items or import quotas before shipping.</p>
+        </div>
+        <button class="icon-btn" data-close="triage-overlay">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div class="row-gap" style="flex-wrap:nowrap;">
+          <input type="text" id="triage-query" style="flex:1; height:36px; padding:0 12px; border-radius:7px; border:1px solid var(--hairline-strong); font:inherit;" placeholder="e.g. skincare serum, lip balm, aluminium window frames, air conditioning chiller..." />
+          <select id="triage-corridor" style="height:36px; padding:0 10px; border-radius:7px; border:1px solid var(--hairline-strong); font:inherit;">
+            <option value="UAE-IN">UAE → India</option>
+            <option value="UAE-AU">UAE → Australia</option>
+            <option value="UAE-TR">UAE → Türkiye</option>
+            <option value="UAE-ID">UAE → Indonesia</option>
+          </select>
+          <button class="btn btn-primary" id="btn-run-triage">Check Product Code</button>
+        </div>
+        <div class="row-gap">
+          <span class="muted" style="font-size:11.5px;">Quick test:</span>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="botanical skincare serum and lip balm">Skincare vs Lip Balm</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="HVAC control valve vs packaged air conditioning chiller">Valves vs AC Chiller</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="aluminium curtain wall frames">Aluminium Frames</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="gold jewellery and platinum alloy">Gold &amp; Platinum Quotas</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="LDPE polymer resin">Plastic Resin Quota</button>
+        </div>
+        <div id="triage-results" class="stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTONOMOUS TRADE-RESCUE AGENT & LIVE WHATSAPP DESK -->
+  <div class="overlay hidden" id="agent-desk-overlay">
+    <div class="modal modal-xl">
+      <div class="modal-head">
+        <div>
+          <h3>Autonomous Trade-Rescue Agent · Live WhatsApp Closed Loop</h3>
+          <p class="muted">AI proposes · Trade Engine verifies · Durable Runtime authorises. Watch the agent handle a supplier PDF quote, catch a Bank LC deadline conflict, pivot to Backup UAE Factory #2, and seal a bilingual QR PDF.</p>
+        </div>
+        <div class="row-gap">
+          <button class="btn btn-ghost btn-xs" id="btn-agent-new-case">↺ Start Fresh Case</button>
+          <button class="icon-btn" data-close="agent-desk-overlay">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="agent-desk-body" style="padding:14px 18px; overflow:hidden;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BLIND ACCURACY TEST VS GPT-6.3-ASTRA -->
+  <div class="overlay hidden" id="benchmark-overlay">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="bm-title">Blind Accuracy Test vs. Raw Frontier AI</h3>
+          <p class="muted" id="bm-sub">10 complex multi-currency shipments (24 to 40 part lines each) testing 2027 phased tariff tables, exclusions, quotas, packing-list conflicts, and lowest-cost local swaps.</p>
+        </div>
+        <button class="icon-btn" data-close="benchmark-overlay">✕</button>
+      </div>
+      <div class="modal-body stack" id="bm-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=20261226c"></script>
+</body>
+</html>

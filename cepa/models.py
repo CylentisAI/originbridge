@@ -1,0 +1,385 @@
+"""Strict data models for UAE CEPA origin adjudication, Roll-Up, Knapsack sourcing, and verification."""
+from __future__ import annotations
+
+from typing import Any, Literal
+from pydantic import BaseModel, Field, model_validator
+
+from cepa.schedules import convert_to_aed
+
+
+OriginStatus = Literal["ORIGINATING", "NON_ORIGINATING", "UNVERIFIED"]
+OperationType = Literal[
+    "substantial_manufacturing",
+    "chemical_formulation_blending",
+    "machining_assembly_testing",
+    "extrusion_fabrication",
+    "roasting_conching_processing",
+    "simple_repackaging_labeling",
+    "simple_dilution_mixing",
+    "simple_sorting_washing",
+    "simple_preservation_freezing_drying",
+    "simple_assembly_disassembly",
+    "simple_cutting_slicing_peeling",
+    "simple_painting_polishing_ironing",
+    "simple_slaughter_of_animals",
+    "simple_combining_sets",
+]
+
+
+class SubBomLine(BaseModel):
+    """Tier-2 input inside a UAE/partner intermediate sub-assembly (evaluates Chapter 3 Roll-Up/Absorption)."""
+    sub_line_id: str
+    description: str
+    hs_code: str
+    origin_country: str | None = None
+    origin_verified: bool = True
+    cost_aed: float = Field(default=0.0, ge=0.0)
+    currency: str = "AED"
+    cost_foreign: float | None = Field(default=None, ge=0.0)
+    category: str = "general_industrial"
+    swappable: bool = True
+
+    @model_validator(mode="after")
+    def _normalize_fx(self) -> "SubBomLine":
+        if self.cost_foreign is not None and self.cost_aed == 0.0:
+            self.cost_aed = convert_to_aed(self.cost_foreign, self.currency)
+        return self
+
+
+class SupportingDoc(BaseModel):
+    """Auxiliary export document (Invoice, Packing List, B/L, LC, CoO, Supplier Decl) for CAROTAR & UCP 600 audit."""
+    doc_id: str
+    doc_type: Literal[
+        "packing_list",
+        "commercial_invoice",
+        "bill_of_lading",
+        "letter_of_credit",
+        "certificate_of_origin",
+        "origin_declaration_self_cert",
+        "supplier_declaration",
+        "whatsapp_note",
+        "supplier_email",
+    ]
+    text: str
+    referenced_line_ids: list[str] = Field(default_factory=list)
+    doc_hs_code: str | None = None
+    doc_value_aed: float | None = None
+    doc_net_weight_kg: float | None = None
+    doc_incoterm: str | None = None
+    doc_consignee: str | None = None
+    doc_expiry_date: str | None = None
+    doc_issue_date: str | None = None
+    shipped_on_board_date: str | None = None
+    retroactive_endorsement: bool = False
+    doc_issuer_name: str | None = None
+    doc_issuer_country: str | None = None
+
+
+class BomLine(BaseModel):
+    line_id: str
+    description: str
+    hs_code: str = Field(..., description="6-digit or 8-digit HS code, e.g. '3923.30'")
+    category: str = Field(
+        default="general_industrial",
+        description="Component family used for local supplier matching, e.g. 'cosmetic_packaging'",
+    )
+    origin_country: str | None = Field(
+        default=None,
+        description="ISO-2 country code (e.g. 'AE', 'IN', 'AU', 'CN', 'DE') or None if unverified",
+    )
+    supplier_name: str = ""
+    cost_aed: float = Field(default=0.0, ge=0.0)
+    currency: str = "AED"
+    cost_foreign: float | None = Field(
+        default=None,
+        ge=0.0,
+        description="Optional original invoice cost in foreign currency (auto-converted to AED via deterministic FX)",
+    )
+    origin_verified: bool = Field(
+        default=True,
+        description="Whether a Supplier Origin Declaration / CoO exists for originating claims",
+    )
+    is_indirect_material: bool = Field(
+        default=False,
+        description="True for Chapter 3 Indirect/Neutral Materials (tools, dies, energy, test jigs, catalysts).",
+    )
+    packaging_role: Literal["none", "retail", "transport"] = Field(
+        default="none",
+        description="Art. 3.8 / 3.10-3.12 packaging classification: 'retail' ignored for CTC (counted in RVC); 'transport' ignored completely.",
+    )
+    weight_kg: float | None = Field(
+        default=None,
+        ge=0.0,
+        description="Optional component net weight in kg (enables Ch. 50-63 textile weight-based De Minimis).",
+    )
+    sub_bom: list[SubBomLine] = Field(
+        default_factory=list,
+        description="Optional Tier-2 sub-components of an intermediate material to evaluate Roll-Up / Absorption.",
+    )
+    custom_switch_premium_pct: float | None = Field(
+        default=None,
+        description="Optional line-specific verified supplier switch premium % for exact Knapsack optimization.",
+    )
+    source_reference: str = Field(
+        default="BOM upload",
+        description="Exact invoice / spreadsheet cell reference for provenance",
+    )
+    swappable: bool = Field(
+        default=True,
+        description="False for proprietary IP / customer-locked inputs that cannot be swapped",
+    )
+    declaration_expiry_date: str | None = Field(
+        default=None,
+        description="Optional YYYY-MM-DD expiry date of Supplier Origin Declaration (for Drift & Expiry Guard)",
+    )
+
+    @model_validator(mode="after")
+    def _normalize_fx(self) -> "BomLine":
+        if self.cost_foreign is not None and self.cost_aed == 0.0:
+            self.cost_aed = convert_to_aed(self.cost_foreign, self.currency)
+        return self
+
+
+class ShipmentInput(BaseModel):
+    shipment_id: str = "SHIP-DXB-001"
+    exporter_name: str
+    exporter_zone: str = Field(
+        default="JAFZA (Jebel Ali Free Zone)",
+        description="UAE Mainland or Free Zone location",
+    )
+    destination_corridor: str = Field(
+        default="UAE-IN",
+        description="Active or signed UAE CEPA corridor code (e.g. UAE-IN, UAE-AU, UAE-KR, UAE-JO, UAE-MY)",
+    )
+    product_name: str
+    product_hs_code: str = Field(..., description="6-digit or 8-digit HS code, e.g. '3304.99.90'")
+    fob_value_aed: float = Field(..., gt=0.0)
+    ex_works_value_aed: float | None = Field(
+        default=None,
+        gt=0.0,
+        description="Optional Ex-Works price in AED (enables Ex-Works / Build-Up verification)",
+    )
+    direct_labor_aed: float = Field(default=0.0, ge=0.0)
+    direct_overhead_aed: float = Field(default=0.0, ge=0.0)
+    manufacturing_operation: OperationType = "substantial_manufacturing"
+    annual_shipments: int = Field(default=6, ge=1)
+    has_trq_authorization: bool = Field(
+        default=False,
+        description="True only if importer holds an active DGFT TRQ Authorization for TRQ-gated HS lines",
+    )
+    incoterm: str = Field(default="FOB", description="Declared trade term, e.g. FOB, CIF, EXW")
+    consignee_name: str = Field(default="", description="Declared buyer/consignee on export docs & LC")
+    declared_net_weight_kg: float | None = Field(default=None, gt=0.0)
+    third_country_transit: bool = Field(
+        default=False,
+        description="True if cargo transits/transships through a non-party third country (Art. 3.12 Direct Consignment).",
+    )
+    transit_country: str = Field(default="", description="Non-party transit country name or ISO code if transshipped")
+    transit_under_customs_control: bool = Field(
+        default=True,
+        description="Must remain True (no customs clearance/alteration in transit country) to preserve CEPA origin.",
+    )
+    transit_non_manipulation_cert: bool = Field(
+        default=True,
+        description="True if Through Bill of Lading or Non-Manipulation Certificate covers third-country transit.",
+    )
+    third_party_invoicing_declared: bool = Field(
+        default=False,
+        description="True if Box 13 Third-Party Invoicing is declared on the CoO per Art. 3.15 / Art. 3.17.",
+    )
+    bom_lines: list[BomLine] = Field(default_factory=list)
+    supporting_docs: list[SupportingDoc] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _validate_incoterms_hierarchy(self) -> "ShipmentInput":
+        if self.ex_works_value_aed is not None and self.ex_works_value_aed > self.fob_value_aed + 1e-6:
+            raise ValueError(
+                f"Ex-Works value (AED {self.ex_works_value_aed:,.2f}) cannot exceed FOB value "
+                f"(AED {self.fob_value_aed:,.2f}); FOB equals Ex-Works plus UAE inland haulage and port loading."
+            )
+        return self
+
+
+class RuleCheckDetail(BaseModel):
+    method: str
+    passed: bool
+    computed_pct: float | None = None
+    required_pct: float | None = None
+    margin_pct: float | None = None
+    citation: str
+    explanation: str
+
+
+class RollUpEvaluation(BaseModel):
+    line_id: str
+    description: str
+    sub_assembly_value_aed: float
+    sub_rvc_pct: float
+    sub_required_pct: float
+    rolled_up_originating: bool
+    nom_absorbed_aed: float
+    nom_passed_through_aed: float
+    explanation: str
+
+
+class ContradictionFlag(BaseModel):
+    line_id: str
+    claimed_origin: str
+    conflicting_origin: str
+    doc_id: str
+    doc_type: str
+    evidence_excerpt: str
+    action_taken: str
+
+
+class MissingFactQuestion(BaseModel):
+    question_id: str
+    line_id: str | None = None
+    field: str
+    question_en: str
+    question_ar: str
+    why_it_changes_decision: str
+    impact_if_originating_pct: float | None = None
+
+
+class SupplierMatch(BaseModel):
+    supplier_id: str
+    name: str
+    country: str
+    zone_or_city: str
+    make_in_uae: bool
+    categories: list[str]
+    hs_prefixes: list[str]
+    specialties: list[str]
+    website: str
+    source_note: str
+    indicative_price_delta_pct: float = Field(
+        ...,
+        description="Estimated % change vs non-CEPA import cost (clearly labeled indicative until RFQ)",
+    )
+    estimated_lead_time_days: int
+    moq_tier: str
+
+
+class SwapAction(BaseModel):
+    line_id: str
+    description: str
+    current_origin: str
+    current_cost_aed: float
+    target_origin: str
+    recommended_suppliers: list[SupplierMatch]
+    estimated_switch_cost_aed: float
+    rvc_lift_pct: float
+
+
+class CounterfactualSwapPlan(BaseModel):
+    plan_id: str
+    rank: int
+    swaps: list[SwapAction]
+    new_best_rvc_pct: float
+    required_rvc_pct: float
+    passes_all_rules: bool
+    passes_ctc_after_swap: bool
+    duty_saved_per_shipment_aed: float
+    estimated_switch_cost_aed: float
+    net_savings_per_shipment_aed: float
+    annualized_net_savings_aed: float
+    supports_make_in_uae: bool
+    summary: str
+
+
+class OriginVerdict(BaseModel):
+    shipment_id: str
+    corridor: str
+    treaty_name: str
+    treaty_citation: str
+    coverage_tier: str = "DEEP_8DIGIT_VERIFIED"
+    in_force_date: str = ""
+    product_hs_code: str
+    product_category_label: str
+    status: Literal[
+        "QUALIFIES",
+        "DOES_NOT_QUALIFY",
+        "BLOCKED_INSUFFICIENT_OPERATION",
+        "HOLD_MISSING_ORIGIN_FACTS",
+        "EXCLUDED_FROM_CEPA",
+        "HOLD_TRQ_AUTH_REQUIRED",
+        "BLOCKED_ORIGIN_CONTRADICTION",
+        "HOLD_TREATY_NOT_IN_FORCE",
+        "BLOCKED_DIRECT_CONSIGNMENT",
+    ]
+    headline: str
+    plain_english_summary: str
+    free_zone_eligible: bool
+    free_zone_citation: str
+    # Tariff math (8-digit aware!)
+    tariff_treatment: str = "STANDARD_PREF"
+    tariff_staging_label: str = ""
+    mfn_duty_rate_pct: float
+    surcharge_rate_pct: float
+    effective_mfn_rate_pct: float
+    cepa_preferential_rate_pct: float
+    effective_cepa_rate_pct: float = 0.0
+    mfn_duty_aed: float
+    cepa_duty_aed: float
+    duty_at_stake_per_shipment_aed: float
+    duty_at_stake_annual_aed: float
+    tariff_source_note: str
+    # Exact rule evaluations
+    rule_logic: Literal["AND", "OR"]
+    psr_rule_code: str
+    ctc_required: str
+    ctc_passed: bool
+    ctc_failed_lines: list[str]
+    de_minimis_applied: bool
+    de_minimis_pct_used: float
+    de_minimis_limit_pct: float
+    rvc_checks: list[RuleCheckDetail]
+    best_rvc_method: str
+    best_rvc_pct: float
+    best_rvc_required_pct: float
+    rvc_shortfall_pct: float
+    rvc_shortfall_aed: float
+    # Breakdown (including Neutral Elements & Roll-Up & Contradictions)
+    originating_materials_aed: float
+    bilateral_cumulation_aed: float
+    non_originating_materials_aed: float
+    unverified_materials_aed: float
+    indirect_neutral_excluded_aed: float = 0.0
+    rollup_evaluations: list[RollUpEvaluation] = Field(default_factory=list)
+    contradictions: list[ContradictionFlag] = Field(default_factory=list)
+    insufficient_operation_triggered: bool
+    # Actionable outputs
+    blocking_questions: list[MissingFactQuestion]
+    swap_plans: list[CounterfactualSwapPlan]
+    customs_filing_codes: dict[str, str]
+    bom_sha256: str
+    rulebook_sha256: str
+
+
+class RfqDraft(BaseModel):
+    draft_id: str
+    status: Literal["HELD_FOR_HUMAN_APPROVAL", "APPROVED_UNSENT"] = "HELD_FOR_HUMAN_APPROVAL"
+    supplier_name: str
+    supplier_country: str
+    supplier_zone: str
+    line_id: str
+    component_description: str
+    target_annual_volume_aed: float
+    subject_en: str
+    body_en: str
+    subject_ar: str
+    body_ar: str
+    origin_declaration_clause: str
+    bound_bom_sha256: str
+
+
+class TraceStep(BaseModel):
+    step: int
+    stage: str
+    actor: Literal["LLM_INTAKE", "DETERMINISTIC_ENGINE", "SUPPLIER_TOOL", "HUMAN_GATE", "CRYPTO_RECEIPT"]
+    action: str
+    outcome: str
+    duration_ms: float
+    estimated_cost_usd: float = 0.0
+    details: dict[str, Any] = Field(default_factory=dict)

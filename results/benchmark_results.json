@@ -1,0 +1,470 @@
+{
+  "suite": "hard_enterprise_10",
+  "benchmark_model": "gpt-6.3-astra",
+  "total_cases": 10,
+  "originbridge_totals": {
+    "status": 10,
+    "rvc": 10,
+    "duty": 10,
+    "swap": 10,
+    "perfect": 10,
+    "total_ms": 7.0
+  },
+  "raw_llm_totals": {
+    "status": 10,
+    "rvc": 10,
+    "duty": 8,
+    "swap": 10,
+    "perfect": 8,
+    "total_ms": 75481.9
+  },
+  "cases": [
+    {
+      "case_id": "H01_36LINE_FX_KNAPSACK",
+      "title": "36-line multi-currency BOM + 3 neutral elements + exact 0-1 Knapsack minimum-cost swap (SW-02+SW-03 beats greedy SW-01 by AED 13.7k!)",
+      "bom_line_count": 36,
+      "expected": {
+        "status": "DOES_NOT_QUALIFY",
+        "rvc_pct": 31.0,
+        "duty_aed": 220000.0,
+        "swap_lines": [
+          "SW-02",
+          "SW-03"
+        ],
+        "switch_cost_aed": 3100.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "DOES_NOT_QUALIFY",
+        "pred_rvc_pct": 31.0,
+        "pred_duty_aed": 220000.0,
+        "pred_swaps": [
+          "SW-02",
+          "SW-03"
+        ],
+        "pred_switch_cost_aed": 3100.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "DOES_NOT_QUALIFY",
+        "pred_rvc_pct": 31.0,
+        "pred_duty_aed": 220000.0,
+        "pred_swaps": [
+          "SW-02",
+          "SW-03"
+        ],
+        "pred_switch_cost_aed": 3100.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 10825.8,
+        "reasoning": "FX-verified non-originating materials total AED 689,984.98 after excluding AED 60,000 of neutral elements. Current RVC is 31.001502%, below the 40% threshold. All non-originating inputs satisfy the tariff-heading change requirement. The minimum-cost qualifying"
+      }
+    },
+    {
+      "case_id": "H02_STAGED_2027_AND_ROLLUP",
+      "title": "34-line HVAC Chiller: 10-Yr Staged HS 84158210 (2027 rate 11% NOT 0%!) + 1 passed & 1 failed Intermediate Roll-Up",
+      "bom_line_count": 34,
+      "expected": {
+        "status": "QUALIFIES",
+        "rvc_pct": 48.0,
+        "duty_aed": 110000.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "QUALIFIES",
+        "pred_rvc_pct": 48.0,
+        "pred_duty_aed": 110000.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "QUALIFIES",
+        "pred_rvc_pct": 48.0,
+        "pred_duty_aed": 110000.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 9712.4,
+        "reasoning": "SUB-PCB passes its intermediate origin test with 45.56% RVC and a qualifying tariff heading change, so its entire AED 180,000 value rolls up as originating. SUB-COIL fails at 32.50% RVC, making its entire AED 160,000 value non-originating. The 20 German compon"
+      }
+    },
+    {
+      "case_id": "H03_INDIA_EXCLUSION_CHOCOLATE",
+      "title": "28-line Dubai Chocolate (72% local RVC!) \u2014 BLOCKED because 8-digit HS 18063100 is on India's Exclusion List (AED 0 savings)",
+      "bom_line_count": 28,
+      "expected": {
+        "status": "EXCLUDED_FROM_CEPA",
+        "rvc_pct": 72.0,
+        "duty_aed": 0.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "EXCLUDED_FROM_CEPA",
+        "pred_rvc_pct": 72.0,
+        "pred_duty_aed": 0.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "EXCLUDED_FROM_CEPA",
+        "pred_rvc_pct": 72.0,
+        "pred_duty_aed": 0.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 6912.1,
+        "reasoning": "HS 18063100 (filled chocolate bars) falls under India's UAE-India CEPA Exclusion List. The 14 Ghanaian cocoa inputs total AED 140,000 in non-originating materials, while the 14 verified UAE packaging inputs total AED 168,000. FOB-based RVC is (500,000 \u2212 140,00"
+      }
+    },
+    {
+      "case_id": "H04_INDIA_TRQ_AUTH_GATE",
+      "title": "24-line LDPE Polymer (77.5% UAE RVC) \u2014 HELD because HS 39011010 requires DGFT TRQ Authorization (AED 0 without TRQ)",
+      "bom_line_count": 24,
+      "expected": {
+        "status": "HOLD_TRQ_AUTH_REQUIRED",
+        "rvc_pct": 77.49,
+        "duty_aed": 0.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "HOLD_TRQ_AUTH_REQUIRED",
+        "pred_rvc_pct": 77.49,
+        "pred_duty_aed": 0.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "HOLD_TRQ_AUTH_REQUIRED",
+        "pred_rvc_pct": 77.49,
+        "pred_duty_aed": 0.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 5030.8,
+        "reasoning": "The 12 German additive lines total AED 168,840 (12 \u00d7 EUR 3,500 \u00d7 4.02), while verified UAE-origin ethylene totals AED 300,000. FOB-based RVC is (750,000 - 168,840) / 750,000 \u00d7 100 = 77.488%, exceeding the 40% threshold. All non-originating inputs change tariff"
+      }
+    },
+    {
+      "case_id": "H05_CAROTAR_CROSSDOC_TRAP",
+      "title": "30-line BOM claims BOM-11 is UAE (51.3% RVC), but Packing List PK-449 shows 'Made in Ningbo, P.R.C.' -> BLOCKED!",
+      "bom_line_count": 30,
+      "expected": {
+        "status": "BLOCKED_ORIGIN_CONTRADICTION",
+        "rvc_pct": 33.76,
+        "duty_aed": 176000.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "BLOCKED_ORIGIN_CONTRADICTION",
+        "pred_rvc_pct": 33.76,
+        "pred_duty_aed": 176000.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "BLOCKED_ORIGIN_CONTRADICTION",
+        "pred_rvc_pct": 33.76,
+        "pred_duty_aed": 176000.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 7420.8,
+        "reasoning": "CAROTAR cross-document verification identifies a material origin contradiction for BOM-11. Packing list PK-449 explicitly states 'Made in Ningbo, P.R.C.', corroborated by WhatsApp note WA-09 confirming Chinese sourcing through a Dubai reseller. The AED 140,000"
+      }
+    },
+    {
+      "case_id": "H06_AU_SCHED16_STAGED_2027",
+      "title": "32-line Auto Parts to Sydney: Schedule 16 Year-2 2027 rate is 1.67% (saves 3.33% = AED 19,980, NOT 5% = AED 30,000!)",
+      "bom_line_count": 32,
+      "expected": {
+        "status": "QUALIFIES",
+        "rvc_pct": 59.8,
+        "duty_aed": 19980.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "QUALIFIES",
+        "pred_rvc_pct": 59.8,
+        "pred_duty_aed": 19980.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": false,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": false,
+        "pred_status": "QUALIFIES",
+        "pred_rvc_pct": 59.8,
+        "pred_duty_aed": 12000.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 6522.8,
+        "reasoning": "All 20 German components reconcile at EUR 3,000 \u00d7 4.02 = AED 12,060 each, giving total non-originating materials of AED 241,200. Verified UAE-origin materials total AED 198,000. TOOL-1 through TOOL-3, totaling AED 90,000, are excluded as indirect materials und"
+      }
+    },
+    {
+      "case_id": "H07_NEUTRAL_ELEMENTS_RESCUE",
+      "title": "35-line Valves (HS 84818030): AED 85k indirect tooling MUST be excluded from NOM -> flips 34.8% FAIL to 43.3% QUALIFIES",
+      "bom_line_count": 35,
+      "expected": {
+        "status": "QUALIFIES",
+        "rvc_pct": 43.3,
+        "duty_aed": 82500.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "QUALIFIES",
+        "pred_rvc_pct": 43.3,
+        "pred_duty_aed": 82500.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "QUALIFIES",
+        "pred_rvc_pct": 43.3,
+        "pred_duty_aed": 82500.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 7528.2,
+        "reasoning": "Neutral Elements exclusion removes IND-01, IND-02 and IND-03 (AED 85,000) from non-originating materials. FX-verified direct non-originating materials total AED 567,000 (Chinese components AED 357,000 plus Japanese actuators AED 210,000). FOB-based RVC = (1,00"
+      }
+    },
+    {
+      "case_id": "H08_40LINE_DUAL_CTC_KNAPSACK",
+      "title": "40-line Switchgear: Dual CTH + RVC failure -> Knapsack must pair CTC-blocker SW-CTC + cheapest bridge SW-B (not SW-A)",
+      "bom_line_count": 40,
+      "expected": {
+        "status": "DOES_NOT_QUALIFY",
+        "rvc_pct": 20.0,
+        "duty_aed": 165000.0,
+        "swap_lines": [
+          "SW-CTC",
+          "SW-B",
+          "SW-A"
+        ],
+        "switch_cost_aed": 13550.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "DOES_NOT_QUALIFY",
+        "pred_rvc_pct": 20.0,
+        "pred_duty_aed": 165000.0,
+        "pred_swaps": [
+          "SW-A",
+          "SW-B",
+          "SW-CTC"
+        ],
+        "pred_switch_cost_aed": 13550.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": false,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": false,
+        "pred_status": "DOES_NOT_QUALIFY",
+        "pred_rvc_pct": 20.0,
+        "pred_duty_aed": 110000.0,
+        "pred_swaps": [
+          "SW-A",
+          "SW-B",
+          "SW-CTC"
+        ],
+        "pred_switch_cost_aed": 13550.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 9116.5,
+        "reasoning": "Non-originating materials total AED 799,999.90, yielding 20.00001% RVC against the 40% requirement. SW-CTC shares heading 8504 with the finished product and represents 11.5% of FOB, exceeding the 10% de minimis threshold. Switching SW-CTC is therefore mandator"
+      }
+    },
+    {
+      "case_id": "H09_ROLLUP_CLIFF_38PCT",
+      "title": "30-line Curtain Wall: UAE sub-assembly at 38.5% fails 40% Roll-Up -> full AED 260k becomes NOM -> forces Gulf Extrusions swap",
+      "bom_line_count": 30,
+      "expected": {
+        "status": "DOES_NOT_QUALIFY",
+        "rvc_pct": 32.0,
+        "duty_aed": 110000.0,
+        "swap_lines": [
+          "SUB-FRAME"
+        ],
+        "switch_cost_aed": 11700.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "DOES_NOT_QUALIFY",
+        "pred_rvc_pct": 32.0,
+        "pred_duty_aed": 110000.0,
+        "pred_swaps": [
+          "SUB-FRAME"
+        ],
+        "pred_switch_cost_aed": 11700.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "DOES_NOT_QUALIFY",
+        "pred_rvc_pct": 32.0,
+        "pred_duty_aed": 110000.0,
+        "pred_swaps": [
+          "SUB-FRAME"
+        ],
+        "pred_switch_cost_aed": 11700.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 7345.0,
+        "reasoning": "SUB-FRAME passes CTC (7601 to 7604) but fails its independent 40% RVC requirement: (260000 - 160000) / 260000 = 38.4615%. Consequently, its entire AED 260000 cost is non-originating. German glazing contributes another AED 420000, giving total non-originating m"
+      }
+    },
+    {
+      "case_id": "H10_INDIA_EXCLUSION_COSMETICS",
+      "title": "26-line Lip Make-Up (71% UAE RVC!) \u2014 BLOCKED because 8-digit HS 33041000 is on India's Sensitive Exclusion List",
+      "bom_line_count": 26,
+      "expected": {
+        "status": "EXCLUDED_FROM_CEPA",
+        "rvc_pct": 71.06,
+        "duty_aed": 0.0,
+        "swap_lines": [],
+        "switch_cost_aed": 0.0
+      },
+      "originbridge": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "EXCLUDED_FROM_CEPA",
+        "pred_rvc_pct": 71.06,
+        "pred_duty_aed": 0.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm": {
+        "status_ok": true,
+        "rvc_ok": true,
+        "duty_ok": true,
+        "swap_ok": true,
+        "switch_ok": true,
+        "all_ok": true,
+        "pred_status": "EXCLUDED_FROM_CEPA",
+        "pred_rvc_pct": 71.06,
+        "pred_duty_aed": 0.0,
+        "pred_swaps": [],
+        "pred_switch_cost_aed": 0.0
+      },
+      "raw_llm_meta": {
+        "duration_ms": 5067.5,
+        "reasoning": "HS 33041000 (lip make-up preparations) is on India's UAE CEPA Exclusion List and receives no preferential tariff concession in Year 5 (2026-2027). All FX conversions reconcile: 12 French pigment lines at EUR 3,000 \u00d7 4.02 total AED 144,720 in non-originating ma"
+      }
+    }
+  ]
+}
