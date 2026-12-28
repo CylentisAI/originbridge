@@ -39,7 +39,7 @@ def desk_exercise() -> dict:
     """Supply the public facts only. Participant responses never go to the API."""
     from cepa import __version__
     from cepa.examples import DEMO_SCENARIOS
-    from cepa.sample_terms import OFFERS, ORIGINAL_INPUT, QUOTE_DAYS
+    from cepa.sample_terms import BANK_DAYS, OFFERS, ORIGINAL_INPUT, QUOTE_DAYS
     from cepa.schedules import MANIFEST
 
     sample = DEMO_SCENARIOS["skincare_india"]["shipment"]
@@ -48,7 +48,7 @@ def desk_exercise() -> dict:
         raise ValueError("The sample has changed. Reconcile the exercise and quotes first.")
     return {
         "protocol": "desk-1", "runtime": __version__, "rules": MANIFEST["version"],
-        "shipment": sample["shipment_id"], "original": original, "bank_days": 12,
+        "shipment": sample["shipment_id"], "original": original, "bank_days": BANK_DAYS,
         "offers": [{"supplier": sid, "aed": OFFERS[sid][0], "days": OFFERS[sid][1],
                     "quote_days": QUOTE_DAYS} for sid in ("A", "B")],
     }

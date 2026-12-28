@@ -349,3 +349,19 @@ def test_attestation_can_complete_expiry_but_never_rewrite_it(client):
     act(client, held, "confirm-evidence", {**data, "valid_until": "2024-01-01"}, 400)
     good = act(client, held, "confirm-evidence", {**data, "valid_until": held["deliver_by"]})
     assert good["state"] == "AWAITING_FINAL_APPROVAL" and good["can_attest"] is False
+
+
+@pytest.mark.parametrize("changed", ["none", "supplier_scenario", "value", "deadline"])
+def test_trial_observes_only_the_fixed_case_and_standard_replies(client, changed):
+    samples = client.get("/api/scenarios").json()["scenarios"]
+    serum = samples[0]["shipment"]
+    if changed == "value":
+        serum["direct_labor_aed"] += 1
+    c = client.post("/api/cases", json={"shipment": serum,
+        "bank_lc_max_lead_days": 14 if changed == "deadline" else 12}).json()
+    assert c["desk_step"] == ("started" if changed in ("none", "supplier_scenario") else "outside_sample")
+    a = reply(client, approve(client, c), "no_upside" if changed == "supplier_scenario" else "supplier_quote")
+    assert a["desk_step"] == ("replanned" if changed == "none" else "outside_sample")
+    b = reply(client, approve(client, a))
+    assert b["state"] == "AWAITING_FINAL_APPROVAL"
+    assert b["desk_step"] == ("review" if changed == "none" else "outside_sample")

@@ -27,7 +27,7 @@ from cepa.models import ShipmentInput, SupplierMatch
 from cepa.quotes import can_attest, extract_terms, make_sample_supplier_quote_pdf, pdf_text, quote_date_issues
 from cepa.receipt import build_coo_dossier_text, sign_origin_dossier, verify_origin_receipt
 from cepa.schedules import as_of_today
-from cepa.sample_terms import OFFERS, ORIGINAL_INPUT
+from cepa.sample_terms import BANK_DAYS, OFFERS, ORIGINAL_INPUT
 from cepa.sourcing import dated_shipment, rank_candidates
 
 ALLOWED_TRANSITIONS = {
@@ -139,6 +139,8 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
         else:
             shipment = ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"])
     today = as_of_today()
+    desk_sample = (bank_lc_max_lead_days == BANK_DAYS
+                   and shipment == ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"]))
     original_date = shipment.expected_shipment_date
     shipment, deadline = dated_shipment(shipment, today, bank_lc_max_lead_days)
     v = evaluate_shipment(shipment)
@@ -152,7 +154,7 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
                  doc_audit=review_documents(shipment, v.contradictions), target_line_id=None, active_plan={},
                  selected_supplier_id=None, selected_supplier=None, attempted_supplier_ids=[], approved_recipients=[],
                  candidate_suppliers=[], latest_quote={}, quotes=[], replan_count=0, max_replans=2, seal_hash=None,
-                 deal=None, _sample_pdfs={}, _nudged=[])
+                 deal=None, _desk_sample=desk_sample, _sample_pdfs={}, _nudged=[])
         _event(c, "ORIGIN_SCREEN", "ANALYSED", v.headline,
                facts={"status": v.status, "rule": v.psr_rule_code, "sourcing_options": len(v.swap_plans)})
         if v.status != "DOES_NOT_QUALIFY" or not v.swap_plans:
@@ -337,6 +339,7 @@ def ingest_supplier_reply(case_id: str, *, supplier_id=None, pdf_bytes=None, fil
         q.update(sha256=digest.hexdigest(), supplier_id=sid, filename=label, source=kind,
                  received_at=utc_now(), evidence_review=None, hold_reasons=[], input_url=None, index=index)
         if scenario:
+            q["sample_scenario"] = scenario
             c["_sample_pdfs"][str(index)] = base64.b64encode(pdf).decode()
             q["input_url"] = f"/api/cases/{case_id}/input/{index}"
             if (q["origin_declaration_attached"] and q["origin_declaration_valid_until"]
