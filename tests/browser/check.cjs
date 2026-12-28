@@ -146,6 +146,25 @@ async function check() {
     assert.equal((await readFile(await dl.path())).subarray(0,2).toString(),'PK')
     const url=await page.getAttribute('a[href*="/verify/"]','href')
     assert.ok((await ctx.request.get(url)).ok())
+    const publicCheck=await browser.newContext({baseURL:base.href,viewport:{width:365,height:830}})
+    const verify=await publicCheck.newPage()
+    const proof=await verify.goto(url,{waitUntil:'networkidle'})
+    assert.match(proof.headers()['content-security-policy'],/connect-src 'none'/)
+    const calls=[]
+    verify.on('request',r=>calls.push(r.method()))
+    const real=await doc.body()
+    for(const [file,outcome] of [[real,'match'],[Buffer.concat([real, Buffer.from('X')]),'warning'],[real,'match']]){
+      await verify.locator('#local-file').setInputFiles({name:'review.pdf',mimeType:'application/pdf',buffer:file})
+      await verify.waitForSelector('#file-result.'+outcome,{timeout:3500})
+    }
+    assert.deepEqual(calls,[])
+    assert.equal(await verify.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true)
+    if (engine==='chromium'){
+      const sealAudit=await new AxeBuilder({page:verify}).analyze()
+      assert.deepEqual(sealAudit.violations.map(v=>v.id),[])
+      checked.push('seal')
+    }
+    await publicCheck.close()
     await act('remove')
     await act('confirm-delete')
     assert.ok(!(await ctx.request.get('/api/cases/'+initial.case_id)).ok())

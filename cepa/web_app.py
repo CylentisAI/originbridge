@@ -96,7 +96,7 @@ async def sandbox_boundary(req: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    if not path.startswith(("/docs", "/deck", "/teleprompter")):
+    if "Content-Security-Policy" not in response.headers and not path.startswith(("/docs", "/deck", "/teleprompter")):
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
             "font-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; "
@@ -555,23 +555,53 @@ def api_verify_seal(case_id: str, seal: str = Query(default="", max_length=96)):
 def public_qr_verify_page(case_id: str, seal: str = Query(default="", max_length=96)):
     result = get_public_seal_verification(case_id, seal_prefix=seal)
     valid = result["valid"]
-    title = "Stored record matches" if valid else "Unable to verify this record"
-    blocks = ""
-    if valid:
-        for label, key in [("Case", "case_id"), ("Issued at UTC", "issued_at_utc"), ("Signed PDF SHA-256", "pdf_sha256"),
-                           ("Decision record SHA-256", "dossier_sha256"), ("Key fingerprint", "key_sha256")]:
-            blocks += f"<dt>{label}</dt><dd>{html.escape(result[key])}</dd>"
-        blocks += "<p>A file bearing a copied QR may differ. Compare the whole PDF hash using your offline bundle.</p>"
+    title = "Stored record matches" if valid else "Record unavailable"
+    arabic = "السجل المحفوظ مطابق" if valid else "تعذّر التحقق من السجل"
+    if not valid:
+        area = """<div class="notes">
+          <p>The link may be incorrect, expired or deleted. Check the original ZIP offline using a trusted copy of the public key.</p>
+          <p lang="ar" dir="rtl">قد يكون الرابط غير صحيح أو منتهي الصلاحية أو محذوفاً. افحص الأرشيف الأصلي دون اتصال باستخدام نسخة موثوقة من المفتاح العام.</p>
+          </div>"""
+    else:
+        rows = ""
+        for label, label_ar, key in [
+            ("Case", "الملف", "case_id"), ("Issued at UTC", "وقت الإصدار بالتوقيت العالمي", "issued_at_utc"),
+            ("Signed PDF · SHA-256", "بصمة ملف المراجعة", "pdf_sha256"),
+            ("Decision record · SHA-256", "بصمة سجل القرار", "dossier_sha256"),
+            ("Public key · SHA-256", "بصمة المفتاح العام", "key_sha256"),
+        ]:
+            rows += (f'<dt>{label} <span lang="ar" dir="rtl">{label_ar}</span></dt>'
+                     f'<dd>{html.escape(result[key])}</dd>')
+        area = f"""<div class="notes">
+          <p>We checked the signature on the stored review. A copied QR can appear on a different file. Compare your PDF here.</p>
+          <p lang="ar" dir="rtl">تحقّقنا من توقيع السجل المحفوظ. قد يُنسخ الرمز على ملف مختلف. قارن ملف المراجعة هنا.</p>
+          </div>
+          <section data-digest="{html.escape(result['pdf_sha256'])}">
+            <label for="local-file">Check your PDF <span lang="ar" dir="rtl">تحقق من ملفك</span></label>
+            <input type="file" accept="application/pdf,.pdf" id="local-file" aria-describedby="local-only">
+            <div id="file-result" role="status" aria-live="polite" aria-atomic="true"></div>
+            <p id="local-only">Your file stays in this browser. <span lang="ar" dir="rtl">يبقى الملف في متصفحك.</span></p>
+            <noscript>Enable JavaScript for local comparison, or compare the full SHA-256 below.</noscript>
+          </section>
+          <details><summary>Inspect signed hashes <span lang="ar" dir="rtl">عرض البصمات</span></summary>
+          <dl>{rows}</dl></details>"""
     return HTMLResponse(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex,nofollow"><title>{title} · OriginBridge</title>
-    <style>body{{background:#edf4ef;color:#103936;font:17px/1.5 system-ui;margin:0;padding:5vw}}
-    main{{max-width:600px;margin:auto;background:white;padding:5vw;border-top:7px solid #18715e}}
-    dt{{color:#48625f;font-size:14px;margin-top:1rem}}dd{{font:15px/1.6 monospace;margin:0;overflow-wrap:anywhere}}
-    h1{{line-height:1.2}}p{{font-size:16px}}</style></head>
-    <body><main><strong>OriginBridge / Simulation</strong><h1>{title}</h1><p>{html.escape(result['message'])}</p>
-    <dl>{blocks}</dl><p lang="ar" dir="rtl">سجل محاكاة للمراجعة فقط وليس شهادة منشأ.</p></main></body></html>""",
-                        status_code=200 if valid else 404)
+    <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/seal.css">
+    <script type="module" src="/static/seal.js"></script></head>
+    <body><main>
+    <header><a href="/"><img src="/static/logo.svg" width="34" height="34" alt="">OriginBridge</a>
+      <span>Simulation · <span lang="ar" dir="rtl">محاكاة</span></span></header>
+    <h1>{title} <span lang="ar" dir="rtl">{arabic}</span></h1>
+    {area}
+    <footer class="notes"><p>This checks integrity only. No supplier authentication, certificate of origin or customs approval.</p>
+    <p lang="ar" dir="rtl">يتعلق التحقق بسلامة السجل فقط. لا يُثبت هوية المورّد ولا يُعد شهادة منشأ أو موافقة جمركية.</p></footer></main></body></html>""",
+                        status_code=200 if valid else 404,
+                        headers={"Content-Security-Policy": "default-src 'none'; img-src 'self'; font-src 'self'; "
+                                 "style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; "
+                                 "frame-ancestors 'self'; connect-src 'none'"})
 
 
 @app.get("/api/webhooks/whatsapp")
