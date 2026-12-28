@@ -24,7 +24,7 @@ from cepa.engine import evaluate_shipment
 from cepa.examples import DEMO_SCENARIOS
 from cepa.intake import parse_messy_text_to_shipment
 from cepa.models import ShipmentInput, SupplierMatch
-from cepa.quotes import extract_terms, make_sample_supplier_quote_pdf, pdf_text
+from cepa.quotes import can_attest, extract_terms, make_sample_supplier_quote_pdf, pdf_text, quote_date_issues
 from cepa.receipt import build_coo_dossier_text, sign_origin_dossier, verify_origin_receipt
 from cepa.schedules import as_of_today
 from cepa.sample_terms import OFFERS, ORIGINAL_INPUT
@@ -251,15 +251,14 @@ def _evaluate_reply(c):
         reasons.append("Confirm a delivery time in calendar days.")
     if not q["quoted_price_aed"]:
         reasons.append("Confirm a single delivered total in AED.")
-    if q.get("quote_valid_until") and date.fromisoformat(q["quote_valid_until"]) < as_of_today():
-        reasons.append("The quotation has expired. Request a current quote.")
+    reasons.extend(quote_date_issues(q, date.fromisoformat(c["deliver_by"]), as_of_today()))
     if q.get("origin_denied"):
         reasons.append("A declaration is missing or expressly denied. Request a corrected document.")
     if not q["origin_declaration_valid_until"]:
         reasons.append("Provide an explicit declaration expiry date.")
-    elif date.fromisoformat(q["origin_declaration_valid_until"]) < max(as_of_today(), date.fromisoformat(c["deliver_by"])):
-        reasons.append("The origin declaration expires before the shipment. Obtain a replacement.")
-    if not q.get("evidence_review"):
+    if not q["origin_declaration_attached"] and not q["origin_denied"]:
+        reasons.append("Request a response with a signed declaration of origin attached.")
+    elif not q.get("evidence_review") and not q["origin_denied"]:
         reasons.append("An attachment claim is insufficient. Inspect the supplier declaration and record its reference.")
     if reasons:
         _hold(c, reasons)
@@ -351,7 +350,7 @@ def ingest_supplier_reply(case_id: str, *, supplier_id=None, pdf_bytes=None, fil
         _event(c, "RECHECK_TERMS", "REVALIDATING", "Compare the extracted price, delivery promise, origin and validity.",
                facts={"lead_time_days": q["lead_time_days"], "available_days": _remaining(c),
                       "quoted_price_aed": q["quoted_price_aed"], "flags": q["prompt_injection_flags"]})
-        lead_label = f"{q['lead_time_days']} days" if q["lead_time_days"] else "Delivery unclear"
+        lead_label = f"{q['lead_time_days']} days" if q["lead_time_days"] and not q["issues"] else "Delivery unconfirmed"
         price_label = f"AED {q['quoted_price_aed']:,.2f}" if q["quoted_price_aed"] else "Price unclear"
         _message(c, f"{price_label} · {lead_label}", "تم استلام العرض للمراجعة.", "supplier")
         _evaluate_reply(c)
@@ -367,15 +366,12 @@ def confirm_evidence(case_id, *, owner="local", revision=None, quote_sha256, ref
         q = c["latest_quote"]
         if not checked or not reference.strip() or q["sha256"] != quote_sha256:
             raise PermissionGateError("Inspect the declaration and identify the current quote before confirming.")
-        if (q["issues"] or q["origin_denied"] or q["source"] == "sample_pdf" or not q["quoted_price_aed"]
-                or not q["lead_time_days"] or not q["origin_declaration_attached"]):
+        if not can_attest(c, as_of_today()):
             raise InvalidStateTransitionError("The quotation needs correction. Submit a new response.")
         if (q["origin_declaration_valid_until"] and q["origin_declaration_valid_until"] != valid_until):
             raise ValueError("Conflicting expiry dates require a corrected response.")
-        if date.fromisoformat(valid_until) < date.fromisoformat(c["deliver_by"]):
+        if date.fromisoformat(valid_until) < max(as_of_today(), date.fromisoformat(c["deliver_by"])):
             raise ValueError("The declaration would expire before the planned shipment.")
-        if q["quote_valid_until"] and date.fromisoformat(q["quote_valid_until"]) < as_of_today():
-            raise ValueError("The quotation has expired. Obtain a new quote.")
         q["evidence_review"] = {"mode": "USER_ATTESTED", "reference": reference.strip()[:140],
                                 "verified_by_issuer": False, "date": as_of_today().isoformat()}
         q["origin_declaration_valid_until"] = valid_until
@@ -407,9 +403,9 @@ def approve_final_pack(case_id: str, *, approver_name="Export operations", owner
         if q["lead_time_days"] > _remaining(c):
             _replan(c, "The remaining delivery window closed before final review.")
             return
-        if ((q["quote_valid_until"] and date.fromisoformat(q["quote_valid_until"]) < today)
-                or date.fromisoformat(q["origin_declaration_valid_until"]) < date.fromisoformat(c["deliver_by"])):
-            _hold(c, ["Evidence is stale. Obtain a new quotation."])
+        stale = quote_date_issues(q, date.fromisoformat(c["deliver_by"]), today)
+        if stale:
+            _hold(c, stale)
             return
         ship = ShipmentInput.model_validate(c["shipment"])
         v = evaluate_shipment(ship)

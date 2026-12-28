@@ -114,7 +114,7 @@ function candidates(s,data) {
         tag(q?t('Reply received','تم الرد'):row.supplier_id===c?.selected_supplier_id?t('Selected','محدد'):t('Estimate','تقدير'),row.supplier_id===c?.selected_supplier_id?'good':''))}
       ${kv([[t('Estimated time','المهلة التقديرية'),days(row.estimated_lead_time_days)],
         [t('Estimated premium','الزيادة التقديرية'),row.estimated_extra_aed!=null ? aed(row.estimated_extra_aed) : pct(row.indicative_price_delta_pct)],
-        ...(q?[[t('Reply','الرد'),h`${days(q.lead_time_days)} · ${aed(q.quoted_price_aed)}`]]:[])])}
+        ...(q?[[t('Reply','الرد'),h`${deliveryTerm(q)} · ${aed(q.quoted_price_aed)}`]]:[])])}
       ${q ? h`<p dir="auto">${q.outcome_note}</p>${quoteLink(q)}` : row.exclusions?.length>0 && h`<small>${row.exclusions.join(' · ')}</small>`}</section>`
     })}
     ${swap?.description && swap.recommended_suppliers.some(x=>x.categories.includes('cosmetic_packaging')) && h`
@@ -124,6 +124,10 @@ function candidates(s,data) {
     <div class="links">${data.research_leads.map(x=>sourceLink(x.url,x.name+' · '+x.focus))}</div>`}`
 }
 
+function deliveryTerm(q) {
+  return q.issues?.length ? t('Unconfirmed','غير مؤكد') : days(q.lead_time_days)
+}
+
 function quotes(c) {
   return h`${note(t('Only the generated examples include a simulated declaration page. Uploaded offers require your review. No independent issuer verification.',
      'تتضمن الأمثلة المولّدة فقط صفحة إقرار تجريبية. تتطلب العروض المرفوعة مراجعتك. لم نتحقق من الجهة المصدرة.'))}
@@ -131,7 +135,7 @@ function quotes(c) {
       ${basis(h`${quoteName(q)} · ${date(q.received_at,true)}`,tag(stateName(q.outcome)))}
       <p dir="auto">${q.outcome_note}</p>
       ${quoteLink(q)}
-      ${kv([[t('Quoted price','السعر'),aed(q.quoted_price_aed)],[t('Delivery','التسليم'),days(q.lead_time_days)],
+      ${kv([[t('Quoted price','السعر'),aed(q.quoted_price_aed)],[t('Delivery','التسليم'),deliveryTerm(q)],
         [t('Quote expires','صلاحية العرض'),date(q.quote_valid_until)],
         [t('Declaration expires','صلاحية الإقرار'),date(q.origin_declaration_valid_until)],
         [t('Review','المراجعة'),q.evidence_review?.reference||t('Unconfirmed','غير مؤكد')]])}

@@ -73,17 +73,15 @@ function incoming(c) {
   const held = c.state === 'AWAITING_EVIDENCE'
   const q = c.latest_quote
   const who = vendor(c.selected_supplier)
-  const reviewed = held && !q.issues.length && q.origin_declaration_attached && !q.origin_denied
-    && q.source !== 'sample_pdf' && q.quoted_price_aed && q.lead_time_days
   const nudged = c.events.some(e=>e.event_type==='AUTONOMOUS_TIMEOUT_NUDGE'&& e.payload.supplier_id === c.selected_supplier_id)
   return h`<div class="intro">
     ${heading(held ? t('Hold for better evidence','توقف لحين استكمال الأدلة') : t(`Review ${who}’s reply`,`راجع رد ${who}`))}
     ${held ? h`${note(h`<strong>${who} · ${t('Evidence required','يلزم دليل')}</strong>
         <ul>${q.hold_reasons.map(reason=>h`<li dir="auto">${reason}</li>`)}</ul>
         <div class="inline-actions">${quoteLink(q)}${button('panel',t('Inspect extraction','راجع الاستخراج'),'inline','list','quotes')}</div>`,'warm','warn')}
-        ${!!reviewed && details(t('I checked the attached declaration','راجعت الإقرار المرفق'),h`<form id="attest" class="stack">
+        ${c.can_attest && details(t('I checked the attached declaration','راجعت الإقرار المرفق'),h`<form id="attest" class="stack">
           <label>${t('Declaration reference','مرجع الإقرار')}<input name="reference" minlength="3" maxlength="140" required></label>
-          <label>${t('Valid through','صالح حتى')}<input name="valid_until" type="date" min="${c.deliver_by}" value="${q.origin_declaration_valid_until||''}" required></label>
+          <label>${t('Valid through','صالح حتى')}<input name="valid_until" type="date" min="${c.deliver_by}" value="${q.origin_declaration_valid_until||''}" ${q.origin_declaration_valid_until ? 'readonly' : ''} required></label>
           <label class="check"><input name="confirmed" type="checkbox" required>${t('I inspected the declaration for this item and supplier. This records my assertion only.','راجعت إقرار هذا المكوّن والمورد. يسجّل النظام تأكيدي الشخصي فقط.')}</label>
           <button class="btn" type="submit">${t('Record review and recheck','سجّل المراجعة وأعد الفحص')}</button>
         </form>`)}` :

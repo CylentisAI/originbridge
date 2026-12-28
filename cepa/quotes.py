@@ -87,6 +87,110 @@ def pdf_text(data: bytes) -> str:
         raise ValueError("The quote PDF could not be read safely. Provide a searchable copy.") from exc
 
 
+# A duration belongs to a clause, not to the nearest number in a flattened PDF.
+# Keep line breaks when looking backwards. A label can wrap onto its value, but
+# a new row headed "Delivery" must not inherit the preceding "Valid for 7 days".
+_CLAUSE = re.compile(r"(?:[.;!?؟]\s+|[\r\n|]+|[。؛])")
+_DURATION = re.compile(
+    r"(?<![\d.])\d+\s*[-–]?\s*(?:(?:calendar|working|business|work|banking)\s+)?"
+    r"(?:days?|weeks?|months?|hours?|أيام|ايام|يوما|يومًا|يوم|أسبوع|أسابيع|ساعات)(?!\w)", re.I)
+_NOT_DELIVERY = re.compile(
+    r"\b(?:valid(?:ity)?|warranty|guarantee period|remains open|payment terms|net|صالح|صالحة|صلاحية|ضمان)"
+    r"\s*(?:(?:for|of|لمدة|هو|is)\s*)?[:=-]?\s*$", re.I)
+_NON_DELIVERY_SUFFIX = re.compile(r"^\s*(?:validity|warranty|net|ضمان)\b", re.I)
+_RANGE = re.compile(
+    r"\d+\s*(?:[-–—/]|to|or|إلى|الى|أو)\s*\d+\s*(?:(?:calendar|working|business)\s+)?"
+    r"(?:days?|weeks?|أيام|ايام|يوما|يومًا|يوم)(?!\w)", re.I)
+_QUALIFIED = re.compile(
+    r"\b(?:expect(?:ed)?|estimated?|approximately|approx|indicative|tentative(?:ly)?|usually|typically|"
+    r"around|roughly|possible|possibly|provisional|might|maybe|may|could|perhaps|likely|"
+    r"cannot|(?:do|does|wo|ca)n['’]t|no|never|not|unable|unlikely|"
+    r"uncertain|unknown|tbc|unconfirmed|delayed|partial(?:ly)?|split|first batch|first shipment|"
+    r"minimum|at least|more than|or more|or later|upwards of|or longer|depending|provided|"
+    r"subject to|unless|if|permitting|excluding|excludes|except|plus|"
+    r"لا|لن|لم|ليس|غير|قد|ربما|محتمل|تقريبي|تقريبا|حوالي|حسب|بشرط|جزئي|باستثناء|عدا|بعد الدفع)\b"
+    r"|[+~≈±]", re.I)
+_DEPENDENCY = re.compile(
+    r"\b(?:upon|on|from|after|following|once|pending|post|عند|بعد|من تاريخ)\s+"
+    r"(?!(?:(?:the |your )?(?:po|purchase order|order)(?: approval| confirmation)?|"
+    r"الموافقة على الطلب|تأكيد الطلب)(?:\s*[,.;|!?،]|$))"
+    r"|\b(?:funds|advance payment|down payment|deposit|cleared payment|customs clearance|"
+    r"stock availability|weekends?|holidays?|business days?|working days?|port only|ex works|"
+    r"أيام عمل|الدفع|العربون|التخليص الجمركي)\b", re.I)
+
+
+def _clauses(raw: str) -> list[str]:
+    return [normalize_text(v) for v in _CLAUSE.split(raw) if v.strip()]
+
+
+def _delivery_days(clauses: list[str], spans: list, issues: list) -> int | None:
+    days = set()
+    unassigned = False
+    qualified = False
+    pending = ""
+    for line in clauses:
+        phrase = (pending + " " + line).strip()
+        pending = ""
+        if not _DURATION.search(phrase) and re.fullmatch(rf".*?\b{_DELIVERY}\s*(?:in|within|خلال|[:=-])?", phrase, re.I):
+            pending = phrase[-120:]
+            continue
+        # Ignore Arabic short vowels for matching only. Retain the original source span.
+        normalized = re.sub(r"[\u064b-\u065f]", "", phrase)
+        if _RANGE.search(normalized):
+            issues.append("Multiple or ranged delivery promises. Confirm a single day count.")
+        durations = list(_DURATION.finditer(phrase))
+        bound = set()
+        for pattern in (_FORWARD, _REVERSE):
+            for match in pattern.finditer(phrase):
+                offset = match.start("days")
+                if pattern is _REVERSE and _NOT_DELIVERY.search(phrase[:offset]):
+                    continue
+                bound.add(offset)
+                if ((match["unit"] or "calendar").lower() != "calendar"
+                        or re.match(r"\s*(?:business|working|عمل)\b", phrase[match.end():], re.I)):
+                    issues.append("Supply a calendar-day delivery commitment. Working days need a dated calendar.")
+                value = int(match["days"])
+                if not 1 <= value <= 365:
+                    issues.append("Delivery days must be between 1 and 365.")
+                days.add(value)
+                spans.append({"field": "delivery_days", "text": match[0]})
+        for span in durations:
+            if (span.start() not in bound and not _NOT_DELIVERY.search(phrase[:span.start()])
+                    and not _NON_DELIVERY_SUFFIX.match(phrase[span.end():])):
+                unassigned = True
+        if re.search(rf"\b(?:{_DELIVERY}|dispatch|freight|shipping|transit|التوصيل)\b", normalized, re.I):
+            if _QUALIFIED.search(normalized) or _DEPENDENCY.search(normalized):
+                qualified = True
+        elif re.search(r"\b(?:subject to|depending on|permitting|not guaranteed|not confirmed|"
+                       r"stock availability|excludes? weekends?|weather permitting|partial shipment|"
+                       r"delivery estimate|بحسب التوفر|حسب التوفر)\b", normalized, re.I):
+            qualified = True
+    if len(days) > 1 or (days and unassigned):
+        issues.append("Multiple or ranged delivery promises. Confirm a single day count.")
+    if qualified:
+        issues.append("Conditional or uncertain delivery. Confirm one firm calendar lead time from order approval.")
+    return next(iter(days)) if len(days) == 1 else None
+
+
+def quote_date_issues(q: dict, through: date, on: date) -> list[str]:
+    issues = []
+    if q.get("quote_valid_until") and date.fromisoformat(q["quote_valid_until"]) < on:
+        issues.append("The quotation has expired. Request a current quote.")
+    until = q.get("origin_declaration_valid_until")
+    if until and date.fromisoformat(until) < max(on, through):
+        issues.append("The origin declaration expires before the shipment. Obtain a replacement.")
+    return issues
+
+
+def can_attest(case: dict, on: date | None = None) -> bool:
+    """One policy for rendering and accepting review of a current external reply."""
+    q = case.get("latest_quote")
+    return bool(case["state"] == "AWAITING_EVIDENCE" and q and q["source"] != "sample_pdf"
+                and not q.get("evidence_review") and not q["issues"] and not q["origin_denied"]
+                and q["quoted_price_aed"] and q["lead_time_days"] and q["origin_declaration_attached"]
+                and not quote_date_issues(q, date.fromisoformat(case["deliver_by"]), on or as_of_today()))
+
+
 def extract_terms(raw: str) -> dict:
     """Strict extractor. Return missing facts rather than infer defaults."""
     if len(raw) > 32000:
@@ -105,8 +209,8 @@ def extract_terms(raw: str) -> dict:
         if not _UAE.match(tail):
             issues.append("Possible origin conflict. Confirm UAE manufacture for the requested component.")
         spans.append({"field": "manufacturing_origin", "text": (marker[0]+tail).split("\n")[0][:80]})
-    if re.search(r"\b(?:freight|transport|delivery|shipping|vat|tax|dut(?:y|ies))\s+(?:(?:is|are)\s+)?"
-                 r"(?:extra|additional|excluded|not included|separate|payable separately)|"
+    if re.search(r"\b(?:freight|transport|transportation|delivery|shipping|vat|tax|dut(?:y|ies))\s+(?:(?:is|are)\s+)?"
+                 r"(?:extra|additional|excluded|not included|separate|(?:billed|charged|payable) separately)|"
                  r"\b(?:exclud(?:ing|es)|plus|exclusive of)\s+(?:freight|shipping|delivery|vat|tax|duty)\b", low):
         issues.append("The price excludes charges. Confirm a single comparable delivered total.")
     prices = set()
@@ -128,34 +232,14 @@ def extract_terms(raw: str) -> dict:
         spans.append({"field": "total_aed", "text": match[0]})
     if len(prices) > 1 or re.search(r"\b(?:USD|EUR|CNY|INR|GBP|SAR|AUD)\b", text, re.I):
         issues.append("Conflicting prices or currencies. Confirm a single delivered AED total.")
-    days = set()
-    for pattern in (_FORWARD, _REVERSE):
-        for match in pattern.finditer(text):
-            unit = (match["unit"] or "calendar").lower()
-            prefix = low[max(0, match.start() - 36):match.start()]
-            suffix = low[match.end():match.end()+30]
-            if unit != "calendar" or re.match(r"\s*(?:business|working|عمل)\b", suffix):
-                issues.append("Supply a calendar-day delivery commitment. Working days need a dated calendar.")
-            if (re.search(r"(?:\d\s*(?:[-–—/]|to|or)|not|no|cannot|can't|unable to|estimated|approx\.?|at least|more than|after)\s*$", prefix)
-                    or re.search(r"^\s*(?:[-–—/]|or\s+\d|to\s+\d|after\s+(?!order)|from\s+(?:payment|deposit)|minimum|estimated|subject\s+to)", suffix)):
-                issues.append("Conditional, negated or ranged delivery. Confirm one calendar lead time.")
-            val = int(match["days"])
-            if not 1 <= val <= 365:
-                issues.append("Delivery days must be between 1 and 365.")
-            days.add(val)
-            spans.append({"field": "delivery_days", "text": match[0]})
-    if len(days) > 1 or re.search(r"\d+\s*(?:[-–—/]|to|or)\s*\d+\s*(?:(?:calendar|working|business)\s+)?days?\b", low):
-        issues.append("Multiple or ranged delivery promises. Confirm a single day count.")
-    if re.search(r"\b(?:can(?:not|'t)|won't|no longer|not able to|unable to|not)\s+(?:be\s+)?(?:deliver|meet|guarantee|commit)|\b(?:delivery|lead time)\s+(?:not|uncertain|unknown|tbc|delayed)\b", low):
-        issues.append("The delivery promise is uncertain or negated.")
+    statements = _clauses(raw)
+    lead_time = _delivery_days(statements, spans, issues)
     # Claimed attachment is metadata only. A human must look at a real document.
     # A signed test fixture is accepted only from the local scenario generator.
     positive, negative = False, bool(_CANCELS.search(text))
     quote_expires, origin_expires = set(), set()
     last_subject = ""
-    statements = [v.strip() for v in re.split(r"(?:[.;!?؟]\s+|[\r\n]+|[。؛])", raw) if v.strip()]
-    for sent in statements:
-        statement = normalize_text(sent)
+    for statement in statements:
         claim = _ORIGIN.search(statement)
         if claim:
             last_subject = "origin"
@@ -187,16 +271,13 @@ def extract_terms(raw: str) -> dict:
             spans.append({"field": "expiry", "text": statement[:180]})
     if len(origin_expires) > 1 or len(quote_expires) > 1:
         issues.append("Conflicting validity dates.")
-    if re.search(r"\b(?:delivery|lead time|dispatch).{0,60}\b(?:could take|can take|not guaranteed|"
-                 r"not confirmed|if available|subject to|after receipt of|after deposit)\b", low):
-        issues.append("Delivery is conditional. Request one firm lead time from order approval.")
     if re.search(r"\b(?:not|never|cannot|can't)\s+(?:made|produced|manufactured)\s+in\b", low):
         issues.append("The origin statement is negated. Obtain an unambiguous declaration.")
     case_refs = re.findall(r"\bOB-[A-F0-9]{12,40}\b", text, re.I)
     supplier_refs = re.findall(r"\b[A-Z]{2}-SAMPLE-[A-Z]\b", text, re.I)
     return {
         "quoted_price_aed": next(iter(prices)) if len(prices) == 1 else None,
-        "lead_time_days": next(iter(days)) if len(days) == 1 else None,
+        "lead_time_days": lead_time,
         "origin_declaration_attached": bool(positive and not negative),
         "origin_denied": negative,
         "origin_declaration_valid_until": next(iter(origin_expires)) if len(origin_expires) == 1 else None,

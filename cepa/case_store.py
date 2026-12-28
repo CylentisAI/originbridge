@@ -14,6 +14,8 @@ from pathlib import Path
 import secrets
 import sqlite3
 
+from cepa.quotes import can_attest
+
 
 class InvalidStateTransitionError(ValueError):
     pass
@@ -119,6 +121,7 @@ def mutate(case_id, owner, fn, *, message_id=None):
 def view(case):
     public = {k: v for k, v in case.items() if not k.startswith("_")}
     key, seal = case["case_id"], case.get("seal_hash")
+    public["can_attest"] = can_attest(case)
     public["has_pack"] = bool(seal)
     public["pdf_url"] = f"/api/cases/{key}/pdf" if seal else None
     public["verify_url"] = f"/verify/{key}?seal={seal}" if seal else None

@@ -231,6 +231,33 @@ async function check() {
     await click(choice('window',12))
     await click(form('start'))
     await act('approve')
+    const terms = async text => {
+      await panel('reply')
+      await page.fill('#external-quote textarea', 'Total AED 124200. Signed UAE origin declaration attached. '+text)
+      return payload(form('external-quote'),'/supplier-reply')
+    }
+    for (const input of ['Delivery in 8 days upon payment.', 'Delivery in 8 days. Quote expires 2025-11-01.',
+        'Delivery in 8 days. Origin declaration valid until 2025-11-01.']) {
+      const held = await terms(input)
+      assert.equal(held.can_attest, false)
+      assert.equal(await page.locator('#attest').count(),0)
+    }
+    await render('expired quote')
+    const current = await terms('Delivery in 8 days. Origin declaration valid until 2030-02-28.')
+    assert.equal(current.can_attest, true)
+    await page.locator('details:has(#attest) summary').first().click()
+    await render('manual review')
+    assert.equal(await page.inputValue('#attest [name=valid_until]'),'2030-02-28')
+    assert.equal(await page.isEditable('#attest [name=valid_until]'),false)
+    await page.fill('#attest [name=reference]','Synthetic check page 2')
+    await page.check('#attest [name=confirmed]')
+    const reviewed = await payload(form('attest'),'/confirm-evidence')
+    assert.equal(reviewed.state,'AWAITING_FINAL_APPROVAL')
+    assert.equal(reviewed.latest_quote.evidence_review.mode,'USER_ATTESTED')
+    assert.equal(reviewed.has_pack,false)
+    await act('restart')
+    await click(form('start'))
+    await act('approve')
     await page.selectOption('#quote select','injection')
     await click(form('quote'))
     await word(/Hold/)

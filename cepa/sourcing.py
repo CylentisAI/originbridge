@@ -5,6 +5,7 @@ from datetime import date, timedelta
 
 from cepa.economics import money
 from cepa.models import ShipmentInput
+from cepa.quotes import quote_date_issues
 
 
 def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
@@ -47,8 +48,7 @@ def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None,
             extra = money(price - swap.current_cost_aed) if price is not None else None
             if (quoted["issues"] or quoted["origin_denied"] or not quoted.get("evidence_review")
                     or not quoted.get("origin_declaration_valid_until")
-                    or date.fromisoformat(quoted["origin_declaration_valid_until"]) < through
-                    or (quoted.get("quote_valid_until") and date.fromisoformat(quoted["quote_valid_until"]) < on)):
+                    or quote_date_issues(quoted, through, on)):
                 why.append("Review quote evidence")
         if not days or not 1 <= days <= available:
             why.append(f"Outside {available} days" if days else "Missing lead time")

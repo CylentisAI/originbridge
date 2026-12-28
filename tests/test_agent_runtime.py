@@ -303,3 +303,49 @@ def test_invalid_input_is_bounded_and_does_not_echo_the_shipment(client, field, 
     r = client.post("/api/run", content=json.dumps({"shipment":shipment}), headers={"Content-Type":"application/json"})
     assert r.status_code == 422
     assert "Confidential marker" not in r.text and len(r.content) < 1300
+
+
+@pytest.mark.parametrize("extra", [
+    "Quote expired 2025-10-03.",
+    "Declaration of origin expires 2025-10-03.",
+    "Lead time 7 days subject to receipt of funds.",
+    "Transport billed separately.",
+    "Payment in 4 days plus 3 days for transport.",
+    "تسليم جزئي فقط.",
+])
+def test_an_unusable_offer_cannot_be_attested(client, extra):
+    c = approve(client, start(client))
+    terms = "Total AED 124200. Delivery in 7 days. Signed UAE origin declaration attached. " + extra
+    result = act(client, c, "supplier-reply", {"raw_text": terms})
+    q = result["latest_quote"]
+    assert result["state"] == "AWAITING_EVIDENCE" and result["can_attest"] is False
+    assert client.get("/api/cases/" + c["case_id"]).json()["can_attest"] is False
+    act(client, result, "confirm-evidence", {"checked": True, "reference": "Sample record",
+        "quote_sha256": q["sha256"], "valid_until": "2030-01-01"}, 409)
+
+
+def test_attestation_window_obeys_the_quote_clock(client, monkeypatch):
+    from datetime import timedelta
+    import cepa.quotes as quotes
+    import cepa.agent_runtime as runtime
+    today = quotes.as_of_today()
+    c = approve(client, start(client))
+    msg = f"Total AED 124200. Delivery in 7 days. Signed UAE origin declaration attached. Quote expires {today}."
+    offered = act(client, c, "supplier-reply", {"raw_text": msg})
+    assert offered["can_attest"] is True and c["can_attest"] is False
+    for module in (quotes, runtime):
+        monkeypatch.setattr(module, "as_of_today", lambda: today + timedelta(days=1))
+    assert client.get("/api/cases/" + c["case_id"]).json()["can_attest"] is False
+    act(client, offered, "confirm-evidence", {"checked": True, "reference": "Sample record",
+        "quote_sha256": offered["latest_quote"]["sha256"], "valid_until": "2030-01-01"}, 409)
+
+
+def test_attestation_can_complete_expiry_but_never_rewrite_it(client):
+    first = approve(client, start(client))
+    raw = "Total AED 124200. Delivery in 8 days from PO approval. Signed UAE origin declaration attached."
+    held = act(client, first, "supplier-reply", {"raw_text": raw})
+    assert held["can_attest"] is True
+    data = {"checked": True, "reference": "Review page two", "quote_sha256": held["latest_quote"]["sha256"]}
+    act(client, held, "confirm-evidence", {**data, "valid_until": "2024-01-01"}, 400)
+    good = act(client, held, "confirm-evidence", {**data, "valid_until": held["deliver_by"]})
+    assert good["state"] == "AWAITING_FINAL_APPROVAL" and good["can_attest"] is False
