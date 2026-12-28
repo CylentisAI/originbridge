@@ -36,34 +36,9 @@ def test_flagship_skincare_india_shortfall_and_single_swap():
     v2 = res2["verdict"]
     assert v2["status"] == "QUALIFIES"
     assert v2["best_rvc_pct"] >= 40.0
-    assert res2["receipt_bundle"] is not None
-
-    # Verify Ed25519 receipt passes unmodified, FAILS on 1-byte tamper, and FAILS on stale BOM
-    check_ok = verify_origin_receipt(
-        dossier_text=res2["dossier_text"],
-        receipt=res2["receipt_bundle"]["receipt"],
-        public_key_hex=res2["receipt_bundle"]["public_key_hex"],
-        expected_bom_sha256=v2["bom_sha256"],
-    )
-    assert check_ok["valid"] is True
-
-    tampered = res2["dossier_text"].replace("QUALIFIES", "QUALIFIED_EDITED")
-    check_tamper = verify_origin_receipt(
-        dossier_text=tampered,
-        receipt=res2["receipt_bundle"]["receipt"],
-        public_key_hex=res2["receipt_bundle"]["public_key_hex"],
-    )
-    assert check_tamper["valid"] is False
-    assert any("TAMPER" in r for r in check_tamper["reasons"])
-
-    check_stale = verify_origin_receipt(
-        dossier_text=res2["dossier_text"],
-        receipt=res2["receipt_bundle"]["receipt"],
-        public_key_hex=res2["receipt_bundle"]["public_key_hex"],
-        expected_bom_sha256=v["bom_sha256"],  # old pre-swap BOM hash!
-    )
-    assert check_stale["valid"] is False
-    assert any("STALE" in r for r in check_stale["reasons"])
+    assert res2["receipt_bundle"] is None
+    assert v2["scenario_kind"] == "what_if"
+    assert v2["best_rvc_pct"] == 50 and top["economics"]["exporter_exw_headroom_after_aed"] == -1080
 
 
 def test_australia_missing_origin_halt_and_human_resolution():
@@ -74,8 +49,7 @@ def test_australia_missing_origin_halt_and_human_resolution():
     assert v["rule_logic"] == "OR"
     assert len(v["blocking_questions"]) == 1
     assert v["blocking_questions"][0]["line_id"] == "BOM-03"
-    assert v["customs_filing_codes"]["preference_scheme_type"] == "UAE"
-    assert v["customs_filing_codes"]["origin_country"] == "AE"
+    assert not v["customs_filing_codes"]
 
     # Human confirms BOM-03 is UAE-made with Supplier Declaration -> flips straight to QUALIFIES
     resolved = resolve_missing_origin(ship, line_id="BOM-03", origin_country="AE", origin_verified=True)
@@ -92,35 +66,34 @@ def test_insufficient_operations_blocks_high_rvc():
     assert v.insufficient_operation_triggered is True
     assert v.swap_plans == []
 
-    # Switching to genuine local roasting/conching manufacturing unlocks it
+    # CTSH passes, but the separate tariff inclusion screen still fails (line 1360).
     genuine = ship.model_copy(update={"manufacturing_operation": "roasting_conching_processing"})
     v2 = evaluate_shipment(genuine)
-    # Wait: BOM-01 is HS 1806.20 while product is 1806.90 -> same 4-digit heading 1806! Fails CTH under India HS 1806!
-    assert v2.ctc_passed is False
-    assert v2.status == "DOES_NOT_QUALIFY"
+    assert v2.ctc_passed and v2.status == "EXCLUDED_FROM_CEPA"
 
 
 def test_exworks_buildup_rescue_saves_unnecessary_swap():
     """FOB Build-Down is 37.5% (< 40%!), BUT UAE-India CEPA allows 35% Build-Up/Ex-Works -> ALREADY QUALIFIES!"""
     ship = ShipmentInput(
+        confirmed_final_manufacture_uae=True, manufacturing_operation="substantial_manufacturing",
         shipment_id="TEST-BUILDUP",
         exporter_name="Dubai Precision Valves LLC",
         exporter_zone="DIC, Dubai",
         destination_corridor="UAE-IN",
         product_name="Industrial Check Valves",
-        product_hs_code="8481.30",
+        product_hs_code="8481.30.00",
         fob_value_aed=500000.0,
         ex_works_value_aed=480000.0,
         direct_labor_aed=90000.0,
         direct_overhead_aed=45000.0,
         bom_lines=[
-            BomLine(line_id="B1", description="Steel Castings", hs_code="7325.99", category="valve_assemblies", origin_country="CN", cost_aed=312500.0),
-            BomLine(line_id="B2", description="UAE Seals & Fasteners", hs_code="4016.93", category="valve_assemblies", origin_country="AE", cost_aed=40000.0),
+            BomLine(origin_verified=True, line_id="B1", description="Steel Castings", hs_code="7325.99", category="valve_assemblies", origin_country="CN", cost_aed=312500.0),
+            BomLine(origin_verified=True, line_id="B2", description="UAE Seals & Fasteners", hs_code="4016.93", category="valve_assemblies", origin_country="AE", cost_aed=40000.0),
         ],
     )
     v = evaluate_shipment(ship)
     fob_check = next(c for c in v.rvc_checks if c.method == "FOB Build-Down")
-    bu_check = next(c for c in v.rvc_checks if "Build-Up" in c.method)
+    bu_check = next(c for c in v.rvc_checks if c.method == "Ex-Works Build-Up")
     assert fob_check.passed is False  # 37.5% < 40%
     assert bu_check.passed is True  # (40k + 90k + 45k) / 480k = 36.46% >= 35%!
     assert v.status == "QUALIFIES"
@@ -129,16 +102,17 @@ def test_exworks_buildup_rescue_saves_unnecessary_swap():
 def test_de_minimis_rescues_small_ctc_failure():
     """One non-originating component in the SAME HS subheading (6% of FOB <= 10% De Minimis) is rescued."""
     ship = ShipmentInput(
+        confirmed_final_manufacture_uae=True, manufacturing_operation="substantial_manufacturing",
         shipment_id="TEST-DEMINIMIS",
         exporter_name="Al Noor Cosmetics",
         destination_corridor="UAE-IN",
         product_name="Skin Serum",
-        product_hs_code="3304.99",
+        product_hs_code="3304.99.90",
         fob_value_aed=500000.0,
         bom_lines=[
-            BomLine(line_id="B1", description="Imported Specialty Base Cream (same 3304.99!)", hs_code="3304.99", category="cosmetic_formulation", origin_country="FR", cost_aed=30000.0),  # 6% of FOB
-            BomLine(line_id="B2", description="Chemical Carrier", hs_code="2905.32", category="cosmetic_formulation", origin_country="DE", cost_aed=220000.0),
-            BomLine(line_id="B3", description="UAE Packaging", hs_code="3923.30", category="cosmetic_packaging", origin_country="AE", cost_aed=90000.0),
+            BomLine(origin_verified=True, line_id="B1", description="Imported Specialty Base Cream (same 3304.99!)", hs_code="3304.99", category="cosmetic_formulation", origin_country="FR", cost_aed=30000.0),  # 6% of FOB
+            BomLine(origin_verified=True, line_id="B2", description="Chemical Carrier", hs_code="2905.32", category="cosmetic_formulation", origin_country="DE", cost_aed=220000.0),
+            BomLine(origin_verified=True, line_id="B3", description="UAE Packaging", hs_code="3923.30", category="cosmetic_packaging", origin_country="AE", cost_aed=90000.0),
         ],
     )
     v = evaluate_shipment(ship)
@@ -151,21 +125,23 @@ def test_de_minimis_rescues_small_ctc_failure():
 def test_bilateral_cumulation_asymmetry_india_vs_australia():
     """Indian-origin packaging counts as ORIGINATING for UAE-IN, NON-ORIGINATING for UAE-AU."""
     common_lines = [
-        BomLine(line_id="B1", description="Imported Valve Body (same heading 8481!)", hs_code="8481.90", category="valve_assemblies", origin_country="CN", cost_aed=250000.0),
-        BomLine(line_id="B2", description="Indian Brass Stems", hs_code="7419.80", category="valve_assemblies", origin_country="IN", cost_aed=150000.0),
+        BomLine(origin_verified=True, line_id="B1", description="Imported Valve Body (same heading 8481!)", hs_code="8481.90", category="valve_assemblies", origin_country="CN", cost_aed=250000.0),
+        BomLine(origin_verified=True, line_id="B2", description="Indian Brass Stems", hs_code="7419.80", category="valve_assemblies", origin_country="IN", cost_aed=150000.0),
     ]
     # Note: for UAE-IN, B1 fails CTH (>10%), so let's test pure RVC cumulation with CTH passing
     lines_cth_ok = [
-        BomLine(line_id="B1", description="German Actuator", hs_code="8501.10", category="electrical_components", origin_country="DE", cost_aed=250000.0),
-        BomLine(line_id="B2", description="Indian Castings", hs_code="7325.99", category="valve_assemblies", origin_country="IN", cost_aed=150000.0),
+        BomLine(origin_verified=True, line_id="B1", description="German Actuator", hs_code="8501.10", category="electrical_components", origin_country="DE", cost_aed=250000.0),
+        BomLine(origin_verified=True, line_id="B2", description="Indian Castings", hs_code="7325.99", category="valve_assemblies", origin_country="IN", cost_aed=150000.0),
     ]
     s_in = ShipmentInput(
+        confirmed_final_manufacture_uae=True, manufacturing_operation="substantial_manufacturing",
         shipment_id="CUM-IN", exporter_name="Test", destination_corridor="UAE-IN",
-        product_name="Valve", product_hs_code="8481.80", fob_value_aed=500000.0, bom_lines=lines_cth_ok,
+        product_name="Valve", product_hs_code="8481.80.90", fob_value_aed=500000.0, bom_lines=lines_cth_ok,
     )
     s_au = ShipmentInput(
+        confirmed_final_manufacture_uae=True, manufacturing_operation="substantial_manufacturing",
         shipment_id="CUM-AU", exporter_name="Test", destination_corridor="UAE-AU",
-        product_name="Valve", product_hs_code="8481.80", fob_value_aed=500000.0, bom_lines=lines_cth_ok,
+        product_name="Valve", product_hs_code="8481.80.90", fob_value_aed=500000.0, bom_lines=lines_cth_ok,
     )
     v_in = evaluate_shipment(s_in)
     v_au = evaluate_shipment(s_au)
@@ -183,7 +159,7 @@ def test_aluminum_india_swap_to_make_in_uae():
     assert v.status == "DOES_NOT_QUALIFY"
     assert len(v.swap_plans) >= 1
     assert v.swap_plans[0].supports_make_in_uae is True
-    assert "Gulf Extrusions" in v.swap_plans[0].swaps[0].recommended_suppliers[0].name
+    assert "Simulated" in v.swap_plans[0].swaps[0].recommended_suppliers[0].source_note
 
 
 def test_csv_and_messy_note_intake_never_guesses_missing_origin():

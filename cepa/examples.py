@@ -1,28 +1,35 @@
 """Realistic, clearly labeled Dubai SME export scenarios for live demo & judge testing."""
 from __future__ import annotations
 
+from datetime import timedelta
+from cepa.schedules import as_of_today
+
+
+def _sample_date(days: int) -> str:
+    return (as_of_today() + timedelta(days=days)).isoformat()
+
+
 from cepa.models import BomLine, ShipmentInput, SubBomLine, SupportingDoc
 
 
 DEMO_SCENARIOS: dict[str, dict] = {
     "skincare_india": {
         "id": "skincare_india",
-        "title": "Flagship: Dubai Skincare -> Mumbai (5.8% Short -> 1 Swap Saves AED 135k)",
-        "badge": "UAE–India CEPA · Make it in the Emirates",
-        "summary": (
-            "Al Noor Botanics (Dubai Investments Park) exports AED 650,000 of skincare serum (HS 3304.99) "
-            "to Mumbai. Starts at 34.2% local value — 5.8% short of the 40% cutoff. Watch the agent spot "
-            "the exact Chinese packaging line, source verified JAFZA/DIP UAE & Mumbai suppliers, and unlock "
-            "0% vs 22% Indian duty."
-        ),
+        "title": "Serum to Mumbai",
+        "badge": "India · Find a sourcing option",
+        "summary": "A Dubai factory has one flexible input. Can a local bottle meet the origin rule, the bank deadline and the buyer’s budget?",
         "shipment": ShipmentInput(
             shipment_id="DXB-IN-3304-01",
             exporter_name="Al Noor Botanics LLC (Sample SME)",
             exporter_zone="Dubai Investments Park (DIP), Dubai, UAE",
             destination_corridor="UAE-IN",
             product_name="Desert Botanical Brightening Serum (50ml)",
-            product_hs_code="3304.99",
+            product_hs_code="33049990",
             fob_value_aed=650000.0,
+            customs_value_aed=650000.0,
+            assumed_surcharge_pct=10,
+            scenario_kind="sample",
+            confirmed_final_manufacture_uae=True,
             ex_works_value_aed=620000.0,
             direct_labor_aed=62000.0,
             direct_overhead_aed=44000.0,
@@ -64,17 +71,18 @@ DEMO_SCENARIOS: dict[str, dict] = {
                     hs_code="3302.90",
                     category="fragrance_oils_actives",
                     origin_country="AE",
-                    supplier_name="Sterling Perfumes Industries (DIP 2, Dubai)",
+                    supplier_name="Sample Fragrance Works (DIP 2, Dubai)",
                     cost_aed=54000.0,
                     origin_verified=True,
                     source_reference="UAE Supplier Decl #AE-901",
-                    declaration_expiry_date="2027-09-30",
+                    declaration_expiry_date=_sample_date(270),
                     swappable=False,
                 ),
                 BomLine(
                     line_id="BOM-04",
                     description="50ml Airless PET Bottles, Lotion Pumps & Outer Closures",
                     hs_code="3923.30",
+                    packaging_role="retail",
                     category="cosmetic_packaging",
                     origin_country="CN",
                     currency="CNY",
@@ -88,13 +96,14 @@ DEMO_SCENARIOS: dict[str, dict] = {
                     line_id="BOM-05",
                     description="Printed Retail Cartons & Bilingual Labels",
                     hs_code="4819.20",
+                    packaging_role="retail",
                     category="food_packaging",
                     origin_country="AE",
                     supplier_name="Dubai Packaging Press LLC (Al Quoz)",
                     cost_aed=26000.0,
                     origin_verified=True,
                     source_reference="UAE Supplier Decl #AE-318",
-                    declaration_expiry_date="2027-01-18",
+                    declaration_expiry_date=_sample_date(60),
                     swappable=False,
                 ),
             ],
@@ -114,7 +123,7 @@ DEMO_SCENARIOS: dict[str, dict] = {
                     doc_hs_code="3304.99.90",
                     doc_net_weight_kg=1240.0,
                     doc_consignee="Veda Botanics Retail Pvt Ltd (Mumbai)",
-                    text="Packing List PKL-DXB-3304 · 12,000 units · Net Weight 1,240.0 kg · UAE Origin Ready.",
+                    text="Packing List PKL-DXB-3304 · 12,000 units · Net Weight 1,240.0 kg · Origin pending review.",
                 ),
                 SupportingDoc(
                     doc_id="BL-JEA-7721",
@@ -131,7 +140,7 @@ DEMO_SCENARIOS: dict[str, dict] = {
                     doc_value_aed=650000.0,
                     doc_incoterm="FOB",
                     doc_consignee="Veda Botanics Retail Pvt Ltd (Mumbai)",
-                    doc_expiry_date="2027-02-28",
+                    doc_expiry_date=_sample_date(90),
                     text="Irrevocable Documentary Credit LC-BOM-9904 · Ceiling AED 650,000 · FOB Jebel Ali · CEPA CoO Required.",
                 ),
             ],
@@ -139,21 +148,21 @@ DEMO_SCENARIOS: dict[str, dict] = {
     },
     "valves_australia": {
         "id": "valves_australia",
-        "title": "Australia Corridor: JAFZA HVAC Valves -> Sydney (Missing Origin Hold -> 1 Question)",
-        "badge": "Australia–UAE CEPA (In Force Oct 2025)",
-        "summary": (
-            "Gulf Flow Controls (JAFZA) exports AED 820,000 of HVAC control valves (HS 8481.80) to Sydney "
-            "under the new Australia–UAE CEPA (Art. 3.19 Free Zone rule). One supplier invoice omitted "
-            "country of origin — watch the agent REFUSE to guess and ask the single decision-changing question."
-        ),
+        "title": "Valves to Sydney",
+        "badge": "Australia · Missing evidence",
+        "summary": "The fittings invoice is missing a country of manufacture. Ask the supplier before relying on the order.",
         "shipment": ShipmentInput(
             shipment_id="DXB-AU-8481-02",
             exporter_name="Gulf Flow Controls FZE (Sample SME)",
             exporter_zone="JAFZA South, Dubai, UAE",
             destination_corridor="UAE-AU",
             product_name="Motorized Chilled-Water HVAC Control Valves (DN80)",
-            product_hs_code="8481.80",
+            product_hs_code="84818090",
             fob_value_aed=820000.0,
+            customs_value_aed=820000.0,
+            assumed_surcharge_pct=0,
+            scenario_kind="sample",
+            confirmed_final_manufacture_uae=True,
             ex_works_value_aed=790000.0,
             direct_labor_aed=95000.0,
             direct_overhead_aed=55000.0,
@@ -213,21 +222,21 @@ DEMO_SCENARIOS: dict[str, dict] = {
     },
     "chocolate_trap": {
         "id": "chocolate_trap",
-        "title": "Customs Trap: Artisan Chocolate -> India (52% Value Looks Like Pass, Caught by Art. 3.5!)",
-        "badge": "Safety Guardrail · Insufficient Operations",
-        "summary": (
-            "A Dubai specialty foods trader imports bulk Belgian chocolate couverture and only repacks "
-            "and labels it into luxury gift boxes. Value addition calculates to 52.5% — raw chatbots say PASS! "
-            "Our deterministic engine blocks the filing under UAE–India CEPA Article 3.5 before customs seizure."
-        ),
+        "title": "Chocolate gift tins",
+        "badge": "India · Simple repacking",
+        "summary": "Repacking imported chocolate in Dubai cannot establish substantial production. The selected schedule line is excluded as well.",
         "shipment": ShipmentInput(
             shipment_id="DXB-IN-1806-03",
             exporter_name="Crescent Confectionery Trading LLC (Sample SME)",
             exporter_zone="Al Quoz Industrial Area, Dubai, UAE",
             destination_corridor="UAE-IN",
             product_name="Luxury Assorted Chocolate Gift Tins (500g)",
-            product_hs_code="1806.90",
+            product_hs_code="18069090",
             fob_value_aed=400000.0,
+            customs_value_aed=400000.0,
+            assumed_surcharge_pct=10,
+            scenario_kind="sample",
+            confirmed_final_manufacture_uae=True,
             ex_works_value_aed=380000.0,
             direct_labor_aed=35000.0,
             direct_overhead_aed=25000.0,
@@ -263,21 +272,21 @@ DEMO_SCENARIOS: dict[str, dict] = {
     },
     "aluminum_india": {
         "id": "aluminum_india",
-        "title": "Industrial: Facade Aluminium Frames -> India (Swap to Gulf Extrusions Saves AED 105k)",
-        "badge": "Make it in the Emirates · HS 7610",
-        "summary": (
-            "Emirates Facade Systems (Dubai Industrial City) exports AED 1.1M of structural aluminium "
-            "window frames to India (11% MFN duty). Starts at 32.7% local value. Swapping Chinese extrusions "
-            "to Gulf Extrusions (Jebel Ali) lifts local value to 63.6% and unlocks AED 1.05M/yr net savings."
-        ),
+        "title": "Aluminium frames",
+        "badge": "India · Higher threshold",
+        "summary": "Run an industrial bill of materials against the aluminium rule. Find out which input could improve the result.",
         "shipment": ShipmentInput(
             shipment_id="DXB-IN-7610-04",
             exporter_name="Emirates Facade Systems LLC (Sample SME)",
             exporter_zone="Dubai Industrial City (DIC), Dubai, UAE",
             destination_corridor="UAE-IN",
             product_name="Thermal-Break Architectural Aluminium Curtain Wall Frames",
-            product_hs_code="7610.10",
+            product_hs_code="76101000",
             fob_value_aed=1100000.0,
+            customs_value_aed=1100000.0,
+            assumed_surcharge_pct=10,
+            scenario_kind="sample",
+            confirmed_final_manufacture_uae=True,
             ex_works_value_aed=1050000.0,
             direct_labor_aed=125000.0,
             direct_overhead_aed=75000.0,
@@ -325,13 +334,9 @@ DEMO_SCENARIOS: dict[str, dict] = {
     },
     "carotar_audit": {
         "id": "carotar_audit",
-        "title": "CAROTAR Trap: Packing List Exposes False 'UAE' Distributor Origin",
-        "badge": "Cross-Document Origin Audit",
-        "summary": (
-            "BOM lists AED 140,000 of cosmetic bottles as 'UAE' (bought from a Dubai trader), making RVC look like 51%. "
-            "Attached Packing List PK-449 reveals carton markings 'Made in Ningbo, P.R.C.' — OriginBridge strips the false claim, "
-            "blocks an audit-failing CoO, and sources real JAFZA/DIP UAE plants."
-        ),
+        "title": "Conflicting documents",
+        "badge": "India · Origin challenge",
+        "summary": "The distributor says UAE. The packing list says otherwise. Trace the conflict to its exact line and review the invoice discrepancies.",
         "shipment": ShipmentInput(
             shipment_id="DXB-IN-CAROTAR-05",
             exporter_name="Mirage Skincare FZE (Sample SME)",
@@ -340,16 +345,20 @@ DEMO_SCENARIOS: dict[str, dict] = {
             product_name="Radiant Night Serum (50ml)",
             product_hs_code="33049990",
             fob_value_aed=800000.0,
+            customs_value_aed=800000.0,
+            assumed_surcharge_pct=10,
+            scenario_kind="sample",
+            confirmed_final_manufacture_uae=True,
             manufacturing_operation="chemical_formulation_blending",
             annual_shipments=10,
             incoterm="FOB",
             consignee_name="Lotus Skincare Distributors Pvt Ltd",
             declared_net_weight_kg=1420.0,
             bom_lines=[
-                BomLine(line_id="BOM-01", description="French Peptide Concentrate", hs_code="2936.90", category="cosmetic_formulation", origin_country="FR", currency="EUR", supplier_name="Provence Actives", cost_aed=289440.0, swappable=False),
-                BomLine(line_id="BOM-02", description="German Polymer Stabilizer", hs_code="3402.42", category="cosmetic_formulation", origin_country="DE", currency="EUR", supplier_name="RheinChem GmbH", cost_aed=100500.0, swappable=False),
-                BomLine(line_id="BOM-11", description="50ml Airless Cosmetic Pump Bottles (Local Distributor)", hs_code="3923.30", category="cosmetic_packaging", origin_country="AE", supplier_name="Al Salam Packaging Trading LLC", cost_aed=140000.0, swappable=True),
-                BomLine(line_id="BOM-12", description="Oud & Rose Fragrance Compound", hs_code="3302.90", category="fragrance_oils_actives", origin_country="AE", supplier_name="Sterling Perfumes DIP 2", cost_aed=55000.0, declaration_expiry_date="2027-01-12", swappable=False),
+                BomLine(origin_verified=True, line_id="BOM-01", description="French Peptide Concentrate", hs_code="2936.90", category="cosmetic_formulation", origin_country="FR", currency="EUR", supplier_name="Provence Actives", cost_aed=289440.0, swappable=False),
+                BomLine(origin_verified=True, line_id="BOM-02", description="German Polymer Stabilizer", hs_code="3402.42", category="cosmetic_formulation", origin_country="DE", currency="EUR", supplier_name="RheinChem GmbH", cost_aed=100500.0, swappable=False),
+                BomLine(origin_verified=True, line_id="BOM-11", description="50ml Airless Cosmetic Pump Bottles (Local Distributor)", hs_code="3923.30", category="cosmetic_packaging", origin_country="AE", supplier_name="Sample Dubai Distributor", cost_aed=140000.0, swappable=True),
+                BomLine(origin_verified=True, line_id="BOM-12", description="Oud & Rose Fragrance Compound", hs_code="3302.90", category="fragrance_oils_actives", origin_country="AE", supplier_name="Sample Fragrance Works DIP 2", cost_aed=55000.0, declaration_expiry_date=_sample_date(8), swappable=False),
             ],
             supporting_docs=[
                 SupportingDoc(
@@ -385,7 +394,7 @@ DEMO_SCENARIOS: dict[str, dict] = {
                     doc_value_aed=800000.0,
                     doc_incoterm="FOB",
                     doc_consignee="Lotus Skincare Distributors Pvt Ltd",
-                    doc_expiry_date="2027-02-15",
+                    doc_expiry_date=_sample_date(30),
                     text="Letter of Credit #LC-MUM-7740 · Strictly FOB Jebel Ali · Exact document match required per UCP 600.",
                 ),
             ],

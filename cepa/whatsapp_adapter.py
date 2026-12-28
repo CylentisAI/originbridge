@@ -1,116 +1,57 @@
-"""Production Meta WhatsApp Cloud API Webhook & Outbound Action Gateway.
-
-Runs on the EXACT same Durable Trade-Rescue Agent Runtime (cepa/agent_runtime.py) as the
-interactive browser simulator. Supports:
-- GET /api/webhooks/whatsapp: Meta hub.challenge verification
-- POST /api/webhooks/whatsapp: HMAC-SHA256 X-Hub-Signature-256 verification (when WHATSAPP_APP_SECRET set),
-  duplicate message-ID deduplication, inbound exporter commands (APPROVE / APPROVE PIVOT / APPROVE PACK),
-  new shipment text parsing, and live Graph API replies (when WHATSAPP_ACCESS_TOKEN & WHATSAPP_PHONE_NUMBER_ID set).
-"""
+"""Optional signed inbound WhatsApp adapter. Supplier outreach stays simulated."""
 from __future__ import annotations
 
 import hashlib
 import hmac
 import os
-from typing import Any
+import re
 
-import httpx
-
-from cepa.agent_runtime import (
-    approve_final_pack,
-    approve_supplier_outreach,
-    create_rescue_case,
-    find_latest_case_by_phone,
-    get_case,
-)
+from cepa.agent_runtime import approve_supplier_outreach, create_rescue_case
+from cepa.case_store import owner_digest
 
 
-def verify_whatsapp_challenge(mode: str | None, verify_token: str | None, challenge: str | None) -> str | None:
-    expected = os.getenv("WHATSAPP_VERIFY_TOKEN", "originbridge-dubai-cepa-verify")
-    if mode == "subscribe" and verify_token == expected and challenge:
+def verify_whatsapp_challenge(mode, verify_token, challenge):
+    expected = os.getenv("WHATSAPP_VERIFY_TOKEN", "")
+    if expected and mode == "subscribe" and verify_token and challenge and hmac.compare_digest(
+        verify_token.encode(), expected.encode()
+    ):
         return challenge
     return None
 
 
 def verify_meta_signature(raw_body: bytes, signature_header: str | None) -> bool:
-    """Verify Meta X-Hub-Signature-256 header when WHATSAPP_APP_SECRET is configured."""
     secret = os.getenv("WHATSAPP_APP_SECRET", "").strip()
-    if not secret:
-        # Sandbox / local verification mode when app secret is not set
-        return True
-    if not signature_header or not signature_header.startswith("sha256="):
+    if not secret or not signature_header or not signature_header.isascii() or not signature_header.startswith("sha256="):
         return False
-    expected = "sha256=" + hmac.new(secret.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
+    expected = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected, signature_header.strip())
 
 
-def send_whatsapp_reply(to_phone: str, body_text: str) -> dict[str, Any]:
-    """Send live outbound WhatsApp message via Meta Graph API if credentials are configured; dry-run otherwise."""
-    token = os.getenv("WHATSAPP_ACCESS_TOKEN", "").strip()
-    phone_id = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "").strip()
-    if not token or not phone_id:
-        return {"sent": False, "mode": "dry_run_no_credentials", "to": to_phone}
-
-    url = f"https://graph.facebook.com/v21.0/{phone_id}/messages"
-    payload = {
-        "messaging_product": "whatsapp",
-        "to": to_phone,
-        "type": "text",
-        "text": {"body": body_text[:4000]},
-    }
-    try:
-        resp = httpx.post(
-            url,
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-            json=payload,
-            timeout=15.0,
-        )
-        return {"sent": resp.status_code in (200, 201), "status_code": resp.status_code, "mode": "meta_cloud_api"}
-    except Exception as exc:
-        return {"sent": False, "mode": "meta_cloud_api_error", "error": str(exc)[:180]}
-
-
-def handle_whatsapp_webhook_payload(payload: dict[str, Any]) -> dict[str, Any]:
-    """Process an inbound Meta WhatsApp Cloud API JSON webhook payload through the durable runtime."""
-    handled: list[dict[str, Any]] = []
-    entries = payload.get("entry") or []
-    for entry in entries:
+def handle_whatsapp_webhook_payload(payload):
+    results = []
+    for entry in payload.get("entry") or []:
         for change in entry.get("changes") or []:
-            val = change.get("value") or {}
-            messages = val.get("messages") or []
-            for msg in messages:
-                from_phone = str(msg.get("from") or "")
-                ext_id = str(msg.get("id") or "")
-                text_body = str((msg.get("text") or {}).get("body") or "").strip()
-                if not text_body:
+            for msg in (change.get("value") or {}).get("messages") or []:
+                phone = str(msg.get("from") or "")
+                mid = str(msg.get("id") or "")
+                body = str((msg.get("text") or {}).get("body") or "").strip()
+                if not re.fullmatch(r"\d{6,16}", phone) or not mid or not body or len(body) > 5000:
                     continue
-                low = text_body.lower()
-                existing_case_id = find_latest_case_by_phone(from_phone)
-
-                if existing_case_id and any(k in low for k in ("approve pack", "confirm pack", "موافقة الملف", "اصدار الملف")):
-                    case = approve_final_pack(existing_case_id, approver_name=f"WhatsApp {from_phone}")
-                    reply = case["messages"][-1]["body_en"]
-                    delivery = send_whatsapp_reply(from_phone, reply)
-                    handled.append({"case_id": existing_case_id, "action": "approve_final_pack", "state": case["state"], "delivery": delivery})
-                elif existing_case_id and any(k in low for k in ("approve", "yes", "ok", "موافقة", "نعم")):
-                    current = get_case(existing_case_id)
-                    if current["state"] in ("AWAITING_OUTREACH_APPROVAL", "AWAITING_REPLAN_APPROVAL"):
-                        case = approve_supplier_outreach(existing_case_id, approver_name=f"WhatsApp {from_phone}")
-                    elif current["state"] == "AWAITING_FINAL_APPROVAL":
-                        case = approve_final_pack(existing_case_id, approver_name=f"WhatsApp {from_phone}")
+                owner = owner_digest("whatsapp:" + phone)
+                approval = re.fullmatch(r"(?:APPROVE|اعتماد)\s+(OB-[A-F0-9]{24})\s+(AE-SAMPLE-[A-Z])", body, re.I)
+                try:
+                    if approval:
+                        case = approve_supplier_outreach(approval[1].upper(), supplier_id=approval[2].upper(),
+                                                         approver_name="WhatsApp reviewer", owner=owner, external_message_id=mid)
+                    elif body.upper() == "DEMO SERUM":
+                        case = create_rescue_case(owner=owner, external_message_id=mid, channel="whatsapp_sample")
+                    elif any(k in body.lower() for k in ("fob", "export value", "total invoice", "shipment value")):
+                        case = create_rescue_case(raw_whatsapp_text=body, channel="whatsapp_inbound",
+                                                  owner=owner, external_message_id=mid)
                     else:
-                        case = current
-                    reply = case["messages"][-1]["body_en"]
-                    delivery = send_whatsapp_reply(from_phone, reply)
-                    handled.append({"case_id": existing_case_id, "action": "approve_command", "state": case["state"], "delivery": delivery})
-                else:
-                    case = create_rescue_case(
-                        raw_whatsapp_text=text_body,
-                        exporter_phone=from_phone,
-                        channel="whatsapp_cloud_api",
-                        external_message_id=ext_id or None,
-                    )
-                    reply = case["messages"][-1]["body_en"]
-                    delivery = send_whatsapp_reply(from_phone, reply)
-                    handled.append({"case_id": case["case_id"], "action": "new_case_created", "state": case["state"], "delivery": delivery})
-    return {"ok": True, "handled_count": len(handled), "results": handled}
+                        results.append({"state": "NEEDS_EXPLICIT_COMMAND", "sent": False})
+                        continue
+                    results.append({"case_id": case["case_id"], "state": case["state"], "sent": False})
+                except (PermissionError, ValueError, KeyError):
+                    results.append({"state": "NEEDS_REVIEW", "sent": False})
+    return {"ok": True, "handled_count": len(results), "results": results}

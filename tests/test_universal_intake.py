@@ -136,7 +136,9 @@ def test_messy_multitab_excel_arabic_headers_mixed_fx_qty_and_subtotal_skip():
         files={"file": ("india_blank_origin.xlsx", buf_h.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")},
     )
     assert r_hold.status_code == 200
-    assert r_hold.json()["verdict"]["status"] == "HOLD_MISSING_ORIGIN_FACTS"
+    assert r_hold.json()["verdict"]["status"] == "HOLD_CLASSIFICATION"
+    assert not r_hold.json()["shipment"]["bom_lines"][1]["origin_verified"]
+    assert r_hold.json()["shipment"]["product_hs_code"] == ""
 
 
 def test_pdf_invoice_upload_and_scanned_image_pdf_fail_closed():
@@ -160,7 +162,8 @@ def test_pdf_invoice_upload_and_scanned_image_pdf_fail_closed():
     data = resp.json()
     assert data["shipment"]["destination_corridor"] == "UAE-AU"
     assert len(data["shipment"]["bom_lines"]) == 3
-    assert data["verdict"]["status"] == "QUALIFIES"
+    assert data["verdict"]["status"] == "HOLD_CLASSIFICATION"
+    assert not data["shipment"]["bom_lines"][0]["origin_verified"]
 
     # Scanned image-only blank PDF -> clean 400 with honest fail-closed message
     writer = PdfWriter()
@@ -245,4 +248,4 @@ def test_json_export_upload_and_invoice_photo_fail_closed_offline(monkeypatch):
         data={"use_live_llm": "true"},
     )
     assert r_img.status_code == 400
-    assert "never guesses" in r_img.json()["detail"].lower()
+    assert "disabled" in r_img.json()["detail"].lower()

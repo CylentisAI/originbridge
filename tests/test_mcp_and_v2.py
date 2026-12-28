@@ -25,7 +25,8 @@ def test_mcp_initialize_and_tools_list():
     assert "optimize_local_swap" in tool_names
     assert "find_uae_suppliers" in tool_names
     assert "draft_bilingual_rfq" in tool_names
-    assert "sign_openorigin_dossier" in tool_names
+    assert "sign_openorigin_dossier" not in tool_names
+    assert "inspect_schedule" in tool_names
     assert "verify_openorigin_receipt" in tool_names
 
 
@@ -67,13 +68,13 @@ def test_mcp_tool_calls_end_to_end():
             "jsonrpc": "2.0",
             "id": 5,
             "method": "resources/read",
-            "params": {"uri": "openorigin://rulepacks/uae-cepa-2027"},
+            "params": {"uri": "openorigin://rulepacks/manifest"},
         },
     )
     assert r_res.status_code == 200
     rp = json.loads(r_res.json()["result"]["contents"][0]["text"])
-    assert rp["schema"] == "OpenOrigin-RulePack/0.1"
-    assert len(rp["tariff_8digit_schedules"]) >= 12
+    assert rp["schema"] == "OriginBridge/RuleManifest-1"
+    assert rp["manifest"]["counts"]["IN"] == 11908 and rp["proof"]["signature_hex"]
 
 
 def test_rest_v1_rulepacks():

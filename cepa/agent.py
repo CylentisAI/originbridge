@@ -17,270 +17,92 @@ from cepa.models import (
     ShipmentInput,
     TraceStep,
 )
-from cepa.receipt import build_coo_dossier_text, sign_origin_dossier
+from cepa.models import SupplierMatch
 from cepa.treaties import lookup_psr
 
 
-def draft_bilingual_rfq(
-    shipment: ShipmentInput,
-    verdict: OriginVerdict,
-    plan: CounterfactualSwapPlan,
-) -> list[RfqDraft]:
-    """Generate ready-to-review bilingual (EN/AR) RFQs + Supplier Origin Declaration clauses.
-
-    All drafts are HELD UNSENT until explicit human approval.
-    """
+def draft_bilingual_rfq(shipment: ShipmentInput, verdict: OriginVerdict,
+                        plan: CounterfactualSwapPlan, *, selected: SupplierMatch | None = None,
+                        deadline_days: int | None = None) -> list[RfqDraft]:
     treaty, _ = lookup_psr(shipment.destination_corridor, shipment.product_hs_code)
-    drafts: list[RfqDraft] = []
+    drafts = []
     for swap in plan.swaps:
-        sup = swap.recommended_suppliers[0]
-        annual_vol = round(swap.current_cost_aed * shipment.annual_shipments, 2)
-        origin_clause = (
-            f"Mandatory CEPA Condition: Supplier must issue a signed Supplier Origin Declaration / "
-            f"Preferential Origin Statement confirming manufacture in {sup.country} under "
-            f"{treaty.name} ({treaty.chapter_citation}) for HS {swap.line_id}."
+        sup = selected or swap.recommended_suppliers[0]
+        if sup.supplier_id not in {s.supplier_id for s in swap.recommended_suppliers}:
+            raise ValueError("Supplier outside the current plan.")
+        line = next(b for b in shipment.bom_lines if b.line_id == swap.line_id)
+        en_time = f"We need delivery within {deadline_days} calendar days. " if deadline_days else ""
+        ar_time = f"نحتاج إلى التسليم خلال {deadline_days} يوماً تقويمياً. " if deadline_days else ""
+        origin = ("Provide a dated, signed origin declaration identifying the factory, component, "
+                  "manufacturing country, lot and validity period. State any conditions or exclusions.")
+        subject = f"Quotation request · {line.line_id} · HS {line.hs_code}"
+        body = (
+            f"Dear {sup.name},\n\nPlease quote for {line.description} ({line.line_id}, input HS {line.hs_code}). "
+            f"We are assessing the {treaty.partner_name} shipment under {treaty.name}.\n\n"
+            f"{en_time}Confirm the delivered total in AED, availability, minimum order, tooling and calendar days to delivery. "
+            "Confirm specifications and quantities with us before pricing.\n\n"
+            f"{origin}\n\nFor quotation only. No purchase commitment.\n{shipment.exporter_name}"
         )
-        subject_en = (
-            f"RFQ & CEPA Origin Declaration Request — {swap.description} "
-            f"(Est. AED {annual_vol:,.0f}/yr | {shipment.exporter_name})"
+        ar = (
+            f"السادة {sup.name}،\n\nنرجو تقديم عرض سعر للمكوّن {line.description} "
+            f"({line.line_id}، الرمز الجمركي {line.hs_code}).\n\n"
+            f"{ar_time}يرجى تأكيد السعر الإجمالي بالدرهم شاملاً التسليم، والحد الأدنى للطلب، "
+            "وتكاليف القوالب، ومدة التسليم بالأيام التقويمية. يرجى تأكيد الكميات والمواصفات معنا قبل التسعير.\n\n"
+            "يرجى إرفاق إقرار منشأ مؤرّخ وموقّع يبيّن المصنع والمكوّن وبلد التصنيع والدفعة ومدة الصلاحية وأي استثناءات.\n\n"
+            f"هذا طلب عرض سعر فقط ولا يمثّل التزاماً بالشراء.\n{shipment.exporter_name}"
         )
-        body_en = (
-            f"Dear {sup.name} Export / Commercial Team ({sup.zone_or_city}),\n\n"
-            f"We are {shipment.exporter_name}, operating out of {shipment.exporter_zone}. "
-            f"We are qualifying our {shipment.product_name} (HS {shipment.product_hs_code}) for "
-            f"0% preferential tariff export to {treaty.partner_name} under the {treaty.name}.\n\n"
-            f"To meet our regional value content threshold and prioritize local UAE / CEPA sourcing, "
-            f"we are requesting a formal quotation for:\n"
-            f"  • Component       : {swap.description}\n"
-            f"  • Target Per-Order: ~AED {swap.current_cost_aed:,.0f} ({shipment.annual_shipments} shipments/yr ≈ AED {annual_vol:,.0f}/yr)\n"
-            f"  • Delivery Point  : {shipment.exporter_zone}\n\n"
-            f"Required alongside your commercial quote:\n"
-            f"  1. Unit pricing & MOQ (confirming competitiveness against our current landed baseline)\n"
-            f"  2. Lead time for initial pilot batch\n"
-            f"  3. Written confirmation that you can provide a signed Supplier Origin Declaration "
-            f"confirming {sup.country} originating status under {treaty.name}.\n\n"
-            f"[DRAFT HELD FOR HUMAN REVIEW — NOT DISPATCHED AUTOMATICALLY]\n"
-            f"Bound BOM Hash: {verdict.bom_sha256[:16]}..."
-        )
-        subject_ar = (
-            f"طلب عرض سعر وإقرار منشأ اتفاقية الشراكة الاقتصادية الشاملة — {swap.description} "
-            f"(حوالي {annual_vol:,.0f} درهم سنوياً)"
-        )
-        body_ar = (
-            f"السادة فريق المبيعات في {sup.name} ({sup.zone_or_city})، تحية طيبة وبعد،\n\n"
-            f"نحن شركة {shipment.exporter_name} ({shipment.exporter_zone})، ونعمل حالياً على تأهيل منتجنا "
-            f"({shipment.product_name} — البند الجمركي {shipment.product_hs_code}) للاستفادة من الإعفاء الجمركي (0%) "
-            f"تحت {treaty.name}.\n\n"
-            f"نرغب بالحصول على عرض سعر رسمي لتوريد البند التالي محلياً:\n"
-            f"  • الصنف المطلوب : {swap.description}\n"
-            f"  • القيمة التقديرية للطلبية : {swap.current_cost_aed:,.0f} درهم ({shipment.annual_shipments} شحنات سنوياً)\n\n"
-            f"يرجى تأكيد السعر، مدة التوريد، وإمكانية إصدار إقرار منشأ رسمي يثبت تصنيع الصنف داخل ({sup.country}) "
-            f"لأغراض شهادة المنشأ التفضيلية في غرفة دبي.\n\n"
-            f"[مسودة موقوفة بانتظار اعتماد المسؤول البشري — لم يتم إرسالها تلقائياً]"
-        )
-        drafts.append(
-            RfqDraft(
-                draft_id=f"RFQ-{plan.plan_id}-{swap.line_id}",
-                status="HELD_FOR_HUMAN_APPROVAL",
-                supplier_name=sup.name,
-                supplier_country=sup.country,
-                supplier_zone=sup.zone_or_city,
-                line_id=swap.line_id,
-                component_description=swap.description,
-                target_annual_volume_aed=annual_vol,
-                subject_en=subject_en,
-                body_en=body_en,
-                subject_ar=subject_ar,
-                body_ar=body_ar,
-                origin_declaration_clause=origin_clause,
-                bound_bom_sha256=verdict.bom_sha256,
-            )
-        )
+        drafts.append(RfqDraft(
+            draft_id=f"RFQ-{line.line_id}-{sup.supplier_id}", supplier_name=sup.name,
+            supplier_country=sup.country, supplier_zone=sup.zone_or_city,
+            line_id=line.line_id, component_description=line.description,
+            target_annual_volume_aed=round(swap.current_cost_aed * shipment.annual_shipments, 2),
+            subject_en=subject, body_en=body, subject_ar=f"طلب عرض سعر · {line.line_id}", body_ar=ar,
+            origin_declaration_clause=origin, bound_bom_sha256=verdict.bom_sha256,
+        ))
     return drafts
 
 
-def run_cepa_agent(
-    shipment: ShipmentInput,
-    *,
-    intake_meta: dict[str, Any] | None = None,
-    reviewer_name: str = "Export Operations Manager (Pending Sign-Off)",
-    reviewer_note: str = "",
-    fx_shock_pct: float = 0.0,
-) -> dict[str, Any]:
-    """Execute the full multi-step CEPA Origin & Local Sourcing workflow with full telemetry."""
-    trace: list[TraceStep] = []
-    total_cost_usd = 0.0
+def run_cepa_agent(shipment: ShipmentInput, *, intake_meta: dict[str, Any] | None = None,
+                   reviewer_name: str = "", reviewer_note: str = "", fx_shock_pct: float = 0.0) -> dict[str, Any]:
+    """Read-only analysis. Approval, signing and the final document live in the case runtime."""
+    start = time.perf_counter()
+    meta = intake_meta or {}
+    trace = []
+    last = start
 
-    # Step 1: Intake telemetry
-    intake_cost = float((intake_meta or {}).get("estimated_cost_usd", 0.0))
-    total_cost_usd += intake_cost
-    trace.append(
-        TraceStep(
-            step=1,
-            stage="BOM & Shipment Intake",
-            actor="LLM_INTAKE" if (intake_meta or {}).get("mode") == "live_llm" else "DETERMINISTIC_ENGINE",
-            action=f"Loaded {len(shipment.bom_lines)} BOM lines for {shipment.product_name} ({shipment.destination_corridor})",
-            outcome=f"FOB AED {shipment.fob_value_aed:,.0f} · {len(shipment.bom_lines)} components normalized",
-            duration_ms=round(float((intake_meta or {}).get("duration_ms", 1.2)), 2),
-            estimated_cost_usd=intake_cost,
-            details=intake_meta or {"mode": "structured_input"},
-        )
-    )
+    def step(title, action, outcome, actor="DETERMINISTIC_ENGINE"):
+        nonlocal last
+        now = time.perf_counter()
+        trace.append(TraceStep(step=len(trace)+1, stage=title, actor=actor, action=action,
+                               outcome=outcome, duration_ms=round((now - last) * 1000, 3)).model_dump())
+        last = now
 
-    # Step 2: Deterministic CEPA Treaty Adjudication
-    t0 = time.perf_counter()
+    step("Intake", f"Read {len(shipment.bom_lines)} materials from {meta.get('mode', 'structured data')}",
+         f"{shipment.destination_corridor} · HS {shipment.product_hs_code}",
+         "LLM_INTAKE" if meta.get("mode") == "live_llm" else "DETERMINISTIC_ENGINE")
     verdict = evaluate_shipment(shipment)
-    dt_engine = round((time.perf_counter() - t0) * 1000.0, 2)
-    trace.append(
-        TraceStep(
-            step=2,
-            stage="Deterministic CEPA Treaty Engine",
-            actor="DETERMINISTIC_ENGINE",
-            action=f"Evaluated {verdict.psr_rule_code} across {len(verdict.rvc_checks)} RVC methods + CTC + De Minimis + Insufficient Ops",
-            outcome=f"{verdict.status} · Best RVC {verdict.best_rvc_pct:.1f}% vs {verdict.best_rvc_required_pct:.1f}% required",
-            duration_ms=dt_engine,
-            estimated_cost_usd=0.0,
-            details={
-                "rule_logic": verdict.rule_logic,
-                "ctc_passed": verdict.ctc_passed,
-                "de_minimis_applied": verdict.de_minimis_applied,
-                "bom_sha256": verdict.bom_sha256[:16],
-                "rulebook_sha256": verdict.rulebook_sha256[:16],
-            },
-        )
-    )
-
-    rfq_drafts: list[RfqDraft] = []
-    dossier_text: str | None = None
-    signed_receipt_bundle: dict[str, Any] | None = None
-
-    # Step 3: Branch according to deterministic verdict
-    if verdict.status == "HOLD_MISSING_ORIGIN_FACTS":
-        trace.append(
-            TraceStep(
-                step=3,
-                stage="Human-in-the-Loop Uncertainty Gate",
-                actor="HUMAN_GATE",
-                action=f"Halted customs declaration; generated {len(verdict.blocking_questions)} minimal decision-changing question(s)",
-                outcome="Waiting for exporter confirmation of unverified origin line(s) — zero guessing",
-                duration_ms=0.4,
-                estimated_cost_usd=0.0,
-            )
-        )
-    elif verdict.status in (
-        "BLOCKED_INSUFFICIENT_OPERATION",
-        "EXCLUDED_FROM_CEPA",
-        "HOLD_TRQ_AUTH_REQUIRED",
-        "HOLD_TREATY_NOT_IN_FORCE",
-        "BLOCKED_DIRECT_CONSIGNMENT",
-    ):
-        trace.append(
-            TraceStep(
-                step=3,
-                stage="Statutory Schedule & Compliance Guardrail",
-                actor="HUMAN_GATE",
-                action=f"Blocked/held preferential CoO claim under status {verdict.status}",
-                outcome=verdict.headline,
-                duration_ms=0.3,
-                estimated_cost_usd=0.0,
-            )
-        )
-    elif verdict.status in ("DOES_NOT_QUALIFY", "BLOCKED_ORIGIN_CONTRADICTION") and verdict.swap_plans:
-        t1 = time.perf_counter()
-        top_plan = verdict.swap_plans[0]
-        rfq_drafts = draft_bilingual_rfq(shipment, verdict, top_plan)
-        dt_sourcing = round((time.perf_counter() - t1) * 1000.0, 2)
-        trace.append(
-            TraceStep(
-                step=3,
-                stage="Counterfactual Swap & Local Supplier Sourcing",
-                actor="SUPPLIER_TOOL",
-                action=f"Ranked {len(verdict.swap_plans)} qualifying local swap plan(s) across verified UAE & CEPA-partner plants",
-                outcome=(
-                    f"Top swap lifts local value to {top_plan.new_best_rvc_pct:.1f}% · "
-                    f"Est. net savings AED {top_plan.net_savings_per_shipment_aed:,.0f}/shipment"
-                ),
-                duration_ms=dt_sourcing,
-                estimated_cost_usd=0.0,
-                details={"top_plan_id": top_plan.plan_id, "make_in_uae": top_plan.supports_make_in_uae},
-            )
-        )
-        trace.append(
-            TraceStep(
-                step=4,
-                stage="Bilingual RFQ & Origin Declaration Approval Gate",
-                actor="HUMAN_GATE",
-                action=f"Prepared {len(rfq_drafts)} EN/AR supplier RFQ draft(s) with CEPA Origin Declaration clause",
-                outcome="HELD UNSENT — awaiting human approval to simulate swap or dispatch RFQ",
-                duration_ms=0.5,
-                estimated_cost_usd=0.0,
-            )
-        )
-    elif verdict.status == "QUALIFIES":
-        t2 = time.perf_counter()
-        dossier_text = build_coo_dossier_text(
-            shipment=shipment.model_dump(),
-            verdict=verdict.model_dump(),
-            reviewer_name=reviewer_name,
-            reviewer_note=reviewer_note,
-        )
-        signed_receipt_bundle = sign_origin_dossier(
-            dossier_text=dossier_text,
-            bom_sha256=verdict.bom_sha256,
-            rulebook_sha256=verdict.rulebook_sha256,
-            verdict_status=verdict.status,
-            corridor=verdict.corridor,
-            reviewer_name=reviewer_name,
-        )
-        dt_sign = round((time.perf_counter() - t2) * 1000.0, 2)
-        trace.append(
-            TraceStep(
-                step=3,
-                stage="OpenOrigin/0.1 Ed25519 Dossier Signing",
-                actor="CRYPTO_RECEIPT",
-                action="Compiled Dubai Chamber CoO Evidence Dossier and signed Ed25519 provenance receipt",
-                outcome=f"Signed offline-verifiable receipt bound to BOM {verdict.bom_sha256[:12]}…",
-                duration_ms=dt_sign,
-                estimated_cost_usd=0.0,
-                details={"dossier_sha256": signed_receipt_bundle["receipt"]["dossier_sha256"][:16]},
-            )
-        )
-
-    # Lifecycle intelligence (Multi-CEPA Radar + Pre-Flight Doc/LC Audit + FX/Expiry Drift Guard)
-    t_lc = time.perf_counter()
-    radar = run_multi_cepa_radar(shipment)
-    doc_audit = audit_export_doc_pack(shipment, verdict)
-    drift_guard = compute_origin_drift_guard(shipment, verdict, fx_shock_pct=fx_shock_pct)
-    dt_lc = round((time.perf_counter() - t_lc) * 1000.0, 2)
-    trace.append(
-        TraceStep(
-            step=len(trace) + 1,
-            stage="Lifecycle Audit (Radar, Export Docs & Drift Guard)",
-            actor="DETERMINISTIC_ENGINE",
-            action=f"Scanned {radar['total_corridors_scanned']} UAE CEPAs, {doc_audit['docs_checked']} shipping docs & FX break-even headroom",
-            outcome=(
-                f"{radar['qualifies_today_count']}/{radar['total_corridors_scanned']} markets 0%-ready · "
-                f"Docs: {doc_audit['overall_status']} · Drift: {drift_guard['risk_level']}"
-            ),
-            duration_ms=dt_lc,
-            estimated_cost_usd=0.0,
-        )
-    )
-
+    step("Origin and tariff", verdict.psr_rule_code, verdict.headline)
+    drafts = []
+    if verdict.swap_plans:
+        drafts = draft_bilingual_rfq(shipment, verdict, verdict.swap_plans[0])
+        step("Local sourcing", "Compare simulated candidates by line, rule and incremental cost",
+             f"{len(verdict.swap_plans)} options · {len(drafts)} bilingual requests held", "SUPPLIER_TOOL")
+    elif verdict.blocking_questions:
+        step("Evidence request", "Hold unverified components", verdict.blocking_questions[0].question_en, "HUMAN_GATE")
+    radar = run_multi_cepa_radar(shipment, verdict)
+    audit = audit_export_doc_pack(shipment, verdict)
+    drift = compute_origin_drift_guard(shipment, verdict, fx_shock_pct=fx_shock_pct)
+    step("Evidence", f"Review {audit['docs_checked']} documents, input exposure and alternative tariff lines",
+         f"{audit['overall_status']} · {drift['risk_level']}")
+    step("Human control", "Stop before external action or record approval",
+         "No messages sent, purchases made or preference filed.", "HUMAN_GATE")
     return {
-        "shipment": shipment.model_dump(),
-        "verdict": verdict.model_dump(),
-        "rfq_drafts": [d.model_dump() for d in rfq_drafts],
-        "dossier_text": dossier_text,
-        "receipt_bundle": signed_receipt_bundle,
-        "radar": radar,
-        "doc_audit": doc_audit,
-        "drift_guard": drift_guard,
-        "trace": [t.model_dump() for t in trace],
-        "telemetry": {
-            "total_duration_ms": round(sum(t.duration_ms for t in trace), 2),
-            "estimated_cost_usd": round(total_cost_usd, 6),
-        },
+        "shipment": shipment.model_dump(), "verdict": verdict.model_dump(),
+        "rfq_drafts": [d.model_dump() for d in drafts], "dossier_text": None, "receipt_bundle": None,
+        "radar": radar, "doc_audit": audit, "drift_guard": drift, "trace": trace,
+        "telemetry": {"total_duration_ms": round((time.perf_counter() - start) * 1000, 3),
+                      "scope": "Server analysis after intake. Excludes human response and network.",
+                      "intake_ms": meta.get("duration_ms"), "estimated_cost_usd": meta.get("estimated_cost_usd")},
     }
 
 
@@ -296,24 +118,30 @@ def apply_swap_plan(
         raise ValueError(f"Swap plan '{plan_id}' not found for shipment {shipment.shipment_id}.")
 
     overrides = supplier_overrides or {}
+    if set(overrides) - {s.line_id for s in plan.swaps}:
+        raise ValueError("Supplier override outside plan.")
     updates: dict[str, dict[str, Any]] = {}
     for swap in plan.swaps:
         chosen_id = overrides.get(swap.line_id)
         sup = next((s for s in swap.recommended_suppliers if s.supplier_id == chosen_id), swap.recommended_suppliers[0])
-        delta_aed = round(swap.current_cost_aed * (sup.indicative_price_delta_pct / 100.0), 2)
+        if chosen_id and sup.supplier_id != chosen_id:
+            raise ValueError("Supplier is not a candidate for this line.")
+        delta_aed = (swap.estimated_switch_cost_aed if sup == swap.recommended_suppliers[0] else
+                     round(swap.current_cost_aed * (sup.indicative_price_delta_pct / 100.0), 2))
         updates[swap.line_id] = {
             "origin_country": sup.country,
             "origin_verified": True,
             "supplier_name": f"{sup.name} ({sup.zone_or_city})",
             "cost_aed": round(swap.current_cost_aed + delta_aed, 2),
-            "source_reference": f"Local CEPA swap via {sup.supplier_id} (indicative +{sup.indicative_price_delta_pct:.1f}% pending RFQ)",
+            "currency": "AED", "cost_foreign": None, "sub_bom": [], "declaration_expiry_date": None,
+            "source_reference": f"Counterfactual {sup.supplier_id} · assumes evidence and AED {delta_aed:,.2f} premium",
         }
 
     new_lines = [
         line.model_copy(update=updates[line.line_id]) if line.line_id in updates else line
         for line in shipment.bom_lines
     ]
-    return shipment.model_copy(update={"bom_lines": new_lines})
+    return shipment.model_copy(update={"bom_lines": new_lines, "scenario_kind": "what_if"})
 
 
 def resolve_missing_origin(
@@ -321,14 +149,18 @@ def resolve_missing_origin(
     *,
     line_id: str,
     origin_country: str,
-    origin_verified: bool = True,
+    origin_verified: bool = False,
     supplier_name: str | None = None,
 ) -> ShipmentInput:
     """Apply an exporter's human answer to a missing origin question and re-evaluate."""
+    if not (origin_country.isascii() and origin_country.isalpha() and len(origin_country) == 2):
+        raise ValueError("Provide an ISO two-letter country code.")
     new_lines = []
     found = False
     for line in shipment.bom_lines:
         if line.line_id == line_id:
+            if line.origin_country and line.origin_verified:
+                raise ValueError("Only missing origin facts can be resolved here.")
             found = True
             upd: dict[str, Any] = {
                 "origin_country": origin_country.strip().upper(),

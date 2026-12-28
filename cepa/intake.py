@@ -18,6 +18,9 @@ stay null / origin_verified=False so the deterministic engine halts and asks a h
 """
 from __future__ import annotations
 
+from zipfile import ZipFile
+import hashlib
+
 import base64
 import csv
 import io
@@ -320,7 +323,7 @@ def normalize_country(raw: str | None, *, free_text: bool = False) -> str | None
     return None
 
 
-def detect_corridor(text: str, default: str = "UAE-IN") -> str:
+def detect_corridor(text: str, default: str = "UAE-UNSET") -> str:
     low = text.lower()
     # Prefer explicit "to <country>" / "destination: <country>" / "ship to <country>" phrasing
     dest_match = re.search(
@@ -332,10 +335,12 @@ def detect_corridor(text: str, default: str = "UAE-IN") -> str:
         for cid, kws in CORRIDOR_DEST_KEYWORDS:
             if any(re.search(rf"(?<!\w){re.escape(k)}(?!\w)", snippet) for k in kws):
                 return cid
-    # Otherwise scan the full text for partner names (excluding India-last since default is UAE-IN)
-    for cid, kws in CORRIDOR_DEST_KEYWORDS:
-        if any(re.search(rf"(?<!\w){re.escape(k)}(?!\w)", low) for k in kws):
-            return cid
+    # Do not treat a supplier's country of manufacture as the buyer destination.
+    first = low.splitlines()[0] if low else ""
+    if re.search(r"(?:export|shipment|destination|corridor|شحنة)", first):
+        for cid, kws in CORRIDOR_DEST_KEYWORDS:
+            if any(re.search(rf"(?<!\w){re.escape(k)}(?!\w)", first) for k in kws):
+                return cid
     return default
 
 
@@ -366,6 +371,8 @@ def _parse_money_cell(raw_val: Any, default_currency: str = "AED") -> tuple[floa
 
     Returns (cost_aed, currency_code, cost_foreign_or_none).
     """
+    if default_currency.upper() not in FX_TO_AED:
+        raise ValueError("Currency needs an explicit AED conversion.")
     if raw_val is None:
         return 0.0, default_currency, None
     if isinstance(raw_val, (int, float)):
@@ -381,6 +388,8 @@ def _parse_money_cell(raw_val: Any, default_currency: str = "AED") -> tuple[floa
 
     ccy = default_currency.upper() if default_currency.upper() in FX_TO_AED else "AED"
     low = s.lower()
+    if re.search(r"[-−]\s*\d|\(\s*\d[\d,.]*\s*\)", low):
+        raise ValueError("A material cost cannot be negative.")
     # Check currency prefixes/symbols
     for sym, code in sorted(CURRENCY_SYMBOL_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
         if sym in ("$", "€", "£", "¥", "₹"):
@@ -565,7 +574,7 @@ def _rows_to_bom_lines(
         sup = str(get(col_supplier) or "").strip()
         verified_raw = get(col_verified)
         if verified_raw is None:
-            origin_verified = cc is not None
+            origin_verified = False
         else:
             origin_verified = str(verified_raw).strip().lower() in ("true", "yes", "1", "y", "verified", "confirmed", "نعم")
 
@@ -584,7 +593,7 @@ def _rows_to_bom_lines(
             BomLine(
                 line_id=line_id,
                 description=desc or f"Component {line_num}",
-                hs_code=hs_raw or "0000.00",
+                hs_code=hs_raw,
                 category=infer_category(desc, hs_raw),
                 origin_country=cc,
                 supplier_name=sup,
@@ -615,10 +624,14 @@ def _parse_spreadsheet_with_meta(file_bytes: bytes, filename: str) -> tuple[list
     banners: list[str] = []
 
     if lower.endswith(".xlsx") or lower.endswith(".xlsm"):
-        wb = load_workbook(io.BytesIO(file_bytes), data_only=True)
+        wb = load_workbook(io.BytesIO(file_bytes), data_only=True, read_only=True, keep_links=False)
         for sheet_name in wb.sheetnames:
             ws = wb[sheet_name]
+            if not ws.max_row or not ws.max_column or ws.max_row > 2000 or ws.max_column > 120:
+                raise ValueError("Limit each worksheet to 2,000 rows and 120 columns.")
             raw_table = [list(row) for row in ws.iter_rows(values_only=True)]
+            if len(wb.sheetnames) > 20:
+                raise ValueError("Use a workbook with at most 20 sheets.")
             s_lines, s_meta = _rows_to_bom_lines(raw_table, f"{filename} [{sheet_name}]")
             if s_meta.get("banner_text"):
                 banners.append(str(s_meta["banner_text"]))
@@ -627,11 +640,15 @@ def _parse_spreadsheet_with_meta(file_bytes: bytes, filename: str) -> tuple[list
                 skipped_summary += int(s_meta.get("skipped_summary_rows", 0))
                 currencies.update(s_meta.get("currencies_seen") or set())
                 all_lines.extend(s_lines)
+        wb.close()
         # Re-number duplicate line_ids across multiple tabs cleanly
         seen_ids: set[str] = set()
         for idx, ln in enumerate(all_lines, start=1):
             if ln.line_id in seen_ids:
-                ln.line_id = f"BOM-{idx:02d}"
+                duplicate = f"BOM-{idx:02d}"
+                while duplicate in seen_ids:
+                    duplicate += "-2"
+                ln.line_id = duplicate
             seen_ids.add(ln.line_id)
     else:
         text = file_bytes.decode("utf-8-sig", errors="replace")
@@ -733,6 +750,7 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
 
     item_idx = 0
     fob_val: float | None = None
+    exw_val = None
 
     for s in raw_chunks:
         if len(s) < 5:
@@ -744,16 +762,20 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
         cost_aed, ccy, cost_foreign = money
 
         # Capture export / FOB / invoice total without adding it as a fake BOM component
+        if any(k in low for k in ("ex-works", "exw")) and "fob" not in low:
+            exw_val = cost_aed
+            continue
         if any(k in low for k in ("fob", "export value", "total export", "invoice value", "selling price", "ex-works", "exw", "total shipment")):
-            if fob_val is None or cost_aed > fob_val:
-                fob_val = cost_aed
+            if fob_val is not None and abs(fob_val - cost_aed) > 0.01:
+                raise ValueError("Multiple FOB values. Confirm a single export value.")
+            fob_val = cost_aed
             continue
         if SUMMARY_ROW_RE.match(s):
             continue
 
         item_idx += 1
-        hs_match = re.search(r"\b(\d{4}\.\d{2}(?:\.\d{2})?|\d{6,8})\b", s)
-        hs = hs_match.group(1) if hs_match else "3923.30"
+        hs_match = re.search(r"(?:(?:HS|code)\s*[:=]?\s*(\d{6}(?:\d{2})?)\b|\b(\d{4}\.\d{2}(?:\.\d{2})?)\b)", s, re.I)
+        hs = (hs_match[1] or hs_match[2]) if hs_match else ""
         if len(hs) >= 6 and "." not in hs:
             hs = f"{hs[:4]}.{hs[4:6]}" + (f".{hs[6:8]}" if len(hs) >= 8 else "")
         cc = normalize_country(s, free_text=True)
@@ -773,7 +795,7 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
                 "cost_aed": cost_aed,
                 "currency": ccy,
                 "cost_foreign": cost_foreign,
-                "origin_verified": bool(cc) and not unverified_hint,
+                "origin_verified": False,
                 "source_reference": f"Text line {item_idx}",
                 "swappable": True,
             }
@@ -794,26 +816,24 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
                 if num_only:
                     fob_val = float(num_only.group(1).replace(",", ""))
 
-    if fob_val is None or fob_val <= 0:
-        fob_val = max(sum(l["cost_aed"] for l in lines) * 1.45, 500000.0)
-
-    corridor = detect_corridor(raw_text, default="UAE-IN")
-    prod_hs_match = re.search(r"(?:export(?:ing)?|product|finished|code|hs)\D{0,28}(?:hs\s*|code\s*)?(\d{4}\.\d{2}(?:\.\d{2})?|\d{6,8})", raw_text, re.IGNORECASE)
-    prod_hs = prod_hs_match.group(1) if prod_hs_match else "3304.99"
+    corridor = detect_corridor(raw_text)
+    prod_hs_match = re.search(r"(?:export(?:ing)?|product|finished|shipment)[^\n\d]{0,26}(?:hs\s*(?:code)?|code)\s*[:=]?\s*(\d{4}\.\d{2}(?:\.\d{2})?|\d{8}|\d{6})\b", raw_text, re.IGNORECASE)
+    prod_hs = prod_hs_match.group(1) if prod_hs_match else ""
 
     return {
         "exporter_name": "Dubai Exporter (Imported Note)",
-        "exporter_zone": "Dubai Industrial City / Jebel Ali, UAE",
+        "exporter_zone": "Unconfirmed",
         "destination_corridor": corridor,
         "product_name": "Imported Export Shipment",
         "product_hs_code": prod_hs,
-        "fob_value_aed": round(fob_val, 2),
+        "fob_value_aed": round(fob_val, 2) if fob_val else None,
+        "ex_works_value_aed": exw_val,
         "direct_labor_aed": 0.0,
         "direct_overhead_aed": 0.0,
         "manufacturing_operation": (
             "simple_repackaging_labeling"
             if any(k in raw_text.lower() for k in ("repack", "relabel", "just bottling", "only packaging", "إعادة تعبئة"))
-            else "substantial_manufacturing"
+            else "unconfirmed"
         ),
         "bom_lines": lines,
     }
@@ -824,11 +844,16 @@ def _parse_pdf_bytes(file_bytes: bytes, filename: str) -> tuple[list[BomLine], d
     from pypdf import PdfReader
 
     reader = PdfReader(io.BytesIO(file_bytes))
+    if reader.is_encrypted or len(reader.pages) > 20:
+        raise ValueError("Upload up to 20 searchable, unencrypted PDF pages.")
     page_texts: list[str] = []
     for page in reader.pages:
         txt = page.extract_text() or ""
-        if txt.strip():
-            page_texts.append(txt)
+        if not txt.strip():
+            raise ValueError("A scanned image or blank PDF page cannot be verified. Supply searchable pages.")
+        if len(txt) > 32000:
+            raise ValueError("PDF page text exceeds the intake limit.")
+        page_texts.append(txt)
     full_text = "\n".join(page_texts).strip()
     meta: dict[str, Any] = {
         "detected_format": "pdf_document",
@@ -847,7 +872,7 @@ def _parse_pdf_bytes(file_bytes: bytes, filename: str) -> tuple[list[BomLine], d
     table_rows: list[list[Any]] = []
     for ln in full_text.splitlines():
         if "|" in ln:
-            parts = [p.strip() for p in ln.split("|") if p.strip()]
+            parts = [p.strip() for p in ln.strip("|").split("|")]
             if len(parts) >= 3:
                 table_rows.append(parts)
         elif re.search(r"\s{2,}|\t", ln):
@@ -871,6 +896,7 @@ def _parse_pdf_bytes(file_bytes: bytes, filename: str) -> tuple[list[BomLine], d
         meta["currencies_converted"] = sorted({l.currency for l in lines})
     else:
         meta["detected_corridor"] = detect_corridor(full_text)
+        meta["detected_fob_aed"] = _offline_parse_messy_text(full_text).get("fob_value_aed")
     meta["raw_excerpt"] = full_text[:600]
     return lines, meta
 
@@ -950,7 +976,7 @@ def _parse_json_bytes(file_bytes: bytes, filename: str) -> tuple[ShipmentInput |
                 cost_aed=max(0.0, cost_aed),
                 currency=ccy,
                 cost_foreign=cost_foreign,
-                origin_verified=bool(item.get("origin_verified", cc is not None)) and bool(cc),
+                origin_verified=item.get("origin_verified") is True and bool(cc),
                 source_reference=f"{filename} item {idx}",
                 swappable=bool(item.get("swappable", True)),
             )
@@ -962,7 +988,7 @@ def _parse_invoice_photo_bytes(
     file_bytes: bytes,
     filename: str,
     *,
-    use_live_llm: bool = True,
+    use_live_llm: bool = False,
 ) -> tuple[ShipmentInput | None, dict[str, Any]]:
     """Read a phone photo of a paper invoice or supplier sheet via Vision AI when configured; fail closed offline."""
     offline_only = os.getenv("CEPA_OFFLINE_ONLY", "0") == "1"
@@ -1019,6 +1045,9 @@ def _parse_invoice_photo_bytes(
                 str(item.get("description", "")), str(item.get("hs_code", ""))
             )
             item["cost_aed"] = float(item.get("cost_aed") or 0.0)
+        data.update(confirmed_final_manufacture_uae=None, scenario_kind="submitted", customs_value_aed=None)
+        for item in data.get("bom_lines", []):
+            item["origin_verified"] = False
         return ShipmentInput(**data), {"detected_format": "invoice_photo_vision_ocr", "filename": filename}
     except Exception as exc:
         return None, {
@@ -1032,17 +1061,27 @@ def parse_uploaded_file(
     file_bytes: bytes,
     filename: str,
     *,
-    corridor: str = "UAE-IN",
+    corridor: str = "UAE-UNSET",
     exporter_name: str = "Dubai Exporter",
-    exporter_zone: str = "Jebel Ali Free Zone, Dubai, UAE",
+    exporter_zone: str = "Unconfirmed",
     product_name: str = "Uploaded Export Product",
-    product_hs_code: str = "3304.99",
-    fob_value_aed: float = 500000.0,
-    manufacturing_operation: str = "substantial_manufacturing",
-    use_live_llm: bool = True,
+    product_hs_code: str = "",
+    fob_value_aed: float | None = None,
+    manufacturing_operation: str = "unconfirmed",
+    use_live_llm: bool = False,
 ) -> tuple[ShipmentInput, dict[str, Any]]:
     """Universal file intake router supporting Excel, CSV/TSV, PDF, Word (.docx), WhatsApp/Email (.txt/.eml), JSON, and Invoice Photos."""
     lower = (filename or "upload.csv").lower()
+    if not file_bytes or len(file_bytes) > 4 * 1024 * 1024:
+        raise ValueError("Use a nonempty file up to 4 MB.")
+    if not lower.endswith((".json", ".csv", ".tsv", ".xlsx", ".docx", ".pdf", ".txt", ".eml", ".md", ".png", ".jpg", ".jpeg", ".webp")):
+        raise ValueError("Unsupported file type.")
+    if lower.endswith((".xlsx", ".docx")):
+        with ZipFile(io.BytesIO(file_bytes)) as container:
+            entries = container.infolist()
+            if (len(entries) > 500 or sum(i.file_size for i in entries) > 20 * 1024 * 1024 or
+                    any(i.filename.endswith("vbaProject.bin") or i.flag_bits & 1 for i in entries)):
+                raise ValueError("Use a small, unencrypted, macro-free Office document.")
 
     if lower.endswith((".jpg", ".jpeg", ".png", ".webp")):
         ship, meta = _parse_invoice_photo_bytes(file_bytes, filename, use_live_llm=use_live_llm)
@@ -1057,7 +1096,7 @@ def parse_uploaded_file(
         if not lines:
             raise ValueError(f"No component rows found in JSON file '{filename}'.")
         return ShipmentInput(
-            shipment_id=f"UPL-{abs(hash(filename)) % 90000 + 10000}",
+            shipment_id=f"UPL-{hashlib.sha256(file_bytes).hexdigest()[:10]}",
             exporter_name=exporter_name,
             exporter_zone=exporter_zone,
             destination_corridor=corridor,  # type: ignore[arg-type]
@@ -1079,10 +1118,10 @@ def parse_uploaded_file(
         lines, meta = _parse_pdf_bytes(file_bytes, filename)
         if not lines:
             raise ValueError(meta.get("warning") or f"No cost line items detected in PDF '{filename}'.")
-        eff_corridor = meta.get("detected_corridor") or corridor
-        eff_fob = float(meta.get("detected_fob_aed") or fob_value_aed)
+        eff_corridor = meta.get("detected_corridor") if meta.get("detected_corridor") not in ("UAE-UNSET", None) else corridor
+        eff_fob = meta.get("detected_fob_aed") or fob_value_aed
         return ShipmentInput(
-            shipment_id=f"PDF-{abs(hash(filename)) % 90000 + 10000}",
+            shipment_id=f"PDF-{hashlib.sha256(file_bytes).hexdigest()[:10]}",
             exporter_name=exporter_name,
             exporter_zone=exporter_zone,
             destination_corridor=eff_corridor,  # type: ignore[arg-type]
@@ -1097,10 +1136,10 @@ def parse_uploaded_file(
         lines, meta = _parse_docx_bytes(file_bytes, filename)
         if not lines:
             raise ValueError(f"No parts or cost rows detected in Word document '{filename}'.")
-        eff_corridor = meta.get("detected_corridor") or corridor
-        eff_fob = float(meta.get("detected_fob_aed") or fob_value_aed)
+        eff_corridor = meta.get("detected_corridor") if meta.get("detected_corridor") not in ("UAE-UNSET", None) else corridor
+        eff_fob = meta.get("detected_fob_aed") or fob_value_aed
         return ShipmentInput(
-            shipment_id=f"DOC-{abs(hash(filename)) % 90000 + 10000}",
+            shipment_id=f"DOC-{hashlib.sha256(file_bytes).hexdigest()[:10]}",
             exporter_name=exporter_name,
             exporter_zone=exporter_zone,
             destination_corridor=eff_corridor,  # type: ignore[arg-type]
@@ -1123,7 +1162,7 @@ def parse_uploaded_file(
         if fob_parsed and float(fob_parsed) > 0:
             eff_fob = float(fob_parsed)
     return ShipmentInput(
-        shipment_id=f"UPL-{abs(hash(filename)) % 90000 + 10000}",
+        shipment_id=f"UPL-{hashlib.sha256(file_bytes).hexdigest()[:10]}",
         exporter_name=exporter_name,
         exporter_zone=exporter_zone,
         destination_corridor=eff_corridor,  # type: ignore[arg-type]
@@ -1138,7 +1177,7 @@ def parse_uploaded_file(
 def parse_messy_text_to_shipment(
     raw_text: str,
     *,
-    use_live_llm: bool = True,
+    use_live_llm: bool = False,
     model: str | None = None,
 ) -> tuple[ShipmentInput, dict[str, Any]]:
     """Parse messy English/Arabic WhatsApp/email/invoice notes into a strict ShipmentInput.
@@ -1166,7 +1205,7 @@ def parse_messy_text_to_shipment(
                 "'no declaration', keep origin_country as ISO-2 and set origin_verified to false.\n"
                 "3. Detect if the text describes mere repackaging/relabeling/simple dilution -> set "
                 "manufacturing_operation to 'simple_repackaging_labeling' or 'simple_dilution_mixing'. "
-                "Otherwise use 'substantial_manufacturing'.\n"
+                "Otherwise use 'unconfirmed'.\n"
                 "4. Convert any foreign currency (USD, EUR, CNY, GBP, INR, etc.) to AED and record currency + cost_foreign.\n"
                 "5. destination_corridor must match the destination country (UAE-IN, UAE-AU, UAE-TR, UAE-ID, UAE-MY, "
                 "UAE-VN, UAE-CL, UAE-KR, UAE-NZ, UAE-JO, UAE-RS, UAE-MU, UAE-CR, UAE-GE, UAE-KH, UAE-AZ, UAE-UA, UAE-IL, UAE-EAEU, UAE-CD).\n"
@@ -1189,17 +1228,17 @@ def parse_messy_text_to_shipment(
             for idx, item in enumerate(data.get("bom_lines") or [], start=1):
                 item["line_id"] = item.get("line_id") or f"BOM-{idx:02d}"
                 item["origin_country"] = normalize_country(item.get("origin_country"))
-                if not item["origin_country"]:
-                    item["origin_verified"] = False
+                item["origin_verified"] = False
                 item["category"] = item.get("category") or infer_category(
                     str(item.get("description", "")), str(item.get("hs_code", ""))
                 )
                 item["cost_aed"] = float(item.get("cost_aed") or 0.0)
+            data.update(confirmed_final_manufacture_uae=None, scenario_kind="submitted", customs_value_aed=None)
             shipment = ShipmentInput(**data)
             usage = getattr(resp, "usage", None)
             in_tok = getattr(usage, "prompt_tokens", 0) if usage else 0
             out_tok = getattr(usage, "completion_tokens", 0) if usage else 0
-            est_cost = round((in_tok * 0.15 + out_tok * 0.60) / 1_000_000, 6)
+            est_cost = None  # Provider pricing may change. Report actual token usage only.
             return shipment, {
                 "mode": "live_llm",
                 "model": chosen_model,
@@ -1211,7 +1250,7 @@ def parse_messy_text_to_shipment(
             parsed = _offline_parse_messy_text(raw_text)
             return ShipmentInput(**parsed), {
                 "mode": "offline_fallback",
-                "fallback_reason": str(exc)[:180],
+                "fallback_reason": "Model extraction unavailable. Review the local parsing result.",
                 "estimated_cost_usd": 0.0,
             }
 

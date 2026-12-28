@@ -1,131 +1,66 @@
-"""Tests for full CEPA export lifecycle: Multi-CEPA Radar, UCP 600 Doc Audit, Drift Guard, HS Triage & 5-Yr Vault."""
-from __future__ import annotations
-
-from fastapi.testclient import TestClient
-
+from conftest import fixture
+from cepa.agent import apply_swap_plan, run_cepa_agent
+from cepa.engine import evaluate_shipment
 from cepa.examples import DEMO_SCENARIOS
-from cepa.web_app import app
-
-client = TestClient(app)
-
-
-def test_multi_cepa_radar_on_skincare():
-    ship = DEMO_SCENARIOS["skincare_india"]["shipment"]
-    r = client.post("/api/run", json={"shipment": ship})
-    assert r.status_code == 200
-    data = r.json()
-    radar = data["radar"]
-    assert radar["total_corridors_scanned"] == 20
-    assert len(radar["signed_pending"]) == 6
-    # Skincare fails UAE-IN (AND logic) but qualifies TODAY in 19 of 20 active UAE CEPAs (including AU, MY, VN, CL, KR, EAEU)!
-    au = next(c for c in radar["corridors"] if c["corridor"] == "UAE-AU")
-    my = next(c for c in radar["corridors"] if c["corridor"] == "UAE-MY")
-    kr = next(c for c in radar["corridors"] if c["corridor"] == "UAE-KR")
-    assert au["qualifies_now"] is True
-    assert my["qualifies_now"] is True
-    assert kr["qualifies_now"] is True
-    assert kr["coverage_tier"] == "CHAPTER3_ACTIVE"
-    assert radar["qualifies_today_count"] == 19
+from cepa.lifecycle import compute_origin_drift_guard, triage_hs_candidates
+from cepa.models import ShipmentInput
 
 
-def test_signed_not_yet_in_force_ratification_guardrail():
-    ship = dict(DEMO_SCENARIOS["skincare_india"]["shipment"])
-    ship["destination_corridor"] = "UAE-PH"  # Philippines signed Jan 2026, genuinely pending ratification
-    r = client.post("/api/run", json={"shipment": ship})
-    assert r.status_code == 200
-    v = r.json()["verdict"]
-    assert v["status"] == "HOLD_TREATY_NOT_IN_FORCE"
-    assert v["duty_at_stake_per_shipment_aed"] == 0.0
-    assert v["coverage_tier"] == "SIGNED_PENDING_RATIFICATION"
+def test_cross_market_reclassification():
+    data = run_cepa_agent(fixture("C01"))
+    rows = {r["corridor"]: r for r in data["radar"]["corridors"]}
+    assert len(rows) == 2 and len(data["radar"]["research_only"]) == 24
+    assert rows["UAE-IN"]["status"] == "DOES_NOT_QUALIFY"
+    assert rows["UAE-AU"]["status"] == "RECLASSIFY_FOR_MARKET"
+    assert rows["UAE-AU"]["candidate_lines"] == ["33049900"]
+    assert rows["UAE-AU"]["duty_at_stake_aed"] is None
+    assert rows["UAE-IN"]["duty_at_stake_aed"] == 143000
 
 
-def test_export_doc_and_lc_discrepancy_audit():
-    # Skincare has clean 4-doc pack -> CLEAR_FOR_PORT
-    clean_ship = DEMO_SCENARIOS["skincare_india"]["shipment"]
-    r_clean = client.post("/api/run", json={"shipment": clean_ship}).json()
-    assert r_clean["doc_audit"]["overall_status"] == "CLEAR_FOR_PORT"
-    assert len(r_clean["doc_audit"]["discrepancies"]) == 0
-
-    # Night Serum (Audit) has HS mismatch, CIF vs FOB, 35kg weight mismatch, consignee mismatch & Ningbo carton conflict!
-    bad_ship = DEMO_SCENARIOS["carotar_audit"]["shipment"]
-    r_bad = client.post("/api/run", json={"shipment": bad_ship}).json()
-    audit = r_bad["doc_audit"]
-    assert audit["overall_status"] == "HOLD_DISCREPANCIES_FOUND"
-    codes = {d["code"] for d in audit["discrepancies"]}
-    assert "HS_CODE_MISMATCH" in codes
-    assert "INCOTERM_CONFLICT" in codes
-    assert "WEIGHT_MISMATCH" in codes
-    assert "CONSIGNEE_SPELLING_MISMATCH" in codes
-    assert "CAROTAR_ORIGIN_CONFLICT" in codes
-    assert audit["estimated_bank_fee_usd"] >= 1000.0
+def test_document_reviews():
+    x = ShipmentInput(**DEMO_SCENARIOS["skincare_india"]["shipment"])
+    good = run_cepa_agent(x)["doc_audit"]
+    assert good["overall_status"] == "FIELDS_CONSISTENT"
+    assert good["docs_checked"] == 4 and good["checks_total"] == good["checks_passed"] == 15
+    x.supporting_docs[1].doc_hs_code = "3304.99.10"
+    assert evaluate_shipment(x).status == "HOLD_EVIDENCE"
+    x = ShipmentInput(**DEMO_SCENARIOS["carotar_audit"]["shipment"])
+    bad = run_cepa_agent(x)["doc_audit"]
+    assert bad["overall_status"] == "HOLD_DISCREPANCIES_FOUND"
+    assert {v["code"] for v in bad["discrepancies"]} == {"HS_CODE_MISMATCH", "INCOTERM_CONFLICT", "WEIGHT_MISMATCH",
+                                                           "CONSIGNEE_SPELLING_MISMATCH", "CAROTAR_ORIGIN_CONFLICT"}
+    assert "estimated_bank_fee_usd" not in bad
 
 
-def test_origin_drift_guard_and_expiry_alert():
-    ship = DEMO_SCENARIOS["skincare_india"]["shipment"]
-    r1 = client.post("/api/run", json={"shipment": ship}).json()
-    # BOM-05 has declaration expiring 2027-01-18 (< 45 days from Dec 2026!)
-    assert len(r1["drift_guard"]["expiring_declarations"]) >= 1
-
-    # After swap, shipment qualifies at 50.2% vs 35% cutoff -> huge buffer, but huge 40% FX shock breaks it!
-    plan_id = r1["verdict"]["swap_plans"][0]["plan_id"]
-    swapped = client.post("/api/apply-swap", json={"shipment": ship, "plan_id": plan_id}).json()
-    assert swapped["verdict"]["status"] == "QUALIFIES"
-    assert swapped["drift_guard"]["break_even_foreign_cost_rise_pct"] > 20.0
-
-    shock_safe = client.post("/api/drift-test", json={"shipment": swapped["shipment"], "fx_shock_pct": 10.0}).json()
-    assert shock_safe["shocked_still_qualifies"] is True
-    be = shock_safe["break_even_foreign_cost_rise_pct"]
-    assert 20.0 < be < 95.0
-    shock_fail = client.post("/api/drift-test", json={"shipment": swapped["shipment"], "fx_shock_pct": min(100.0, round(be + 5.0, 1))}).json()
-    assert shock_fail["shocked_still_qualifies"] is False
-
-
-def test_hs_triage_and_5yr_audit_vault():
-    t = client.post("/api/triage-hs", json={"product_description": "tinted lip balm and skincare serum", "corridor": "UAE-IN"}).json()
-    assert t["requires_customs_broker_confirmation"] is True
-    hs_codes = [c["hs8"] for c in t["candidates"]]
-    assert "3304.99.90" in hs_codes
-    assert "3304.10.00" in hs_codes
-
-    # Build 5-year CAROTAR audit vault on swapped qualifying skincare shipment
-    ship = DEMO_SCENARIOS["skincare_india"]["shipment"]
-    r1 = client.post("/api/run", json={"shipment": ship}).json()
-    swapped = client.post(
-        "/api/apply-swap", json={"shipment": ship, "plan_id": r1["verdict"]["swap_plans"][0]["plan_id"]}
-    ).json()
-    vault = client.post(
-        "/api/audit-vault",
-        json={
-            "shipment": swapped["shipment"],
-            "reviewer_name": "Export Compliance Lead",
-            "supplier_declaration_ref": "CAPACO-JAFZA-DECL-2027-01.pdf",
-        },
-    ).json()
-    assert vault["schema"] == "OpenOrigin-AuditVault/0.1"
-    assert len(vault["vault_sha256"]) == 64
-    assert vault["signed_openorigin_receipt"] is not None
-    assert "CAPACO-JAFZA-DECL-2027-01.pdf" in vault["supplier_declaration_attached"]["reference"]
+def test_fx_and_expiry_are_distinct():
+    x = ShipmentInput(**DEMO_SCENARIOS["skincare_india"]["shipment"])
+    res = run_cepa_agent(x)
+    assert res["drift_guard"]["expiring_declarations"]
+    sim = apply_swap_plan(x, res["verdict"]["swap_plans"][0]["plan_id"])
+    v = evaluate_shipment(sim)
+    stress = compute_origin_drift_guard(sim, v, fx_shock_pct=10)
+    assert stress["shocked_still_qualifies"] and stress["floating_fx_exposure_aed"] == 310000
+    assert stress["break_even_foreign_cost_rise_pct"] is None  # build-up is available
+    assert "BOM-04" not in stress["exposed_lines"]
+    # Without the direct cost evidence, only build-down can clear the threshold.
+    sim.direct_labor_aed = sim.direct_overhead_aed = 0
+    v = evaluate_shipment(sim)
+    shock = compute_origin_drift_guard(sim, v, fx_shock_pct=35)
+    assert 29 < shock["break_even_foreign_cost_rise_pct"] < 31
+    assert not shock["shocked_still_qualifies"]
+    sim.bom_lines[2].declaration_expiry_date = "2020-01-01"
+    assert evaluate_shipment(sim).status == "HOLD_EVIDENCE"
 
 
-def test_new_lifecycle_mcp_tools():
-    tools = client.post("/mcp", json={"jsonrpc": "2.0", "id": 10, "method": "tools/list"}).json()["result"]["tools"]
-    names = {t["name"] for t in tools}
-    assert {"scan_all_cepa_corridors", "audit_export_doc_pack", "stress_test_origin_drift", "triage_hs_code"} <= names
-
-    r_radar = client.post(
-        "/mcp",
-        json={"jsonrpc": "2.0", "id": 11, "method": "tools/call", "params": {"name": "scan_all_cepa_corridors", "arguments": {"scenario_id": "skincare_india"}}},
-    ).json()
-    assert r_radar["result"]["structuredContent"]["qualifies_today_count"] >= 1
-
-    r_doc = client.post(
-        "/mcp",
-        json={"jsonrpc": "2.0", "id": 12, "method": "tools/call", "params": {"name": "audit_export_doc_pack", "arguments": {"scenario_id": "carotar_audit"}}},
-    ).json()
-    assert r_doc["result"]["structuredContent"]["overall_status"] == "HOLD_DISCREPANCIES_FOUND"
-
-    r_hs = client.post(
-        "/mcp",
-        json={"jsonrpc": "2.0", "id": 13, "method": "tools/call", "params": {"name": "triage_hs_code", "arguments": {"product_description": "aluminium curtain wall frames", "corridor": "UAE-IN"}}},
-    ).json()
-    assert r_hs["result"]["structuredContent"]["candidates"][0]["hs8"] == "7610.10.00"
+def test_triage_actual_codes_no_guesses_and_vault(client):
+    lookup = triage_hs_candidates("Lip make-up, serum or tinted gloss")
+    assert lookup["requires_customs_broker_confirmation"]
+    assert {"3304.10.00", "3304.99.90"} <= {r["hs8"] for r in lookup["candidates"]}
+    assert not triage_hs_candidates("Unrecognised widget")["candidates"]
+    assert not triage_hs_candidates("99999999")["candidates"]
+    assert triage_hs_candidates("Aluminium window frame")["candidates"][0]["hs8"] == "7610.10.00"
+    v = client.post("/api/audit-vault", json={"shipment": fixture("C03").model_dump(),
+                                             "supplier_declaration_ref": "Reference only"}).json()
+    assert len(v["vault_sha256"]) == 64 and not v["signed_openorigin_receipt"]
+    assert v["supplier_declaration_reference_only"] == "Reference only"
+    assert "statutory_retention_until" not in v

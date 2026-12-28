@@ -1,3 +1,2 @@
-"""Open-source UAE CEPA Rules-of-Origin & Local Sourcing Agent."""
-
-__version__ = "0.1.0"
+"""OriginBridge. Review a shipment before asking for supplier quotes."""
+__version__ = "3.0.0"

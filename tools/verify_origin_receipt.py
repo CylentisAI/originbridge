@@ -1,7 +1,7 @@
-"""Standalone zero-app-dependency offline verifier for OpenOrigin/0.1 Ed25519 receipts.
+"""Standalone zero-app-dependency offline verifier for OpenOrigin/0.2 Ed25519 receipts.
 
 Usage:
-    python tools/verify_origin_receipt.py dossier.txt receipt.openorigin.json public-key.txt
+    python tools/verify_origin_receipt.py dossier.txt receipt.openorigin.json public-key.txt [review.pdf]
 """
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 
 def main() -> int:
-    if len(sys.argv) != 4:
-        print("Usage: python verify_origin_receipt.py <dossier.txt> <receipt.json> <public_key.txt>")
+    if len(sys.argv) not in (4, 5):
+        print("Usage: python verify_origin_receipt.py <dossier.txt> <receipt.json> <public_key.txt> [review.pdf]")
         return 2
     dossier_path, receipt_path, key_path = map(Path, sys.argv[1:4])
     dossier_bytes = dossier_path.read_bytes().replace(b"\r\n", b"\n")
@@ -24,7 +24,13 @@ def main() -> int:
 
     actual_hash = hashlib.sha256(dossier_bytes).hexdigest()
     errors: list[str] = []
-    if receipt.get("profile") != "OpenOrigin/0.1":
+    if len(sys.argv) == 5:
+        pdf = Path(sys.argv[4])
+        if hashlib.sha256(pdf.read_bytes()).hexdigest() != receipt.get("pdf_sha256"):
+            errors.append("PDF does not match the signed review.")
+    elif receipt.get("pdf_sha256"):
+        print("PDF not supplied. Checking the decision record only.")
+    if receipt.get("profile") != "OpenOrigin/0.2":
         errors.append(f"Unexpected profile: {receipt.get('profile')}")
     if actual_hash != receipt.get("dossier_sha256"):
         errors.append("TAMPER DETECTED: Dossier SHA-256 does not match signed receipt.")
@@ -47,7 +53,7 @@ def main() -> int:
         return 1
 
     print(
-        f"VERIFIED AUTHENTIC (OpenOrigin/0.1)\n"
+        f"INTEGRITY VERIFIED for supplied key (OpenOrigin/0.2)\nCheck the key fingerprint independently. This is a simulation record.\n"
         f"  Corridor : {receipt.get('corridor')}\n"
         f"  Verdict  : {receipt.get('verdict_status')}\n"
         f"  BOM Hash : {receipt.get('bom_sha256')}\n"

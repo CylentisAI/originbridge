@@ -12,3 +12,15 @@ __pycache__/
 results/originbridge_cases.db*
 .DS_Store
 submission/video_scripts_and_validation_outreach.md
+
+*.mp4
+*.mov
+*.wav
+*.webm
+*.mkv
+*.pptx
+**/private/
+node_modules/
+playwright-report/
+test-results/
+*.sqlite*

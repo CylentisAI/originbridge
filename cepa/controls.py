@@ -1,0 +1,132 @@
+"""Cross-document evidence control used at intake, analysis and final review."""
+from datetime import date
+from decimal import Decimal
+
+from cepa.models import ShipmentInput
+from cepa.schedules import as_of_today, hs_digits
+
+DOCS = {
+    "commercial_invoice": "Commercial invoice",
+    "packing_list": "Packing list",
+    "bill_of_lading": "Bill of lading",
+    "letter_of_credit": "Letter of credit",
+}
+
+
+def _parse(raw):
+    if raw:
+        try:
+            return date.fromisoformat(raw)
+        except ValueError:
+            return None
+    return None
+
+
+def _norm(text):
+    return " ".join(text.casefold().split())
+
+
+def review_documents(shipment: ShipmentInput, contradictions) -> dict:
+    """Compare declared fields only. No extraction of missing documents or bank certification."""
+    docs = shipment.supporting_docs
+    today = _parse(shipment.assessment_date) or as_of_today()
+    needed = max(today, _parse(shipment.expected_shipment_date) or today)
+    ship_hs = hs_digits(shipment.product_hs_code)
+    findings, comparisons, missing_fields = [], [], []
+    seen = set()
+
+    def check(doc_id, code, passed, category, expected, found, fix="Reconcile the source documents with the exporter."):
+        comparisons.append({"doc_id": doc_id, "field": category, "passed": bool(passed)})
+        if not passed:
+            findings.append({"code": code, "severity": "REVIEW", "category": category, "doc_ids": [doc_id],
+                             "expected": str(expected), "found": str(found), "fix_action": fix})
+
+    required = {
+        "commercial_invoice": ["doc_hs_code", "doc_value_aed", "doc_consignee", "doc_incoterm"],
+        "packing_list": ["doc_hs_code", "doc_net_weight_kg", "doc_consignee"],
+        "bill_of_lading": ["doc_net_weight_kg", "doc_consignee"],
+        "letter_of_credit": ["doc_value_aed", "doc_consignee", "doc_expiry_date"],
+    }
+    baseline_weight = shipment.declared_net_weight_kg
+    baseline_consignee = shipment.consignee_name
+    for doc in docs:
+        key, kind = doc.doc_id, doc.doc_type
+        if not key.strip() or key in seen:
+            check(key, "DUPLICATE_ID", False, "Document ID", "Unique reference", key)
+        seen.add(key)
+        for name in required.get(kind, ()):
+            if not getattr(doc, name):
+                missing_fields.append(f"{key} · {name.removeprefix('doc_').replace('_', ' ')}")
+        if doc.doc_hs_code:
+            given = hs_digits(doc.doc_hs_code)
+            check(key, "HS_CODE_MISMATCH", len(given) in (6, 8) and ship_hs.startswith(given),
+                  "HS classification", ship_hs, doc.doc_hs_code)
+        if doc.doc_value_aed is not None and kind in {"commercial_invoice", "letter_of_credit"}:
+            supplied = Decimal(str(doc.doc_value_aed))
+            expected = Decimal(str(shipment.fob_value_aed))
+            if shipment.incoterm.upper() != "FOB":
+                missing_fields.append(f"{key} · reconcile the declared trade term to FOB")
+            else:
+                lc = kind == "letter_of_credit"
+                check(key, "LC_CEILING" if lc else "INVOICE_AMOUNT", supplied >= expected if lc else supplied == expected,
+                      "Credit ceiling" if lc else "Invoice value", expected, supplied)
+        if doc.doc_net_weight_kg is not None:
+            if baseline_weight is None:
+                baseline_weight = doc.doc_net_weight_kg
+                missing_fields.append("Shipment · declared weight")
+            check(key, "WEIGHT_MISMATCH", abs(baseline_weight - doc.doc_net_weight_kg) <= 0.001,
+                  "Net weight (kg)", baseline_weight, doc.doc_net_weight_kg)
+        if doc.doc_incoterm:
+            check(key, "INCOTERM_CONFLICT", _norm(shipment.incoterm) == _norm(doc.doc_incoterm),
+                  "Trade term", shipment.incoterm, doc.doc_incoterm)
+        if doc.doc_consignee:
+            if not baseline_consignee:
+                baseline_consignee = doc.doc_consignee
+                missing_fields.append("Shipment · consignee")
+            check(key, "CONSIGNEE_SPELLING_MISMATCH", _norm(baseline_consignee) == _norm(doc.doc_consignee),
+                  "Consignee", baseline_consignee, doc.doc_consignee)
+        if doc.doc_expiry_date:
+            expires = _parse(doc.doc_expiry_date)
+            check(key, "VALIDITY_WINDOW", expires and expires >= needed,
+                  "Valid through shipment", needed, doc.doc_expiry_date)
+        if doc.doc_issue_date:
+            issue = _parse(doc.doc_issue_date)
+            check(key, "ISSUE_DATE", issue and issue <= today, "Issue date", f"On or before {today}", doc.doc_issue_date)
+            if doc.doc_expiry_date:
+                end = _parse(doc.doc_expiry_date)
+                check(key, "INVERTED_DATES", issue and end and issue <= end, "Validity window", "Issue before expiry", doc.doc_expiry_date)
+        if kind == "origin_declaration_self_cert":
+            check(key, "CHECK_SELF_CERTIFICATION", False, "Self-certification",
+                  "Issuer, agreement and eligibility sign-off", "Independent confirmation required")
+        if kind == "certificate_of_origin":
+            shipped = _parse(doc.shipped_on_board_date) or next(
+                (_parse(d.shipped_on_board_date) for d in docs if d.doc_type == "bill_of_lading" and d.shipped_on_board_date), None)
+            issue = _parse(doc.doc_issue_date)
+            if issue and shipped and issue > shipped:
+                check(key, "RETROACTIVE_COO", doc.retroactive_endorsement, "Post-shipment issuance",
+                      "Review date and retrospective endorsement", issue)
+            if not issue:
+                missing_fields.append(f"{key} · issue date")
+        if kind == "commercial_invoice" and doc.doc_issuer_country and doc.doc_issuer_country.upper() != "AE":
+            check(key, "THIRD_PARTY_INVOICE", shipment.third_party_invoicing_declared, "Third-party invoice",
+                  "Check declaration and invoicing rules", doc.doc_issuer_country)
+    for conflict in contradictions:
+        check(conflict.doc_id, "CAROTAR_ORIGIN_CONFLICT", False, f"Possible origin conflict · {conflict.line_id}",
+              conflict.claimed_origin, conflict.evidence_excerpt, conflict.action_taken)
+    if shipment.third_country_transit:
+        check("TRANSIT", "TRANSIT_PROOF_MISSING", shipment.transit_under_customs_control and shipment.transit_non_manipulation_cert,
+              "Transit", "Confirm control and non-alteration", shipment.transit_country or "Not specified")
+    absent = [name for key, name in DOCS.items() if not any(doc.doc_type == key for doc in docs)]
+    status = ("HOLD_DISCREPANCIES_FOUND" if findings else "NO_DOCS_ATTACHED" if not docs
+              else "INCOMPLETE" if absent or missing_fields else "FIELDS_CONSISTENT")
+    passed = sum(c["passed"] for c in comparisons)
+    return {
+        "overall_status": status, "docs_checked": len(docs), "checks_passed": passed,
+        "checks_total": len(comparisons), "discrepancies": findings, "comparisons": comparisons,
+        "absent_documents": absent, "missing_fields": missing_fields,
+        "documents": [{"doc_id": d.doc_id, "doc_type": d.doc_type, "title": DOCS.get(d.doc_type, d.doc_type),
+                       "expiry": d.doc_expiry_date, "hs_code": d.doc_hs_code, "value_aed": d.doc_value_aed}
+                      for d in docs],
+        "summary": f"{passed}/{len(comparisons)} supplied-field checks agree. {len(findings)} discrepancies. "
+                   "The four-document checklist is for this LC workflow. Document authenticity and bank acceptance require review.",
+    }

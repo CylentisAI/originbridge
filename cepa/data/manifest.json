@@ -1,0 +1,38 @@
+{
+  "version": "2026.12.28.1",
+  "retrieved": "2026-12-28",
+  "sources": {
+    "india2026.pdf": {
+      "url": "https://egazette.gov.in/WriteReadData/2026/271472.pdf",
+      "sha256": "05a561d08b6943656ef0386f51128e886e06fc271c5cce5ded27a038476b1ede"
+    },
+    "annex2a.pdf": {
+      "url": "https://www.commerce.gov.in/files/2025-04/Chapter-2-Annex-2A-Copy-of-India-UAE-CEPA-Final-Offer-to-UAE-Schedule-of-Tariff-Concessions-As-shared-on-20.12.21-1045AM.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac"
+    },
+    "annex3b.pdf": {
+      "url": "https://www.commerce.gov.in/files/2025-04/Chapter-3-Annex-3B.pdf",
+      "sha256": "604edc3595c239e1ab237d4b3ae148bdd0ba17f87494f16c75333c5f2ef5de89"
+    },
+    "india3.pdf": {
+      "url": "https://www.commerce.gov.in/files/2025-04/Chapter-3.pdf",
+      "sha256": "a6a07fa60f863b89e5388efd7543a3a0052f67b8b40b9b906c8a2137e33bd17a"
+    },
+    "uaecepa-official-text-chapter-2-annex-a-part-b-schedule-of-australia.xlsx": {
+      "url": "https://www.dfat.gov.au/sites/default/files/uaecepa-official-text-chapter-2-annex-a-part-b-schedule-of-australia.xlsx",
+      "sha256": "266dec4e2e737f479d26ae28227a0c59c1a9f5dc820fe38c846116b0487edbd8"
+    },
+    "au3a.docx": {
+      "url": "https://www.dfat.gov.au/sites/default/files/uaecepa-official-text-chapter-03-annex-3a-product-specific-rules-inc-appendix-3a-a.docx",
+      "sha256": "5f2683ab1cff0f1cfbde36afa6f086a1cfb385477e008b70c8e36cafb2e89f07"
+    }
+  },
+  "payload_sha256": "248960ea5c9e1d50b8b01998859529e424714ce628a7057a8f460d05691a3b2d",
+  "counts": {
+    "IN": 11908,
+    "AU": 6752,
+    "AU_rules": 5612,
+    "IN_2026": 10955
+  },
+  "notice": "Agreement schedules, not live customs rates. HS editions, quotas, amendments and eligibility require specialist confirmation."
+}

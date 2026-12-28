@@ -2,13 +2,19 @@
 from __future__ import annotations
 
 from typing import Any, Literal
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel as PydanticModel, ConfigDict, Field, model_validator
+from datetime import date
 
 from cepa.schedules import convert_to_aed
 
 
+class BaseModel(PydanticModel):
+    model_config = ConfigDict(allow_inf_nan=False, str_max_length=32000)
+
+
 OriginStatus = Literal["ORIGINATING", "NON_ORIGINATING", "UNVERIFIED"]
 OperationType = Literal[
+    "unconfirmed",
     "substantial_manufacturing",
     "chemical_formulation_blending",
     "machining_assembly_testing",
@@ -32,7 +38,7 @@ class SubBomLine(BaseModel):
     description: str
     hs_code: str
     origin_country: str | None = None
-    origin_verified: bool = True
+    origin_verified: bool = False
     cost_aed: float = Field(default=0.0, ge=0.0)
     currency: str = "AED"
     cost_foreign: float | None = Field(default=None, ge=0.0)
@@ -76,9 +82,9 @@ class SupportingDoc(BaseModel):
 
 
 class BomLine(BaseModel):
-    line_id: str
+    line_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9._/-]+$")
     description: str
-    hs_code: str = Field(..., description="6-digit or 8-digit HS code, e.g. '3923.30'")
+    hs_code: str = Field(..., description="6-digit or 8-digit HS code")
     category: str = Field(
         default="general_industrial",
         description="Component family used for local supplier matching, e.g. 'cosmetic_packaging'",
@@ -96,7 +102,7 @@ class BomLine(BaseModel):
         description="Optional original invoice cost in foreign currency (auto-converted to AED via deterministic FX)",
     )
     origin_verified: bool = Field(
-        default=True,
+        default=False,
         description="Whether a Supplier Origin Declaration / CoO exists for originating claims",
     )
     is_indirect_material: bool = Field(
@@ -113,11 +119,11 @@ class BomLine(BaseModel):
         description="Optional component net weight in kg (enables Ch. 50-63 textile weight-based De Minimis).",
     )
     sub_bom: list[SubBomLine] = Field(
-        default_factory=list,
+        default_factory=list, max_length=60,
         description="Optional Tier-2 sub-components of an intermediate material to evaluate Roll-Up / Absorption.",
     )
     custom_switch_premium_pct: float | None = Field(
-        default=None,
+        default=None, ge=0, le=1000,
         description="Optional line-specific verified supplier switch premium % for exact Knapsack optimization.",
     )
     source_reference: str = Field(
@@ -161,8 +167,19 @@ class ShipmentInput(BaseModel):
     )
     direct_labor_aed: float = Field(default=0.0, ge=0.0)
     direct_overhead_aed: float = Field(default=0.0, ge=0.0)
-    manufacturing_operation: OperationType = "substantial_manufacturing"
-    annual_shipments: int = Field(default=6, ge=1)
+    manufacturing_operation: OperationType = "unconfirmed"
+    # Scenario data only. Transaction costs, VAT/GST, freight, HS classification,
+    # FX and statutory relief need independent confirmation before any reliance.
+    customs_value_aed: float | None = Field(default=None, gt=0.0, le=1e13)
+    assumed_surcharge_pct: float = Field(default=0.0, ge=0.0, le=100.0)
+    au_profit_aed: float | None = Field(default=None, ge=0.0)
+    au_other_export_costs_aed: float | None = Field(default=None, ge=0.0)
+    material_weight_kg: float | None = Field(default=None, gt=0.0)
+    assessment_date: str | None = None
+    expected_shipment_date: str | None = None
+    scenario_kind: Literal["sample", "submitted", "what_if"] = "submitted"
+    confirmed_final_manufacture_uae: bool | None = None
+    annual_shipments: int = Field(default=1, ge=1, le=100000)
     has_trq_authorization: bool = Field(
         default=False,
         description="True only if importer holds an active DGFT TRQ Authorization for TRQ-gated HS lines",
@@ -176,22 +193,35 @@ class ShipmentInput(BaseModel):
     )
     transit_country: str = Field(default="", description="Non-party transit country name or ISO code if transshipped")
     transit_under_customs_control: bool = Field(
-        default=True,
+        default=False,
         description="Must remain True (no customs clearance/alteration in transit country) to preserve CEPA origin.",
     )
     transit_non_manipulation_cert: bool = Field(
-        default=True,
+        default=False,
         description="True if Through Bill of Lading or Non-Manipulation Certificate covers third-country transit.",
     )
     third_party_invoicing_declared: bool = Field(
         default=False,
         description="True if Box 13 Third-Party Invoicing is declared on the CoO per Art. 3.15 / Art. 3.17.",
     )
-    bom_lines: list[BomLine] = Field(default_factory=list)
-    supporting_docs: list[SupportingDoc] = Field(default_factory=list)
+    bom_lines: list[BomLine] = Field(default_factory=list, max_length=250)
+    supporting_docs: list[SupportingDoc] = Field(default_factory=list, max_length=80)
 
     @model_validator(mode="after")
     def _validate_incoterms_hierarchy(self) -> "ShipmentInput":
+        for value in (self.assessment_date, self.expected_shipment_date):
+            if value is not None and date.fromisoformat(value).isoformat() != value:
+                raise ValueError("Dates must use YYYY-MM-DD.")
+        ids = [b.line_id.casefold() for b in self.bom_lines]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Each bill-of-materials line needs a unique ID.")
+        if sum(len(b.sub_bom) for b in self.bom_lines) > 500:
+            raise ValueError("Too many second-tier components.")
+        for value in [self.fob_value_aed, self.direct_labor_aed, self.direct_overhead_aed,
+                      self.au_profit_aed or 0, self.au_other_export_costs_aed or 0,
+                      *(b.cost_aed for b in self.bom_lines), *(t.cost_aed for b in self.bom_lines for t in b.sub_bom)]:
+            if value > 1e13:
+                raise ValueError("Amount outside the supported range.")
         if self.ex_works_value_aed is not None and self.ex_works_value_aed > self.fob_value_aed + 1e-6:
             raise ValueError(
                 f"Ex-Works value (AED {self.ex_works_value_aed:,.2f}) cannot exceed FOB value "
@@ -284,6 +314,7 @@ class CounterfactualSwapPlan(BaseModel):
     estimated_switch_cost_aed: float
     net_savings_per_shipment_aed: float
     annualized_net_savings_aed: float
+    economics: dict[str, Any] = Field(default_factory=dict)
     supports_make_in_uae: bool
     summary: str
 
@@ -293,12 +324,21 @@ class OriginVerdict(BaseModel):
     corridor: str
     treaty_name: str
     treaty_citation: str
-    coverage_tier: str = "DEEP_8DIGIT_VERIFIED"
+    coverage_tier: str = "SCHEDULE_SCREEN"
+    scope: str = "Planning screen only. A qualified reviewer must confirm classification, origin, documents and rates."
+    evidence: dict[str, Any] = Field(default_factory=dict)
+    economics: dict[str, Any] = Field(default_factory=dict)
+    screening_date: str = ""
+    scenario_kind: str = "submitted"
+    unresolved: list[str] = Field(default_factory=list)
     in_force_date: str = ""
     product_hs_code: str
     product_category_label: str
     status: Literal[
         "QUALIFIES",
+        "HOLD_SCOPE",
+        "HOLD_CLASSIFICATION",
+        "HOLD_EVIDENCE",
         "DOES_NOT_QUALIFY",
         "BLOCKED_INSUFFICIENT_OPERATION",
         "HOLD_MISSING_ORIGIN_FACTS",
@@ -310,20 +350,20 @@ class OriginVerdict(BaseModel):
     ]
     headline: str
     plain_english_summary: str
-    free_zone_eligible: bool
+    free_zone_eligible: bool | None
     free_zone_citation: str
     # Tariff math (8-digit aware!)
     tariff_treatment: str = "STANDARD_PREF"
     tariff_staging_label: str = ""
-    mfn_duty_rate_pct: float
-    surcharge_rate_pct: float
-    effective_mfn_rate_pct: float
-    cepa_preferential_rate_pct: float
-    effective_cepa_rate_pct: float = 0.0
-    mfn_duty_aed: float
-    cepa_duty_aed: float
-    duty_at_stake_per_shipment_aed: float
-    duty_at_stake_annual_aed: float
+    mfn_duty_rate_pct: float | None = None
+    surcharge_rate_pct: float | None = None
+    effective_mfn_rate_pct: float | None = None
+    cepa_preferential_rate_pct: float | None = None
+    effective_cepa_rate_pct: float | None = None
+    mfn_duty_aed: float | None = None
+    cepa_duty_aed: float | None = None
+    duty_at_stake_per_shipment_aed: float | None = None
+    duty_at_stake_annual_aed: float | None = None
     tariff_source_note: str
     # Exact rule evaluations
     rule_logic: Literal["AND", "OR"]

@@ -21,70 +21,65 @@ def test_health_and_catalog_routes():
     assert data["ok"] is True
     assert "UAE-IN" in data["corridors"]
     assert "UAE-AU" in data["corridors"]
-    assert data["verified_suppliers"] >= 18
-
+    assert data["simulated_suppliers"] >= 18 and data["outbound"] is False
     assert client.get("/").status_code == 200
-    assert len(client.get("/api/scenarios").json()["scenarios"]) >= 4
-    assert len(client.get("/api/treaties").json()["treaties"]) == 20
-    assert len(client.get("/api/treaties").json()["signed_pending"]) == 6
-    assert len(client.get("/api/suppliers").json()["suppliers"]) >= 18
+    assert len(client.get("/api/scenarios").json()["scenarios"]) >= 5
+    assert len(client.get("/api/treaties").json()["treaties"]) == 2
+    assert len(client.get("/api/treaties").json()["research_only"]) == 24
+    assert len(client.get("/api/suppliers").json()["research_leads"]) == 3
 
 
-def test_full_flagship_swap_and_cli_receipt_verification(tmp_path: Path):
+def test_full_flagship_swap_and_cli_receipt_verification(tmp_path):
+    import hashlib
+    import io
+    from zipfile import ZipFile
+    from cepa.receipt import verify_origin_receipt
+
+    def send(path, **req):
+        r = client.post(path, json=req)
+        assert r.status_code == 200, r.text[:210]
+        return r.json()
+
     ship = DEMO_SCENARIOS["skincare_india"]["shipment"]
-    r1 = client.post("/api/run", json={"shipment": ship})
-    assert r1.status_code == 200
-    d1 = r1.json()
-    assert d1["verdict"]["status"] == "DOES_NOT_QUALIFY"
-    plan_id = d1["verdict"]["swap_plans"][0]["plan_id"]
-
-    # Apply recommended local UAE supplier swap
-    r2 = client.post("/api/apply-swap", json={"shipment": ship, "plan_id": plan_id})
-    assert r2.status_code == 200
-    d2 = r2.json()
-    assert d2["verdict"]["status"] == "QUALIFIES"
-    assert d2["receipt_bundle"] is not None
-
-    # Verify via API
-    vr = client.post(
-        "/api/verify-receipt",
-        json={
-            "dossier_text": d2["dossier_text"],
-            "receipt": d2["receipt_bundle"]["receipt"],
-            "public_key_hex": d2["receipt_bundle"]["public_key_hex"],
-            "expected_bom_sha256": d2["verdict"]["bom_sha256"],
-        },
-    ).json()
-    assert vr["valid"] is True
-
-    # Verify via zero-app-dependency standalone CLI verifier!
-    dossier_file = tmp_path / "dossier.txt"
-    receipt_file = tmp_path / "receipt.openorigin.json"
-    key_file = tmp_path / "issuer-key.txt"
-    dossier_file.write_text(d2["dossier_text"], encoding="utf-8")
-    receipt_file.write_text(json.dumps(d2["receipt_bundle"]["receipt"]), encoding="utf-8")
-    key_file.write_text(d2["receipt_bundle"]["public_key_hex"], encoding="utf-8")
-
-    verifier_script = Path(__file__).resolve().parent.parent / "tools" / "verify_origin_receipt.py"
-    ok_proc = subprocess.run(
-        [sys.executable, str(verifier_script), str(dossier_file), str(receipt_file), str(key_file)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert ok_proc.returncode == 0
-    assert "VERIFIED AUTHENTIC" in ok_proc.stdout
-
-    # Tamper 1 character -> CLI verifier MUST reject with non-zero exit code
-    dossier_file.write_text(d2["dossier_text"].replace("0.0%", "0.1%"), encoding="utf-8")
-    bad_proc = subprocess.run(
-        [sys.executable, str(verifier_script), str(dossier_file), str(receipt_file), str(key_file)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert bad_proc.returncode == 1
-    assert "TAMPER DETECTED" in bad_proc.stdout
+    original = send("/api/run", shipment=ship)
+    plan = original["verdict"]["swap_plans"][0]["plan_id"]
+    what_if = send("/api/apply-swap", shipment=ship, plan_id=plan)
+    assert what_if["verdict"]["status"] == "QUALIFIES"
+    assert not what_if["receipt_bundle"] and not what_if["dossier_text"]
+    c = send("/api/cases", shipment=ship)
+    key = "/api/cases/" + c["case_id"]
+    for _ in range(2):
+        c = send(key+"/approve-outreach", supplier_id=c["selected_supplier_id"])
+        c = send(key+"/supplier-reply", scenario="supplier_quote")
+    c = send(key+"/approve-pack", quote_sha256=c["latest_quote"]["sha256"], acknowledge_cost=True)
+    with ZipFile(io.BytesIO(client.get(key+"/bundle").content)) as archive:
+        assert set(archive.namelist()) == {"review.pdf", "dossier.json", "receipt.json", "public-key.txt",
+                                           "VERIFY.txt", "sample-inputs/quote-1.pdf", "sample-inputs/quote-2.pdf"}
+        archive.extractall(tmp_path)
+    pdf = tmp_path/"review.pdf"
+    dossier = tmp_path/"dossier.json"
+    receipt = tmp_path/"receipt.json"
+    pub = tmp_path/"public-key.txt"
+    args = {"dossier_text": dossier.read_text(encoding="utf-8"), "receipt": json.loads(receipt.read_text()),
+            "public_key_hex": pub.read_text()}
+    assert client.post("/api/verify-receipt", json=args).json()["valid"] is True
+    assert not verify_origin_receipt(**args, expected_bom_sha256="0"*64)["valid"]
+    assert not verify_origin_receipt(**args, pdf_bytes=b"another PDF")["valid"]
+    assert hashlib.sha256(pdf.read_bytes()).hexdigest() == c["pdf_sha256"]
+    assert json.loads(args["dossier_text"])["case"]["deal"]["combined_net_aed"] == 134150
+    verifier = Path(__file__).resolve().parents[1]/"tools"/"verify_origin_receipt.py"
+    def run():
+        return subprocess.run([sys.executable, str(verifier), str(dossier), str(receipt), str(pub), str(pdf)],
+                              capture_output=True, text=True, check=False)
+    ok = run()
+    assert ok.returncode == 0 and "INTEGRITY VERIFIED" in ok.stdout
+    before = dossier.read_bytes()
+    dossier.write_bytes(before + b" ")
+    bad = run()
+    assert bad.returncode == 1 and "TAMPER DETECTED" in bad.stdout
+    dossier.write_bytes(before)
+    pdf.write_bytes(pdf.read_bytes()+b" ")
+    assert run().returncode == 1
 
 
 def test_resolve_missing_origin_api():
@@ -136,3 +131,22 @@ def test_benchmark_endpoint():
     data = r.json()
     assert data["available"] is True
     assert data["total_cases"] >= 10
+
+
+
+def test_missing_fob_or_country_cannot_use_fixture_defaults():
+    r = client.post("/api/parse-note", json={"raw_text": "Bottles AED 4000 from Dubai"})
+    assert r.status_code == 400 and "FOB" in r.json()["detail"]
+    unknown = client.post("/api/parse-note", json={"raw_text": "FOB AED 100000\nBottles AED 4000 from Dubai"}).json()
+    assert unknown["verdict"]["status"] == "HOLD_SCOPE"
+    assert unknown["shipment"]["product_hs_code"] == ""
+    assert not unknown["shipment"]["bom_lines"][0]["origin_verified"]
+
+
+def test_origin_sandbox_and_notification_transport():
+    assert client.post("/api/cases", json={}, headers={"Origin":"https://outside.invalid"}).status_code == 403
+    assert client.post("/mcp", json={"jsonrpc":"2.0","method":"notifications/initialized"}).status_code == 202
+    assert client.get("/mcp", headers={"Accept":"text/event-stream"}).status_code == 405
+    assert client.post("/mcp", json={"jsonrpc":"2.0","id":14,"method":"tools/call","params":{
+        "name":"sign_openorigin_dossier","arguments":{"scenario_id":"skincare_india"}}}).json()["error"]["code"] == -32602
+    assert client.post("/api/cases",json={"owner":"other"}).status_code == 422

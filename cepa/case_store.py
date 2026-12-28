@@ -1,0 +1,180 @@
+"""Short-lived private workspaces for the public simulator.
+
+A fresh schema leaves older case tables untouched. Transactions serialize competing
+approvals. No client supplies an owner, a case ID, or a state during creation.
+"""
+from __future__ import annotations
+
+from contextlib import contextmanager, closing
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import sqlite3
+
+
+class InvalidStateTransitionError(ValueError):
+    pass
+
+
+class PermissionGateError(PermissionError):
+    pass
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _path():
+    default = Path(__file__).resolve().parents[1] / "results" / "originbridge_cases.db"
+    path = Path(os.environ.get("ORIGINBRIDGE_DB_PATH") or default)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    return path
+
+
+def init_runtime_db():
+    with closing(sqlite3.connect(_path(), timeout=10)) as conn:
+        conn.executescript("""
+            PRAGMA journal_mode=WAL;
+            CREATE TABLE IF NOT EXISTS ob_cases (
+                id TEXT PRIMARY KEY, owner TEXT NOT NULL, created TEXT NOT NULL,
+                updated TEXT NOT NULL, stage TEXT NOT NULL, record TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS ob_by_owner ON ob_cases(owner, updated);
+            CREATE TABLE IF NOT EXISTS ob_inbox (
+                owner TEXT NOT NULL, message TEXT NOT NULL, case_id TEXT NOT NULL,
+                PRIMARY KEY(owner,message),
+                FOREIGN KEY(case_id) REFERENCES ob_cases(id) ON DELETE CASCADE
+            );
+        """)
+
+
+def owner_digest(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def _expiry():
+    return (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat(timespec="seconds")
+
+
+@contextmanager
+def _transaction(*, write=False):
+    init_runtime_db()
+    with closing(sqlite3.connect(_path(), timeout=10)) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys=ON")
+        with conn:
+            if write:
+                conn.execute("BEGIN IMMEDIATE")
+                conn.execute("DELETE FROM ob_cases WHERE created < ?", (_expiry(),))
+            yield conn
+
+
+def _fetch(conn, key, owner):
+    row = conn.execute("SELECT record FROM ob_cases WHERE id=? AND owner=? AND created>=?",
+                       (key, owner, _expiry())).fetchone()
+    if row is None:
+        raise KeyError("Unknown or expired private case.")
+    return json.loads(row["record"])
+
+
+def _persist(conn, case, owner, message_id):
+    case["updated_at"] = utc_now()
+    payload = json.dumps(case, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    if len(payload.encode()) > 2_500_000 or len(case["events"]) > 150:
+        raise ValueError("Case review limit reached. Start a clean assessment.")
+    conn.execute("""INSERT INTO ob_cases VALUES (?,?,?,?,?,?)
+                 ON CONFLICT(id) DO UPDATE SET updated=excluded.updated, stage=excluded.stage,
+                 record=excluded.record WHERE owner=excluded.owner""",
+                 (case["case_id"], owner, case["created_at"], case["updated_at"], case["state"], payload))
+    if message_id:
+        conn.execute("INSERT INTO ob_inbox VALUES (?,?,?)", (owner, message_id, case["case_id"]))
+
+
+def mutate(case_id, owner, fn, *, message_id=None):
+    if not owner:
+        raise PermissionGateError("Start a private session first.")
+    with _transaction(write=True) as conn:
+        if message_id:
+            row = conn.execute("SELECT case_id FROM ob_inbox WHERE owner=? AND message=?",
+                               (owner, message_id)).fetchone()
+            if row:
+                if case_id and case_id != row["case_id"]:
+                    raise PermissionGateError("Message already processed for a different case.")
+                return view(_fetch(conn, row["case_id"], owner))
+        if case_id:
+            case = _fetch(conn, case_id, owner)
+        else:
+            if conn.execute("SELECT COUNT(*) FROM ob_cases WHERE owner=?", (owner,)).fetchone()[0] >= 60:
+                raise ValueError("Session case limit reached. Clear a private case before starting another.")
+            case = {"case_id": "OB-" + secrets.token_hex(12).upper(), "created_at": utc_now(),
+                    "state": "RECEIVED", "messages": [], "events": []}
+        fn(case)
+        _persist(conn, case, owner, message_id)
+        return view(case)
+
+
+def view(case):
+    public = {k: v for k, v in case.items() if not k.startswith("_")}
+    key, seal = case["case_id"], case.get("seal_hash")
+    public["has_pack"] = bool(seal)
+    public["pdf_url"] = f"/api/cases/{key}/pdf" if seal else None
+    public["verify_url"] = f"/verify/{key}?seal={seal}" if seal else None
+    public["revision"] = len(case["events"])
+    return public
+
+
+def get_case(case_id, *, owner="local"):
+    with _transaction() as conn:
+        return view(_fetch(conn, case_id, owner))
+
+
+def list_cases(limit=20, *, owner="local"):
+    with _transaction() as conn:
+        rows = conn.execute("""SELECT id AS case_id, stage AS state, updated AS updated_at
+                             FROM ob_cases WHERE owner=? AND created>=? ORDER BY updated DESC, rowid DESC LIMIT ?""",
+                            (owner, _expiry(), min(60, max(1, limit))))
+        return [dict(row) for row in rows]
+
+
+def clear_case(case_id, *, owner="local"):
+    with _transaction(write=True) as conn:
+        _fetch(conn, case_id, owner)
+        conn.execute("DELETE FROM ob_cases WHERE id=? AND owner=?", (case_id, owner))
+    return {"removed": True}
+
+
+def get_case_pack_artifacts(case_id, *, owner="local"):
+    with _transaction() as conn:
+        case = _fetch(conn, case_id, owner)
+    if case["state"] != "PACK_GENERATED" or "_receipt" not in case:
+        raise InvalidStateTransitionError("The final review record requires human approval.")
+    return {**view(case), "dossier_text": case["_dossier"], "receipt_bundle": case["_receipt"],
+            "pdf_b64": case["_pdf"]}
+
+
+def get_quote_pdf(case_id, index, *, owner="local"):
+    with _transaction() as conn:
+        case = _fetch(conn, case_id, owner)
+    if str(index) not in case.get("_sample_pdfs", {}):
+        raise KeyError("Only locally generated sample inputs are downloadable.")
+    return case["_sample_pdfs"][str(index)]
+
+
+def lookup_seal(case_id, seal):
+    if not seal or len(seal) != 64 or not seal.isascii():
+        return None
+    with _transaction() as conn:
+        row = conn.execute("SELECT record FROM ob_cases WHERE id=? AND created>=? AND stage='PACK_GENERATED'",
+                           (case_id, _expiry())).fetchone()
+    if not row:
+        return None
+    case = json.loads(row["record"])
+    return case if secrets.compare_digest(case["seal_hash"], seal) else None
+
+
+def find_latest_case_by_phone(phone: str) -> str | None:
+    cases = list_cases(limit=1, owner=owner_digest("whatsapp:" + phone))
+    return cases[0]["case_id"] if cases else None

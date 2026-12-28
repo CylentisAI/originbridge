@@ -1,186 +1,259 @@
-"""FastAPI web application for the Open UAE CEPA Origin & Local Sourcing Agent."""
+"""OriginBridge public sandbox, isolated case review and read-only APIs."""
 from __future__ import annotations
 
+import base64
+import html
+import io
 import json
 import os
-import time
 from pathlib import Path
+import re
+import secrets
+import time
 from typing import Any
+from urllib.parse import urlsplit
+from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from starlette.concurrency import run_in_threadpool
 
+from cepa import __version__
 from cepa.agent import apply_swap_plan, resolve_missing_origin, run_cepa_agent
 from cepa.agent_runtime import (
-    InvalidStateTransitionError,
-    PermissionGateError,
-    approve_final_pack,
-    approve_supplier_outreach,
-    create_rescue_case,
-    get_case,
-    get_case_pack_artifacts,
-    get_public_seal_verification,
-    ingest_supplier_reply,
-    list_cases,
-    make_sample_supplier_quote_pdf,
-    trigger_supplier_nudge,
+    approve_final_pack, approve_supplier_outreach, confirm_evidence, create_rescue_case,
+    get_public_seal_verification, ingest_supplier_reply, trigger_supplier_nudge,
 )
+from cepa.case_store import (
+    InvalidStateTransitionError, PermissionGateError, clear_case, get_case,
+    get_case_pack_artifacts, get_quote_pdf, list_cases, owner_digest,
+)
+from cepa.engine import evaluate_shipment
 from cepa.examples import DEMO_SCENARIOS
-from cepa.intake import parse_bom_csv_or_xlsx, parse_messy_text_to_shipment, parse_uploaded_file
-from cepa.pdf_pack import render_prefiling_pdf
-from cepa.whatsapp_adapter import (
-    handle_whatsapp_webhook_payload,
-    verify_meta_signature,
-    verify_whatsapp_challenge,
-)
-from cepa.lifecycle import (
-    audit_export_doc_pack,
-    build_audit_response_vault,
-    compute_origin_drift_guard,
-    triage_hs_candidates,
-)
-from cepa.mcp_server import MCP_RESOURCES, MCP_TOOLS, export_signed_rulepack, handle_mcp_jsonrpc
+from cepa.intake import parse_messy_text_to_shipment, parse_uploaded_file
+from cepa.lifecycle import build_audit_response_vault, compute_origin_drift_guard, triage_hs_candidates
+from cepa.mcp_server import MCP_RESOURCES, MCP_TOOLS, export_signed_rulepack, handle_mcp_jsonrpc, inspect_schedule
 from cepa.models import ShipmentInput
-from cepa.receipt import PUBLIC_KEY_HEX, verify_origin_receipt
-from cepa.suppliers import SUPPLIER_CATALOG
-from cepa.treaties import SIGNED_PENDING_CEPAS, TREATIES
+from cepa.receipt import KEY_MODE, PUBLIC_KEY_HEX, verify_origin_receipt
+from cepa.schedules import MANIFEST
+from cepa.suppliers import RESEARCH_LEADS, SUPPLIER_CATALOG
+from cepa.treaties import RESEARCH_ONLY, TREATIES
+from cepa.whatsapp_adapter import handle_whatsapp_webhook_payload, verify_meta_signature, verify_whatsapp_challenge
 
 ROOT = Path(__file__).resolve().parent.parent
-STATIC_DIR = Path(__file__).resolve().parent / "static"
-SUBMISSION_DIR = ROOT / "submission"
-BENCHMARK_PATH = ROOT / "results" / "benchmark_results.json"
-RULINGS_PATH = ROOT / "results" / "published_rulings_validation.json"
-
-app = FastAPI(
-    title="OriginBridge — Open UAE CEPA Origin & Local Sourcing Agent",
-    version="0.1.0",
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
-)
-
-if STATIC_DIR.exists():
-    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-if (SUBMISSION_DIR / "assets").exists():
-    app.mount("/deck/assets", StaticFiles(directory=str(SUBMISSION_DIR / "assets")), name="deck-assets")
+STATIC = ROOT / "cepa" / "static"
+DECK = ROOT / "submission"
+COOKIE = "ob_session"
+PUBLIC_HOST = "originbridge-web-production.up.railway.app"
+MAX_BODY = 5 * 1024 * 1024
+app = FastAPI(title="OriginBridge · Shipment review sandbox", version=__version__, redoc_url=None)
+app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
+if (DECK / "assets").exists():
+    app.mount("/deck/assets", StaticFiles(directory=str(DECK / "assets")), name="deck_assets")
 
 
-class RunRequest(BaseModel):
+def _base_url(req):
+    env = os.getenv("ORIGINBRIDGE_PUBLIC_URL", "").rstrip("/")
+    if env:
+        return env
+    if req.url.hostname in ("localhost", "127.0.0.1", "testserver", "::1"):
+        return str(req.base_url).rstrip("/")
+    return "https://" + PUBLIC_HOST
+
+
+@app.middleware("http")
+async def sandbox_boundary(req: Request, call_next):
+    path = req.url.path
+    own = urlsplit(_base_url(req))
+    if req.method not in ("GET", "HEAD", "OPTIONS"):
+        origin = req.headers.get("origin")
+        if origin and origin.rstrip("/") not in (_base_url(req), str(req.base_url).rstrip("/")):
+            return JSONResponse({"detail": "Use the same OriginBridge origin."}, status_code=403)
+        length = req.headers.get("content-length")
+        if length is None and req.method == "DELETE":
+            length = "0"
+        if length is None:
+            return JSONResponse({"detail": "Supply a content length."}, status_code=411)
+        if not re.fullmatch("[0-9]{1,10}", length) or int(length) > MAX_BODY:
+            return JSONResponse({"detail": "Request too large."}, status_code=413)
+    token = req.cookies.get(COOKIE, "")
+    create_session = path.startswith("/api/cases") and not re.fullmatch("[A-Za-z0-9_-]{43}", token)
+    if create_session:
+        token = secrets.token_urlsafe(32)
+    req.state.owner = owner_digest("web:" + token)
+    response = await call_next(req)
+    if create_session:
+        response.set_cookie(COOKIE, token, max_age=86400, httponly=True, secure=own.scheme == "https",
+                            samesite="strict", path="/api/cases")
+    if path.startswith(("/api/", "/verify/", "/mcp")):
+        response.headers["Cache-Control"] = "no-store"
+    else:
+        response.headers["Cache-Control"] = "no-cache"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    if not path.startswith(("/docs", "/deck", "/teleprompter")):
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
+            "font-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; "
+            "frame-ancestors 'self'; base-uri 'none'; form-action 'self'"
+        )
+    return response
+
+
+@app.exception_handler(KeyError)
+async def missing(_, exc):
+    return JSONResponse({"detail": "Unknown or expired case in this session."}, status_code=404)
+
+
+@app.exception_handler(PermissionGateError)
+async def forbidden(_, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=403)
+
+
+@app.exception_handler(InvalidStateTransitionError)
+async def stale(_, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=409)
+
+
+def _intake_message(exc):
+    if isinstance(exc, ValidationError):
+        err = exc.errors()[0]
+        if "fob_value_aed" in err["loc"]:
+            return "Confirm the FOB price in AED. It cannot be inferred from the cost total."
+        return "Review " + ".".join(map(str, err["loc"])) + ". " + str(err["msg"])[:160]
+    return str(exc)[:300]
+
+
+@app.exception_handler(ValueError)
+async def invalid(_, exc):
+    return JSONResponse({"detail": _intake_message(exc)}, status_code=400)
+
+
+class Inputs(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False, extra="forbid", str_max_length=32000)
+
+
+class RunRequest(Inputs):
     shipment: ShipmentInput
-    reviewer_name: str = "Export Operations Manager"
+    reviewer_name: str = ""
     reviewer_note: str = ""
 
 
-class SwapRequest(BaseModel):
-    shipment: ShipmentInput
+class SwapRequest(RunRequest):
     plan_id: str
     supplier_overrides: dict[str, str] = Field(default_factory=dict)
-    reviewer_name: str = "Export Operations Manager"
 
 
-class ResolveOriginRequest(BaseModel):
-    shipment: ShipmentInput
+class ResolveOriginRequest(RunRequest):
     line_id: str
     origin_country: str
-    origin_verified: bool = True
+    origin_verified: bool = False
     supplier_name: str | None = None
-    reviewer_name: str = "Export Operations Manager"
 
 
-class ParseNoteRequest(BaseModel):
-    raw_text: str
-    use_live_llm: bool = True
+class ParseNoteRequest(Inputs):
+    raw_text: str = Field(min_length=4)
+    use_live_llm: bool = False
 
 
-class VerifyReceiptRequest(BaseModel):
-    dossier_text: str
+class VerifyReceiptRequest(Inputs):
+    dossier_text: str = Field(max_length=1700000)
     receipt: dict[str, Any]
     public_key_hex: str
     expected_bom_sha256: str | None = None
 
 
-class DriftTestRequest(BaseModel):
-    shipment: ShipmentInput
-    fx_shock_pct: float = Field(default=0.0, ge=0.0, le=100.0)
+class DriftTestRequest(RunRequest):
+    fx_shock_pct: float = Field(default=0.0, ge=-95.0, le=500.0)
 
 
-class HsTriageRequest(BaseModel):
-    product_description: str
+class HsTriageRequest(Inputs):
+    product_description: str = Field(min_length=1, max_length=500)
     corridor: str = "UAE-IN"
 
 
-class AuditVaultRequest(BaseModel):
-    shipment: ShipmentInput
-    reviewer_name: str = "Export Operations Manager"
+class AuditVaultRequest(RunRequest):
     supplier_declaration_ref: str = ""
+
+
+class CreateCaseRequest(Inputs):
+    shipment: ShipmentInput | None = None
+    raw_whatsapp_text: str | None = None
+    bank_lc_max_lead_days: int = Field(default=12, ge=1, le=180, strict=True)
+
+
+class Revision(Inputs):
+    revision: int | None = Field(default=None, ge=0)
+
+
+class ApproveOutreachRequest(Revision):
+    approver_name: str = Field(default="Export operations", min_length=1, max_length=90)
+    supplier_id: str | None = None
+
+
+class SupplierReplyRequest(Revision):
+    scenario: str | None = None
+    supplier_id: str | None = None
+    quoted_price_aed: float | None = Field(default=None, gt=0, lt=1e12)
+    lead_time_days: int | None = Field(default=None, ge=1, le=365, strict=True)
+    origin_declaration_attached: bool | None = Field(default=None, strict=True)
+    origin_declaration_valid_until: str | None = None
+    raw_text: str = ""
+
+
+class EvidenceRequest(Revision):
+    quote_sha256: str
+    reference: str = Field(min_length=3, max_length=140)
+    valid_until: str
+    checked: bool = Field(strict=True)
+
+
+class ApprovePackRequest(Revision):
+    approver_name: str = Field(default="Export operations", min_length=1, max_length=90)
+    quote_sha256: str | None = None
+    acknowledge_cost: bool = Field(default=False, strict=True)
+    transfer_aed: float = Field(default=0.0, ge=0.0)
 
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(STATIC / "index.html")
 
 
 @app.get("/deck")
-def deck_redirect():
-    return RedirectResponse(url="/deck/")
-
-
-@app.get("/deck/")
-def pitch_deck():
-    deck_path = SUBMISSION_DIR / "pitch_deck.html"
-    if not deck_path.exists():
-        raise HTTPException(status_code=404, detail="Pitch deck not found.")
-    return FileResponse(deck_path)
-
-
-@app.get("/deck/frames")
 @app.get("/deck-preview")
 @app.get("/deck-preview/")
 @app.get("/deck-preview/frames")
-def deck_frames_redirect():
-    return RedirectResponse(url="/deck/")
+def deck_redirect():
+    return RedirectResponse("/deck/")
+
+
+@app.get("/deck/")
+@app.get("/deck/frames")
+def pitch_deck():
+    return FileResponse(DECK / "pitch_deck.html")
 
 
 @app.get("/deck/OriginBridge_Pitch_Deck.pdf")
-def pitch_deck_pdf():
-    p = SUBMISSION_DIR / "OriginBridge_Pitch_Deck.pdf"
-    if not p.exists():
-        raise HTTPException(status_code=404, detail="Pitch deck PDF not found.")
-    return FileResponse(p, media_type="application/pdf", filename="OriginBridge_Pitch_Deck.pdf")
+def pitch_pdf():
+    return FileResponse(DECK / "OriginBridge_Pitch_Deck.pdf", media_type="application/pdf")
 
 
 @app.get("/teleprompter")
 @app.get("/teleprompter/")
-def filming_teleprompter():
-    p = SUBMISSION_DIR / "teleprompter.html"
-    if not p.exists():
-        raise HTTPException(status_code=404, detail="Teleprompter not found.")
-    return FileResponse(p)
+def prompts():
+    return FileResponse(DECK / "teleprompter.html")
 
 
 @app.get("/api/health")
 def health():
-    offline_only = os.getenv("CEPA_OFFLINE_ONLY", "0") == "1"
-    live_llm = bool(os.getenv("OPENAI_API_KEY")) and not offline_only
-    return {
-        "ok": True,
-        "service": "originbridge-cepa-agent",
-        "version": "0.1.0",
-        "corridors": list(TREATIES.keys()),
-        "signed_pending_corridors": list(SIGNED_PENDING_CEPAS.keys()),
-        "verified_suppliers": len(SUPPLIER_CATALOG),
-        "offline_only": offline_only,
-        "live_llm_available": live_llm,
-        "openorigin_public_key_hex": PUBLIC_KEY_HEX,
-    }
+    return {"ok": True, "version": __version__, "corridors": list(TREATIES), "research_only": len(RESEARCH_ONLY),
+            "rule_version": MANIFEST["version"], "simulated_suppliers": len(SUPPLIER_CATALOG),
+            "schedule_counts": MANIFEST["counts"], "outbound": False, "key_mode": KEY_MODE,
+            "public_key_hex": PUBLIC_KEY_HEX, "mcp_tools": len(MCP_TOOLS)}
 
 
 @app.get("/api/scenarios")
@@ -190,512 +263,263 @@ def list_scenarios():
 
 @app.get("/api/treaties")
 def list_treaties():
-    return {
-        "treaties": [
-            {
-                "corridor": t.corridor,
-                "name": t.name,
-                "partner_country": t.partner_country,
-                "partner_name": t.partner_name,
-                "in_force": t.in_force,
-                "in_force_date": t.in_force_date,
-                "coverage_tier": t.coverage_tier,
-                "region": t.region,
-                "dest_city": t.dest_city,
-                "dest_code": t.dest_code,
-                "chapter_citation": t.chapter_citation,
-                "free_zone_article": t.free_zone_article,
-                "psrs": [
-                    {
-                        "hs_heading": p.hs_heading,
-                        "label": p.label,
-                        "rule_code": p.rule_code,
-                        "logic": p.logic,
-                        "mfn_bcd_pct": p.mfn_bcd_pct,
-                        "surcharge_on_bcd_pct": p.surcharge_on_bcd_pct,
-                        "cepa_pref_pct": p.cepa_pref_pct,
-                    }
-                    for p in t.psrs.values()
-                ],
-            }
-            for t in TREATIES.values()
-        ],
-        "signed_pending": [
-            {
-                "corridor": t.corridor,
-                "name": t.name,
-                "partner_country": t.partner_country,
-                "partner_name": t.partner_name,
-                "in_force": False,
-                "in_force_date": t.in_force_date,
-                "coverage_tier": t.coverage_tier,
-                "region": t.region,
-                "dest_city": t.dest_city,
-                "dest_code": t.dest_code,
-            }
-            for t in SIGNED_PENDING_CEPAS.values()
-        ],
-    }
+    return {"treaties": [{"corridor": k, "name": t.name, "partner_name": t.partner_name,
+                           "in_force_date": t.in_force_date, "coverage_tier": t.coverage_tier,
+                           "lines": MANIFEST["counts"][t.partner_country]} for k, t in TREATIES.items()],
+            "research_only": {k: v.partner_name for k, v in RESEARCH_ONLY.items()}, "notice": MANIFEST["notice"]}
 
 
 @app.get("/api/suppliers")
 def list_suppliers():
-    return {"suppliers": [s.model_dump() for s in SUPPLIER_CATALOG]}
+    return {"suppliers": [s.model_dump() for s in SUPPLIER_CATALOG], "simulated": True,
+            "research_leads": RESEARCH_LEADS, "notice": "Product leads only. All quote scenarios are simulated."}
 
 
 @app.post("/api/run")
+@app.post("/api/v1/check")
 def run_agent_endpoint(req: RunRequest):
-    return run_cepa_agent(
-        req.shipment,
-        reviewer_name=req.reviewer_name,
-        reviewer_note=req.reviewer_note,
-    )
+    return run_cepa_agent(req.shipment)
 
 
 @app.post("/api/apply-swap")
 def apply_swap_endpoint(req: SwapRequest):
-    try:
-        updated = apply_swap_plan(req.shipment, req.plan_id, req.supplier_overrides)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return run_cepa_agent(
-        updated,
-        intake_meta={"mode": "local_swap_applied", "plan_id": req.plan_id, "duration_ms": 0.4},
-        reviewer_name=req.reviewer_name,
-        reviewer_note=f"Applied verified local supplier swap plan {req.plan_id} (indicative quotes pending RFQ).",
-    )
+    return run_cepa_agent(apply_swap_plan(req.shipment, req.plan_id, req.supplier_overrides))
 
 
 @app.post("/api/resolve-origin")
 def resolve_origin_endpoint(req: ResolveOriginRequest):
-    try:
-        updated = resolve_missing_origin(
-            req.shipment,
-            line_id=req.line_id,
-            origin_country=req.origin_country,
-            origin_verified=req.origin_verified,
-            supplier_name=req.supplier_name,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return run_cepa_agent(
-        updated,
-        intake_meta={"mode": "human_origin_confirmed", "line_id": req.line_id, "duration_ms": 0.3},
-        reviewer_name=req.reviewer_name,
-        reviewer_note=f"Confirmed origin={req.origin_country.upper()} (verified={req.origin_verified}) for {req.line_id}.",
-    )
+    ship = resolve_missing_origin(req.shipment, line_id=req.line_id, origin_country=req.origin_country,
+                                  origin_verified=req.origin_verified, supplier_name=req.supplier_name)
+    return run_cepa_agent(ship)
+
+
+def _live(opt_in):
+    enabled = os.getenv("ORIGINBRIDGE_ALLOW_EXTERNAL_INTAKE", "") == "1"
+    if opt_in and not enabled:
+        raise ValueError("External extraction is disabled. Submit locally with use_live_llm=false.")
+    return enabled and opt_in
 
 
 @app.post("/api/parse-note")
 def parse_note_endpoint(req: ParseNoteRequest):
-    if not req.raw_text.strip():
-        raise HTTPException(status_code=400, detail="Input text cannot be empty.")
-    t0 = time.perf_counter()
-    shipment, meta = parse_messy_text_to_shipment(req.raw_text, use_live_llm=req.use_live_llm)
-    meta["duration_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
-    return run_cepa_agent(shipment, intake_meta=meta)
+    start = time.perf_counter()
+    shipment, meta = parse_messy_text_to_shipment(req.raw_text, use_live_llm=_live(req.use_live_llm))
+    meta["duration_ms"] = round((time.perf_counter() - start) * 1000, 2)
+    return {**run_cepa_agent(shipment, intake_meta=meta), "intake": meta}
 
 
 @app.post("/api/upload-bom")
-async def upload_bom_endpoint(
-    file: UploadFile = File(...),
-    corridor: str = Form("UAE-IN"),
-    exporter_name: str = Form("Dubai Exporter"),
-    exporter_zone: str = Form("Jebel Ali Free Zone, Dubai, UAE"),
-    product_name: str = Form("Uploaded Export Product"),
-    product_hs_code: str = Form("3304.99"),
-    fob_value_aed: float = Form(500000.0),
-    manufacturing_operation: str = Form("substantial_manufacturing"),
-    use_live_llm: bool = Form(True),
+def upload_bom_endpoint(
+    file: UploadFile = File(...), corridor: str = Form("UAE-UNSET"), exporter_name: str = Form("Dubai Exporter"),
+    exporter_zone: str = Form("Unconfirmed"), product_name: str = Form("Uploaded Export Product"),
+    product_hs_code: str = Form(""), fob_value_aed: float | None = Form(None),
+    manufacturing_operation: str = Form("unconfirmed"), use_live_llm: bool = Form(False),
 ):
-    raw = await file.read()
-    if len(raw) > 10 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="Uploaded file exceeds 10 MB limit.")
-    t0 = time.perf_counter()
+    raw = file.file.read(4 * 1024 * 1024 + 1)
+    start = time.perf_counter()
     try:
         shipment, meta = parse_uploaded_file(
-            raw,
-            file.filename or "cost-sheet.csv",
-            corridor=corridor,
-            exporter_name=exporter_name,
-            exporter_zone=exporter_zone,
-            product_name=product_name,
-            product_hs_code=product_hs_code,
-            fob_value_aed=fob_value_aed,
-            manufacturing_operation=manufacturing_operation,
-            use_live_llm=use_live_llm,
+            raw, file.filename or "cost-sheet.csv", corridor=corridor,
+            exporter_name=exporter_name, exporter_zone=exporter_zone, product_name=product_name,
+            product_hs_code=product_hs_code, fob_value_aed=fob_value_aed,
+            manufacturing_operation=manufacturing_operation, use_live_llm=_live(use_live_llm),
         )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    meta["mode"] = f"file_upload:{meta.get('detected_format', 'unknown')}"
-    meta["filename"] = file.filename
-    meta["duration_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
-    return run_cepa_agent(shipment, intake_meta=meta)
+    except (ValueError, ValidationError) as exc:
+        raise HTTPException(400, detail=_intake_message(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(400, detail="Unreadable input. Check the file type, fields and size.") from exc
+    meta["mode"] = "file_upload:" + str(meta.get("detected_format", "unknown"))
+    meta["duration_ms"] = round((time.perf_counter() - start) * 1000, 2)
+    return {**run_cepa_agent(shipment, intake_meta=meta), "intake": meta}
 
 
 @app.post("/api/verify-receipt")
 def verify_receipt_endpoint(req: VerifyReceiptRequest):
-    return verify_origin_receipt(
-        dossier_text=req.dossier_text,
-        receipt=req.receipt,
-        public_key_hex=req.public_key_hex,
-        expected_bom_sha256=req.expected_bom_sha256,
-    )
+    return verify_origin_receipt(**req.model_dump())
 
 
 @app.get("/api/benchmark")
+@app.get("/api/v1/rulings-validation")
 def get_benchmark():
-    if not BENCHMARK_PATH.exists():
-        return JSONResponse({"available": False, "message": "Benchmark results not yet generated."})
-    data = json.loads(BENCHMARK_PATH.read_text(encoding="utf-8"))
-    return {"available": True, **data}
-
-
-# --- Open-Source Protocol Surfaces: Streamable HTTP MCP (/mcp) & Versioned Open Rule-Packs ---
-
-@app.post("/mcp")
-async def mcp_streamable_http(request: Request):
-    """Streamable HTTP Model Context Protocol (MCP) JSON-RPC 2.0 endpoint."""
-    try:
-        payload = await request.json()
-    except Exception as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid JSON-RPC payload: {exc}") from exc
-    if isinstance(payload, list):
-        return JSONResponse([handle_mcp_jsonrpc(item) for item in payload])
-    return JSONResponse(handle_mcp_jsonrpc(payload))
-
-
-@app.get("/mcp")
-def mcp_manifest_info():
-    """Human & client discovery descriptor for the Streamable HTTP MCP endpoint."""
-    return {
-        "protocol": "Model Context Protocol (Streamable HTTP JSON-RPC 2.0)",
-        "endpoint": "/mcp",
-        "method": "POST",
-        "tools": [t["name"] for t in MCP_TOOLS],
-        "resources": [r["uri"] for r in MCP_RESOURCES],
-        "open_source_license": "MIT",
-    }
+    from cepa.reference_checks import run_checks
+    return run_checks()
 
 
 @app.get("/api/v1/rulepacks")
 def get_signed_rulepacks():
-    """Export versioned, SHA-256-hashed open UAE CEPA rule-packs."""
     return export_signed_rulepack()
 
 
-@app.get("/api/v1/rulings-validation")
-def get_rulings_validation():
-    """Return auditable validation results against 6 real published official customs rulings (2022-2026)."""
-    if not RULINGS_PATH.exists():
-        return JSONResponse({"available": False, "message": "Published rulings validation not yet generated."})
-    data = json.loads(RULINGS_PATH.read_text(encoding="utf-8"))
-    return {"available": True, **data}
+@app.get("/api/v1/rulepacks/snapshot")
+def snapshot():
+    return FileResponse(ROOT / "cepa" / "data" / "agreements.json.gz", media_type="application/gzip",
+                        filename="originbridge-agreements.json.gz")
 
 
-@app.post("/api/v1/check")
-def v1_check_origin(req: RunRequest):
-    """Versioned stateless REST endpoint for ERP / TMS / Dubai Trade integrations."""
-    return run_cepa_agent(req.shipment, reviewer_name=req.reviewer_name, reviewer_note=req.reviewer_note)
+@app.get("/api/v1/schedule/{corridor}/{hs_code}")
+def schedule_line(corridor: str, hs_code: str):
+    return inspect_schedule(corridor, hs_code)
 
 
 @app.post("/api/drift-test")
 def drift_test_endpoint(req: DriftTestRequest):
-    """Live break-even FX/cost shock simulator for Silent Origin Drift Guard."""
-    from cepa.engine import evaluate_shipment
-
-    v = evaluate_shipment(req.shipment)
-    return compute_origin_drift_guard(req.shipment, v, fx_shock_pct=req.fx_shock_pct)
+    return compute_origin_drift_guard(req.shipment, evaluate_shipment(req.shipment), fx_shock_pct=req.fx_shock_pct)
 
 
 @app.post("/api/triage-hs")
 def triage_hs_endpoint(req: HsTriageRequest):
-    """Upstream 8-digit HS code triage with adjacent Exclusion / TRQ / staging trap warnings."""
-    return triage_hs_candidates(req.product_description, corridor=req.corridor)
+    return triage_hs_candidates(req.product_description, req.corridor)
 
 
 @app.post("/api/audit-vault")
 def audit_vault_endpoint(req: AuditVaultRequest):
-    """Assemble 5-year CAROTAR / CEPA 30-day customs audit response vault JSON."""
-    res = run_cepa_agent(req.shipment, reviewer_name=req.reviewer_name)
-    from cepa.engine import evaluate_shipment
-
-    v = evaluate_shipment(req.shipment)
-    return build_audit_response_vault(
-        shipment=req.shipment,
-        verdict=v,
-        doc_audit=res["doc_audit"],
-        drift_guard=res["drift_guard"],
-        dossier_text=res["dossier_text"],
-        receipt_bundle=res["receipt_bundle"],
-        supplier_declaration_ref=req.supplier_declaration_ref,
-    )
+    res = run_cepa_agent(req.shipment)
+    return build_audit_response_vault(shipment=req.shipment, verdict=evaluate_shipment(req.shipment),
+                                      doc_audit=res["doc_audit"], drift_guard=res["drift_guard"],
+                                      dossier_text=None, receipt_bundle=None,
+                                      supplier_declaration_ref=req.supplier_declaration_ref)
 
 
-# =====================================================================
-# AUTONOMOUS TRADE-RESCUE AGENT RUNTIME, WHATSAPP CLOUD API & QR PDF
-# =====================================================================
-
-class CreateCaseRequest(BaseModel):
-    shipment: ShipmentInput | None = None
-    raw_whatsapp_text: str | None = None
-    exporter_phone: str = "+971-50-000-0101"
-    channel: str = "whatsapp_simulator"
-    bank_lc_max_lead_days: int = Field(default=12, ge=1, le=180)
+@app.post("/mcp")
+async def mcp_streamable_http(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}, status_code=400)
+    result = await run_in_threadpool(handle_mcp_jsonrpc, payload)
+    return Response(status_code=202) if result is None else JSONResponse(result)
 
 
-class ApproveOutreachRequest(BaseModel):
-    approver_name: str = "Export Operations Manager"
-    supplier_id: str | None = None
-
-
-class SupplierReplyRequest(BaseModel):
-    scenario: str | None = None  # "capaco_deadline_conflict" | "mpi_fast_verified" | "missing_origin_declaration"
-    supplier_id: str | None = None
-    quoted_price_aed: float | None = None
-    lead_time_days: int | None = None
-    origin_declaration_attached: bool | None = None
-    origin_declaration_valid_until: str = "2027-12-31"
-    raw_text: str = ""
-    external_message_id: str | None = None
-
-
-class ApprovePackRequest(BaseModel):
-    approver_name: str = "Export Operations Manager"
+@app.get("/mcp")
+@app.get("/api/mcp")
+def mcp_manifest_info(request: Request):
+    if "text/event-stream" in request.headers.get("accept", ""):
+        return Response(status_code=405, headers={"Allow": "POST"})
+    return {"endpoint": "/mcp", "method": "POST", "access": "Read-only JSON-RPC. No approvals.",
+            "tools": [t["name"] for t in MCP_TOOLS], "resources": [r["uri"] for r in MCP_RESOURCES]}
 
 
 @app.get("/api/cases")
-def api_list_cases():
-    return {"cases": list_cases()}
+def api_list_cases(request: Request):
+    return {"cases": list_cases(owner=request.state.owner)}
 
 
 @app.post("/api/cases")
-def api_create_case(req: CreateCaseRequest):
-    return create_rescue_case(
-        shipment=req.shipment,
-        raw_whatsapp_text=req.raw_whatsapp_text,
-        exporter_phone=req.exporter_phone,
-        channel=req.channel,
-        bank_lc_max_lead_days=req.bank_lc_max_lead_days,
-    )
+def api_create_case(req: CreateCaseRequest, request: Request):
+    return create_rescue_case(**{**req.model_dump(), "shipment": req.shipment}, owner=request.state.owner)
 
 
 @app.get("/api/cases/{case_id}")
-def api_get_case(case_id: str):
-    try:
-        return get_case(case_id)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
+def api_get_case(case_id: str, request: Request):
+    return get_case(case_id, owner=request.state.owner)
+
+
+@app.delete("/api/cases/{case_id}")
+def api_clear_case(case_id: str, request: Request):
+    return clear_case(case_id, owner=request.state.owner)
 
 
 @app.post("/api/cases/{case_id}/approve-outreach")
-def api_approve_outreach(case_id: str, req: ApproveOutreachRequest):
-    try:
-        return approve_supplier_outreach(
-            case_id,
-            approver_name=req.approver_name,
-            supplier_id=req.supplier_id,
-        )
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except (InvalidStateTransitionError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+def api_approve_outreach(case_id: str, req: ApproveOutreachRequest, request: Request):
+    return approve_supplier_outreach(case_id, **req.model_dump(), owner=request.state.owner)
 
 
 @app.post("/api/cases/{case_id}/supplier-reply")
-def api_supplier_reply(case_id: str, req: SupplierReplyRequest):
-    """Ingest a supplier PDF quote reply (real generated PDF for simulator scenarios or custom values)."""
-    try:
-        case_now = get_case(case_id)
-        sup = case_now.get("selected_supplier") or {"name": "UAE Supplier", "zone_or_city": "Dubai, UAE"}
-        target_line = next(
-            (l for l in case_now["shipment"]["bom_lines"] if l["line_id"] == case_now.get("target_line_id")),
-            case_now["shipment"]["bom_lines"][-1],
-        )
-        pdf_bytes: bytes | None = None
-        fname = "supplier_quote.pdf"
-
-        if req.scenario == "capaco_deadline_conflict":
-            fname = "CAPACO-Quote-2027-Q1.pdf"
-            pdf_bytes = make_sample_supplier_quote_pdf(
-                supplier_name=sup["name"],
-                zone=sup.get("zone_or_city", "JAFZA South, Dubai, UAE"),
-                case_id=case_id,
-                item_desc=target_line["description"],
-                quoted_price_aed=124200.0,
-                lead_time_days=18,
-                origin_declaration_attached=True,
-                valid_until="2027-12-31",
-                extra_note="Clean-room molding queue full this week; earliest dispatch 18 days from PO.",
-            )
-        elif req.scenario == "mpi_fast_verified":
-            fname = "ModernPlastic-DIP-Quote-SignedDecl.pdf"
-            pdf_bytes = make_sample_supplier_quote_pdf(
-                supplier_name=sup["name"],
-                zone=sup.get("zone_or_city", "Dubai Investments Park (DIP), Dubai, UAE"),
-                case_id=case_id,
-                item_desc=target_line["description"],
-                quoted_price_aed=126850.0,
-                lead_time_days=10,
-                origin_declaration_attached=True,
-                valid_until="2027-12-31",
-                extra_note="In-stock resin; 10-day rush dispatch from DIP ready before bank LC deadline.",
-            )
-        elif req.scenario == "missing_origin_declaration":
-            fname = "Supplier-PriceOnly-NoOriginDecl.pdf"
-            pdf_bytes = make_sample_supplier_quote_pdf(
-                supplier_name=sup["name"],
-                zone=sup.get("zone_or_city", "Dubai, UAE"),
-                case_id=case_id,
-                item_desc=target_line["description"],
-                quoted_price_aed=125500.0,
-                lead_time_days=10,
-                origin_declaration_attached=False,
-            )
-
-        return ingest_supplier_reply(
-            case_id,
-            supplier_id=req.supplier_id,
-            pdf_bytes=pdf_bytes,
-            filename=fname,
-            raw_text=req.raw_text,
-            quoted_price_aed=req.quoted_price_aed,
-            lead_time_days=req.lead_time_days,
-            origin_declaration_attached=req.origin_declaration_attached,
-            origin_declaration_valid_until=req.origin_declaration_valid_until,
-            external_message_id=req.external_message_id,
-        )
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except PermissionGateError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
-    except (InvalidStateTransitionError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+def api_supplier_reply(case_id: str, req: SupplierReplyRequest, request: Request):
+    return ingest_supplier_reply(case_id, **req.model_dump(), owner=request.state.owner)
 
 
 @app.post("/api/cases/{case_id}/upload-quote-pdf")
-async def api_upload_supplier_quote_pdf(
-    case_id: str,
-    file: UploadFile = File(...),
-    supplier_id: str | None = Form(None),
-):
-    """Upload a real PDF quotation directly from a UAE supplier into the durable runtime."""
-    raw = await file.read()
-    if len(raw) > 5 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="PDF file exceeds 5 MB limit.")
-    try:
-        return ingest_supplier_reply(
-            case_id,
-            supplier_id=supplier_id,
-            pdf_bytes=raw,
-            filename=file.filename or "supplier_quote.pdf",
-        )
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except PermissionGateError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
-    except (InvalidStateTransitionError, ValueError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+def api_upload_supplier_quote_pdf(case_id: str, request: Request, file: UploadFile = File(...),
+                                  supplier_id: str | None = Form(None), revision: int | None = Form(None)):
+    data = file.file.read(2 * 1024 * 1024 + 1)
+    if len(data) > 2 * 1024 * 1024:
+        raise HTTPException(413, "PDF exceeds 2 MB.")
+    return ingest_supplier_reply(case_id, pdf_bytes=data, filename=file.filename or "supplier.pdf",
+                                 supplier_id=supplier_id, owner=request.state.owner, revision=revision)
+
+
+@app.post("/api/cases/{case_id}/confirm-evidence")
+def approve_evidence(case_id: str, req: EvidenceRequest, request: Request):
+    return confirm_evidence(case_id, **req.model_dump(), owner=request.state.owner)
 
 
 @app.post("/api/cases/{case_id}/approve-pack")
-def api_approve_pack(case_id: str, req: ApprovePackRequest):
-    try:
-        return approve_final_pack(case_id, approver_name=req.approver_name)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except InvalidStateTransitionError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+def api_approve_pack(case_id: str, req: ApprovePackRequest, request: Request):
+    return approve_final_pack(case_id, **req.model_dump(), public_base_url=_base_url(request), owner=request.state.owner)
 
 
 @app.post("/api/cases/{case_id}/nudge")
-def api_nudge_supplier(case_id: str):
-    try:
-        return trigger_supplier_nudge(case_id, elapsed_hours=48)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except InvalidStateTransitionError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+def api_nudge_supplier(case_id: str, request: Request):
+    return trigger_supplier_nudge(case_id, owner=request.state.owner)
+
+
+@app.get("/api/cases/{case_id}/input/{index}")
+def quote_input(case_id: str, index: int, request: Request):
+    data = get_quote_pdf(case_id, index, owner=request.state.owner)
+    return Response(base64.b64decode(data), media_type="application/pdf",
+                    headers={"Content-Disposition": f'inline; filename="OriginBridge-quote-{index+1}.pdf"'})
 
 
 @app.get("/api/cases/{case_id}/pdf")
-def api_download_case_pdf(case_id: str, request: Request):
-    """Render and download the Bilingual English/Arabic Certificate of Origin Pre-Filing PDF + QR Seal."""
-    try:
-        pack = get_case_pack_artifacts(case_id)
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except InvalidStateTransitionError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+def api_download_case_pdf(case_id: str, request: Request, inline: bool = False):
+    pack = get_case_pack_artifacts(case_id, owner=request.state.owner)
+    mode = "inline" if inline else "attachment"
+    return Response(base64.b64decode(pack["pdf_b64"]), media_type="application/pdf",
+                    headers={"Content-Disposition": f'{mode}; filename="OriginBridge-{case_id}-review.pdf"'})
 
-    base_url = str(request.base_url).rstrip("/")
-    if "127.0.0.1" in base_url or "testserver" in base_url:
-        base_url = "https://originbridge-web-production.up.railway.app"
-    elif base_url.startswith("http://") and "localhost" not in base_url:
-        base_url = "https://" + base_url[len("http://"):]
-    pdf_bytes = render_prefiling_pdf(pack, public_base_url=base_url)
-    return Response(
-        content=pdf_bytes,
-        media_type="application/pdf",
-        headers={"Content-Disposition": f'attachment; filename="OriginBridge-{case_id}-PreFiling-Pack.pdf"'},
-    )
+
+@app.get("/api/cases/{case_id}/bundle")
+def api_download_bundle(case_id: str, request: Request):
+    pack = get_case_pack_artifacts(case_id, owner=request.state.owner)
+    bundle = pack["receipt_bundle"]
+    result = io.BytesIO()
+    with ZipFile(result, mode="w", compression=ZIP_DEFLATED) as archive:
+        archive.writestr("review.pdf", base64.b64decode(pack["pdf_b64"]))
+        archive.writestr("dossier.json", pack["dossier_text"])
+        archive.writestr("receipt.json", json.dumps(bundle["receipt"], indent=2))
+        archive.writestr("public-key.txt", bundle["public_key_hex"])
+        archive.writestr("VERIFY.txt",
+                         "OriginBridge simulation record. Keep private. No certificate or filing.\n"
+                         "Confirm your trusted public-key fingerprint independently.\n"
+                         "Use tools/verify_origin_receipt.py from a trusted OriginBridge checkout with cryptography installed.\n"
+                         "python verify_origin_receipt.py dossier.json receipt.json public-key.txt review.pdf\n"
+                         "This checks the record and PDF, not supplier identity, legal eligibility or rates.\n"
+                         "The session QR can expire. Offline verification does not depend on this service.\n")
+        for q in pack["quotes"]:
+            if q.get("input_url"):
+                data = get_quote_pdf(case_id, q["index"], owner=request.state.owner)
+                archive.writestr(f"sample-inputs/quote-{q['index']+1}.pdf", base64.b64decode(data))
+    return Response(result.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="OriginBridge-{case_id}-evidence.zip"'})
 
 
 @app.get("/api/verify-seal/{case_id}")
-def api_verify_seal(case_id: str, seal: str = Query(default="")):
+def api_verify_seal(case_id: str, seal: str = Query(default="", max_length=96)):
     return get_public_seal_verification(case_id, seal_prefix=seal)
 
 
 @app.get("/verify/{case_id}", response_class=HTMLResponse)
-def public_qr_verify_page(case_id: str, seal: str = Query(default="")):
-    """Privacy-safe public QR landing page scanned by Dubai Chamber officers or customs auditors."""
-    v = get_public_seal_verification(case_id, seal_prefix=seal)
-    ok = bool(v.get("valid"))
-    color = "#047857" if ok else "#dc2626"
-    bg = "#ecfdf5" if ok else "#fef2f2"
-    badge = "✓ AUTHENTIC DIGITAL SEAL VERIFIED" if ok else "✕ SEAL VERIFICATION FAILED"
-    details = (
-        f"""
-        <div class="row"><span>Case Reference</span><strong>{v['case_id']}</strong></div>
-        <div class="row"><span>Trade Corridor</span><strong>{v['corridor']}</strong></div>
-        <div class="row"><span>Product Code (HS)</span><strong>{v['product_hs_code']}</strong></div>
-        <div class="row"><span>Eligibility Status</span><strong>{v['verdict_status']} ({v['local_uae_content_pct']:.1f}% / {v['required_pct']:.1f}%)</strong></div>
-        <div class="row"><span>Sealed At (UTC)</span><strong>{v['sealed_at_utc']}</strong></div>
-        <div class="row"><span>Document SHA-256</span><strong class="mono">{v['dossier_sha256'][:28]}…</strong></div>
-        <div class="row"><span>Cost-Sheet Fingerprint</span><strong class="mono">{v['bom_sha256'][:28]}…</strong></div>
-        """
-        if ok
-        else f"<p style='color:#991b1b;font-weight:500;'>{v.get('reason') or 'Signature or seal mismatch.'}</p>"
-    )
-    html = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OriginBridge — Digital Seal Verification ({case_id})</title>
-  <style>
-    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#0b0f14; color:#111418; margin:0; padding:24px; display:flex; justify-content:center; align-items:center; min-height:100vh; box-sizing:border-box; }}
-    .card {{ background:#fff; max-width:520px; width:100%; border-radius:14px; padding:26px; box-shadow:0 24px 60px rgba(0,0,0,0.45); }}
-    .pill {{ display:inline-block; background:{bg}; color:{color}; border:1px solid {color}44; padding:6px 12px; border-radius:999px; font-weight:700; font-size:12px; letter-spacing:0.05em; }}
-    h1 {{ margin:14px 0 6px; font-size:22px; }}
-    .sub {{ color:#525b66; font-size:13.5px; margin:0 0 18px; line-height:1.5; }}
-    .row {{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid #eceae4; font-size:13px; }}
-    .row span {{ color:#68707a; }}
-    .mono {{ font-family: ui-monospace, monospace; font-size:12px; }}
-    .notice {{ margin-top:16px; background:#f8f6f2; border:1px solid #e4e0d8; border-radius:8px; padding:11px 13px; font-size:12px; color:#4b5563; line-height:1.45; }}
-  </style>
-</head>
-<body>
-  <div class="card">
-    <span class="pill">{badge}</span>
-    <h1>OriginBridge Seal Check</h1>
-    <p class="sub">Privacy-safe integrity check for Certificate of Origin Pre-Filing Packs. Supplier names, unit prices, and margins are never disclosed here.</p>
-    {details}
-    <div class="notice"><strong>Official Notice:</strong> Pre-Filing Evidence Pack only — not an official Certificate of Origin. Final certificates are issued through the UAE Ministry of Economy / Dubai Chamber portal.</div>
-  </div>
-</body>
-</html>"""
-    return HTMLResponse(content=html, status_code=200 if ok else 404)
+def public_qr_verify_page(case_id: str, seal: str = Query(default="", max_length=96)):
+    result = get_public_seal_verification(case_id, seal_prefix=seal)
+    valid = result["valid"]
+    title = "Stored record matches" if valid else "Unable to verify this record"
+    blocks = ""
+    if valid:
+        for label, key in [("Case", "case_id"), ("Issued at UTC", "issued_at_utc"), ("Signed PDF SHA-256", "pdf_sha256"),
+                           ("Decision record SHA-256", "dossier_sha256"), ("Key fingerprint", "key_sha256")]:
+            blocks += f"<dt>{label}</dt><dd>{html.escape(result[key])}</dd>"
+        blocks += "<p>A file bearing a copied QR may differ. Compare the whole PDF hash using your offline bundle.</p>"
+    return HTMLResponse(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow"><title>{title} · OriginBridge</title>
+    <style>body{{background:#edf4ef;color:#103936;font:17px/1.5 system-ui;margin:0;padding:5vw}}
+    main{{max-width:600px;margin:auto;background:white;padding:5vw;border-top:7px solid #18715e}}
+    dt{{color:#48625f;font-size:14px;margin-top:1rem}}dd{{font:15px/1.6 monospace;margin:0;overflow-wrap:anywhere}}
+    h1{{line-height:1.2}}p{{font-size:16px}}</style></head>
+    <body><main><strong>OriginBridge / Simulation</strong><h1>{title}</h1><p>{html.escape(result['message'])}</p>
+    <dl>{blocks}</dl><p lang="ar" dir="rtl">سجل محاكاة للمراجعة فقط وليس شهادة منشأ.</p></main></body></html>""",
+                        status_code=200 if valid else 404)
 
 
 @app.get("/api/webhooks/whatsapp")
@@ -721,7 +545,8 @@ async def whatsapp_webhook_receive(request: Request):
     try:
         payload = json.loads(raw.decode("utf-8"))
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=f"Invalid webhook JSON: {exc}") from exc
-    return handle_whatsapp_webhook_payload(payload)
-
-
+        raise HTTPException(status_code=400, detail="Invalid webhook JSON.") from exc
+    try:
+        return await run_in_threadpool(handle_whatsapp_webhook_payload, payload)
+    except (AttributeError, TypeError) as exc:
+        raise HTTPException(400, detail="Malformed webhook.") from exc
