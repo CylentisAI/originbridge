@@ -1,7 +1,7 @@
 """Standalone zero-app-dependency offline verifier for OpenOrigin/0.2 Ed25519 receipts.
 
 Usage:
-    python tools/verify_origin_receipt.py dossier.txt receipt.openorigin.json public-key.txt [review.pdf]
+    python tools/verify_origin_receipt.py dossier.txt receipt.openorigin.json public-key.txt [review.pdf [--reviewers reviewer]]
 """
 from __future__ import annotations
 
@@ -14,8 +14,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 
 def main() -> int:
-    if len(sys.argv) not in (4, 5):
-        print("Usage: python verify_origin_receipt.py <dossier.txt> <receipt.json> <public_key.txt> [review.pdf]")
+    check_reviewers = len(sys.argv) == 7 and sys.argv[5] == "--reviewers"
+    if len(sys.argv) not in (4, 5) and not check_reviewers:
+        print("Usage: python verify_origin_receipt.py <dossier.txt> <receipt.json> <public_key.txt> [review.pdf [--reviewers reviewer]]")
         return 2
     dossier_path, receipt_path, key_path = map(Path, sys.argv[1:4])
     dossier_bytes = dossier_path.read_bytes().replace(b"\r\n", b"\n")
@@ -24,7 +25,7 @@ def main() -> int:
 
     actual_hash = hashlib.sha256(dossier_bytes).hexdigest()
     errors: list[str] = []
-    if len(sys.argv) == 5:
+    if len(sys.argv) >= 5:
         pdf = Path(sys.argv[4])
         if hashlib.sha256(pdf.read_bytes()).hexdigest() != receipt.get("pdf_sha256"):
             errors.append("PDF does not match the signed review.")
@@ -45,6 +46,19 @@ def main() -> int:
         pub.verify(sig, canonical)
     except Exception as exc:
         errors.append(f"Signature verification failed: {exc}")
+
+    if check_reviewers and not errors:
+        # Compare the exact bytes with the signed record, without running any file.
+        try:
+            expected = json.loads(dossier_bytes)["case"]["reviewer_file_hashes"]
+            for name in ("chamber.html", "chamber.json", "origin.html", "origin.json"):
+                path = Path(sys.argv[6]) / name
+                if hashlib.sha256(path.read_bytes()).hexdigest() != expected[name]:
+                    errors.append(f"Reviewer file mismatch: {name}")
+        except (KeyError, OSError, ValueError, TypeError) as exc:
+            errors.append(f"Reviewer files unavailable or record incomplete: {exc}")
+        if not errors:
+            print("All four reviewer files match the signed record.")
 
     if errors:
         print("INVALID RECEIPT:")

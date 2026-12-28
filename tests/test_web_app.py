@@ -54,7 +54,9 @@ def test_full_flagship_swap_and_cli_receipt_verification(tmp_path):
     c = send(key+"/approve-pack", quote_sha256=c["latest_quote"]["sha256"], acknowledge_cost=True)
     with ZipFile(io.BytesIO(client.get(key+"/bundle").content)) as archive:
         assert set(archive.namelist()) == {"review.pdf", "dossier.json", "receipt.json", "public-key.txt",
-                                           "VERIFY.txt", "sample-inputs/quote-1.pdf", "sample-inputs/quote-2.pdf"}
+                                           "VERIFY.txt", "sample-inputs/quote-1.pdf", "sample-inputs/quote-2.pdf",
+                                           "reviewer/chamber.html", "reviewer/chamber.json",
+                                           "reviewer/origin.html", "reviewer/origin.json"}
         archive.extractall(tmp_path)
     pdf = tmp_path/"review.pdf"
     dossier = tmp_path/"dossier.json"
@@ -68,11 +70,20 @@ def test_full_flagship_swap_and_cli_receipt_verification(tmp_path):
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == c["pdf_sha256"]
     assert json.loads(args["dossier_text"])["case"]["deal"]["combined_net_aed"] == 134150
     verifier = Path(__file__).resolve().parents[1]/"tools"/"verify_origin_receipt.py"
-    def run():
-        return subprocess.run([sys.executable, str(verifier), str(dossier), str(receipt), str(pub), str(pdf)],
+    def run(*extra):
+        return subprocess.run([sys.executable, str(verifier), str(dossier), str(receipt), str(pub), str(pdf), *extra],
                               capture_output=True, text=True, check=False)
     ok = run()
     assert ok.returncode == 0 and "INTEGRITY VERIFIED" in ok.stdout
+    extra = ("--reviewers", str(tmp_path/"reviewer"))
+    assert "All four reviewer files match" in run(*extra).stdout
+    for name in ("origin.html", "chamber.json"):
+        item = tmp_path/"reviewer"/name
+        data = item.read_bytes()
+        item.write_bytes(data + b" ")
+        result = run(*extra)
+        assert result.returncode == 1 and name in result.stdout
+        item.write_bytes(data)
     before = dossier.read_bytes()
     dossier.write_bytes(before + b" ")
     bad = run()

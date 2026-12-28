@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "node check.cjs"
+    "test": "node check.cjs && node handoff.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

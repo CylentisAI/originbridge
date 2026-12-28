@@ -1,5 +1,8 @@
 import {h, t, num, aed, pct, threshold, date, days, ic, button, a, go, note, tag, details, kv, vendor} from './ui.js'
 
+import {prepare} from './shipping.js'
+import {handoff,returnDesk} from './handoff.js'
+
 const heading = title => h`<h2 id="decision" tabindex="-1">${title}</h2>`
 const sample = id => vendor(id?.startsWith('AE-SAMPLE-') ? 'Supplier ' + id.slice(-1) : id)
 const explanation = (body, cls = '') => h`<p class="lead ${cls}" dir="auto">${body}</p>`
@@ -16,7 +19,7 @@ function changeGraph(c, observed, limit) {
   const row = (text, n, cls) => h`<div class="bar-row ${cls}"><span>${text}</span>
       <div class="track"><i style="--width:${100*n/high}%"></i></div><b>${days(n)}</b></div>`
   return h`<div class="time-chart">
-    ${row(c.post_delivery_days?t('Input limit','مهلة التوريد'):t('Bank limit','مهلة البنك'),limit,'limit')}
+    ${row(t('Input limit','مهلة التوريد'),limit,'limit')}
     ${row(quoteName(c.latest_quote),observed,'short')}
     ${row(vendor(c.selected_supplier),estimated,'possible')}
     <div class="under"><span>${t('New supplier time is an estimate.','مهلة المورد الجديد تقديرية.')}</span>${quoteLink(c.latest_quote)}</div>
@@ -35,8 +38,8 @@ function request(c) {
   const late = again && q.lead_time_days > limit && conflict?.summary.includes('days to deliver')
   const first = plan.swaps[0]
   return h`<div class="intro">
-    ${refreshed && note(t('The day changed. Review the updated request before approving. Nothing was sent.',
-       'تغيّر اليوم. راجع الطلب المحدّث قبل الاعتماد. لم يُرسل شيء.'),'warm','clock')}
+    ${refreshed && note(t('The available time changed. Review the revised request before approving. Nothing was sent.',
+       'تغيّرت المهلة. راجع الطلب المحدّث قبل الاعتماد. لم يُرسل شيء.'),'warm','clock')}
     ${again ? h`${heading(late ? t(`${quoteName(q)} needs ${q.lead_time_days} days. You have ${limit}.`,`${quoteName(q)} يحتاج إلى ${q.lead_time_days} يوماً. المهلة ${limit} يوماً.`)
                                    : t('The previous plan no longer works','الخطة السابقة لم تعد مناسبة'))}
       ${late ? changeGraph(c,q.lead_time_days,limit) : h`${explanation(conflict.summary)}${quoteLink(q)}`}
@@ -177,6 +180,7 @@ function released(c) {
     ${heading(t('Review record sealed','تم ختم سجل المراجعة'))}
     ${explanation(t('The bilingual record includes the offers, approvals and financial assumptions. A broker still needs to confirm eligibility.',
        'يتضمن السجل باللغتين العروض المستبعدة والموافقات والحسابات التقديرية. ما زال على المختص تأكيد الأهلية.'))}
+    ${handoff(c)}
     <div class="receipt">
       <div class="subline">${ic('certificate',26)}<b>${vendor(c.selected_supplier)} · ${days(c.latest_quote.lead_time_days)}</b>
         ${tag(t('Simulation','محاكاة'),'good')}</div>
@@ -185,11 +189,11 @@ function released(c) {
         [t('Assumed buyer contribution','مساهمة المشتري المفترضة'),aed(d.assumed_transfer_aed)]])}
     </div>
     <div class="actions">
-      ${a(c.pdf_url+'?inline=true',t('Open bilingual PDF','افتح السجل باللغتين'),'btn primary','file')}
+      ${a(c.pdf_url+'?inline=true&seal='+c.seal_hash,t('Open bilingual PDF','افتح السجل باللغتين'),'btn primary','file')}
       ${a(c.verify_url, t('Check seal','تحقق من الختم'),'btn','shield')}
-      ${a('/api/cases/'+c.case_id+'/bundle',t('Evidence ZIP','تحميل الأدلة'),'inline','download',true)}
+      ${a('/api/cases/'+c.case_id+'/bundle?seal='+c.seal_hash,t('Private evidence ZIP','حزمة الأدلة الخاصة'),'inline','download',true)}
     </div>
-    <div class="inline-actions">${a(c.pdf_url,t('Download PDF','تحميل الملف'),'inline','download',true)}
+    <div class="inline-actions">${a(c.pdf_url+'?seal='+c.seal_hash,t('Download PDF','تحميل الملف'),'inline','download',true)}
       ${button('panel', t('Inspect economics','راجع الحسابات'),'inline','calc','costs')}</div>
     ${note(t('Download the ZIP now for offline verification. Access and the online seal expire within 24 hours, or earlier if deleted or redeployed. No order or customs filing was sent.',
       'حمّل الأرشيف للتحقق دون اتصال. تنتهي صلاحية الوصول والختم خلال 24 ساعة أو عند الحذف أو إعادة النشر. لم يُرسل أي طلب أو إقرار جمركي.'),'','info')}
@@ -203,6 +207,8 @@ export function caseView(s) {
     case 'AWAITING_REPLAN_APPROVAL': return request(c)
     case 'AWAITING_EVIDENCE':
     case 'WAITING_FOR_QUOTES': return incoming(c)
+    case 'DOCUMENT_HOLD': return prepare(c)
+    case 'AWAITING_DOCUMENTS': return c.correction?.pending.length && c.doc_audit.release_ready ? returnDesk(c) : prepare(c)
     case 'AWAITING_FINAL_APPROVAL': return terms(c)
     case 'PACK_GENERATED': return released(c)
     default: return h`<div class="intro">

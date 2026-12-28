@@ -1,12 +1,15 @@
 import {$, h, t, rtl, button, ic, note} from './ui.js'
 import {layout, sidebar, askView} from './desk.js'
 import {splitView} from './review.js'
+import {documentForm, documentPayload} from './shipping.js'
+import {disclosure,downloads,loadReturn,previewReturn} from './handoff.js'
 import {panel, formResult, editPayload, uploadPayload} from './panels.js'
 
 const drawer = $('#drawer')
 const root = $('#app')
 const s = {all: [], health:null, run:null, c:null, index:0, previous:null, days:12, ask:null}
 const texts = {bad:t('The service did not respond. Try again.','لم تستجب الخدمة. حاول مرة أخرى.')}
+let pendingReturn=null
 let busy = false
 let panelKey = ''
 let lastTrigger = null
@@ -54,6 +57,7 @@ function closePanel() {
   document.body.classList.remove('modal-open')
   drawer.replaceChildren()
   panelKey = ''
+  pendingReturn=null
 }
 function showPanel(key,title,body,wide=false) {
   if (!drawer.open) lastTrigger = document.activeElement
@@ -120,6 +124,10 @@ async function exercise(control = false) {
   setRun({...run,exercise:{source:data.source,control:data.control}})
 }
 
+async function plan() {
+  const shipment={...s.all[0].shipment,supporting_docs:[]}
+  setRun({...await request('run',{shipment}),early:true},0,false,s.days)
+}
 async function pick(index) {
   const shipment = s.all[index].shipment
   setRun(await request('run',{shipment}),index)
@@ -189,6 +197,11 @@ async function act(key,value) {
     case 'reload': location.reload(); break
     case 'exercise': return exercise(value==='control')
     case 'sample': return pick(Number(value))
+    case 'plan': return plan()
+    case 'document': return showPanel(key,...documentForm(s.c||s.run,value))
+    case 'release-copy': return showPanel(key,...disclosure(s.c,value))
+    case 'return': return showPanel(key,...loadReturn(s.c))
+    case 'complete-sample': return advance('documents',{add_sample_fields:true})
     case 'restart':
       if (s.c) setRun(s.run,s.index,false,s.c.requested_days)
       else if (s.index>=0) return pick(s.index)
@@ -231,7 +244,26 @@ async function submit(form,submitter) {
   const active = s.c || s.run
   switch(form.id) {
     case 'start':
-      return updateCase(await request('cases',{shipment:s.run.shipment, bank_lc_max_lead_days:Number(data.days)}))
+      return updateCase(await request('cases',{shipment:s.run.shipment, bank_lc_max_lead_days:Number(data.days),early_sample:!!s.run.early}))
+    case 'document-edit':
+      if (s.c) return advance('documents',documentPayload(form))
+      return setRun(await request('check-documents',{shipment:s.run.shipment,edit:documentPayload(form)}),-1,true,s.days)
+    case 'disclosure': return showPanel('downloads',...downloads(s.c,form.dataset.scope))
+    case 'return-file': {
+      if(data.file.size>32768) throw new Error(t('Use the small reviewer request JSON file.','استخدم ملف طلب المراجعة الصغير.'))
+      let parsed
+      try {parsed=JSON.parse(await data.file.text())} catch {throw new Error(t('Choose a valid request JSON file.','اختر ملف طلب JSON صالحاً.'))}
+      const preview=await request(caseURL('corrections/preview'),parsed)
+      pendingReturn=parsed
+      return showPanel('preview-request',...previewReturn(preview))
+    }
+    case 'accept-return': return advance('corrections',{confirmed:true,request:pendingReturn})
+    case 'respond': {
+      const sources=Array.from(form.querySelectorAll('.locator'),el=>({
+        item:el.dataset.item,reference:el.querySelector('[name=reference]').value,page:Number(el.querySelector('[name=page]').value)
+      }))
+      return advance('respond',{confirmed:true,sources})
+    }
     case 'quote':
       return advance('supplier-reply',{supplier_id:s.c.selected_supplier_id,scenario:data.scenario})
     case 'external-quote':
@@ -351,13 +383,15 @@ async function init() {
     s.health=health
     s.all=catalog.scenarios
     if (params.get('view')==='notice') return await exercise(params.get('control')==='1')
-    s.index=Math.max(0,s.all.findIndex(x=>x.id===params.get('sample')))
+    const early=params.get('view')==='plan'
+    s.index=early?0:Math.max(0,s.all.findIndex(x=>x.id===params.get('sample')))
     const days=Number(params.get('days'))
     if(Number.isInteger(days)&&days>=1&&days<=180) s.days=days
     const shipment={...s.all[s.index].shipment}
     const reserve=Number(params.get('reserve'))
     if(Number.isInteger(reserve)&&reserve>0&&reserve<=180) shipment.post_delivery_days=reserve
-    s.run=await request('run',{shipment})
+    if(early) shipment.supporting_docs=[]
+    s.run={...await request('run',{shipment}),early}
     paint({focus:false})
     if (params.get('view')==='tests') await openPanel('tests')
   } catch(e) {

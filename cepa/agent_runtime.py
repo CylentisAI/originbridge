@@ -6,7 +6,7 @@ The optional language model can assist intake but cannot authorize a transition.
 from __future__ import annotations
 
 import base64
-from datetime import date, timedelta
+from datetime import timedelta
 import hashlib
 import json
 import math
@@ -15,10 +15,14 @@ from typing import Any
 
 from cepa.agent import draft_bilingual_rfq
 from cepa.case_store import (
-    InvalidStateTransitionError, PermissionGateError, clear_case, find_latest_case_by_phone, get_case,
-    get_case_pack_artifacts, get_quote_pdf, init_runtime_db, list_cases, lookup_seal, mutate, utc_now,
+    InvalidStateTransitionError, PermissionGateError, lookup_seal, mutate, utc_now,
+    # Existing Python callers can continue to import these store operations here.
+    clear_case as clear_case, find_latest_case_by_phone as find_latest_case_by_phone,
+    get_case as get_case, get_case_pack_artifacts as get_case_pack_artifacts, get_quote_pdf as get_quote_pdf,
+    init_runtime_db as init_runtime_db, list_cases as list_cases,
 )
 from cepa.controls import review_documents
+from cepa.documents import DocumentEdit, revise_documents
 from cepa.economics import deal, money
 from cepa.engine import evaluate_shipment
 from cepa.examples import DEMO_SCENARIOS
@@ -26,24 +30,33 @@ from cepa.intake import parse_messy_text_to_shipment
 from cepa.models import ShipmentInput, SupplierMatch
 from cepa.quotes import can_attest, extract_terms, make_sample_supplier_quote_pdf, pdf_text, quote_date_issues, review_matches
 from cepa.receipt import build_coo_dossier_text, sign_origin_dossier, verify_origin_receipt
+from cepa.reviewer import CorrectionImport, ReturnResponse, import_request, record_answers, seal_copies
 from cepa.schedules import as_of_today, calendar_day
 from cepa.sample_terms import BANK_DAYS, OFFERS, ORIGINAL_INPUT
 from cepa.sourcing import dated_shipment, rank_candidates
 
 ALLOWED_TRANSITIONS = {
     "RECEIVED": {"ANALYSED"},
-    "ANALYSED": {"AWAITING_OUTREACH_APPROVAL", "ESCALATED"},
+    "ANALYSED": {"AWAITING_OUTREACH_APPROVAL", "ESCALATED", "DOCUMENT_HOLD"},
     "AWAITING_OUTREACH_APPROVAL": {"RFQ_STAGED", "ESCALATED", "AWAITING_OUTREACH_APPROVAL"},
     "AWAITING_REPLAN_APPROVAL": {"RFQ_STAGED", "ESCALATED", "AWAITING_REPLAN_APPROVAL"},
     "RFQ_STAGED": {"WAITING_FOR_QUOTES"},
     "WAITING_FOR_QUOTES": {"QUOTE_RECEIVED", "REPLANNING"},
     "QUOTE_RECEIVED": {"REVALIDATING"},
-    "REVALIDATING": {"REPLANNING", "AWAITING_EVIDENCE", "AWAITING_FINAL_APPROVAL", "ESCALATED"},
+    "REVALIDATING": {"REPLANNING", "AWAITING_EVIDENCE", "AWAITING_DOCUMENTS", "AWAITING_FINAL_APPROVAL", "ESCALATED"},
+    "RECHECKING_DOCUMENTS": {"DOCUMENT_HOLD", "AWAITING_OUTREACH_APPROVAL", "AWAITING_REPLAN_APPROVAL",
+                             "WAITING_FOR_QUOTES", "REVALIDATING", "ESCALATED"},
+    "DOCUMENT_HOLD": set(),
+    "AWAITING_DOCUMENTS": set(),
     "REPLANNING": {"AWAITING_REPLAN_APPROVAL", "ESCALATED"},
     "AWAITING_EVIDENCE": {"QUOTE_RECEIVED", "REVALIDATING", "REPLANNING"},
     "AWAITING_FINAL_APPROVAL": {"PACK_GENERATED", "AWAITING_EVIDENCE", "ESCALATED", "REPLANNING"},
-    "PACK_GENERATED": set(), "ESCALATED": set(),
+    "PACK_GENERATED": {"RECHECKING_DOCUMENTS"}, "ESCALATED": set(),
 }
+EDITABLE = ("AWAITING_OUTREACH_APPROVAL", "AWAITING_REPLAN_APPROVAL", "WAITING_FOR_QUOTES",
+            "AWAITING_EVIDENCE", "AWAITING_DOCUMENTS", "DOCUMENT_HOLD", "AWAITING_FINAL_APPROVAL")
+for _stage in EDITABLE:
+    ALLOWED_TRANSITIONS[_stage].add("RECHECKING_DOCUMENTS")
 
 
 def _event(c, event, state, note, *, actor="Agent", facts=None):
@@ -148,7 +161,7 @@ def _select(c, *, replan=False, calendar_changed=False):
 
 def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_text: str | None = None,
                        exporter_phone: str = "", channel: str = "whatsapp_simulator", bank_lc_max_lead_days: int = 12,
-                       external_message_id: str | None = None, owner: str = "local"):
+                       external_message_id: str | None = None, owner: str = "local", early_sample=False):
     if not 1 <= bank_lc_max_lead_days <= 180:
         raise ValueError("Use a lead-time budget of 1 to 180 days.")
     if shipment and raw_whatsapp_text:
@@ -158,9 +171,17 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
             shipment, _ = parse_messy_text_to_shipment(raw_whatsapp_text, use_live_llm=False)
         else:
             shipment = ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"])
+        if early_sample and not raw_whatsapp_text:
+            shipment = shipment.model_copy(update={"supporting_docs": []})
     today = as_of_today()
     desk_sample = (bank_lc_max_lead_days == BANK_DAYS
                    and shipment == ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"]))
+    pending = []
+    if early_sample:
+        sample = ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"])
+        if shipment != sample.model_copy(update={"supporting_docs": [], "post_delivery_days": shipment.post_delivery_days}):
+            raise ValueError("Choose the unmodified early sample to use the practice documents.")
+        pending = [doc.model_dump() for doc in sample.supporting_docs]
     original_date = shipment.expected_shipment_date
     shipment, window = dated_shipment(shipment, today, bank_lc_max_lead_days)
     v = evaluate_shipment(shipment)
@@ -174,23 +195,132 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
                  doc_audit=review_documents(shipment, v.contradictions), target_line_id=None, active_plan={},
                  selected_supplier_id=None, selected_supplier=None, attempted_supplier_ids=[], approved_recipients=[],
                  candidate_suppliers=[], latest_quote={}, quotes=[], replan_count=0, max_replans=2, seal_hash=None,
-                 deal=None, _desk_sample=desk_sample, _sample_pdfs={}, _nudged=[])
+                 deal=None, _desk_sample=desk_sample, _sample_pdfs={}, _nudged=[],
+                 _sample_documents=pending, version=1, history=[], _started=today.isoformat())
         _event(c, "ORIGIN_SCREEN", "ANALYSED", v.headline,
                facts={"status": v.status, "rule": v.psr_rule_code, "sourcing_options": len(v.swap_plans), **window.fields()})
-        if v.status != "DOES_NOT_QUALIFY" or not v.swap_plans:
+        if not c["doc_audit"]["planning_allowed"]:
+            _document_hold(c, "ANALYSED")
+        elif v.status != "DOES_NOT_QUALIFY" or not v.swap_plans:
             _escalate(c, v.plain_english_summary if v.status != "QUALIFIES" else
                       "The current bill already passes the screen. No replacement is needed.")
-        elif c["doc_audit"]["overall_status"] != "FIELDS_CONSISTENT":
-            _escalate(c, "The LC rescue workflow requires the invoice, packing list, bill of lading and credit terms. Review the missing fields.")
         else:
             _select(c)
     return mutate(None, owner, create, message_id=external_message_id)
+
+
+def _document_hold(c, resume):
+    c["_resume_after_hold"] = resume
+    c["next_action"] = "Resolve conflicting document fields before continuing. No quote or release can proceed."
+    _event(c, "DOCUMENT_CONFLICT", "DOCUMENT_HOLD", c["next_action"])
+    _message(c, c["next_action"], "عالج التعارض في المستندات قبل متابعة التوريد أو اعتماد السجل.")
+
+
+def _recheck_documents(c, updated, resume):
+    """Re-evaluate the original inputs and any offer. Never restart the clock on edit."""
+    today = as_of_today()
+    started = calendar_day(c.get("_started", c["original_shipment"]["assessment_date"]))
+    source = updated.model_copy(update={"expected_shipment_date": c["input_deadline"]})
+    baseline, window = dated_shipment(source, started, c["requested_days"])
+    baseline.assessment_date = today.isoformat()
+    v = evaluate_shipment(baseline)
+    previous = c["initial_verdict"]
+    # Reassess the current commercial proposal from scratch, even if a single field changed.
+    c.update(original_shipment=baseline.model_dump(), shipment=baseline.model_dump(), deal=None,
+             verdict=v.model_dump(), doc_audit=review_documents(baseline, v.contradictions),
+             **window.fields(), bank_lc_max_lead_days=max(0, (window.ship_by-started).days),
+             _review_changed=True, _desk_sample=False)
+    if v.rulebook_sha256 != previous["rulebook_sha256"]:
+        _escalate(c, "Rulebook changed. Start a new assessment.")
+        return
+    if not c["doc_audit"]["planning_allowed"]:
+        _document_hold(c, resume)
+        return
+    if v.status != "DOES_NOT_QUALIFY" or not v.swap_plans or len(v.swap_plans[0].swaps) != 1:
+        _escalate(c, "Rechecking the original order changed the sourcing decision. " + v.headline)
+        return
+    if c["target_line_id"] and v.swap_plans[0].swaps[0].line_id != c["target_line_id"]:
+        _escalate(c, "The proposed input changed. Start a new sourcing review.")
+        return
+    c["initial_verdict"] = v.model_dump()
+    if resume in ("AWAITING_FINAL_APPROVAL", "AWAITING_DOCUMENTS", "AWAITING_EVIDENCE", "PACK_GENERATED"):
+        q = c["latest_quote"]
+        _event(c, "RECHECK_OFFER", "REVALIDATING", "Review the existing quote against the revised evidence.",
+               facts={"quote_sha256": q["sha256"], "available_days": _remaining(c)})
+        _evaluate_reply(c)
+        q.update(outcome=c["state"], outcome_note=c["events"][-1]["summary"])
+        c["quotes"][-1] = q
+    elif resume == "WAITING_FOR_QUOTES" and c.get("_approved_until", c["deliver_by"]) == c["deliver_by"]:
+        c["next_action"] = f"Inspect a response from {c['selected_supplier']['name']}."
+        _event(c, "DOCUMENTS_RECHECKED", "WAITING_FOR_QUOTES", c["next_action"])
+    else:
+        if resume == "WAITING_FOR_QUOTES":
+            # The outstanding, unquoted request is retired. Its approval remains in the event log.
+            for key in ("approved_recipients", "attempted_supplier_ids"):
+                c[key].remove(c["selected_supplier_id"])
+            c.pop("_approved_until", None)
+        _select(c, replan=bool(c["replan_count"]), calendar_changed=resume == "WAITING_FOR_QUOTES")
+
+
+def update_documents(case_id: str, change: DocumentEdit, *, owner="local"):
+    def update(c):
+        _expect(c, *EDITABLE, revision=change.revision)
+        resume = c.pop("_resume_after_hold", c["state"])
+        updated, history = revise_documents(_base(c), change, c.get("_sample_documents"))
+        q = c.get("latest_quote") or {}
+        def weights(order):
+            return (order.declared_net_weight_kg, [(d.doc_type, d.doc_net_weight_kg)
+                    for d in order.supporting_docs if d.doc_net_weight_kg is not None])
+        if (resume in {"AWAITING_FINAL_APPROVAL", "AWAITING_DOCUMENTS"}
+                and (q.get("evidence_review") or {}).get("mode") == "USER_ATTESTED"
+                and weights(_base(c)) != weights(updated)):
+            # An attestation on a previous quantity cannot cover newly supplied weights.
+            q["evidence_review"] = None
+        _invalidate_answers(c)
+        _event(c, "DOCUMENTS_UPDATED", "RECHECKING_DOCUMENTS",
+               f"Updated {len(history)} document fields. Rechecking dates, eligibility and any offer.",
+               actor="Exporter", facts={"changes": history})
+        _recheck_documents(c, updated, resume)
+    return mutate(case_id, owner, update)
+
+
+def _invalidate_answers(c):
+    if c.get("correction", {}).get("answers"):
+        request = c["correction"]
+        request.update(answers={}, pending=[row["id"] for row in request["issues"]])
+
+
+def return_for_correction(case_id: str, req: CorrectionImport, *, owner="local"):
+    def reopen(c):
+        _expect(c, "PACK_GENERATED", revision=req.revision)
+        import_request(c, req)
+        _event(c, "CORRECTION_IMPORTED", "RECHECKING_DOCUMENTS",
+               f"Exporter opened version {c['version']} from a returned request. Earlier record preserved.",
+               actor="Exporter", facts={"scope": req.request.scope, "items": req.request.items,
+                                        "previous": c["history"][-1], "reviewer_authenticated": False})
+        _recheck_documents(c, _base(c), "PACK_GENERATED")
+    return mutate(case_id, owner, reopen)
+
+
+def respond_to_correction(case_id: str, req: ReturnResponse, *, owner="local"):
+    def respond(c):
+        _expect(c, "AWAITING_DOCUMENTS", revision=req.revision)
+        if not c["doc_audit"]["release_ready"]:
+            raise InvalidStateTransitionError("Complete the document checks first.")
+        record_answers(c, req)
+        _event(c, "SOURCES_CONFIRMED", "RECHECKING_DOCUMENTS",
+               "Exporter recorded references for review. Originals and authority decision remain outstanding.",
+               actor="Exporter", facts={"items": list(c["correction"]["answers"])})
+        _recheck_documents(c, _base(c), "AWAITING_DOCUMENTS")
+    return mutate(case_id, owner, respond)
 
 
 def approve_supplier_outreach(case_id: str, *, approver_name="Export operations", supplier_id: str | None = None,
                               owner="local", revision=None, external_message_id=None):
     def approve(c):
         _expect(c, "AWAITING_OUTREACH_APPROVAL", "AWAITING_REPLAN_APPROVAL", revision=revision)
+        if c.get("_review_changed") and revision is None:
+            raise PermissionGateError("The request changed. Review the latest version.")
         selected = c["selected_supplier"]
         if not supplier_id or supplier_id != c["selected_supplier_id"] or supplier_id in c["attempted_supplier_ids"]:
             raise PermissionGateError("Approve the exact current recipient. No other supplier is authorized.")
@@ -198,6 +328,7 @@ def approve_supplier_outreach(case_id: str, *, approver_name="Export operations"
             # A changed lead time is a different request, even for the same recipient.
             _select(c, replan=c["state"] == "AWAITING_REPLAN_APPROVAL", calendar_changed=True)
             return
+        c["_approved_until"] = c["deliver_by"]
         c["approved_recipients"].append(supplier_id)
         c["attempted_supplier_ids"].append(supplier_id)
         c["rfq"]["status"] = "APPROVED_UNSENT"
@@ -210,6 +341,7 @@ def approve_supplier_outreach(case_id: str, *, approver_name="Export operations"
 
 
 def _replan(c, reason):
+    _invalidate_answers(c)
     _revert_proposal(c)
     c["replan_count"] += 1
     _event(c, "CONFLICT_DETECTED_REPLANNING", "REPLANNING", reason, facts={"supplier_id": c["selected_supplier_id"]})
@@ -220,6 +352,7 @@ def _replan(c, reason):
 
 
 def _hold(c, reasons):
+    _invalidate_answers(c)
     _revert_proposal(c)
     c["next_action"] = " ".join(reasons)
     c["latest_quote"]["hold_reasons"] = reasons
@@ -307,7 +440,7 @@ def _evaluate_reply(c):
     })
     current = evaluate_shipment(revised)
     audit = review_documents(revised, current.contradictions)
-    if current.status != "QUALIFIES" or not current.economics["available"] or audit["overall_status"] != "FIELDS_CONSISTENT":
+    if current.status != "QUALIFIES" or not current.economics["available"] or not audit["planning_allowed"]:
         _escalate(c, "Rechecking the revised bill and documents failed. " + current.plain_english_summary)
         return
     commercial = deal(baseline, current.duty_at_stake_per_shipment_aed, q["quoted_price_aed"]-item.cost_aed)
@@ -318,10 +451,17 @@ def _evaluate_reply(c):
               if change else "The exporter’s cost is unchanged.")
     note = (f"Delivery in {days} {'day' if days == 1 else 'days'} fits the {left}-day window. "
             f"The buyer could save AED {commercial['buyer_gross_aed']:,.2f}. {effect} Review terms before proceeding.")
-    _event(c, "REVIEW_REQUESTED", "AWAITING_FINAL_APPROVAL", note,
+    waiting = not audit["release_ready"] or bool(c.get("correction", {}).get("pending"))
+    if waiting:
+        c["next_action"] = ("Complete the shipment fields and resolve any draft rows before final review."
+                            if not audit["release_ready"] else "Respond to the requested evidence before final review.")
+        note += " " + c["next_action"]
+    _event(c, "DOCUMENTS_REQUIRED" if waiting else "REVIEW_REQUESTED",
+           "AWAITING_DOCUMENTS" if waiting else "AWAITING_FINAL_APPROVAL", note,
            facts={"joint_aed": commercial["combined_net_aed"], "bom_sha256": current.bom_sha256,
                   "quote_sha256": q["sha256"], "deadline_slack_days": left-days})
-    _message(c, note, "العرض ضمن المهلة. راجع أدلة المنشأ وتقاسم التكاليف قبل اعتماد سجل المحاكاة.")
+    _message(c, note, "العرض مناسب مبدئياً. أكمل المستندات المطلوبة قبل المراجعة." if waiting else
+             "العرض ضمن المهلة. راجع أدلة المنشأ وتقاسم التكاليف قبل اعتماد سجل المحاكاة.")
 
 
 def ingest_supplier_reply(case_id: str, *, supplier_id=None, pdf_bytes=None, filename="supplier_quote.pdf",
@@ -354,7 +494,9 @@ def ingest_supplier_reply(case_id: str, *, supplier_id=None, pdf_bytes=None, fil
         else:
             if quoted_price_aed is not None and (not math.isfinite(quoted_price_aed) or not 0 < quoted_price_aed < 1e12):
                 raise ValueError("Use a positive AED amount.")
-            if lead_time_days is not None and (type(lead_time_days) is not int or not 1 <= lead_time_days <= 365):
+            if lead_time_days is not None and (
+                isinstance(lead_time_days, bool) or not isinstance(lead_time_days, int) or not 1 <= lead_time_days <= 365
+            ):
                 raise ValueError("Supply delivery in calendar days.")
             if origin_declaration_valid_until:
                 calendar_day(origin_declaration_valid_until)
@@ -431,6 +573,8 @@ def approve_final_pack(case_id: str, *, approver_name="Export operations", owner
     """Recheck clocks and scope at release. Retain only a simulation record."""
     def approve(c):
         _expect(c, "AWAITING_FINAL_APPROVAL", revision=revision)
+        if c.get("_review_changed") and revision is None:
+            raise PermissionGateError("Review the latest changes before signing this version.")
         q = c["latest_quote"]
         if not acknowledge_cost or not quote_sha256 or q["sha256"] != quote_sha256:
             raise PermissionGateError("Review the latest quote and acknowledge the exporter cost and conditional terms.")
@@ -454,7 +598,7 @@ def approve_final_pack(case_id: str, *, approver_name="Export operations", owner
         doc = review_documents(ship, v.contradictions)
         if (v.status != "QUALIFIES" or v.bom_sha256 != c["verdict"]["bom_sha256"] or
                 v.rulebook_sha256 != c["initial_verdict"]["rulebook_sha256"] or
-                doc["overall_status"] != "FIELDS_CONSISTENT" or
+                not doc["release_ready"] or c.get("correction", {}).get("pending") or
                 q["supplier_id"] != c["selected_supplier_id"] or not v.economics["available"]):
             _escalate(c, "Approval blocked. The rule, shipment, supplier or evidence changed.")
             return
@@ -464,9 +608,12 @@ def approve_final_pack(case_id: str, *, approver_name="Export operations", owner
         _event(c, "RECORD_APPROVED", "PACK_GENERATED", "Human approved the simulation record only.",
                actor=approver_name, facts={"quote_sha256": quote_sha256, "cost_acknowledged": True,
                                            "assumed_transfer_aed": transfer_aed})
-        record = {k: c.get(k) for k in ("case_id", "deliver_by", "ship_by", "supply_days", "post_delivery_days",
-                                    "original_shipment", "initial_verdict", "deal",
-                                    "approved_recipients", "events", "quotes", "doc_audit", "replan_count")}
+        seal_copies(c)
+        record = {k: c.get(k) for k in (
+            "case_id", "version", "history", "correction", "reviewer_hashes", "reviewer_file_hashes",
+            "deliver_by", "ship_by", "supply_days", "post_delivery_days", "original_shipment",
+            "initial_verdict", "deal", "approved_recipients", "events", "quotes", "doc_audit", "replan_count",
+        )}
         dossier = build_coo_dossier_text(shipment=c["shipment"], verdict=c["verdict"], reviewer_name=approver_name,
                                          reviewer_note="Approved for review only.", case_record=record)
         c["seal_hash"] = hashlib.sha256(dossier.encode()).hexdigest()
@@ -493,6 +640,7 @@ def get_public_seal_verification(case_id: str, seal_prefix: str = "") -> dict[st
         return {"valid": False, "message": "Record integrity check failed."}
     proof = bundle["receipt"]
     return {"valid": True, "case_id": case_id, "issued_at_utc": proof["issued_at_utc"],
+            "version": c.get("version", 1), "historical": bool(c.get("_historical")),
             "verdict_status": proof["verdict_status"], "profile": proof["profile"], "key_mode": proof["key_mode"],
             "pdf_sha256": proof["pdf_sha256"], "key_sha256": proof["key_sha256"], "dossier_sha256": seal_prefix,
             "matches_running_key": result["matches_running_key"],

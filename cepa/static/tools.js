@@ -97,12 +97,14 @@ export function support(key,s,value,data) {
         'يتم التحليل على الخادم. ترتبط تفاصيل الحالة والنصوص المستخرجة وأسماء الملفات والسجلات بملف تعريف ارتباط. تتاح لمن يستخدم الجلسة. لا توفر المحاكاة حسابات أو تشفير قاعدة البيانات على مستوى التطبيق.')}</p>
       <p>${t('Case access ends within 24 hours. Expired data is removed on a later write. A restart or redeployment can end access sooner. Delete a case from history to withdraw its online seal. Previously downloaded files remain with the recipient.',
         'ينتهي الوصول خلال 24 ساعة وقد ينتهي قبل ذلك عند إعادة النشر. تُزال السجلات المنتهية في عملية كتابة لاحقة. يمكن حذف الملف لإلغاء التحقق عبر الإنترنت، وتبقى النسخ المنزّلة لدى المستلم.')}</p>
+      <p>${t('The PDF and full ZIP contain costs. Share only a reviewed recipient copy. The JSON reader runs locally. Importing a correction stores the selected fields and note in the case. Keep sensitive information out of free text.',
+        'يحتوي ملف PDF والحزمة الكاملة على التكاليف. شارك نسخة المراجع بعد فحصها فقط. يعمل قارئ JSON محلياً. يحفظ استيراد التصحيح الحقول المطلوبة والملاحظة في الملف. تجنب النصوص الحساسة.')}</p>
       <h3>${t('What the seal proves','ماذا يثبت الختم؟')}</h3>
       <p>${t('Anyone with the full QR link can check record integrity and see the screening status and file fingerprints. The check hides names, costs and inputs. It does not authenticate the supplier, goods or issuer.',
         'يمكن لحامل رابط التحقق الاطلاع على نتيجة الفحص وبصمات الملفات دون الأسماء أو التكاليف أو المدخلات. لا يثبت الختم هوية المورد أو صحة البضائع أو الجهة المصدرة.')}</p>
       <h3>${t('Scope','النطاق')}</h3>
-      <p>${t('India and Australia have dated agreement schedules and partial origin rules. A reviewer must confirm classification, conditions, current law and commercial terms. The sourcing simulation requires a credit document set and one supported input change.',
-        'تتوفر جداول للهند وأستراليا وقواعد منشأ جزئية. على مختص تأكيد التصنيف والشروط والقانون الجاري. تتطلب محاكاة التوريد مستندات الاعتماد وتغيير مدخل واحد مدعوم.')}</p>
+      <p>${t('India and Australia have dated agreement schedules and partial origin rules. A reviewer must confirm classification, conditions, current law and commercial terms. Compare suppliers for one approved change before shipping documents arrive. Conflicts stop sourcing. Sealing requires four consistent document types.',
+        'تتوفر جداول للهند وأستراليا وقواعد منشأ جزئية. على مختص تأكيد التصنيف والشروط والقانون الجاري. يمكن مقارنة الموردين لتغيير مدخل واحد معتمد قبل وصول مستندات الشحن. يتوقف التوريد عند التعارض. يلزم توافق أربعة أنواع من المستندات لختم السجل.')}</p>
       ${button('history',t('Manage cases','إدارة الملفات'),'btn','history')}`]
     case 'history': return [t('Case history','سجل الملفات'),h`
       <p>${t('Only cases in this browser session. Download sealed records before access expires within 24 hours.','ملفات جلسة المتصفح الحالية فقط. نزّل السجلات قبل انتهاء الوصول خلال 24 ساعة.')}</p>

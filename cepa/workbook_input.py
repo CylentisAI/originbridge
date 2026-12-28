@@ -88,10 +88,10 @@ def _read(data):
                  or "Shipment document fields" in titles.values() or set(TABS).issubset(titles))
         if not typed:
             return None
-        if set(workbook.sheetnames) != set(TABS):
-            raise ValueError("Use just Shipment, Materials and Documents in the OriginBridge template.")
+        if set(workbook.sheetnames) not in (set(TABS), {"Shipment", "Materials"}):
+            raise ValueError("Use Shipment and Materials, with an optional Documents tab. Remove other sheets.")
         return (_sheet(workbook["Shipment"], 4, 28), _sheet(workbook["Materials"], 11, 260),
-                _sheet(workbook["Documents"], 9, 12))
+                _sheet(workbook["Documents"], 9, 12) if "Documents" in workbook.sheetnames else None)
     finally:
         workbook.close()
 
@@ -101,9 +101,11 @@ def read_template(data, infer_category):
     if source is None:
         return None
     fields, materials, docs = source
-    if (materials.get(6) != ITEM_HEADERS or docs.get(6) != DOC_HEADERS or
+    if (materials.get(6) != ITEM_HEADERS or (docs is not None and docs.get(6) != DOC_HEADERS) or
             tuple(fields.get(idx, ("",))[0] for idx in range(7, 24)) != FIELDS):
         raise ValueError("Template header or field names changed. Restore the original labels and column order.")
+    read_tabs = list(TABS) if docs is not None else ["Shipment", "Materials"]
+    docs = {} if docs is None else docs
     as_of = as_of_today()
     inputs = {i: fields[i][1] for i in range(7, 24)}
     lines = []
@@ -171,6 +173,6 @@ def read_template(data, infer_category):
         incoterm=_text(inputs[23], "Shipment C23"), bom_lines=lines, supporting_docs=sources,
         scenario_kind="submitted",
     )
-    return shipment, {"detected_format": "originbridge_workbook", "sheets_read": list(TABS),
+    return shipment, {"detected_format": "originbridge_workbook", "sheets_read": read_tabs,
                       "validity_from": as_of.isoformat(), "source": "Typed fields. Original documents are not attached.",
                       "rows_read": len(lines), "documents_read": len(sources)}

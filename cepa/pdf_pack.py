@@ -113,8 +113,8 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     ar(131, 9, 64, "محاكاة للمراجعة فقط", 12, mint, True)
     put(14, 22, 111, "Shipment review", 23, white, strong=True)
     ar(120, 21, 75, "مراجعة الشحنة", 17, white, True)
-    put(14, 33, 115, c["case_id"], 9, mint)
-    put(130, 33, 66, c["events"][-1]["created_at"][:10] + "   /   " + v["corridor"], 9, mint, align="R")
+    put(14, 33, 115, f"{c['case_id']}    /    v{c.get('version', 1)}    /    Private", 9, mint)
+    put(130, 33, 66, c["events"][-1]["created_at"][:10] + " UTC   /   " + v["corridor"], 9, mint, align="R")
 
     put(14, 49, 180, s["product_name"], 14, strong=True)
     put(14, 56, 181, f"{s['exporter_name']}    /    HS {s['product_hs_code']}    /    FOB AED {s['fob_value_aed']:,.2f}", 10, muted)
@@ -134,11 +134,20 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     left = c.get("supply_days", c["bank_lc_max_lead_days"])
     for idx, quote in enumerate(c["quotes"][-3:]):
         top = 111 + 7*idx
-        status = ("Review" if quote["outcome"] == "AWAITING_EVIDENCE" else
-                  "Replanned" if quote["outcome"] == "AWAITING_REPLAN_APPROVAL" else "Selected")
+        expiry = quote.get("origin_declaration_valid_until")
+        if quote["index"] == q["index"]:
+            status = "Selected"
+        elif quote["outcome"] == "AWAITING_REPLAN_APPROVAL":
+            status = "Replanned"
+        elif expiry and expiry < c["ship_by"]:
+            status = f"Ends early {expiry}"
+        elif not quote.get("origin_declaration_attached"):
+            status = "No declaration"
+        else:
+            status = "Superseded"
         price = f"AED {quote['quoted_price_aed']:,.2f}" if quote["quoted_price_aed"] else "No price"
         lead = f"{quote['lead_time_days']} days" if quote['lead_time_days'] else "Days unclear"
-        put(14, top, 41, quote["supplier_id"], 9, strong=True)
+        put(14, top, 41, f"#{quote['index']+1}   {quote['supplier_id']}", 9, strong=True)
         put(55, top, 40, price, 9)
         window = quote.get("days_available", left)
         put(96, top, 53, f"{lead}  /  {window} allowed", 9)
@@ -147,13 +156,13 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     assessment = q["evidence_review"]
     fit = "assumed" if assessment["fit_basis"] == "SIMULATED" else "reviewer confirmed"
     put(14, 140, 181, f"Specification and quantity {fit}    /    Declaration valid to {q['origin_declaration_valid_until']}", 9, muted)
-    put(14, 146, 181, f"{assessment['mode']}    /    {assessment['reference']}", 8.5, muted)
+    put(14, 146, 181, f"Reply #{q['index']+1}    /    {assessment['mode']}    /    {assessment['reference']}", 8.5, muted)
 
     put(14, 152, 100, "Origin screen", 12, strong=True)
     ar(121, 152, 75, "الفحص المبدئي للمنشأ", 12, deep, True)
     divider(160)
     put(14, 162, 181, f"{v['psr_rule_code']}  /  {first['best_rvc_method']} {precise_pct(first['best_rvc_pct'], first['best_rvc_required_pct'])} to {v['best_rvc_method']} {precise_pct(v['best_rvc_pct'], v['best_rvc_required_pct'])}", 10, strong=True)
-    put(14, 169, 181, f"{audit['checks_passed']} supplied-field checks agree across {audit['docs_checked']} documents. Check originals and issuer independently.", 9, muted)
+    put(14, 169, 181, f"{audit['present']}/{audit['required']} document types    /    {audit['checks_passed']}/{audit['checks_total']} field checks agree. Check originals and issuer independently.", 9, muted)
     refs = [r for r in v["evidence"]["sources"] if r["kind"] in {"schedule", "rule", "notification"}]
     for i, ref in enumerate(refs[:3]):
         put(14, 176 + 6*i, 180, ref["label"] + "   /   Open source", 8.75, deep, link=ref["url"])
@@ -172,9 +181,9 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     pdf.image(io.BytesIO(qr), x=14, y=231, w=38, h=38)
     put(55, 232, 140, "Check the review record", 11, strong=True, link=(base + path) if base else "")
     put(55, 240, 140, "Scan to compare the signed file hash. Private inputs are omitted.", 9, muted)
-    put(55, 247, 140, f"Record   {c['seal_hash'][:32]}…", 9, muted)
+    put(55, 247, 140, "Keep this PDF private. Share one file from the ZIP’s reviewer folder.", 9, deep, strong=True)
     put(55, 254, 140, f"Rule set  {v['evidence']['version']}   /   Session access up to 24 hours.", 9, muted)
-    ar(55, 262, 141, "احتفظ بالحزمة للتحقق دون اتصال بالإنترنت.", 10)
+    ar(55, 262, 141, "احتفظ بالملف والتكاليف خاصة وشارك نسخة المراجع فقط.", 10)
     divider(274)
     put(14, 276, 181, "Simulation only. No customs certificate, supplier endorsement, purchase or filing. Confirm current rules with a broker.", 9, deep, strong=True)
     ar(14, 283, 182, "محاكاة فقط. لا تُعدّ هذه الوثيقة شهادة منشأ أو موافقة جمركية أو أمر شراء.", 10, deep)

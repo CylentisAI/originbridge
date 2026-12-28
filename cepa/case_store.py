@@ -46,6 +46,11 @@ def init_runtime_db():
                 updated TEXT NOT NULL, stage TEXT NOT NULL, record TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS ob_by_owner ON ob_cases(owner, updated);
+            CREATE TABLE IF NOT EXISTS ob_editions (
+                case_id TEXT NOT NULL, seal TEXT NOT NULL, record TEXT NOT NULL,
+                PRIMARY KEY(case_id,seal),
+                FOREIGN KEY(case_id) REFERENCES ob_cases(id) ON DELETE CASCADE
+            );
             CREATE TABLE IF NOT EXISTS ob_inbox (
                 owner TEXT NOT NULL, message TEXT NOT NULL, case_id TEXT NOT NULL,
                 PRIMARY KEY(owner,message),
@@ -92,6 +97,10 @@ def _persist(conn, case, owner, message_id):
                  ON CONFLICT(id) DO UPDATE SET updated=excluded.updated, stage=excluded.stage,
                  record=excluded.record WHERE owner=excluded.owner""",
                  (case["case_id"], owner, case["created_at"], case["updated_at"], case["state"], payload))
+    if case.get("seal_hash") and case["state"] == "PACK_GENERATED":
+        # Append once in the same transaction as the approval. A return can only
+        # change the working case. Its predecessor stays available until deletion.
+        conn.execute("INSERT INTO ob_editions VALUES (?,?,?)", (case["case_id"], case["seal_hash"], payload))
     if message_id:
         conn.execute("INSERT INTO ob_inbox VALUES (?,?,?)", (owner, message_id, case["case_id"]))
 
@@ -125,8 +134,12 @@ def view(case):
     public["can_attest"] = can_attest(case)
     public["desk_step"] = desk_progress(case)
     public["has_pack"] = bool(seal)
+    kinds = {doc["doc_type"] for doc in case.get("original_shipment", {}).get("supporting_docs", [])}
+    public["sample_fields_available"] = bool(not seal and any(
+        row["doc_type"] not in kinds for row in case.get("_sample_documents", [])))
     public["pdf_url"] = f"/api/cases/{key}/pdf" if seal else None
     public["verify_url"] = f"/verify/{key}?seal={seal}" if seal else None
+    public["reviewer_scopes"] = list(case.get("_copies", {}))
     public["revision"] = len(case["events"])
     return public
 
@@ -151,13 +164,24 @@ def clear_case(case_id, *, owner="local"):
     return {"removed": True}
 
 
-def get_case_pack_artifacts(case_id, *, owner="local"):
+def _edition(conn, case_id, seal):
+    row = conn.execute("SELECT record FROM ob_editions WHERE case_id=? AND seal=?", (case_id, seal)).fetchone()
+    if not row:
+        raise KeyError("Unknown edition.")
+    return json.loads(row["record"])
+
+
+def get_case_pack_artifacts(case_id, *, owner="local", seal=None):
     with _transaction() as conn:
         case = _fetch(conn, case_id, owner)
+        if seal and seal != case.get("seal_hash"):
+            case = _edition(conn, case_id, seal)
     if case["state"] != "PACK_GENERATED" or "_receipt" not in case:
         raise InvalidStateTransitionError("The final review record requires human approval.")
     return {**view(case), "dossier_text": case["_dossier"], "receipt_bundle": case["_receipt"],
-            "pdf_b64": case["_pdf"]}
+            "pdf_b64": case["_pdf"], "reviewer_copies": case.get("_copies", {}),
+            "reviewer_files": case.get("_reviewer_files", {}),
+            "sample_pdfs": case.get("_sample_pdfs", {})}
 
 
 def get_quote_pdf(case_id, index, *, owner="local"):
@@ -172,12 +196,16 @@ def lookup_seal(case_id, seal):
     if not seal or len(seal) != 64 or not seal.isascii():
         return None
     with _transaction() as conn:
-        row = conn.execute("SELECT record FROM ob_cases WHERE id=? AND created>=? AND stage='PACK_GENERATED'",
-                           (case_id, _expiry())).fetchone()
-    if not row:
-        return None
-    case = json.loads(row["record"])
-    return case if secrets.compare_digest(case["seal_hash"], seal) else None
+        row = conn.execute("SELECT record FROM ob_cases WHERE id=? AND created>=?", (case_id, _expiry())).fetchone()
+        if not row:
+            return None
+        case = json.loads(row["record"])
+        if case.get("seal_hash") and secrets.compare_digest(case["seal_hash"], seal):
+            return case
+        try:
+            return {**_edition(conn, case_id, seal), "_historical": True}
+        except KeyError:
+            return None
 
 
 def find_latest_case_by_phone(phone: str) -> str | None:

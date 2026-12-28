@@ -68,8 +68,9 @@ function upload(s) {
       <small>CSV · XLSX · TXT · JSON · DOCX · ${t('text PDF only','ملف PDF نصي')}</small>
       <small>${t('For other tables, use a Swappable column with Yes or No. Missing permission keeps an input locked. You can review it in Edit shipment.',
         'في الجداول الأخرى أضف عمود «يمكن استبداله» بقيمة نعم أو لا. يبقى المكوّن مقفلاً دون إذن. راجعه في تعديل الشحنة.')}</small>
+      ${a('/static/OriginBridge-planning.xlsx',t('Download planning workbook · no shipping documents','تحميل نموذج التخطيط دون مستندات الشحن'),'inline','download',true)}
       ${a('/static/OriginBridge-shipment.xlsx',t('Download the editable shipment workbook','تنزيل نموذج الشحنة القابل للتعديل'),'inline','download',true)}
-      <small>${t('The three-sheet template loads the shipment, materials and credit documents. Its values take precedence over the optional fields below.','يتضمن النموذج ثلاث صفحات للشحنة والمواد والمستندات. تعطى بياناته الأولوية على الحقول الاختيارية أدناه.')}</small>
+      <small>${t('Use the two-sheet workbook before shipping. The full workbook adds document fields. Both use workbook values instead of the optional fields below.','استخدم نموذج التخطيط بورقتين قبل الشحن. يضم النموذج الكامل حقول المستندات. لقيم الملف الأولوية على الحقول أدناه.')}</small>
       <div class="grid">
         ${corridor('UAE-UNSET',true)}
         ${text('product_hs_code',t('Product HS','رمز المنتج'),'')}

@@ -1,5 +1,7 @@
 import {h, t, num, aed, pct, threshold, date, days, rtl, ic, sourceLink, button, a, go, note, tag, details, table, labels, vendor, originName, stateName} from './ui.js'
 import {caseView} from './review.js'
+import {readiness,counts} from './shipping.js'
+import {versions} from './handoff.js'
 
 export const github = 'https://github.com/CylentisAI/originbridge'
 export function sidebar(s) {
@@ -9,10 +11,12 @@ export function sidebar(s) {
     <nav aria-label="${t('Shipments','الشحنات')}">
     ${button('import', t('Check a shipment','فحص شحنة'), 'btn add', 'plus')}
     ${button('history', t('Case history','سجل الملفات'), 'nav-btn', 'history')}
+    ${button('plan',t('Plan before shipping','التخطيط قبل الشحن'),'nav-btn','clock','',s.run?.early&&!s.c&&h`aria-current="page"`)}
     <h2>${t('Sample shipments','شحنات تجريبية')}</h2>
     ${s.all.map((example,i)=>button('sample', h`<span><strong>${names[i]?.[1] || example.title}</strong><small>${names[i]?.[2] || example.badge}</small></span>`,
-       'nav-btn sample', names[i]?.[0] || 'box', i, s.index===i && h`aria-current="page"`))}
+       'nav-btn sample', names[i]?.[0] || 'box', i, !s.run?.early && s.index===i && h`aria-current="page"`))}
     <div class="more">
+      ${a('/reviewer'+(rtl()?'?lang=ar':''),t('Open reviewer file','فتح ملف المراجعة'),'nav-btn','docs')}
       ${button('panel',t('Tests & sources','الاختبارات والمصادر'),'nav-btn','test','tests')}
       ${button('panel',t('Developer tools','أدوات المطوّر'),'nav-btn','code','api')}
       ${a('/deck/',h`${t('Pitch deck','العرض التقديمي')}${ic('external',14)}`,'nav-btn','deck')}
@@ -31,7 +35,7 @@ function hero(s) {
   const route = id < 0 ? [t('UAE','الإمارات'), place] :
     [t('Dubai','دبي'), [t('Mumbai','مومباي'), t('Sydney','سيدني'), place, place, t('Mumbai','مومباي')][id]]
   const product = [t('Botanical serum, 50 ml','مصل نباتي، 50 مل'),t('HVAC control valves','صمامات تحكم'),t('Chocolate gift tins','علب شوكولاتة'),t('Curtain wall frames','إطارات واجهات'),t('Night serum, 50 ml','مصل ليلي، 50 مل')][id] || ship.product_name
-  const compact = !!s.c || s.index !== 0 || s.run.shipment.scenario_kind === 'what_if'
+  const compact = !!s.c || s.run.early || s.index !== 0 || s.run.shipment.scenario_kind === 'what_if'
   return h`<div class="route ${compact && 'compact'}">
     <div><h1>${route[0]}${ic('arrow',32)}<bdi>${route[1]}</bdi></h1>
       <p><bdi>${product}</bdi><bdi dir="ltr">HS ${ship.product_hs_code || '—'}</bdi><bdi dir="ltr">FOB ${aed(ship.fob_value_aed)}</bdi></p>
@@ -42,7 +46,8 @@ function hero(s) {
 
 function steps(s) {
   let stage = s.c?.state
-  const labels = [t('Origin','المنشأ'), t('Sourcing','التوريد'), t('Review','المراجعة'), t('Record','السجل')]
+  const labels = [t('Plan','خطّط'), t('Prepare','جهّز'), t('Verify','تحقّق'), t('Record','السجل')]
+  if (stage === 'DOCUMENT_HOLD') labels[1]=t('On hold','متوقف')
   if (stage === 'ESCALATED') labels[2] = t('Escalated','تدخل بشري')
   const i = !s.c ? 0 : stage==='PACK_GENERATED' ? 3 : ['AWAITING_FINAL_APPROVAL','ESCALATED'].includes(stage) ? 2 : 1
   return h`<ol class="steps" aria-label="${t('Progress','التقدم')}">${labels.map((name,k)=> h`<li class="${k<i?'done':''}" ${k===i && h`aria-current="step"`}>
@@ -75,7 +80,7 @@ function duty(v) {
 
 function canStart(run) {
   const swaps=run.verdict.swap_plans[0]?.swaps
-  return run.doc_audit.overall_status==='FIELDS_CONSISTENT' && swaps?.length===1 &&
+  return run.doc_audit.planning_allowed && run.verdict.status==='DOES_NOT_QUALIFY' && swaps?.length===1 &&
     swaps[0].recommended_suppliers.some(row=>row.supplier_id.startsWith('AE-SAMPLE-'))
 }
 
@@ -85,6 +90,8 @@ function start(s) {
   const isSample = s.index === 0 && s.run.shipment.scenario_kind === 'sample'
   const target = p.swaps[0]
   const rescue = canStart(s.run)
+  const d=s.run.doc_audit
+  const credit=d.checklist.some(x=>x.kind==='letter_of_credit'&&x.ids.length)
   const reserve = s.run.shipment.post_delivery_days
   const description = isSample ? t('bottles and closures','العبوات والأغطية') : target.description
   const destination = target.target_origin==='AE' ? t('UAE','إماراتي') : target.target_origin
@@ -105,8 +112,11 @@ function start(s) {
     <div class="under">${button('panel',h`${v.best_rvc_method || t('Rule','القاعدة')}${shift && h` · ${v.ctc_required} ${v.ctc_passed?t('passed','مستوفى'):t('review','مراجعة')}`} ${ic('next',14)}`,'inline muted','','origin')}
     ${button('panel',h`${changes}${single&&h` · ${aed(target.current_cost_aed)}`} ${ic('next',14)}`,'inline muted','','materials')}</div>
     ${duty(v)}
+    ${rescue&&!d.release_ready&&h`<div class="phase">
+      <div>${counts(d)}<small>${t('Compare suppliers now. Add evidence before release.','قارن الموردين الآن وأضف الأدلة قبل الإصدار.')}</small></div>
+      ${button('panel',t('Checklist','القائمة'),'inline','docs','docs')}</div>`}
     ${rescue ? h`<form id="start" class="start">
-      <label><span>${reserve ? t('Letter of credit · shipment window','مهلة الشحن في الاعتماد المستندي') : t('Letter of credit · delivery window','مهلة التسليم في الاعتماد المستندي')}</span>
+      <label><span>${!credit?t('Buyer deadline · shipment window','مهلة الشحن المحددة من المشتري'):reserve ? t('Letter of credit · shipment window','مهلة الشحن في الاعتماد المستندي') : t('Letter of credit · delivery window','مهلة التسليم في الاعتماد المستندي')}</span>
         <span class="number"><input type="number" name="days" min="1" max="180" step="1" value="${s.days}" inputmode="numeric" required dir="ltr"><span>${t('calendar days','يوماً تقويمياً')}</span></span>
       </label>
       <button class="btn primary" type="submit">${go(t('Find a supplier','ابحث عن مورّد'))}</button>
@@ -115,10 +125,12 @@ function start(s) {
         ${button('edit',t('Adjust time','تعديل المهلة'),'inline','edit')}</div>`}
       <div class="picks"><span>${t('Try another window','جرّب مهلة أخرى')}</span>
       ${[5,9,12,20].map(d=>button('window',days(d),'choice','',d,h`aria-pressed="${s.days===d?'true':'false'}"`))}
-      ${!reserve && button('reserve',t('Add production time','أضف وقت الإنتاج'),'inline')}</div>` :
+      ${!reserve && button('reserve',t('Add production time','أضف وقت الإنتاج'),'inline')}</div>
+      ${isSample&&d.release_ready&&button('plan',t('Try this order before the documents arrive','جرّب الطلب قبل وصول المستندات'),'inline early-link','clock')}
+      ${s.run.early&&button('sample',t('Return to full sample','العودة إلى المثال الكامل'),'inline early-link','reload','0')}` :
       h`<div class="actions">${button('swap',go(t('Test this sourcing change','اختبر هذا التغيير')),'btn primary','',p.plan_id)}
       ${button('panel',t('Sourcing assumptions','افتراضات التوريد'),'btn','','candidates')}</div>
-      ${note(t('The credit workflow needs one change, a simulated UAE supplier and complete documents. This is a cost sensitivity only.','يلزم تغيير مكوّن واحد ومورّد إماراتي تجريبي ومجموعة مستندات كاملة لبدء مسار الاعتماد. هذه محاكاة للتكلفة فقط.'))}`}
+      ${note(t('Sourcing requires a single approved change, a simulated UAE supplier and no conflicting evidence. This is a cost sensitivity only.','يلزم تغيير مكوّن واحد معتمد ومورّد إماراتي تجريبي وعدم وجود أدلة متعارضة. هذه محاكاة للتكلفة فقط.'))}`}
     </div>`
 }
 
@@ -197,8 +209,8 @@ function suggestions(s) {
   const c = s.c
   if (!c) return s.index===0 ? ['split','fast','sources'] : ['sources','documents','privacy']
   if (c.has_pack) return ['control','deadline','reserve']
-  if (c.deal) return ['deadline','split','reserve']
-  if (c.state==='ESCALATED') return ['deadline','documents','sources']
+  if (c.deal&&c.state!=='AWAITING_DOCUMENTS') return ['deadline','split','reserve']
+  if (['ESCALATED','DOCUMENT_HOLD','AWAITING_DOCUMENTS'].includes(c.state)) return ['deadline','documents','sources']
   if (c.latest_quote.sha256) return ['deadline','split','quote']
   return ['fast','split','sources']
 }
@@ -229,7 +241,8 @@ function evidence(s) {
   const lines = [
     ['origin','calc',t('Origin rule','قاعدة المنشأ'),v.best_rvc_required_pct? pct(v.best_rvc_required_pct) : v.ctc_required],
     ['materials','box',t('Materials','المواد'),shipment.bom_lines.length===1?t('1 input','مدخل واحد'):t(shipment.bom_lines.length+' inputs',shipment.bom_lines.length+' مدخلات')],
-    ['docs','docs',t('Documents','المستندات'),d.checks_total ? t(`${d.checks_passed}/${d.checks_total} ${d.checks_total===1?'field':'fields'}`, `${d.checks_passed}/${d.checks_total} حقلاً`): t('Missing','غير متاحة')],
+    ['docs','docs',t('Documents','المستندات'),h`<span class="check-count">${d.present}/${d.required}
+      <span>${d.checks_total?t(`${d.checks_passed}/${d.checks_total} checks`,`${d.checks_passed}/${d.checks_total} فحصاً`):t('No checks','بلا فحوص')}</span></span>`],
     ['tariff','book',t('Tariff & sources','التعرفة والمصادر'), v.evidence.schedule ? t('Year ','سنة ')+v.evidence.schedule.year : '—'],
     ['activity','list',t('Decision log','سجل القرارات'),s.c ? s.c.events.length : s.run.trace.length]
   ]
@@ -262,7 +275,9 @@ export function layout(s) {
         <div class="spread">
           <section class="primary-col" aria-label="${t('Decision','القرار')}">
             ${(s.c || canStart(s.run)) ? steps(s) : ''}
+            ${s.c && readiness(s.c)}
             ${s.c ? caseView(s) : screen(s)}
+            ${s.c&&versions(s.c)}
             <div class="footlinks">
               ${s.c ? button('restart',t('Start over','بدء جديد'),'inline muted','reload') : s.run.verdict.status==='DOES_NOT_QUALIFY' && s.run.verdict.swap_plans.length>0 && button('edit',t('Edit shipment','تعديل الشحنة'),'inline muted','edit')}
               ${s.c ? button('panel', t('Decision log','سجل القرارات'),'inline muted','list','activity') :

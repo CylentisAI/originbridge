@@ -1,4 +1,5 @@
 import {h,t,date,days,ic,pct,threshold,aed,vendor,originName,stateName,num,sourceLink,a,button,note,tag,kv,table,details,full,go} from './ui.js'
+import {checklist,counts,currentFields} from './shipping.js'
 import {rfq,quoteLink,quoteName} from './review.js'
 import {inspectScreen,editPayload,uploadPayload} from './intake.js'
 import {support,formResult} from './tools.js'
@@ -99,17 +100,22 @@ function issuance(audit) {
 function documents(r) {
   const d=r.doc_audit
   return h`<h3>${t('Document check','فحص المستندات')}</h3>
-    ${note(d.summary,d.overall_status==='FIELDS_CONSISTENT'?'good':'warm')}
+    ${counts(d)}
+    <p>${t('This shipment workflow checks four document types. Keep originals separately. These checks cannot establish authenticity or bank acceptance.',
+      'يفحص هذا المسار أربعة أنواع من المستندات. احتفظ بالأصول منفصلة. لا يثبت الفحص صحة المستندات أو قبول البنك.')}</p>
+    ${r.sample_fields_available&&button('complete-sample',t('Add sample documents','إضافة مستندات تجريبية'),'btn','docs')}
+    ${checklist(r)}
     ${d.discrepancies.map(x=>h`<section class="fieldline">
       ${basis(x.category,tag(x.doc_ids.join(' · '),'warn'))}
       ${kv([[t('Expected','المتوقع'),x.expected],[t('Found','الفعلي'),x.found]])}
       <small dir="auto">${x.fix_action}</small></section>`)}
-    ${d.absent_documents.length>0 && h`<h3>${t('Missing documents','مستندات ناقصة')}</h3>${full(d.absent_documents)}`}
+
     ${d.missing_fields.length>0 && h`<h3>${t('Missing fields','حقول ناقصة')}</h3>${full(d.missing_fields)}`}
     ${issuance(d)}
     <h3>${t('Submitted fields','الحقول المقدمة')}</h3>
-    ${d.documents.map(doc=>details(h`<bdi>${doc.doc_id}</bdi> · ${doc.title}`,
-      h`<p dir="auto">${r.shipment.supporting_docs.find(item=>item.doc_id===doc.doc_id)?.text}</p>
+    ${d.documents.map((doc,i)=>details(h`<bdi>${doc.doc_id}</bdi> · ${doc.title}`,
+      h`${kv(currentFields(r.shipment.supporting_docs[i]))}
+        ${details(t('Original intake text','نص الإدخال الأصلي'),h`<p dir="auto">${r.shipment.supporting_docs[i].text}</p>`)}
         ${doc.observations?.length>0 && kv(doc.observations.map(o=>[o.line_id+' · '+o.property.replaceAll('_',' '),o.value]))}
         ${kv(d.comparisons.filter(x=>x.doc_id===doc.doc_id).map(x=>[x.field,x.passed ? t('Matches','متطابق') : t('Review','مراجعة')]))}`))}
     ${raw(d)}`

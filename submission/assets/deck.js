@@ -2,6 +2,14 @@
 const slides=window.OriginBridgeSlides
 const el=key=>document.getElementById(key)
 const stage=document.querySelector('main')
+// Keep the visible header and the slide's available height in the same layout mode
+// when a mobile browser rotates while the next slide is decoding.
+const header=document.querySelector('header')
+function fitDeck(){
+  header.hidden=innerHeight<=515 && innerWidth>innerHeight
+}
+window.addEventListener('resize',fitDeck)
+fitDeck()
 const film=el('film')
 // Some browsers ignore the default caption track. Respect the viewer's choice after first play.
 film?.addEventListener('playing',()=>{

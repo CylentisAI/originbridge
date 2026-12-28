@@ -83,9 +83,9 @@ def _planning(shipment, days, case, use_quotes):
     v = evaluate_shipment(target)
     docs = review_documents(target, v.contradictions)
     result = {"days": days, "available_days": available, "through": window.deliver_by.isoformat(), **window.fields(),
-              "screen": v.status, "documents": docs["overall_status"], "rows": [], "pick": None}
+              "screen": v.status, "documents": docs["overall_status"], "release_ready": docs["release_ready"], "rows": [], "pick": None}
     if (v.status != "DOES_NOT_QUALIFY" or not v.swap_plans or len(v.swap_plans[0].swaps) != 1
-            or docs["overall_status"] != "FIELDS_CONSISTENT"):
+            or not docs["planning_allowed"]):
         result["hold"] = v.headline if not v.swap_plans else "Check the document set and scope of the change."
         return result
     swap = v.swap_plans[0].swaps[0]
@@ -161,6 +161,10 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
     original = c.get("initial_verdict", current)
     plans = original["swap_plans"]
     q = c.get("latest_quote") or {}
+    if c.get("state") == "DOCUMENT_HOLD" and intent in ("supplier", "split", "quote"):
+        return out("review_documents", t("Sourcing is paused. Resolve the conflicting document fields before using the quote.",
+                                         "تم إيقاف التوريد. عالج تعارض المستندات قبل استخدام العرض."),
+                   checks=docs["overall_status"])
     if intent == "deadline":
         if len(amounts) > 1 or (amounts and not 1 <= amounts[0] <= 180) or re.search(
                 r"\b(?:working|business|weekdays|hours|months?|اشهر|ساعات|عمل|between|half|or|او|from\s+\d+\s+to)\b|\d[.,٫]\d|\d+\s*[-–]\s*\d+|(?<!\w)[−-]\s*\d", question.lower()):
@@ -199,6 +203,9 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             source = t("quote", "العرض") if candidate["basis"] == "quote" else t("estimate", "التقدير")
             sentence += t(f"{candidate['name']} leads on cost at {candidate['lead_days']} days ({source}). The modelled combined benefit is {_amt(candidate['estimated_joint_aed'])}.",
                           f"أقل تكلفة متاحة من {candidate['name']} خلال {candidate['lead_days']} يوماً حسب {source}. صافي المنفعة المشتركة {_amt(candidate['estimated_joint_aed'])}.")
+        if candidate and not projected["release_ready"]:
+            sentence += t(" Planning only. Complete the document checks before release.",
+                          " للتخطيط فقط. أكمل فحص المستندات قبل إصدار السجل.")
         sentence += t(" This replays known terms and estimates from today. Your case is unchanged.",
                       " هذه محاكاة بالشروط المعروفة والتقديرات من اليوم. لم يتغير الملف.")
         return out("rank_candidates", sentence, projection=projected)
@@ -213,9 +220,19 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         gaps = docs["discrepancies"]
         missing = len(docs["absent_documents"]) + len(docs["missing_fields"])
         reason = "" if current["status"] in ("DOES_NOT_QUALIFY", "QUALIFIES") else current["headline"] + ". "
-        return out("review_documents", t(f"{reason}{docs['checks_passed']} of {docs['checks_total']} field checks agree. "
-                                          f"{len(gaps)} discrepancies and {missing} missing items on the credit checklist. Authenticity needs separate review.",
-                                          f"تطابق {docs['checks_passed']} من {docs['checks_total']} فحصاً. هناك {len(gaps)} اختلافات و{missing} عناصر ناقصة في قائمة الاعتماد. يلزم فحص الأصالة بشكل مستقل."),
+        n, total, drafts = docs["present"], docs["required"], len(docs["drafts"])
+        gate = t("Resolve conflicts before sourcing.", "عالج التعارض قبل التوريد.") if gaps else (
+            t("Complete the documents before sealing. You can still compare eligible suppliers.",
+              "أكمل المستندات قبل اعتماد السجل. يمكنك مقارنة الموردين المؤهلين.")
+            if not docs["release_ready"] else t("The supplied fields agree.", "تتوافق الحقول المقدمة."))
+        if c.get("correction", {}).get("pending"):
+            gate += t(" A returned request still needs a response.", " لا يزال طلب التصحيح بحاجة إلى رد.")
+        checks = (t(f"{docs['checks_passed']} of {docs['checks_total']} field checks agree.",
+                    f"تطابق {docs['checks_passed']} من {docs['checks_total']} فحصاً.") if docs["checks_total"] else
+                  t("No document fields compared yet.", "لم تتم مقارنة حقول المستندات بعد."))
+        return out("review_documents", t(f"{reason}{n} of {total} document types present, {drafts} drafts. {checks} "
+                                          f"{len(gaps)} discrepancies and {missing} missing items on the credit checklist. {gate} Authenticity needs separate review.",
+                                          f"يتوفر {n} من {total} من أنواع المستندات، منها {drafts} مسودة. {gate} {checks} هناك {len(gaps)} اختلافات و{missing} عناصر ناقصة في قائمة الاعتماد. يلزم فحص الأصالة بشكل مستقل."),
                    checks=docs["overall_status"])
     if intent == "quote":
         if not q:

@@ -12,7 +12,7 @@ import secrets
 import time
 from typing import Any, Literal
 from urllib.parse import urlsplit
-from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZIP_DEFLATED
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
@@ -25,13 +25,16 @@ from cepa import __version__
 from cepa.agent import apply_swap_plan, resolve_missing_origin, run_cepa_agent
 from cepa.agent_runtime import (
     approve_final_pack, approve_supplier_outreach, confirm_evidence, create_rescue_case,
-    get_public_seal_verification, ingest_supplier_reply, trigger_supplier_nudge,
+    get_public_seal_verification, ingest_supplier_reply, trigger_supplier_nudge, update_documents,
+    return_for_correction, respond_to_correction,
 )
 from cepa.case_store import (
     InvalidStateTransitionError, PermissionGateError, clear_case, get_case,
     get_case_pack_artifacts, get_quote_pdf, list_cases, owner_digest,
 )
 from cepa.desk import answer
+from cepa.documents import DocumentEdit, DocumentFields, revise_documents
+from cepa.reviewer import CorrectionFile, CorrectionImport, ReturnResponse, inspect_request, render_copy
 from cepa.engine import evaluate_shipment
 from cepa.examples import DEMO_SCENARIOS
 from cepa.intake import parse_messy_text_to_shipment, parse_uploaded_file
@@ -174,6 +177,11 @@ class RunRequest(Inputs):
     reviewer_note: str = ""
 
 
+class PreviewDocuments(Inputs):
+    shipment: ShipmentInput
+    edit: DocumentFields
+
+
 class SwapRequest(RunRequest):
     plan_id: str
     supplier_overrides: dict[str, str] = Field(default_factory=dict)
@@ -212,6 +220,7 @@ class AuditVaultRequest(RunRequest):
 
 
 class CreateCaseRequest(Inputs):
+    early_sample: bool = False
     shipment: ShipmentInput | None = None
     raw_whatsapp_text: str | None = None
     bank_lc_max_lead_days: int = Field(default=12, ge=1, le=180, strict=True)
@@ -340,6 +349,12 @@ def list_suppliers():
 @app.post("/api/v1/check")
 def run_agent_endpoint(req: RunRequest):
     return run_cepa_agent(req.shipment)
+
+
+@app.post("/api/check-documents")
+def check_document_edits(req: PreviewDocuments):
+    revised, _ = revise_documents(req.shipment, req.edit)
+    return run_cepa_agent(revised)
 
 
 @app.post("/api/apply-swap")
@@ -512,6 +527,11 @@ def case_question(case_id: str, req: Question, request: Request):
     return answer(req.question, case=case, language=req.language)
 
 
+@app.post("/api/cases/{case_id}/documents")
+def api_documents(case_id: str, req: DocumentEdit, request: Request):
+    return update_documents(case_id, req, owner=request.state.owner)
+
+
 @app.post("/api/cases/{case_id}/approve-outreach")
 def api_approve_outreach(case_id: str, req: ApproveOutreachRequest, request: Request):
     return approve_supplier_outreach(case_id, **req.model_dump(), owner=request.state.owner)
@@ -555,16 +575,53 @@ def quote_input(case_id: str, index: int, request: Request):
 
 
 @app.get("/api/cases/{case_id}/pdf")
-def api_download_case_pdf(case_id: str, request: Request, inline: bool = False):
-    pack = get_case_pack_artifacts(case_id, owner=request.state.owner)
+def api_download_case_pdf(case_id: str, request: Request, inline: bool = False, seal: str | None = None):
+    pack = get_case_pack_artifacts(case_id, owner=request.state.owner, seal=seal)
     mode = "inline" if inline else "attachment"
     return Response(base64.b64decode(pack["pdf_b64"]), media_type="application/pdf",
                     headers={"Content-Disposition": f'{mode}; filename="OriginBridge-{case_id}-review.pdf"'})
 
 
-@app.get("/api/cases/{case_id}/bundle")
-def api_download_bundle(case_id: str, request: Request):
+@app.post("/api/cases/{case_id}/corrections/preview")
+def api_preview_corrections(case_id: str, req: CorrectionFile, request: Request):
     pack = get_case_pack_artifacts(case_id, owner=request.state.owner)
+    return inspect_request(pack, pack["reviewer_copies"], req)
+
+
+@app.post("/api/cases/{case_id}/corrections")
+def api_corrections(case_id: str, req: CorrectionImport, request: Request):
+    return return_for_correction(case_id, req, owner=request.state.owner)
+
+
+@app.post("/api/cases/{case_id}/respond")
+def api_respond(case_id: str, req: ReturnResponse, request: Request):
+    return respond_to_correction(case_id, req, owner=request.state.owner)
+
+
+@app.get("/reviewer", response_class=HTMLResponse)
+def review_reader():
+    # No case or session data. File reading and verification happen in the browser only.
+    html, policy = render_copy(None, trusted_key=PUBLIC_KEY_HEX)
+    return HTMLResponse(html, headers={"Content-Security-Policy": policy})
+
+
+@app.get("/api/cases/{case_id}/reviewer/{scope}")
+def api_reviewer(case_id: str, scope: Literal["chamber", "origin"], request: Request,
+                 download: Literal["html", "json"] | None = None, seal: str | None = None):
+    pack = get_case_pack_artifacts(case_id, owner=request.state.owner, seal=seal)
+    copy = pack["reviewer_copies"][scope]
+    name = f"OriginBridge-{case_id}-v{pack['version']}-{scope}"
+    if download:
+        mime = "application/json" if download == "json" else "text/html"
+        return Response(pack["reviewer_files"][f"{scope}.{download}"], media_type=mime,
+                        headers={"Content-Disposition": f'attachment; filename="{name}.{download}"'})
+    html, policy = render_copy(copy, trusted_key=PUBLIC_KEY_HEX)
+    return HTMLResponse(html, headers={"Content-Security-Policy": policy})
+
+
+@app.get("/api/cases/{case_id}/bundle")
+def api_download_bundle(case_id: str, request: Request, seal: str | None = None):
+    pack = get_case_pack_artifacts(case_id, owner=request.state.owner, seal=seal)
     bundle = pack["receipt_bundle"]
     result = io.BytesIO()
     with ZipFile(result, mode="w", compression=ZIP_DEFLATED) as archive:
@@ -574,14 +631,21 @@ def api_download_bundle(case_id: str, request: Request):
         archive.writestr("public-key.txt", bundle["public_key_hex"])
         archive.writestr("VERIFY.txt",
                          "OriginBridge simulation record. Keep private. No certificate or filing.\n"
+                         "This ZIP and review.pdf contain private costs. Do not forward the whole archive.\n"
+                         "Review the appropriate file in reviewer/ before sharing only that copy.\n"
+                         "chamber = non-preferential invoice review. origin = preferential origin review.\n"
+                         "HTML works offline. The matching JSON opens locally in /reviewer on OriginBridge.\n"
+                         "A recipient can save a request for the exporter. No automatic delivery.\n"
                          "Confirm your trusted public-key fingerprint independently.\n"
                          "Use tools/verify_origin_receipt.py from a trusted OriginBridge checkout with cryptography installed.\n"
-                         "python verify_origin_receipt.py dossier.json receipt.json public-key.txt review.pdf\n"
-                         "This checks the record and PDF, not supplier identity, legal eligibility or rates.\n"
+                         "python verify_origin_receipt.py dossier.json receipt.json public-key.txt review.pdf --reviewers reviewer\n"
+                         "This checks file integrity for the record, PDF and reviewer files. Identity, eligibility and rates require separate checks.\n"
                          "The session QR can expire. Offline verification does not depend on this service.\n")
+        for filename, data in pack["reviewer_files"].items():
+            archive.writestr("reviewer/" + filename, data)
         for q in pack["quotes"]:
             if q.get("input_url"):
-                data = get_quote_pdf(case_id, q["index"], owner=request.state.owner)
+                data = pack["sample_pdfs"][str(q["index"])]
                 archive.writestr(f"sample-inputs/quote-{q['index']+1}.pdf", base64.b64decode(data))
     return Response(result.getvalue(), media_type="application/zip",
                     headers={"Content-Disposition": f'attachment; filename="OriginBridge-{case_id}-evidence.zip"'})
@@ -605,6 +669,11 @@ def public_qr_verify_page(case_id: str, seal: str = Query(default="", max_length
           </div>"""
     else:
         rows = ""
+        if result["historical"]:
+            title, arabic = "Earlier record matches", "نسخة سابقة مطابقة"
+            rows = ('<dt>Version <span lang="ar" dir="rtl">الإصدار</span></dt>'
+                    f'<dd>v{result["version"]} · A later revision was opened. '
+                    '<span lang="ar" dir="rtl">فُتح إصدار أحدث.</span></dd>')
         for label, label_ar, key in [
             ("Case", "الملف", "case_id"), ("Issued at UTC", "وقت الإصدار بالتوقيت العالمي", "issued_at_utc"),
             ("Signed PDF · SHA-256", "بصمة ملف المراجعة", "pdf_sha256"),

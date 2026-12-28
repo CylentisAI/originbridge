@@ -5,7 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel as PydanticModel, ConfigDict, Field, model_validator
 
 from cepa.schedules import FX_TO_AED, calendar_day, convert_to_aed
-from cepa.origins import normalize_country
+from cepa.origins import COUNTRY_CODES, normalize_country
 
 
 class BaseModel(PydanticModel):
@@ -81,6 +81,10 @@ class MaterialObservation(SourceInput):
     value: str = Field(min_length=1, max_length=120, pattern=r"\S")
 
 
+PageField = Literal["doc_issuer_name", "doc_issue_date", "doc_origin_country", "doc_consignee",
+                    "doc_hs_code", "doc_net_weight_kg"]
+
+
 class SupportingDoc(SourceInput):
     """Auxiliary export document (Invoice, Packing List, B/L, LC, CoO, Supplier Decl) for CAROTAR & UCP 600 audit."""
     doc_id: str
@@ -110,6 +114,17 @@ class SupportingDoc(SourceInput):
     retroactive_endorsement: bool = False
     doc_issuer_name: str | None = None
     doc_issuer_country: str | None = None
+    # A typed row is never represented as an original. An explicit draft blocks sealing.
+    evidence_status: Literal["fields", "draft", "issued"] = "fields"
+    doc_origin_country: str | None = Field(default=None, pattern="^[A-Z]{2}$")
+    source_page: int | None = Field(default=None, ge=1, le=9999)
+    field_pages: dict[PageField, int] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _page_numbers(self):
+        if any(not 1 <= p <= 9999 or not getattr(self, k) for k, p in self.field_pages.items()):
+            raise ValueError("Cite a page between 1 and 9999 only for a supplied field.")
+        return self
 
 
 class BomLine(SourceInput):
@@ -219,6 +234,7 @@ class ShipmentInput(SourceInput):
     )
     incoterm: str = Field(default="FOB", description="Declared trade term, e.g. FOB, CIF, EXW")
     consignee_name: str = Field(default="", description="Declared buyer/consignee on export docs & LC")
+    declared_origin_country: str | None = Field(default=None, pattern="^[A-Z]{2}$")
     declared_net_weight_kg: float | None = Field(default=None, ge=1e-6, le=1e12)
     third_country_transit: bool = Field(
         default=False,
@@ -242,6 +258,9 @@ class ShipmentInput(SourceInput):
 
     @model_validator(mode="after")
     def _validate_incoterms_hierarchy(self) -> "ShipmentInput":
+        for country in (self.declared_origin_country, *(d.doc_origin_country for d in self.supporting_docs)):
+            if country is not None and country not in COUNTRY_CODES:
+                raise ValueError("Use a two-letter country code for the declared origin.")
         for value in (self.assessment_date, self.expected_shipment_date):
             if value is not None:
                 calendar_day(value)

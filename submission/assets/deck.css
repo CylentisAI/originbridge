@@ -5,6 +5,7 @@ body{margin:0;padding:0 max(17px,3vw) 44px}
 header,main{width:min(100%,1550px);margin-inline:auto}
 header,header nav,header a,.controls,.below,#links{display:flex;align-items:center;gap:20px}
 header{justify-content:space-between;min-height:74px}
+header,header nav{flex-wrap:wrap;max-width:100%}
 header a,.brand,a,button,summary{color:inherit;font-weight:550;text-underline-offset:4px}
 button,summary{cursor:pointer;font:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #f7c888;outline-offset:4px}
@@ -24,7 +25,7 @@ img:not(.brand img),video{display:block;width:100%;height:100%;object-fit:contai
 .controls>button{font-size:24px;height:44px;width:48px;border:1px solid #52707b;background:#102e3a;border-radius:10px}
 .controls>button:hover{color:#0a2630;background:var(--accent)}
 .controls button:disabled{color:#9cb0b9;background:transparent;cursor:default;opacity:.65}
-.track{flex:1;padding-inline:14px}
+.track{flex:1;min-width:0;padding-inline:14px;overflow-wrap:anywhere}
 #place{margin:0;font-size:.9rem;font-weight:610;color:#e7eff0}
 #bars{display:flex;gap:1px;justify-content:stretch}
 #bars button{flex:1;border:none;height:23px;padding:0 2px;background:none}
@@ -48,7 +49,8 @@ main:fullscreen .below{display:none}
  .track{padding-inline:3px}.controls{gap:6px}.controls>button{width:38px;height:39px;font-size:20px}#place{font-size:.79rem}#bars button{padding:0 1px}
  .below{display:block}.below #links{margin:14px 0}.below #links a{font-size:.95rem}.below details{margin-block:6px}
 }
-@media(max-width:420px){header{flex-wrap:wrap;gap:10px;padding:13px 0}header nav{justify-content:space-between;width:100%}.cta{padding:8px 12px}.brand{font-size:1.07rem}header a{font-size:.93rem}}
-@media(max-height:515px) and (orientation:landscape){header{display:none}main{max-width:min(100%,calc((100dvh - 63px)*16/9))}.controls{padding:7px 0}}
+@media(max-width:420px){header{gap:10px;padding:13px 0}header nav{justify-content:space-between;width:100%}.cta{padding:8px 12px}.brand{font-size:1.07rem}header a{font-size:.93rem}}
+header[hidden]+main:where(:not(:fullscreen)){max-width:min(100%,calc((100dvh - 63px)*16/9))}
+header[hidden]+main:where(:not(:fullscreen)) .controls{padding:7px 0}
 
 .stage video.prime{position:absolute;inset:0;width:1920px;height:1080px;opacity:0;pointer-events:none}

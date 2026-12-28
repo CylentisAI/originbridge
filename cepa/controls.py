@@ -17,6 +17,39 @@ DOCS = {
 }
 
 
+REQUIRED = {
+    "commercial_invoice": ("doc_hs_code", "doc_value_aed", "doc_consignee", "doc_incoterm"),
+    "packing_list": ("doc_hs_code", "doc_net_weight_kg", "doc_consignee"),
+    "bill_of_lading": ("doc_net_weight_kg", "doc_consignee"),
+    "letter_of_credit": ("doc_value_aed", "doc_consignee", "doc_expiry_date"),
+}
+OWNERS = {
+    "commercial_invoice": "Exporter", "packing_list": "Warehouse",
+    "bill_of_lading": "Carrier", "letter_of_credit": "Trade finance",
+}
+
+
+def _missing(doc):
+    return [name for name in REQUIRED.get(doc.doc_type, ())
+            if not getattr(doc, name) or not str(getattr(doc, name)).strip()]
+
+
+def _checklist(docs, findings):
+    conflicts = {key for item in findings for key in item["doc_ids"]}
+    rows = []
+    for kind, title in DOCS.items():
+        sources = [doc for doc in docs if doc.doc_type == kind]
+        draft = any(doc.evidence_status == "draft" for doc in sources)
+        absent = sorted({name for doc in sources for name in _missing(doc)})
+        status = ("missing" if not sources else "conflict" if any(doc.doc_id in conflicts for doc in sources)
+                  else "draft" if draft else "incomplete" if absent else
+                  "issued" if all(doc.evidence_status == "issued" for doc in sources) else "fields")
+        rows.append({"kind": kind, "title": title, "owner": OWNERS[kind], "status": status,
+                     "required": list(REQUIRED[kind]), "missing": absent,
+                     "ids": [doc.doc_id for doc in sources]})
+    return rows
+
+
 def _parse(raw):
     if raw:
         try:
@@ -47,12 +80,6 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
             findings.append({"code": code, "severity": "REVIEW", "category": category, "doc_ids": [doc_id],
                              "expected": str(expected), "found": str(found), "fix_action": fix})
 
-    required = {
-        "commercial_invoice": ["doc_hs_code", "doc_value_aed", "doc_consignee", "doc_incoterm"],
-        "packing_list": ["doc_hs_code", "doc_net_weight_kg", "doc_consignee"],
-        "bill_of_lading": ["doc_net_weight_kg", "doc_consignee"],
-        "letter_of_credit": ["doc_value_aed", "doc_consignee", "doc_expiry_date"],
-    }
     baseline_weight = shipment.declared_net_weight_kg
     baseline_consignee = shipment.consignee_name
     for doc in docs:
@@ -68,9 +95,15 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
                 check(key, "UNKNOWN_MATERIAL", False, label, "Existing input ID", item.line_id)
                 continue
             observations.setdefault((item.line_id, label), []).append((key, item.value))
-        for name in required.get(kind, ()):
-            if not getattr(doc, name):
-                missing_fields.append(f"{key} · {name.removeprefix('doc_').replace('_', ' ')}")
+        for name in _missing(doc):
+            missing_fields.append(f"{key} · {name.removeprefix('doc_').replace('_', ' ')}")
+        if kind == "commercial_invoice":
+            if doc.doc_issuer_name and not shipment.third_party_invoicing_declared:
+                check(key, "INVOICE_EXPORTER", _norm(doc.doc_issuer_name) == _norm(shipment.exporter_name),
+                      "Exporter trade name", shipment.exporter_name, doc.doc_issuer_name)
+            if doc.doc_origin_country and shipment.declared_origin_country:
+                check(key, "INVOICE_ORIGIN", doc.doc_origin_country == shipment.declared_origin_country,
+                      "Declared origin", shipment.declared_origin_country, doc.doc_origin_country)
         if doc.doc_hs_code:
             given = hs_digits(doc.doc_hs_code)
             check(key, "HS_CODE_MISMATCH", len(given) in (6, 8) and ship_hs.startswith(given),
@@ -148,10 +181,15 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
     if shipment.third_country_transit:
         check("TRANSIT", "TRANSIT_PROOF_MISSING", shipment.transit_under_customs_control and shipment.transit_non_manipulation_cert,
               "Transit", "Confirm control and non-alteration", shipment.transit_country or "Not specified")
-    absent = [name for key, name in DOCS.items() if not any(doc.doc_type == key for doc in docs)]
+    checklist = _checklist(docs, findings)
+    absent = [row["title"] for row in checklist if not row["ids"]]
+    drafts = [d.doc_id for d in docs if d.evidence_status == "draft"]
+    present = len(DOCS) - len(absent)
     status = ("HOLD_DISCREPANCIES_FOUND" if findings else "NO_DOCS_ATTACHED" if not docs
-              else "INCOMPLETE" if absent or missing_fields else "FIELDS_CONSISTENT")
+              else "INCOMPLETE" if absent or missing_fields or drafts else "FIELDS_CONSISTENT")
     passed = sum(c["passed"] for c in comparisons)
+    count = (f"{passed}/{len(comparisons)} supplied-field checks agree." if comparisons
+             else "No document fields compared yet.")
     return {
         "certificate_service": ({
             "url": INDIA_CERTIFICATE_SERVICE,
@@ -160,13 +198,17 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
                        "company, the applicable factory purchase certificate. Allow for production and review. "
                        "Certificate fees and processing time are outside the cost estimate.")
         } if shipment.destination_corridor == "UAE-IN" else None),
+        "planning_allowed": not findings, "release_ready": status == "FIELDS_CONSISTENT",
+        "checklist": checklist, "drafts": drafts, "present": present, "required": len(DOCS),
         "overall_status": status, "docs_checked": len(docs), "checks_passed": passed,
         "checks_total": len(comparisons), "discrepancies": findings, "comparisons": comparisons,
         "absent_documents": absent, "missing_fields": missing_fields,
         "documents": [{"doc_id": d.doc_id, "doc_type": d.doc_type, "title": DOCS.get(d.doc_type, d.doc_type),
                        "observations": [item.model_dump() for item in d.observations],
+                       "evidence_status": d.evidence_status, "source_page": d.source_page,
                        "expiry": d.doc_expiry_date, "hs_code": d.doc_hs_code, "value_aed": d.doc_value_aed}
                       for d in docs],
-        "summary": f"{passed}/{len(comparisons)} supplied-field checks agree. {len(findings)} discrepancies. "
+        "summary": f"{present}/{len(DOCS)} document types present. {len(drafts)} drafts. "
+                   f"{count} {len(findings)} discrepancies. "
                    "The four-document checklist is for this LC workflow. Document authenticity and bank acceptance require review.",
     }

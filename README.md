@@ -1,12 +1,18 @@
 # OriginBridge
 
-**A Dubai factory has twelve days to source bottles for a shipment to Mumbai. The first supplier asks for eighteen.** OriginBridge reads the offer, proposes another supplier, and asks the exporter to approve the change. The reviewer can see who benefits, who pays and which evidence is missing.
+**A Dubai factory has twelve days to source bottles for a shipment to Mumbai. The first supplier asks for eighteen.** OriginBridge reads the offer, proposes another supplier, and asks the exporter to approve the change. The exporter can start with a cost sheet, see who pays for the change and prepare two separate reviewer copies without sharing supplier prices.
 
 [Try the shipment](https://originbridge-web-production.up.railway.app/) · [العربية](https://originbridge-web-production.up.railway.app/?lang=ar) · [Watch the 1:55 captioned silent walkthrough](https://originbridge-web-production.up.railway.app/deck/#5) · [Read the evidence](docs/evidence.md) · [Download the sample workbook](cepa/static/OriginBridge-shipment.xlsx)
 
 [![OriginBridge shows an 18-day offer, the 12-day limit and the next 10-day estimate. The request to B awaits fresh approval.](docs/decision.png)](https://originbridge-web-production.up.railway.app/)
 
 **Use fictional or redacted data.** This open-source simulation sends no requests, issues no certificates and files no claims. A qualified professional needs to confirm classification, origin, value, dates and applicable rates before anyone acts. The sample companies and replies are fictional.
+
+## Start before the shipping papers arrive
+
+[Plan with zero documents](https://originbridge-web-production.up.railway.app/?view=plan) or import the [two-sheet planning workbook](cepa/static/OriginBridge-planning.xlsx). Try A, then B with an expired declaration, then B’s replacement. A viable offer can wait for the paperwork. Add fields as they arrive. Conflicts stop sourcing and any remaining draft blocks the seal.
+
+After approval, preview **Invoice review** for a non-preferential chamber check or **Origin evidence** for a preferential broker review. Keep the PDF and ZIP private. The recipient can open a signed copy offline or use the [local JSON reader](https://originbridge-web-production.up.railway.app/reviewer), mark specific fields and return one correction request. [Follow a correction from v1 to v2](docs/reviewer.md).
 
 ## Try to change the outcome
 
@@ -53,13 +59,13 @@ At the illustrated valuation and rates, the **importer** could avoid AED 143,000
 * [The question classifier](cepa/intent.py) uses a small local nearest-neighbour model trained on bilingual phrases at startup. It routes a question to a [read-only tool](cepa/desk.py) or asks for clarification. The score expresses text similarity. It grants no permissions. A generative service is unnecessary for the demo.
 * [The quote reader](cepa/quotes.py) uses bounded patterns and source spans. A PDF must contain selectable text. Ambiguous timing, missing evidence, conflicting totals and detected instructions can stop a review. Extraction can miss unfamiliar language. Check the actual document and replace unclear offers.
 * [The rules](cepa/engine.py) and [document checks](cepa/controls.py) recompute the screen before final approval. A session, current revision, chosen supplier and current quote bind the decisions. The reviewer approves the simulated record and acknowledges the cost split.
-* [The receipt](cepa/receipt.py) binds a decision and PDF to a signing key. The default key is ephemeral. A valid signature alone cannot establish issuer identity, supplier authenticity or legal entitlement.
+* [The receipt](cepa/receipt.py) binds a decision, PDF and the four [reviewer files](cepa/reviewer.py) to a signing key. The default key is ephemeral. A valid signature alone cannot establish issuer identity, supplier authenticity or legal entitlement.
 
 ## Evidence and limits
 
 The [source manifest](cepa/data/manifest.json) records versions, file digests and row counts. The India and Australia agreement snapshots contain 11,908 and 6,752 rows, including entries that need review. Only supported product rules and interpretable lines can be evaluated. The 24 other destination labels are research leads only. Rates are dated comparisons. Quotas, conditions, amendments, classification versions, local taxes and evidence still require checking.
 
-The [45 internal examples](cepa/data/reference_cases.json) were [committed before the engine repair](https://github.com/CylentisAI/originbridge/commit/a8c32629b7d73f41df9b8e472f1d1e727126b918). The tool checks an intentionally wrong expectation too. A separate [42-example wording set](tests/data/quote_terms.json) records development probes for ambiguous supplier promises. [Question routing](results/routing-2026-12-28.json) and [timed journeys](results/journey-2026-12-28.json) are self-authored development measurements. Replaying one synthetic case 30 times cannot measure real-world accuracy or time saved by staff. [The field protocol](docs/evidence.md#trial) describes the independent work still needed.
+The [45 internal examples](cepa/data/reference_cases.json) were [committed before the engine repair](https://github.com/CylentisAI/originbridge/commit/a8c32629b7d73f41df9b8e472f1d1e727126b918). The tool checks an intentionally wrong expectation too. A separate [42-example wording set](tests/data/quote_terms.json) records development probes for ambiguous supplier promises. [Question routing](results/routing-2026-12-28.json) and [timed journeys](results/journey-2026-12-28.json) are self-authored development measurements from the earlier release. Replaying one synthetic case 30 times cannot measure real-world accuracy or time saved by staff. [The field protocol](docs/evidence.md#trial) describes the independent work still needed.
 
 ## Run on your computer
 
@@ -89,10 +95,10 @@ The simulation uses SQLite, a private browser cookie and a single app process. A
 Extract the evidence ZIP into a separate directory. From that directory, use a trusted copy of the verifier and compare the key fingerprint independently. Keep your original receipt. The online link may expire.
 
 ```sh
-python /path/to/originbridge/tools/verify_origin_receipt.py dossier.json receipt.json public-key.txt review.pdf
+python /path/to/originbridge/tools/verify_origin_receipt.py dossier.json receipt.json public-key.txt review.pdf --reviewers reviewer
 ```
 
-This checks the PDF and decision record against the supplied key. The separate sample PDFs can be compared to the quote digests in the dossier. Uploaded supplier PDFs are not bundled.
+This checks the PDF, decision record and exact bytes of both reviewer copies in both formats against the supplied key. Omit `--reviewers reviewer` for older records. The separate sample PDFs can be compared to the quote digests in the dossier. Uploaded supplier PDFs are not bundled.
 
 ## Reproduce the checks
 
@@ -105,13 +111,14 @@ python tools/evaluate_questions.py
 python tools/measure_journeys.py -n 30
 ```
 
-For the browser checks, start a disposable local server on port 8911. Use Node.js and npm in a second terminal. These scripts refuse non-local origins. They exercise the app, the presentation and the optional trial separately. Use `ENGINE=firefox` or `ENGINE=webkit` for the desk and pass the engine name to the other two scripts.
+For the browser checks, start a disposable local server on port 8911. Use Node.js and npm in a second terminal. These scripts refuse non-local origins. They exercise the app, the presentation and the optional trial separately. Use `ENGINE=firefox` or `ENGINE=webkit` for the desk and handoff. Pass the engine name to the deck and trial scripts.
 
 ```sh
 cd tests/browser
 npm ci
 npx playwright install chromium firefox webkit
 node check.cjs
+node handoff.cjs
 node deck.cjs chromium
 node trial.cjs chromium
 ```
