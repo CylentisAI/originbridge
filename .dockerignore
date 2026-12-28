@@ -6,9 +6,13 @@
 !submission/
 !submission/OriginBridge_Pitch_Deck.pdf
 !submission/pitch_deck.html
-!submission/teleprompter.html
 !submission/assets/
-!submission/assets/**
+!submission/assets/hero-dubai-port.jpg
+!submission/assets/slide-??.png
+!submission/assets/deck.css
+!submission/assets/deck.js
+!submission/assets/deck-data.js
+!submission/assets/OriginBridge_Demo.vtt
 !tools/
 !tools/verify_origin_receipt.py
 !Dockerfile

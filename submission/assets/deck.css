@@ -1,0 +1,54 @@
+@font-face{font-family:DM;src:url(/static/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{background:#071b24;color:#f7fbfc;font:16px/1.46 DM,Arial,sans-serif;color-scheme:dark;--accent:#99edd2;--stage:min(calc((100dvh - 201px)*16/9),100%,1550px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:0 max(17px,3vw) 44px}
+header,main{width:min(100%,1550px);margin-inline:auto}
+header,header nav,header a,.controls,.below,#links{display:flex;align-items:center;gap:20px}
+header{justify-content:space-between;min-height:74px}
+header a,.brand,a,button,summary{color:inherit;font-weight:550;text-underline-offset:4px}
+button,summary{cursor:pointer;font:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #f7c888;outline-offset:4px}
+a:hover,summary:hover{color:var(--accent)}
+header a{gap:4px;text-decoration:none;font-size:.92rem}
+.brand{font-weight:720;letter-spacing:-.7px;font-size:1.22rem;gap:10px}
+.cta{padding:10px 17px;background:var(--accent);border-radius:9px;color:#082731;font-weight:680}
+.cta:hover{color:#0b3940;background:#dcfff0}
+main{max-width:max(440px,var(--stage));width:100%}
+.stage{position:relative;background:#092731;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #ffffff20;aspect-ratio:16/9;width:100%}
+img:not(.brand img),video{display:block;width:100%;height:100%;object-fit:contain}
+#video-error{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#071b24dd}
+#watch{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;border-radius:10px}
+#watch:focus-visible{outline-offset:-5px}
+#watch:hover{box-shadow:inset 0 0 0 3px #9fead2}
+.controls{padding:18px 0;gap:10px}
+.controls>button{font-size:24px;height:44px;width:48px;border:1px solid #52707b;background:#102e3a;border-radius:10px}
+.controls>button:hover{color:#0a2630;background:var(--accent)}
+.controls button:disabled{color:#9cb0b9;background:transparent;cursor:default;opacity:.65}
+.track{flex:1;padding-inline:14px}
+#place{margin:0;font-size:.9rem;font-weight:610;color:#e7eff0}
+#bars{display:flex;gap:1px;justify-content:stretch}
+#bars button{flex:1;border:none;height:23px;padding:0 2px;background:none}
+#bars button:after{display:block;content:'';height:4px;border-radius:2px;background:#476573}
+#bars [data-done]:after{background:#68b4a7}
+#bars [aria-current]:after,#bars button:hover:after{background:#b1ffdb;height:6px}
+.below{border-top:1px solid #2e4a57;padding-top:14px;align-items:baseline;flex-wrap:wrap;gap:12px;font-size:.92rem;color:#cedee4}
+.below details{flex:0 1 auto}
+.below details[open]{flex-basis:100%;max-width:790px}
+.below #links{flex-wrap:wrap;gap:10px 22px}
+.below a{color:var(--accent);font-size:.87rem}
+.below p{margin:8px 0 0;line-height:1.63}
+.below p:first-child{color:white;font-size:1.15rem;font-weight:650}
+#transcript p{white-space:pre-line;font-size:1rem}
+main:fullscreen{width:100%;max-width:none;display:grid;place-content:center;background:#061923}
+main:fullscreen .stage{border-radius:0;width:min(100vw,calc((100dvh - 68px)*16/9))}
+main:fullscreen .controls{padding:8px 16px}
+main:fullscreen .below{display:none}
+@media(max-width:750px){
+ header,header nav{gap:13px}header a{font-size:.85rem}header a span{display:none}.brand{font-size:1rem;gap:6px}.brand img{width:25px;height:25px}.cta{padding:7px 10px}
+ .track{padding-inline:3px}.controls{gap:6px}.controls>button{width:38px;height:39px;font-size:20px}#place{font-size:.79rem}#bars button{padding:0 1px}
+ .below{display:block}.below #links{margin:14px 0}.below #links a{font-size:.95rem}.below details{margin-block:6px}
+}
+@media(max-width:420px){header{flex-wrap:wrap;gap:10px;padding:13px 0}header nav{justify-content:space-between;width:100%}.cta{padding:8px 12px}.brand{font-size:1.07rem}header a{font-size:.93rem}}
+@media(max-height:515px) and (orientation:landscape){header{display:none}main{max-width:min(100%,calc((100dvh - 63px)*16/9))}.controls{padding:7px 0}}
+
+.stage video.prime{position:absolute;inset:0;width:1920px;height:1080px;opacity:0;pointer-events:none}

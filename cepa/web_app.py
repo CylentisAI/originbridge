@@ -52,8 +52,27 @@ PUBLIC_HOST = "originbridge-web-production.up.railway.app"
 MAX_BODY = 5 * 1024 * 1024
 app = FastAPI(title="OriginBridge · Shipment review sandbox", version=__version__, redoc_url=None)
 app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
-if (DECK / "assets").exists():
-    app.mount("/deck/assets", StaticFiles(directory=str(DECK / "assets")), name="deck_assets")
+
+# Only reviewed presentation assets are reachable. A file saved beside them
+# (e.g. an original pitch, outtake or private notes) is never published by name.
+PUBLIC_MEDIA = frozenset({
+    "hero-dubai-port.jpg", "OriginBridge_Demo.mp4", "OriginBridge_Demo.vtt",
+    "deck.css", "deck-data.js", "deck.js",
+    *(f"slide-{n:02d}.png" for n in range(1, 15)),
+})
+
+
+@app.api_route("/deck/assets/{asset}", methods=["GET", "HEAD"], include_in_schema=False)
+def presentation_asset(asset: str):
+    if asset not in PUBLIC_MEDIA:
+        raise HTTPException(404, "Unknown presentation asset.")
+    folder = (DECK / "assets").resolve()
+    target = (folder / asset).resolve()
+    if target.parent != folder or not target.is_file():
+        raise HTTPException(404, "Presentation asset unavailable.")
+    mime = {".vtt": "text/vtt", ".js": "text/javascript", ".css": "text/css",
+            ".mp4": "video/mp4", ".png": "image/png", ".jpg": "image/jpeg"}
+    return FileResponse(target, media_type=mime[target.suffix])
 
 
 def _base_url(req):
@@ -96,7 +115,7 @@ async def sandbox_boundary(req: Request, call_next):
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    if "Content-Security-Policy" not in response.headers and not path.startswith(("/docs", "/deck", "/teleprompter")):
+    if "Content-Security-Policy" not in response.headers and not path.startswith("/docs"):
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
             "font-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; "
@@ -268,7 +287,7 @@ def pitch_pdf():
 @app.get("/teleprompter")
 @app.get("/teleprompter/")
 def prompts():
-    return FileResponse(DECK / "teleprompter.html")
+    return RedirectResponse("/deck/")
 
 
 @app.get("/api/health")
