@@ -5,6 +5,7 @@ import time
 from typing import Any
 
 from cepa.engine import evaluate_shipment
+from cepa.origins import COUNTRY_CODES
 from cepa.lifecycle import (
     audit_export_doc_pack,
     compute_origin_drift_guard,
@@ -153,7 +154,7 @@ def resolve_missing_origin(
     supplier_name: str | None = None,
 ) -> ShipmentInput:
     """Apply an exporter's human answer to a missing origin question and re-evaluate."""
-    if not (origin_country.isascii() and origin_country.isalpha() and len(origin_country) == 2):
+    if not origin_country.isascii() or origin_country.upper() not in COUNTRY_CODES:
         raise ValueError("Provide an ISO two-letter country code.")
     new_lines = []
     found = False

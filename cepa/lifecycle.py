@@ -11,7 +11,7 @@ from typing import Any
 from cepa.controls import review_documents
 from cepa.engine import _evaluate_bom_math, evaluate_shipment
 from cepa.models import OriginVerdict, ShipmentInput
-from cepa.schedules import TABLES, as_of_today, hs_digits, lookup_tariff_8digit
+from cepa.schedules import TABLES, as_of_today, calendar_day, hs_digits, lookup_tariff_8digit
 from cepa.treaties import RESEARCH_ONLY, TREATIES, lookup_psr
 
 
@@ -55,7 +55,7 @@ def compute_origin_drift_guard(shipment: ShipmentInput, verdict: OriginVerdict, 
     for row in shipment.bom_lines:
         if row.declaration_expiry_date:
             try:
-                days = (date.fromisoformat(row.declaration_expiry_date) - today).days
+                days = (calendar_day(row.declaration_expiry_date) - today).days
             except ValueError:
                 days = None
             if days is None or days <= 60:

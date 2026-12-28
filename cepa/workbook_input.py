@@ -9,12 +9,12 @@ from datetime import timedelta
 from decimal import Decimal
 from io import BytesIO
 import math
-import re
 
 from openpyxl import load_workbook
 
 from cepa.models import BomLine, ShipmentInput, SupportingDoc
 from cepa.schedules import as_of_today
+from cepa.origins import COUNTRY_CODES
 
 TABS = ("Shipment", "Materials", "Documents")
 FIELDS = ("Shipment ID", "Exporter", "Manufacturing site", "Destination", "Product", "Product HS code",
@@ -113,7 +113,7 @@ def read_template(data, infer_category):
         key, description, hs, amount, origin, proof, swap, packing, days, reference = cells
         row = f"Materials row {idx}"
         country = _text(origin, row, False).upper()
-        if country and not re.fullmatch("[A-Z]{2}", country):
+        if country and country not in COUNTRY_CODES:
             raise ValueError(f"Use a two-letter country code at Materials F{idx} or leave it blank.")
         hs = _text(hs, row, False)
         description = _text(description, f"Materials C{idx}")

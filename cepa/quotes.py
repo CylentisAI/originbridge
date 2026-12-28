@@ -11,7 +11,7 @@ import unicodedata
 from fpdf import FPDF
 from pypdf import PdfReader
 
-from cepa.schedules import as_of_today
+from cepa.schedules import as_of_today, calendar_day
 from cepa.sample_terms import QUOTE_DAYS
 
 INSTRUCTIONS = (
@@ -174,10 +174,10 @@ def _delivery_days(clauses: list[str], spans: list, issues: list) -> int | None:
 
 def quote_date_issues(q: dict, through: date, on: date) -> list[str]:
     issues = []
-    if q.get("quote_valid_until") and date.fromisoformat(q["quote_valid_until"]) < on:
+    if q.get("quote_valid_until") and calendar_day(q["quote_valid_until"]) < on:
         issues.append("The quotation has expired. Request a current quote.")
     until = q.get("origin_declaration_valid_until")
-    if until and date.fromisoformat(until) < max(on, through):
+    if until and calendar_day(until) < max(on, through):
         issues.append("The origin declaration expires before the shipment. Obtain a replacement.")
     return issues
 
@@ -256,7 +256,7 @@ def extract_terms(raw: str) -> dict:
                 issues.append("Use one explicit expiry date in YYYY-MM-DD for each document.")
                 continue
             try:
-                parsed = date.fromisoformat(dates[0]).isoformat()
+                parsed = calendar_day(dates[0]).isoformat()
             except ValueError:
                 issues.append("Invalid expiry date.")
                 continue

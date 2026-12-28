@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from cepa.economics import money
 from cepa.models import ShipmentInput
 from cepa.quotes import quote_date_issues
+from cepa.schedules import calendar_day
 
 
 def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
@@ -13,11 +14,11 @@ def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
         raise ValueError("Use a lead-time budget of 1 to 180 days.")
     dates = [today + timedelta(days=requested_days)]
     if shipment.expected_shipment_date:
-        dates.append(date.fromisoformat(shipment.expected_shipment_date))
+        dates.append(calendar_day(shipment.expected_shipment_date))
     for doc in shipment.supporting_docs:
         if doc.doc_type == "letter_of_credit" and doc.doc_expiry_date:
             try:
-                dates.append(date.fromisoformat(doc.doc_expiry_date))
+                dates.append(calendar_day(doc.doc_expiry_date))
             except ValueError:
                 pass  # Invalid credit dates are held by the document checks.
     deadline = min(dates)

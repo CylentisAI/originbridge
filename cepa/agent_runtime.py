@@ -26,7 +26,7 @@ from cepa.intake import parse_messy_text_to_shipment
 from cepa.models import ShipmentInput, SupplierMatch
 from cepa.quotes import can_attest, extract_terms, make_sample_supplier_quote_pdf, pdf_text, quote_date_issues
 from cepa.receipt import build_coo_dossier_text, sign_origin_dossier, verify_origin_receipt
-from cepa.schedules import as_of_today
+from cepa.schedules import as_of_today, calendar_day
 from cepa.sample_terms import BANK_DAYS, OFFERS, ORIGINAL_INPUT
 from cepa.sourcing import dated_shipment, rank_candidates
 
@@ -327,7 +327,7 @@ def ingest_supplier_reply(case_id: str, *, supplier_id=None, pdf_bytes=None, fil
             if lead_time_days is not None and (type(lead_time_days) is not int or not 1 <= lead_time_days <= 365):
                 raise ValueError("Supply delivery in calendar days.")
             if origin_declaration_valid_until:
-                date.fromisoformat(origin_declaration_valid_until)
+                calendar_day(origin_declaration_valid_until)
             digest.update(json.dumps(structured, sort_keys=True).encode())
             q = {**extract_terms(""), **structured, "origin_denied": origin_declaration_attached is False}
             label, kind = "Typed terms", "manual"
@@ -373,7 +373,7 @@ def confirm_evidence(case_id, *, owner="local", revision=None, quote_sha256, ref
             raise InvalidStateTransitionError("The quotation needs correction. Submit a new response.")
         if (q["origin_declaration_valid_until"] and q["origin_declaration_valid_until"] != valid_until):
             raise ValueError("Conflicting expiry dates require a corrected response.")
-        if date.fromisoformat(valid_until) < max(as_of_today(), date.fromisoformat(c["deliver_by"])):
+        if calendar_day(valid_until) < max(as_of_today(), date.fromisoformat(c["deliver_by"])):
             raise ValueError("The declaration would expire before the planned shipment.")
         q["evidence_review"] = {"mode": "USER_ATTESTED", "reference": reference.strip()[:140],
                                 "verified_by_issuer": False, "date": as_of_today().isoformat()}

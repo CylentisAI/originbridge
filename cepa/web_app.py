@@ -309,15 +309,15 @@ def sample_note():
         "en": ("Shipment to Mumbai, India. Product HS 33049990\nFOB AED 650,000\nEXW AED 620,000\n"
                "Peptide complex from France HS 293690 | AED 175,000\n"
                "Emulsifier from Germany HS 340242 | AED 135,000\n"
-               "Fragrance from Dubai HS 330290 | AED 54,000\n"
+               "Fragrance made in Dubai, UAE HS 330290 | AED 54,000\n"
                "PET bottles and closures HS 392330 | AED 118,000 | origin unknown\n"
-               "Printed cartons from Dubai HS 481920 | AED 26,000"),
+               "Printed cartons made in Dubai, UAE HS 481920 | AED 26,000"),
         "ar": ("شحنة إلى مومباي، الهند. رمز المنتج ٣٣٠٤٩٩٩٠\nقيمة التصدير ٦٥٠٬٠٠٠ درهم\nسعر المصنع ٦٢٠٬٠٠٠ درهم\n"
                "مركب من فرنسا الرمز الجمركي ٢٩٣٦٩٠ | ١٧٥٬٠٠٠ درهم\n"
                "مستحلب من ألمانيا الرمز الجمركي ٣٤٠٢٤٢ | ١٣٥٬٠٠٠ درهم\n"
-               "عطر من دبي الرمز الجمركي ٣٣٠٢٩٠ | ٥٤٬٠٠٠ درهم\n"
+               "عطر صنع في دبي، الإمارات الرمز الجمركي ٣٣٠٢٩٠ | ٥٤٬٠٠٠ درهم\n"
                "عبوات الرمز الجمركي ٣٩٢٣٣٠ | ١١٨٬٠٠٠ درهم | المنشأ غير معروف\n"
-               "كرتون من دبي الرمز الجمركي ٤٨١٩٢٠ | ٢٦٬٠٠٠ درهم"),
+               "كرتون صنع في دبي، الإمارات الرمز الجمركي ٤٨١٩٢٠ | ٢٦٬٠٠٠ درهم"),
     }
 
 

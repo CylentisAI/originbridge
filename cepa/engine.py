@@ -10,7 +10,7 @@ from datetime import date
 
 from cepa.controls import review_documents
 from cepa.economics import deal, estimate, money, pricing_issue, schedule_evidence
-from cepa.schedules import ENTRY, as_of_today, hs_digits
+from cepa.schedules import ENTRY, FX_TO_AED, as_of_today, calendar_day, hs_digits
 from cepa.models import (
     BomLine,
     ContradictionFlag,
@@ -475,7 +475,8 @@ def _find_counterfactual_swaps(
                     "origin_verified": True,
                     "cost_aed": round(l.cost_aed + item["switch_cost"], 2),
                     "supplier_name": top.name,
-                    "sub_bom": [],
+                    "currency": "AED", "cost_foreign": None,
+                    "declaration_expiry_date": None, "sub_bom": [],
                 }
             )
         new_lines = [swapped_map.get(l.line_id, l) for l in shipment.bom_lines]
@@ -567,7 +568,7 @@ def _expiry_issue(value: str | None, valid_through: date) -> str | None:
     if not value:
         return None
     try:
-        if date.fromisoformat(value) < valid_through:
+        if calendar_day(value) < valid_through:
             return f"expires {value}, before {valid_through.isoformat()}"
     except ValueError:
         return "has an unreadable validity date"
@@ -599,6 +600,10 @@ def evaluate_shipment(shipment: ShipmentInput) -> OriginVerdict:
     on = date.fromisoformat(shipment.expected_shipment_date) if shipment.expected_shipment_date else today
     line = lookup_tariff_8digit(corridor, shipment.product_hs_code, on)
     evidence = schedule_evidence(shipment, line, psr, on)
+    evidence["illustrative_fx_to_aed"] = {
+        row.currency: FX_TO_AED[row.currency] for row in shipment.bom_lines
+        if row.currency != "AED" and row.cost_foreign is not None
+    }
     contradictions = detect_origin_contradictions(shipment, treaty.allowed_origin_countries)
     contradicted = {c.line_id for c in contradictions}
     math = _evaluate_bom_math(shipment, treaty, psr, shipment.bom_lines, contradicted)

@@ -1,9 +1,8 @@
 """Cross-document evidence control used at intake, analysis and final review."""
-from datetime import date
 from decimal import Decimal
 
 from cepa.models import ShipmentInput
-from cepa.schedules import as_of_today, hs_digits
+from cepa.schedules import as_of_today, calendar_day, hs_digits
 
 DOCS = {
     "commercial_invoice": "Commercial invoice",
@@ -16,7 +15,7 @@ DOCS = {
 def _parse(raw):
     if raw:
         try:
-            return date.fromisoformat(raw)
+            return calendar_day(raw)
         except ValueError:
             return None
     return None

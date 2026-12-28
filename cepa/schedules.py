@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
 from datetime import date, datetime, timedelta, timezone
 import gzip
 import hashlib
@@ -63,12 +64,15 @@ FX_TO_AED: dict[str, float] = {
 }
 
 
-def convert_to_aed(amount: float, currency: str) -> float:
+def convert_to_aed(amount: float | Decimal, currency: str) -> float:
     code = (currency or "AED").strip().upper()
     rate = FX_TO_AED.get(code)
     if rate is None:
         raise ValueError(f"Unsupported currency '{currency}'. Supported: {sorted(FX_TO_AED)}")
-    return round(amount * rate, 2)
+    source = Decimal(str(amount))
+    if not source.is_finite() or not 0 <= source <= 10**15:
+        raise ValueError("Material value is outside the supported range.")
+    return float((source * Decimal(str(rate))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 DUBAI = timezone(timedelta(hours=4), name="GST")
@@ -77,6 +81,17 @@ DUBAI = timezone(timedelta(hours=4), name="GST")
 def as_of_today() -> date:
     """Business cutoffs follow the exporter in Dubai. Audit instants use UTC."""
     return datetime.now(DUBAI).date()
+
+
+def calendar_day(value: str) -> date:
+    """Read one unambiguous calendar date across materials, quotes and documents."""
+    try:
+        day = date.fromisoformat(value)
+        if day.isoformat() == value:
+            return day
+    except (TypeError, ValueError):
+        pass
+    raise ValueError("Enter a calendar date as YYYY-MM-DD.")
 
 
 def hs_digits(code: str) -> str:

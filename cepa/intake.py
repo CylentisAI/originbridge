@@ -36,188 +36,17 @@ from openpyxl import load_workbook
 
 from cepa.models import BomLine, ShipmentInput
 from cepa.workbook_input import read_template
-from cepa.schedules import FX_TO_AED, convert_to_aed
+from cepa.origins import normalize_country
+from cepa.material_columns import find_columns
+from cepa.material_values import (
+    header_currency,
+    inline_money as _extract_inline_money,
+    money_cell as _parse_money_cell,
+    material_price,
+)
 
 # Load local project .env if present (optional; only used for messy text / invoice photo OCR)
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
-
-COUNTRY_ALIASES: dict[str, str] = {
-    "uae": "AE",
-    "u.a.e": "AE",
-    "u.a.e.": "AE",
-    "united arab emirates": "AE",
-    "dubai": "AE",
-    "abu dhabi": "AE",
-    "sharjah": "AE",
-    "ajman": "AE",
-    "ras al khaimah": "AE",
-    "jafza": "AE",
-    "jebel ali": "AE",
-    "dip": "AE",
-    "kezad": "AE",
-    "kizad": "AE",
-    "ae": "AE",
-    "الإمارات": "AE",
-    "الامارات": "AE",
-    "دبي": "AE",
-    "أبوظبي": "AE",
-    "جبل علي": "AE",
-    "india": "IN",
-    "in": "IN",
-    "mumbai": "IN",
-    "nhava sheva": "IN",
-    "gujarat": "IN",
-    "ahmedabad": "IN",
-    "chennai": "IN",
-    "delhi": "IN",
-    "الهند": "IN",
-    "مومباي": "IN",
-    "australia": "AU",
-    "au": "AU",
-    "sydney": "AU",
-    "melbourne": "AU",
-    "brisbane": "AU",
-    "أستراليا": "AU",
-    "استراليا": "AU",
-    "china": "CN",
-    "p.r.c": "CN",
-    "p.r.c.": "CN",
-    "prc": "CN",
-    "cn": "CN",
-    "shenzhen": "CN",
-    "guangzhou": "CN",
-    "ningbo": "CN",
-    "shanghai": "CN",
-    "yiwu": "CN",
-    "الصين": "CN",
-    "germany": "DE",
-    "de": "DE",
-    "ألمانيا": "DE",
-    "italy": "IT",
-    "it": "IT",
-    "إيطاليا": "IT",
-    "france": "FR",
-    "fr": "FR",
-    "فرنسا": "FR",
-    "usa": "US",
-    "u.s.a": "US",
-    "us": "US",
-    "united states": "US",
-    "أمريكا": "US",
-    "uk": "GB",
-    "u.k": "GB",
-    "gb": "GB",
-    "united kingdom": "GB",
-    "britain": "GB",
-    "turkey": "TR",
-    "turkiye": "TR",
-    "türkiye": "TR",
-    "istanbul": "TR",
-    "tr": "TR",
-    "تركيا": "TR",
-    "indonesia": "ID",
-    "jakarta": "ID",
-    "id": "ID",
-    "إندونيسيا": "ID",
-    "belgium": "BE",
-    "be": "BE",
-    "switzerland": "CH",
-    "ch": "CH",
-    "spain": "ES",
-    "es": "ES",
-    "netherlands": "NL",
-    "nl": "NL",
-    "south korea": "KR",
-    "korea": "KR",
-    "seoul": "KR",
-    "busan": "KR",
-    "kr": "KR",
-    "كوريا": "KR",
-    "japan": "JP",
-    "tokyo": "JP",
-    "jp": "JP",
-    "اليابان": "JP",
-    "vietnam": "VN",
-    "viet nam": "VN",
-    "ho chi minh": "VN",
-    "hanoi": "VN",
-    "vn": "VN",
-    "فيتنام": "VN",
-    "taiwan": "TW",
-    "tw": "TW",
-    "malaysia": "MY",
-    "kuala lumpur": "MY",
-    "port klang": "MY",
-    "my": "MY",
-    "ماليزيا": "MY",
-    "chile": "CL",
-    "santiago": "CL",
-    "valparaiso": "CL",
-    "cl": "CL",
-    "تشيلي": "CL",
-    "new zealand": "NZ",
-    "auckland": "NZ",
-    "nz": "NZ",
-    "نيوزيلندا": "NZ",
-    "jordan": "JO",
-    "amman": "JO",
-    "aqaba": "JO",
-    "jo": "JO",
-    "الأردن": "JO",
-    "الاردن": "JO",
-    "serbia": "RS",
-    "belgrade": "RS",
-    "rs": "RS",
-    "mauritius": "MU",
-    "port louis": "MU",
-    "mu": "MU",
-    "costa rica": "CR",
-    "san jose": "CR",
-    "cr": "CR",
-    "georgia": "GE",
-    "tbilisi": "GE",
-    "ge": "GE",
-    "cambodia": "KH",
-    "phnom penh": "KH",
-    "kh": "KH",
-    "azerbaijan": "AZ",
-    "baku": "AZ",
-    "az": "AZ",
-    "ukraine": "UA",
-    "kyiv": "UA",
-    "odesa": "UA",
-    "ua": "UA",
-    "israel": "IL",
-    "haifa": "IL",
-    "tel aviv": "IL",
-    "il": "IL",
-    "kazakhstan": "KZ",
-    "almaty": "KZ",
-    "armenia": "AM",
-    "belarus": "BY",
-    "kyrgyzstan": "KG",
-    "russia": "RU",
-    "moscow": "RU",
-    "dr congo": "CD",
-    "drc": "CD",
-    "congo": "CD",
-    "kinshasa": "CD",
-    "kenya": "KE",
-    "mombasa": "KE",
-    "nairobi": "KE",
-    "philippines": "PH",
-    "manila": "PH",
-    "nigeria": "NG",
-    "lagos": "NG",
-    "gabon": "GA",
-    "sierra leone": "SL",
-    "central african republic": "CF",
-    "thailand": "TH",
-    "pakistan": "PK",
-    "bangladesh": "BD",
-    "saudi arabia": "SA",
-    "singapore": "SG",
-}
 
 # Routing hints only. Treaty and tariff availability are evaluated separately.
 CORRIDOR_DEST_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
@@ -249,80 +78,10 @@ CORRIDOR_DEST_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
     ("UAE-IN", ("india", "mumbai", "nhava sheva", "chennai", "delhi", "gujarat", "الهند", "مومباي")),
 ]
 
-# Currency symbols & ISO codes for multi-currency extraction
-CURRENCY_SYMBOL_MAP: dict[str, str] = {
-    "$": "USD",
-    "us$": "USD",
-    "usd": "USD",
-    "€": "EUR",
-    "eur": "EUR",
-    "£": "GBP",
-    "gbp": "GBP",
-    "¥": "CNY",
-    "cny": "CNY",
-    "rmb": "CNY",
-    "₹": "INR",
-    "inr": "INR",
-    "rs": "INR",
-    "rs.": "INR",
-    "aed": "AED",
-    "dhs": "AED",
-    "dh": "AED",
-    "درهم": "AED",
-    "aud": "AUD",
-    "a$": "AUD",
-    "jpy": "JPY",
-    "chf": "CHF",
-    "krw": "KRW",
-    "try": "TRY",
-    "idr": "IDR",
-    "myr": "MYR",
-    "vnd": "VND",
-    "clp": "CLP",
-    "nzd": "NZD",
-    "jod": "JOD",
-    "sgd": "SGD",
-    "sar": "SAR",
-    "kzt": "KZT",
-}
-
-# English + Arabic header keywords for auto-detecting the real table row in messy spreadsheets
-HEADER_GROUPS: dict[str, tuple[str, ...]] = {
-    "desc": ("description", "desc", "item", "material", "component", "part", "product", "ingredient", "particulars", "name", "الوصف", "الصنف", "المادة", "البند", "المنتج"),
-    "hs": ("hs", "hsn", "tariff", "commodity", "harmonized", "code", "الرمز الجمركي", "الرمز"),
-    "origin": ("origin", "country", "made in", "coo", "source", "المنشأ", "بلد المنشأ", "الدولة"),
-    "cost": ("cost", "value", "amount", "total", "ext", "extended", "aed", "usd", "eur", "التكلفة", "القيمة", "المبلغ", "الإجمالي"),
-    "unit_price": ("unit price", "unit cost", "rate", "price/unit", "unit_price", "unit_cost", "سعر الوحدة", "السعر"),
-    "qty": ("qty", "quantity", "units", "pcs", "weight", "الكمية", "العدد"),
-    "currency": ("currency", "curr", "ccy", "العملة"),
-    "supplier": ("supplier", "vendor", "manufacturer", "maker", "factory", "المورد", "المصنع"),
-    "verified": ("verified", "declaration", "proof", "doc", "certificate", "شهادة", "إقرار"),
-    "line_id": ("line", "id", "sku", "part no", "item no", "sr", "sl", "no.", "رقم"),
-}
-
 SUMMARY_ROW_RE = re.compile(
     r"^\s*(?:sub[\s\-]?total|grand\s+total|total(?:\s+(?:cost|value|materials|amount|bom|fob|exw|ex-works|invoice|cif|parts))?|net\s+total|vat\b|tax\b|freight\b|shipping\b|insurance\b|profit\b|margin\b|fob\s+value|ex[\-\s]?works|notes?:|prepared\s+by|الإجمالي|المجموع|ضريبة)\b",
     re.IGNORECASE,
 )
-
-
-def normalize_country(raw: str | None, *, free_text: bool = False) -> str | None:
-    if not raw:
-        return None
-    s = raw.strip().lower()
-    if s in ("", "unknown", "tbd", "n/a", "na", "none", "?", "unverified", "missing", "-", "--", "غير محدد", "غير معروف"):
-        return None
-    if not free_text:
-        if s in COUNTRY_ALIASES:
-            return COUNTRY_ALIASES[s]
-        if len(s) == 2 and s.isalpha():
-            return s.upper()
-    for alias, code in sorted(COUNTRY_ALIASES.items(), key=lambda kv: len(kv[0]), reverse=True):
-        if free_text and len(alias) <= 2 and alias.isascii():
-            continue
-        if re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", s):
-            return code
-    return None
 
 
 def detect_corridor(text: str, default: str = "UAE-UNSET") -> str:
@@ -368,83 +127,6 @@ def infer_category(description: str, hs_code: str) -> str:
     return "general_industrial"
 
 
-def _parse_money_cell(raw_val: Any, default_currency: str = "AED") -> tuple[float, str, float | None]:
-    """Parse a cell like 'USD 32,000', '$32k', '€18,500', '118000', or 'AED 54,000'.
-
-    Returns (cost_aed, currency_code, cost_foreign_or_none).
-    """
-    if default_currency.upper() not in FX_TO_AED:
-        raise ValueError("Currency needs an explicit AED conversion.")
-    if raw_val is None:
-        return 0.0, default_currency, None
-    if isinstance(raw_val, (int, float)):
-        val = float(raw_val)
-        if val < 0:
-            raise ValueError("A material cost cannot be negative.")
-        ccy = default_currency.upper() if default_currency.upper() in FX_TO_AED else "AED"
-        if ccy != "AED":
-            return convert_to_aed(val, ccy), ccy, round(val, 2)
-        return round(val, 2), "AED", None
-
-    s = str(raw_val).strip()
-    if not s:
-        return 0.0, default_currency, None
-
-    ccy = default_currency.upper() if default_currency.upper() in FX_TO_AED else "AED"
-    low = s.lower()
-    if re.search(r"[-−]\s*\d|\(\s*\d[\d,.]*\s*\)", low):
-        raise ValueError("A material cost cannot be negative.")
-    # Check currency prefixes/symbols
-    for sym, code in sorted(CURRENCY_SYMBOL_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
-        if sym in ("$", "€", "£", "¥", "₹"):
-            if sym in low:
-                ccy = code
-                break
-        elif re.search(rf"(?<!\w){re.escape(sym)}(?!\w)", low):
-            ccy = code
-            break
-
-    # Support shorthand like $32k or AED 54.5k
-    k_mult = 1000.0 if re.search(r"\d\s*k\b", low) else (1_000_000.0 if re.search(r"\d\s*m\b", low) else 1.0)
-    num_match = re.search(r"([0-9][0-9,]*(?:\.[0-9]+)?)", s)
-    if not num_match:
-        return 0.0, ccy, None
-    val = float(num_match.group(1).replace(",", "")) * k_mult
-    if ccy != "AED":
-        return convert_to_aed(val, ccy), ccy, round(val, 2)
-    return round(val, 2), "AED", None
-
-
-def _detect_currency_from_header(header_text: str) -> str:
-    low = header_text.lower()
-    for sym, code in sorted(CURRENCY_SYMBOL_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
-        if sym in ("$", "€", "£", "¥", "₹"):
-            if sym in low:
-                return code
-        elif re.search(rf"(?<!\w){re.escape(sym)}(?!\w)", low):
-            return code
-    return "AED"
-
-
-def _score_header_row(cells: list[Any]) -> int:
-    """Score how likely a spreadsheet/table row is to be the real column header row."""
-    score = 0
-    matched_groups: set[str] = set()
-    non_empty = [str(c or "").strip().lower() for c in cells if c is not None and str(c).strip() != ""]
-    if len(non_empty) < 2:
-        return 0
-    for txt in non_empty:
-        # Pure numbers are data rows, not header rows
-        if re.fullmatch(r"[0-9,.\-%$€£¥₹\s]+", txt):
-            continue
-        for grp, kws in HEADER_GROUPS.items():
-            if grp not in matched_groups and any(kw in txt for kw in kws):
-                matched_groups.add(grp)
-                score += 2 if grp in ("desc", "cost", "origin", "unit_price") else 1
-                break
-    return score
-
-
 def _rows_to_bom_lines(
     raw_table: list[list[Any]],
     source_label: str,
@@ -454,19 +136,10 @@ def _rows_to_bom_lines(
     if not raw_table:
         return [], meta
 
-    # Find best header row in first 20 rows (handles logo/title banners on rows 1-10!)
-    best_idx = 0
-    best_score = -1
-    for i, row in enumerate(raw_table[:20]):
-        sc = _score_header_row(list(row))
-        if sc > best_score:
-            best_score = sc
-            best_idx = i
-
-    if best_score < 2:
-        # Not a recognizable cost/parts table
+    found = find_columns(raw_table)
+    if found is None:
         return [], meta
-
+    best_idx, columns = found
     meta["header_row"] = best_idx + 1
 
     # Scan banner rows above header for FOB / destination / exporter hints
@@ -478,39 +151,19 @@ def _rows_to_bom_lines(
         meta["banner_text"] = banner_text
 
     headers = [str(h or "").strip() for h in raw_table[best_idx]]
-    headers_low = [h.lower() for h in headers]
-
-    def find_col(group: str, exclude: set[int] | None = None) -> int | None:
-        exc = exclude or set()
-        for kw in HEADER_GROUPS[group]:
-            for idx, h in enumerate(headers_low):
-                if idx in exc:
-                    continue
-                if kw in h:
-                    return idx
-        return None
-
-    col_desc = find_col("desc")
-    col_hs = find_col("hs")
-    col_origin = find_col("origin")
-    col_currency = find_col("currency")
-    col_unit_price = find_col("unit_price")
-    col_qty = find_col("qty")
-    col_cost = find_col("cost", exclude={c for c in (col_unit_price,) if c is not None})
-    # If there is no separate cost column but a generic "price" column exists, use it
-    if col_cost is None and col_unit_price is not None and col_qty is None:
-        col_cost = col_unit_price
-        col_unit_price = None
-    col_supplier = find_col("supplier")
-    col_verified = find_col("verified")
-    col_line_id = find_col("line_id", exclude={c for c in (col_hs,) if c is not None})
-
-    cost_header_ccy = _detect_currency_from_header(headers[col_cost]) if col_cost is not None else "AED"
-    unit_header_ccy = _detect_currency_from_header(headers[col_unit_price]) if col_unit_price is not None else cost_header_ccy
+    col_desc, col_hs = columns.get("description"), columns.get("hs")
+    col_origin, col_verified = columns.get("origin"), columns.get("proof")
+    col_supplier, col_line_id = columns.get("supplier"), columns.get("line")
+    col_currency, col_qty = columns.get("currency"), columns.get("qty")
+    col_unit_price, col_cost = columns.get("unit"), columns.get("total")
+    cost_header_ccy = header_currency(headers[col_cost]) if col_cost is not None else None
+    unit_header_ccy = header_currency(headers[col_unit_price]) if col_unit_price is not None else None
 
     lines: list[BomLine] = []
     for r_offset, vals in enumerate(raw_table[best_idx + 1 :], start=best_idx + 2):
         row_list = list(vals)
+        if any(v is not None and str(v).strip() for v in row_list[len(headers):]):
+            raise ValueError(f"Unexpected columns in row {r_offset}. Quote amounts containing commas.")
         if not any(v is not None and str(v).strip() != "" for v in row_list):
             continue
 
@@ -531,41 +184,11 @@ def _rows_to_bom_lines(
         if not desc and get(col_cost) is None and get(col_unit_price) is None:
             continue
 
-        # Determine row currency (Currency column overrides header default)
-        row_ccy = cost_header_ccy
-        raw_ccy_cell = get(col_currency)
-        if raw_ccy_cell is not None:
-            c_txt = str(raw_ccy_cell).strip().upper()
-            if c_txt in FX_TO_AED:
-                row_ccy = c_txt
-            elif c_txt.lower() in CURRENCY_SYMBOL_MAP:
-                row_ccy = CURRENCY_SYMBOL_MAP[c_txt.lower()]
-            else:
-                raise ValueError(f"Check currency at row {r_offset}. Enter the converted AED cost for unsupported currencies.")
-
-        # Parse cost: prefer total cost column, or fall back to Qty x Unit Price!
-        raw_cost_cell = get(col_cost)
-        cost_aed, final_ccy, cost_foreign = _parse_money_cell(raw_cost_cell, default_currency=row_ccy)
-
-        if cost_aed <= 0.0 and col_unit_price is not None:
-            u_raw = get(col_unit_price)
-            q_raw = get(col_qty)
-            u_aed, u_ccy, u_foreign = _parse_money_cell(u_raw, default_currency=row_ccy if raw_ccy_cell else unit_header_ccy)
-            qty_num = 1.0
-            if q_raw is None and col_qty is not None and u_aed > 0:
-                raise ValueError(f"Quantity missing in row {r_offset}.")
-            if q_raw is not None:
-                if re.search(r"[-−]", str(q_raw)):
-                    raise ValueError(f"Invalid quantity in row {r_offset}.")
-                qm = re.search(r"([0-9][0-9,]*(?:\.[0-9]+)?)", str(q_raw))
-                if qm:
-                    qty_num = float(qm.group(1).replace(",", ""))
-                elif u_aed > 0:
-                    raise ValueError(f"Check quantity at row {r_offset}.")
-            if u_aed > 0.0:
-                cost_aed = round(u_aed * qty_num, 2)
-                final_ccy = u_ccy
-                cost_foreign = round(u_foreign * qty_num, 2) if u_foreign is not None else None
+        cost_aed, final_ccy, cost_foreign = material_price(
+            total=get(col_cost), unit=get(col_unit_price), quantity=get(col_qty),
+            row_currency=get(col_currency), total_currency=cost_header_ccy,
+            unit_currency=unit_header_ccy, row=r_offset,
+        )
 
         # Skip rows that have neither a description nor any cost
         if not desc and cost_aed <= 0.0:
@@ -582,7 +205,7 @@ def _rows_to_bom_lines(
                 hs_raw = hsm.group(1)
 
         raw_origin = get(col_origin)
-        cc = normalize_country(str(raw_origin) if raw_origin is not None else None)
+        cc = normalize_country(str(raw_origin) if raw_origin is not None else None, places=True)
         sup = str(get(col_supplier) or "").strip()
         verified_raw = get(col_verified)
         if verified_raw is None:
@@ -590,8 +213,8 @@ def _rows_to_bom_lines(
         else:
             origin_verified = str(verified_raw).strip().lower() in ("true", "yes", "1", "y", "verified", "confirmed", "نعم")
 
-        # Never mark verified if country is missing
-        if not cc:
+        # A place name alone is a hint, never evidence of origin.
+        if not cc or normalize_country(str(raw_origin)) != cc:
             origin_verified = False
 
         meta["currencies_seen"].add(final_ccy)
@@ -609,7 +232,7 @@ def _rows_to_bom_lines(
                 category=infer_category(desc, hs_raw),
                 origin_country=cc,
                 supplier_name=sup,
-                cost_aed=max(0.0, cost_aed),
+                cost_aed=cost_aed,
                 currency=final_ccy,
                 cost_foreign=cost_foreign,
                 origin_verified=origin_verified,
@@ -636,23 +259,28 @@ def _parse_spreadsheet_with_meta(file_bytes: bytes, filename: str) -> tuple[list
     banners: list[str] = []
 
     if lower.endswith(".xlsx") or lower.endswith(".xlsm"):
-        wb = load_workbook(io.BytesIO(file_bytes), data_only=True, read_only=True, keep_links=False)
-        for sheet_name in wb.sheetnames:
-            ws = wb[sheet_name]
-            if not ws.max_row or not ws.max_column or ws.max_row > 2000 or ws.max_column > 120:
-                raise ValueError("Limit each worksheet to 2,000 rows and 120 columns.")
-            raw_table = [list(row) for row in ws.iter_rows(values_only=True)]
+        wb = load_workbook(io.BytesIO(file_bytes), data_only=False, read_only=True, keep_links=False)
+        try:
             if len(wb.sheetnames) > 20:
                 raise ValueError("Use a workbook with at most 20 sheets.")
-            s_lines, s_meta = _rows_to_bom_lines(raw_table, f"{filename} [{sheet_name}]")
-            if s_meta.get("banner_text"):
-                banners.append(str(s_meta["banner_text"]))
-            if s_lines:
-                sheets_read.append(sheet_name)
-                skipped_summary += int(s_meta.get("skipped_summary_rows", 0))
-                currencies.update(s_meta.get("currencies_seen") or set())
-                all_lines.extend(s_lines)
-        wb.close()
+            for ws in wb:
+                if not ws.max_row or not ws.max_column or ws.max_row > 2000 or ws.max_column > 120:
+                    raise ValueError("Limit each worksheet to 2,000 rows and 120 columns.")
+                raw_table = []
+                for cells in ws.iter_rows():
+                    if any(c.data_type in {"f","e"} for c in cells):
+                        raise ValueError("Provide a values-only workbook. Check formulas and errors before upload.")
+                    raw_table.append([c.value for c in cells])
+                s_lines, s_meta = _rows_to_bom_lines(raw_table, f"{filename} [{ws.title}]")
+                if s_meta.get("banner_text"):
+                    banners.append(str(s_meta["banner_text"]))
+                if s_lines:
+                    sheets_read.append(ws.title)
+                    skipped_summary += s_meta["skipped_summary_rows"]
+                    currencies.update(s_meta["currencies_seen"])
+                    all_lines.extend(s_lines)
+        finally:
+            wb.close()
         # Re-number duplicate line_ids across multiple tabs cleanly
         seen_ids: set[str] = set()
         for idx, ln in enumerate(all_lines, start=1):
@@ -686,53 +314,6 @@ def _parse_spreadsheet_with_meta(file_bytes: bytes, filename: str) -> tuple[list
         "banner_text": "\n".join(banners),
     }
     return all_lines, meta
-
-
-def _extract_inline_money(line: str) -> tuple[float, str, float | None] | None:
-    """Find any multi-currency price in a raw text line (WhatsApp, PDF, email).
-
-    Handles: AED 54,000, AED 54k, Dhs 118,000, $32,000, $32k, USD 45,000, €42k,
-    EUR 18,500, CNY 210,000, RMB 150k, £12,000, ₹850,000, 118,000 AED, etc.
-    """
-    # Pattern 1: Currency code or symbol BEFORE number
-    m = re.search(
-        r"(US\$|A\$|AED|Dhs?\.?|USD|EUR|CNY|RMB|GBP|INR|Rs\.?|AUD|JPY|CHF|KRW|TRY|IDR|MYR|VND|CLP|NZD|JOD|SGD|SAR|KZT|درهم|[\$€£¥₹])\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([kKmM])?(?!\w)",
-        line,
-        re.IGNORECASE,
-    )
-    if m:
-        sym = m.group(1).strip().lower().rstrip(".")
-        ccy = CURRENCY_SYMBOL_MAP.get(sym, CURRENCY_SYMBOL_MAP.get(m.group(1).strip().lower(), "AED"))
-        val = float(m.group(2).replace(",", ""))
-        suffix = (m.group(3) or "").lower()
-        if suffix == "k":
-            val *= 1000.0
-        elif suffix == "m":
-            val *= 1_000_000.0
-        if ccy != "AED":
-            return convert_to_aed(val, ccy), ccy, round(val, 2)
-        return round(val, 2), "AED", None
-
-    # Pattern 2: Number BEFORE currency code (e.g., "118,000 AED" or "32,000 USD" or "54k AED")
-    m2 = re.search(
-        r"\b([0-9][0-9,]*(?:\.[0-9]+)?)\s*([kKmM])?\s*(AED|Dhs?\.?|USD|EUR|CNY|RMB|GBP|INR|AUD|JPY|CHF|SAR|MYR|SGD|درهم)\b",
-        line,
-        re.IGNORECASE,
-    )
-    if m2:
-        val = float(m2.group(1).replace(",", ""))
-        suffix = (m2.group(2) or "").lower()
-        if suffix == "k":
-            val *= 1000.0
-        elif suffix == "m":
-            val *= 1_000_000.0
-        sym = m2.group(3).strip().lower().rstrip(".")
-        ccy = CURRENCY_SYMBOL_MAP.get(sym, "AED")
-        if ccy != "AED":
-            return convert_to_aed(val, ccy), ccy, round(val, 2)
-        return round(val, 2), "AED", None
-
-    return None
 
 
 def _strip_whatsapp_prefix(line: str) -> str:
@@ -787,7 +368,7 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
                 raise ValueError("Multiple ex-works values. Confirm one amount.")
             exw_val = cost_aed
             continue
-        if any(k in low for k in ("fob", "export value", "total export", "invoice value", "selling price", "ex-works", "exw", "total shipment")):
+        if any(k in low for k in ("fob", "export value", "total export", "invoice value", "selling price", "ex-works", "exw", "total shipment", "total invoice", "shipment value")):
             if fob_val is not None and abs(fob_val - cost_aed) > 0.01:
                 raise ValueError("Multiple FOB values. Confirm a single export value.")
             fob_val = cost_aed
@@ -822,21 +403,8 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
             }
         )
 
-    if fob_val is None:
-        fob_match = re.search(
-            r"(?:FOB|export value|total invoice|shipment value)\D{0,18}((?:US\$|AED|Dhs?\.?|USD|EUR|GBP|[\$€£])?\s*[0-9][0-9,]*(?:\.[0-9]+)?\s*[kKmM]?)",
-            raw_text,
-            re.IGNORECASE,
-        )
-        if fob_match:
-            parsed_fob = _extract_inline_money(fob_match.group(1))
-            if parsed_fob:
-                fob_val = parsed_fob[0]
-            else:
-                num_only = re.search(r"([0-9][0-9,]*(?:\.[0-9]+)?)", fob_match.group(1))
-                if num_only:
-                    fob_val = float(num_only.group(1).replace(",", ""))
-
+    # A bare number after "FOB" may use any currency. Only an explicit
+    # amount can supply the shipment price. An omitted price remains missing.
     corridor = detect_corridor(raw_text)
     prod_hs_match = re.search(r"(?:export(?:ing)?|product|finished|shipment)[^\n\d]{0,26}(?:hs\s*(?:code)?|code)\s*[:=]?\s*(\d{4}\.\d{2}(?:\.\d{2})?|\d{8}|\d{6})\b", raw_text, re.IGNORECASE)
     prod_hs = prod_hs_match.group(1) if prod_hs_match else ""
@@ -914,7 +482,7 @@ def _parse_pdf_bytes(file_bytes: bytes, filename: str) -> tuple[list[BomLine], d
         lines = [BomLine(**item) for item in parsed_dict.get("bom_lines", [])]
         meta["detected_corridor"] = parsed_dict.get("destination_corridor")
         meta["detected_fob_aed"] = parsed_dict.get("fob_value_aed")
-        meta["currencies_converted"] = sorted({l.currency for l in lines})
+        meta["currencies_converted"] = sorted({row.currency for row in lines})
     else:
         meta["detected_corridor"] = detect_corridor(full_text)
         meta["detected_fob_aed"] = _offline_parse_messy_text(full_text).get("fob_value_aed")
@@ -950,7 +518,7 @@ def _parse_docx_bytes(file_bytes: bytes, filename: str) -> tuple[list[BomLine], 
     if not all_lines and para_text:
         parsed_dict = _offline_parse_messy_text(para_text)
         all_lines = [BomLine(**item) for item in parsed_dict.get("bom_lines", [])]
-        meta["currencies_converted"] = sorted({l.currency for l in all_lines})
+        meta["currencies_converted"] = sorted({row.currency for row in all_lines})
         meta["detected_corridor"] = parsed_dict.get("destination_corridor")
         meta["detected_fob_aed"] = parsed_dict.get("fob_value_aed")
     elif para_text:
@@ -973,19 +541,32 @@ def _parse_json_bytes(file_bytes: bytes, filename: str) -> tuple[ShipmentInput |
         return ship, ship.bom_lines, meta
     raw_items = data.get("bom_lines") if isinstance(data, dict) else (data if isinstance(data, list) else [])
     lines: list[BomLine] = []
-    for idx, item in enumerate(raw_items or [], start=1):
+    if not isinstance(raw_items, list):
+        raise ValueError("Supply a list of material rows.")
+    for idx, item in enumerate(raw_items, start=1):
         if not isinstance(item, dict):
-            continue
-        cc = normalize_country(item.get("origin_country") or item.get("origin") or item.get("country"))
+            raise ValueError(f"Expected material fields at row {idx}.")
+        origins = {normalize_country(item[k]) for k in ("origin_country","origin","country") if item.get(k) is not None}
+        if len(origins)>1:
+            raise ValueError(f"Conflicting countries at row {idx}.")
+        cc = next(iter(origins), None)
         desc = str(item.get("description") or item.get("item") or item.get("name") or f"Component {idx}")
         hs = str(item.get("hs_code") or item.get("hs") or "0000.00")
-        ccy = str(item.get("currency") or "AED").upper()
+        ccy = item.get("currency")
+        cost_foreign = item.get("cost_foreign")
+        aliases = [item[k] for k in ("cost", "amount", "value") if item.get(k) is not None]
+        if len(aliases)>1 or (aliases and item.get("cost_aed") is not None):
+            raise ValueError(f"Supply just one cost per row. Review row {idx}.")
+        if cost_foreign is not None and not ccy:
+            raise ValueError(f"Original material value needs a currency at row {idx}.")
         if item.get("cost_aed") is not None:
-            cost_aed = float(item["cost_aed"])
-            cost_foreign = item.get("cost_foreign")
+            cost_aed, _, _ = _parse_money_cell(item["cost_aed"], default_currency="AED")
+            ccy = ccy or "AED"
         else:
-            raw_c = item.get("cost") or item.get("amount") or item.get("value") or 0
-            cost_aed, ccy, cost_foreign = _parse_money_cell(raw_c, default_currency=ccy)
+            raw_c = aliases[0] if aliases else None
+            cost_aed, ccy, original = _parse_money_cell(raw_c, default_currency=ccy)
+            if cost_foreign is None:
+                cost_foreign = original
         lines.append(
             BomLine(
                 line_id=str(item.get("line_id") or f"BOM-{idx:02d}"),
@@ -994,12 +575,12 @@ def _parse_json_bytes(file_bytes: bytes, filename: str) -> tuple[ShipmentInput |
                 category=str(item.get("category") or infer_category(desc, hs)),
                 origin_country=cc,
                 supplier_name=str(item.get("supplier_name") or item.get("supplier") or ""),
-                cost_aed=max(0.0, cost_aed),
+                cost_aed=cost_aed,
                 currency=ccy,
                 cost_foreign=cost_foreign,
                 origin_verified=item.get("origin_verified") is True and bool(cc),
                 source_reference=f"{filename} item {idx}",
-                swappable=bool(item.get("swappable", True)),
+                swappable=item.get("swappable", True),
             )
         )
     return None, lines, meta
@@ -1272,7 +853,7 @@ def parse_messy_text_to_shipment(
                 "completion_tokens": out_tok,
                 "estimated_cost_usd": est_cost,
             }
-        except Exception as exc:
+        except Exception:
             parsed = _offline_parse_messy_text(raw_text)
             return ShipmentInput(**parsed), {
                 "mode": "offline_fallback",

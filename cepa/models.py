@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from typing import Any, Literal
 from pydantic import BaseModel as PydanticModel, ConfigDict, Field, model_validator
-from datetime import date
 
-from cepa.schedules import convert_to_aed
+from cepa.schedules import FX_TO_AED, calendar_day, convert_to_aed
+from cepa.origins import normalize_country
 
 
 class BaseModel(PydanticModel):
@@ -37,6 +37,21 @@ class SourceInput(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
 
+def _normalize_material(item: BomLine | SubBomLine):
+    item.origin_country = normalize_country(item.origin_country)
+    if not item.origin_country:
+        item.origin_verified = False
+    item.currency = item.currency.strip().upper()
+    if item.currency not in FX_TO_AED:
+        raise ValueError("Provide a supported currency or a confirmed AED amount.")
+    if item.cost_foreign is not None:
+        converted = convert_to_aed(item.cost_foreign, item.currency)
+        if item.cost_aed not in (0, converted):
+            raise ValueError("The entered AED amount disagrees with the original material value and rate.")
+        item.cost_aed = converted
+    return item
+
+
 class SubBomLine(SourceInput):
     """Tier-2 input inside a UAE/partner intermediate sub-assembly (evaluates Chapter 3 Roll-Up/Absorption)."""
     sub_line_id: str
@@ -44,7 +59,7 @@ class SubBomLine(SourceInput):
     hs_code: str
     origin_country: str | None = None
     origin_verified: bool = False
-    cost_aed: float = Field(default=0.0, ge=0.0)
+    cost_aed: float = Field(default=0.0, ge=0.0, le=1e15)
     currency: str = "AED"
     cost_foreign: float | None = Field(default=None, ge=0.0, le=1e15)
     category: str = "general_industrial"
@@ -52,9 +67,7 @@ class SubBomLine(SourceInput):
 
     @model_validator(mode="after")
     def _normalize_fx(self) -> "SubBomLine":
-        if self.cost_foreign is not None and self.cost_aed == 0.0:
-            self.cost_aed = convert_to_aed(self.cost_foreign, self.currency)
-        return self
+        return _normalize_material(self)
 
 
 class MaterialObservation(SourceInput):
@@ -112,7 +125,7 @@ class BomLine(SourceInput):
         description="ISO-2 country code (e.g. 'AE', 'IN', 'AU', 'CN', 'DE') or None if unverified",
     )
     supplier_name: str = ""
-    cost_aed: float = Field(default=0.0, ge=0.0)
+    cost_aed: float = Field(default=0.0, ge=0.0, le=1e15)
     currency: str = "AED"
     cost_foreign: float | None = Field(
         default=None,
@@ -159,9 +172,7 @@ class BomLine(SourceInput):
 
     @model_validator(mode="after")
     def _normalize_fx(self) -> "BomLine":
-        if self.cost_foreign is not None and self.cost_aed == 0.0:
-            self.cost_aed = convert_to_aed(self.cost_foreign, self.currency)
-        return self
+        return _normalize_material(self)
 
 
 class ShipmentInput(SourceInput):
@@ -228,8 +239,8 @@ class ShipmentInput(SourceInput):
     @model_validator(mode="after")
     def _validate_incoterms_hierarchy(self) -> "ShipmentInput":
         for value in (self.assessment_date, self.expected_shipment_date):
-            if value is not None and date.fromisoformat(value).isoformat() != value:
-                raise ValueError("Dates must use YYYY-MM-DD.")
+            if value is not None:
+                calendar_day(value)
         if sum(len(doc.observations) for doc in self.supporting_docs) > 200:
             raise ValueError("Too many observations. Compare up to 200 document fields at once.")
         ids = [b.line_id.casefold() for b in self.bom_lines]

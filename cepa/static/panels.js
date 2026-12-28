@@ -63,6 +63,7 @@ function tariff(v) {
 
 function materials(s) {
   const ship=(s.c||s.run).shipment
+  const rates=(s.c||s.run).verdict.evidence.illustrative_fx_to_aed||{}
   const target=s.c?.target_line_id || s.run.verdict.swap_plans[0]?.swaps[0]?.line_id
   return h`<h3 dir="auto">${ship.product_name}</h3>
     <p dir="auto">${ship.exporter_name} · ${ship.exporter_zone}</p>
@@ -72,6 +73,10 @@ function materials(s) {
     ${ship.bom_lines.map(row=>details(h`<div class="line-head"><bdi>${row.line_id} · ${row.origin_country||'—'}</bdi>
        ${aed(row.cost_aed)}</div><span dir="auto">${row.description}</span> ${row.line_id===target && tag(t('Target','مستهدف'),'good')}`,
       h`${kv([['HS',row.hs_code],[t('Supplier','المورد'),row.supplier_name||'—'],
+        ...(row.cost_foreign!=null && rates[row.currency] ? [
+          [t('Original value','القيمة الأصلية'),row.currency+' '+num(row.cost_foreign,14)],
+          [t('Illustrative rate · verify','سعر تقريبي · تحقّق منه'),'1 '+row.currency+' = AED '+rates[row.currency]]
+        ] : []),
         [t('Can switch','يمكن استبداله'),row.swappable?t('Yes','نعم'):t('No','لا')],
         [t('Origin supported in input','المنشأ مؤكد في المدخلات'),row.origin_verified?t('Yes','نعم'):t('No','لا')],
         [t('Reference','مرجع'),row.source_reference],[t('Declaration expiry','انتهاء الإقرار'),date(row.declaration_expiry_date)]])}`,row.line_id===target))}
