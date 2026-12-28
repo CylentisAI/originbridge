@@ -33,3 +33,22 @@ def material_exercise(control: bool = False) -> dict:
                           observations=[{**common, "value": observed}]),
         ])
     return {"shipment": shipment.model_dump(), "source": NOTICE, "control": control}
+
+
+def desk_exercise() -> dict:
+    """Supply the public facts only. Participant responses never go to the API."""
+    from cepa import __version__
+    from cepa.examples import DEMO_SCENARIOS
+    from cepa.sample_terms import OFFERS, ORIGINAL_INPUT, QUOTE_DAYS
+    from cepa.schedules import MANIFEST
+
+    sample = DEMO_SCENARIOS["skincare_india"]["shipment"]
+    original = next(b["cost_aed"] for b in sample["bom_lines"] if b["line_id"] == "BOM-04")
+    if original != ORIGINAL_INPUT:
+        raise ValueError("The sample has changed. Reconcile the exercise and quotes first.")
+    return {
+        "protocol": "desk-1", "runtime": __version__, "rules": MANIFEST["version"],
+        "shipment": sample["shipment_id"], "original": original, "bank_days": 12,
+        "offers": [{"supplier": sid, "aed": OFFERS[sid][0], "days": OFFERS[sid][1],
+                    "quote_days": QUOTE_DAYS} for sid in ("A", "B")],
+    }

@@ -398,6 +398,21 @@ def verify_receipt_endpoint(req: VerifyReceiptRequest):
     return verify_origin_receipt(**req.model_dump())
 
 
+@app.get("/trial")
+@app.get("/trial/")
+def review_trial():
+    return FileResponse(STATIC / "trial.html", headers={
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; "
+        "font-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    })
+
+
+@app.get("/api/exercises/desk")
+def desk_exercise_info():
+    from cepa.exercise import desk_exercise
+    return desk_exercise()
+
+
 @app.get("/api/exercises/materials")
 def get_material_exercise(control: bool = False):
     from cepa.exercise import material_exercise

@@ -27,6 +27,7 @@ from cepa.models import ShipmentInput, SupplierMatch
 from cepa.quotes import extract_terms, make_sample_supplier_quote_pdf, pdf_text
 from cepa.receipt import build_coo_dossier_text, sign_origin_dossier, verify_origin_receipt
 from cepa.schedules import as_of_today
+from cepa.sample_terms import OFFERS, ORIGINAL_INPUT
 from cepa.sourcing import dated_shipment, rank_candidates
 
 ALLOWED_TRANSITIONS = {
@@ -209,8 +210,8 @@ def _quote_from_fixture(c, scenario):
         raise ValueError("Unknown simulation scenario.")
     line = next(b for b in c["original_shipment"]["bom_lines"] if b["line_id"] == c["target_line_id"])
     current = line["cost_aed"]
-    sample_price, days = {"A": (124200., 18), "B": (126850., 10), "C": (128620., 8)}.get(n, (None, None))
-    if current != 118000 or sample_price is None:
+    sample_price, days = OFFERS.get(n, (None, None))
+    if current != ORIGINAL_INPUT or sample_price is None:
         sample_price = money(current + supplier["estimated_extra_aed"])
         days = supplier["estimated_lead_time_days"]
     if scenario != "supplier_quote":

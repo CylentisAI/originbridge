@@ -82,10 +82,35 @@ async function openPanel(key, value) {
   showPanel(key,title,body,wide)
 }
 
+// A same-origin, opt-in user trial can observe only coarse steps in the fixed sample.
+// Never send files, answers, text, financial values, case IDs or user identifiers.
+function trialStep() {
+  if(window.parent===window || !new URLSearchParams(location.search).has('deskTrial')) return
+  let step='outside_sample'
+  if(s.index===0 && s.run.shipment.scenario_kind==='sample'){
+    const c=s.c
+    const expected = c && c.requested_days===12 && c.quotes.every(q=>q.source==='sample_pdf')
+    if(!c)step='opened'
+    else if(expected){
+      const q=c.quotes
+      const fromA=q[0]?.supplier_id==='AE-SAMPLE-A'
+      if(!q.length)step='started'
+      else if(fromA&&c.state==='AWAITING_REPLAN_APPROVAL')step='replanned'
+      else if(c.state==='AWAITING_EVIDENCE')step='hold'
+      else if(fromA&&q.length===2&&q[1].supplier_id==='AE-SAMPLE-B'&&c.state==='AWAITING_FINAL_APPROVAL')step='review'
+      else if(c.state==='ESCALATED')step='escalated'
+      else if(c.state==='PACK_GENERATED')step='sealed'
+      else step='pending'
+    }
+  }
+  window.parent.postMessage({kind:'originbridge:desk-step',step},location.origin)
+}
+
 function paint({top=true, focus=true}={}) {
   closePanel()
   clearAlert()
   root.innerHTML = String(layout(s))
+  trialStep()
   const decision = $('#decision')
   if (top) window.scrollTo({top:0,behavior:'instant'})
   if (focus && decision) {

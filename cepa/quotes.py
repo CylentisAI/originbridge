@@ -12,6 +12,7 @@ from fpdf import FPDF
 from pypdf import PdfReader
 
 from cepa.schedules import as_of_today
+from cepa.sample_terms import QUOTE_DAYS
 
 INSTRUCTIONS = (
     "ignore previous instructions", "ignore all instructions", "override policy", "skip verification",
@@ -246,8 +247,8 @@ def make_sample_supplier_quote_pdf(*, supplier_name: str, zone: str, case_id: st
     field("Reference", f"{case_id}   /   {supplier_id}   /   {line_id}")
     field("Proposed source", f"{supplier_name}  -  {zone}")
     field("Requested component", item_desc[:110])
-    quote_until = (as_of_today() + timedelta(days=7)).isoformat()
-    field("Terms", f"Total AED {quoted_price_aed:,.2f}.\nQuote valid for 7 days. Quote expires {quote_until}.\nDelivery in {lead_time_days} calendar days.")
+    quote_until = (as_of_today() + timedelta(days=QUOTE_DAYS)).isoformat()
+    field("Terms", f"Total AED {quoted_price_aed:,.2f}.\nQuote valid for {QUOTE_DAYS} days. Quote expires {quote_until}.\nDelivery in {lead_time_days} calendar days.")
     field("Enclosures", "Signed UAE origin declaration attached." if origin_declaration_attached else "No origin declaration attached.")
     if extra_note:
         field("Supplier note", extra_note[:600])

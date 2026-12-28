@@ -112,6 +112,8 @@ Holding the entire mature budget fixed exposes the risk at low utilisation. Four
 
 ## Trial
 
+[Run the voluntary exercise](https://originbridge-web-production.up.railway.app/trial/) or [open the Arabic version](https://originbridge-web-production.up.railway.app/trial/?lang=ar). Only the synthetic case is processed by the service. The exercise asks for the reviewer’s role and prior exposure, takes an unassisted decision and opens the working desk. It records progress and whether help was used. The reviewer can stop early and save a local report. No report is submitted automatically. The two steps require different work. Do not infer time saved, identity, a field deployment or a purchase from the exported answers.
+
 No documented OriginBridge trial with a broker or exporter, willingness to pay, independent specialist review or committed pilot is claimed. The following is the protocol proposed to test demand.
 
 1. Interview five documentation leads about the last comparable file. Obtain the decision owner, permission to use a redacted file, current process, elapsed and staff time, escalation rate and access to costs. A refusal or an inaccessible bill of materials is a finding.

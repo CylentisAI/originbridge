@@ -1,0 +1,65 @@
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Noto;src:url(fonts/noto-sans-arabic-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF}
+*{box-sizing:border-box}
+:root{font:16px/1.53 DM,Noto,Arial,sans-serif;color:#122e2c;background:#f1f6f4;--main:#075e4f;--quiet:#435652}
+body{margin:0}
+#trial{margin:auto;width:min(100%,920px);padding:0 25px 40px}
+header,.mark,.bar,.actions,.readout{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{min-height:86px}
+.mark{gap:9px;font-weight:740;font-size:21px;letter-spacing:-.8px;white-space:nowrap}
+.start{display:grid;grid-template-columns:1.13fr 1fr;border-radius:21px;box-shadow:0 12px 52px #122e2c0c;overflow:hidden;background:#fff}
+.lead{position:relative;background:linear-gradient(170deg,#092832f5,#07272be0 51%,#07272b70),url(/deck/assets/hero-dubai-port.jpg) 61%/cover;color:white;min-height:420px}
+.lead,form,.saved{padding:clamp(22px,3.4vw,48px)}
+h1,h2,h3,p{margin:0;line-height:1.22;text-wrap:pretty}
+h1,h2{letter-spacing:-1.1px}
+h1{font-size:clamp(32px,3.5vw,46px);font-weight:710}
+h1:focus{outline:none}
+.lead h1{margin:20px 0 23px}
+p{margin-block:12px;line-height:1.58}
+em,.caption{font-style:normal;display:block;font-size:.91rem;color:var(--quiet);line-height:1.58}
+.kicker{font-size:.82rem;letter-spacing:.9px;font-weight:700;color:var(--main)}
+.lead .kicker{color:#a7f2db}
+[dir=rtl] *{letter-spacing:normal}
+form,.saved{background:white;border-radius:20px}
+form p,.saved p,.note{color:var(--quiet)}
+section p b{color:white}
+.note{margin:18px 5px 0;font-size:.9rem}
+label,legend{display:block;margin:20px 0 9px;font-weight:680}
+input,select,button,textarea,.button{font:inherit}
+select,textarea{display:block;font-weight:450;width:100%;min-height:48px;background:#fcfefd;padding:10px;border:1px solid #a1b5b0;border-radius:9px;color:#122e2c;margin-block:7px 14px}
+textarea{resize:vertical;min-height:100px}
+button,.button{border-radius:10px;border:1px solid var(--main);color:#fff;background:var(--main);cursor:pointer;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:650}
+button:hover,.button:hover{filter:brightness(1.13)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #bd6103;outline-offset:3px}
+.alt{color:var(--main);background:#fff;border-color:#ceded9}
+.start button{width:100%;margin-top:13px}
+a{color:var(--main);font-weight:650;text-underline-offset:3px}
+form>.kicker,.saved>.kicker{margin-bottom:9px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px auto}
+.offer,.fact{padding:19px 21px;background:#f4f7f6;border-radius:13px}
+.offer b{display:block;font-size:24px;margin:3px 0}
+.offer p{margin:5px auto;color:#29564f}
+.actions{justify-content:flex-start;margin-top:25px}
+#trial.work{width:100%;max-width:none;display:flex;flex-direction:column;gap:0;height:100dvh;padding:0;overflow:hidden}
+.bar{padding:12px clamp(10px,3vw,36px);background:#092731;color:#fff;flex-wrap:nowrap}
+.bar h1{font-size:1.05rem;letter-spacing:0;flex:1}
+.bar button{font-size:.91rem;flex-shrink:0;padding:10px 14px}
+.bar .finish{color:#092731;background:#a8f0d8}
+#hint{padding:10px 3vw;font-size:.91rem}
+iframe{border:0;flex:1;width:100%;background:white}
+#live{font-size:.87rem;color:#a5f3d8}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:17px;background:#f4f7f6;border-radius:8px;font-size:.89rem}
+details{margin-top:19px}summary{cursor:pointer;color:var(--main);font-weight:600}
+.readout{align-items:start;gap:10px}
+.fact{flex:1;min-width:150px}.fact b{display:block}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ #trial{padding:0 14px 30px}header{min-height:67px}.start{grid-template-columns:1fr}
+ .lead{min-height:0}.lead h1{margin:9px 0 12px}.lead p{margin:8px 0}
+ .mark{font-size:18px}.mark svg{width:27px;height:27px}
+ .bar{flex-wrap:wrap;gap:7px}.bar h1{flex-basis:100%;font-size:.98rem}.bar button{font-size:.84rem}
+ #live{margin-inline-end:auto}.bar #finish{margin-inline-start:auto}
+ h1{font-size:29px}.rows{grid-template-columns:1fr;gap:10px}.offer{padding:13px}.offer b{font-size:21px}
+ .actions button{flex:1}
+}
+@media(max-height:550px){.bar{padding:6px 11px}.bar h1{flex:1}.bar button{padding:6px 10px}#live{display:none}}
