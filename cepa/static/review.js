@@ -138,7 +138,9 @@ function terms(c) {
     <div class="proof-line">${ic('circle',20)}<div>${t('Origin screen','فحص المنشأ')} <b>${compared(c)}</b></div>
     ${button('panel', t('View evidence','عرض الدليل'),'inline','','quotes')}</div>
     <div class="math-line"><div><small>${t('Buyer relief','وفر المشتري')}</small><b>${aed(d.buyer_gross_aed)}</b></div>
-      ${ic('minus',16)}<div><small>${t('Extra cost','تكلفة إضافية')}</small><b>${aed(d.switch_cost_aed)}</b></div>
+      ${ic(d.switch_cost_aed < 0 ? 'plus' : 'minus',16)}<div><small>${d.switch_cost_aed < 0
+        ? t('Factory saving','وفر المصنع') : d.switch_cost_aed > 0 ? t('Extra cost','تكلفة إضافية') : t('Cost change','تغير التكلفة')}</small>
+        <b>${aed(Math.abs(d.switch_cost_aed))}</b></div>
       <span class="equals">=</span><div><small>${t('Combined net','الصافي المشترك')}</small><b>${aed(d.combined_net_aed)}</b></div></div>
     ${after != null ? h`<p class="cost-warning">${t(h`At the current price, exporter headroom changes from ${aed(d.exporter_exw_headroom_before_aed)} to <b>${aed(after)}</b> at the factory gate. The buyer receives the relief.`,
       h`بالسعر الحالي يتغيّر هامش المصدّر عند باب المصنع من ${aed(d.exporter_exw_headroom_before_aed)} إلى <b>${aed(after)}</b>. يستفيد المشتري من خفض الرسوم.`)}</p>` : ''}

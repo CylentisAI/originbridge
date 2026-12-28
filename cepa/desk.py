@@ -46,6 +46,30 @@ def _days(text):
     return [int(x) for x in values]
 
 
+def _window_meaning(text):
+    """A supplier promise, a shipping deadline and time in the factory are distinct clocks."""
+    work = r"(?:production|manufacturing|filling|packing|packaging|assembly|processing|dispatch)"
+    if re.search(r"\b(?:more than|less than|at least|at most|up to|about|roughly|around|almost|"
+                 r"without|do not|don t|cannot|اقل من|اكثر من|علي الاقل|حوالي)\b", text):
+        return "unclear"
+    if re.search(r"\b(?:reserve|set aside|buffer|after delivery|after arrival|after receipt|"
+                 r"after the inputs arrive|after the materials arrive|after receiving|"
+                 r"احجز|بعد التسليم|بعد الاستلام|للتصنيع|للتعبية|للانتاج|للتغليف)\b", text):
+        return "reserve"
+    if re.search(r"\b(?:deadline|window|days? left|days? remaining|time left|مهلة|اجل الشحن)\b", text):
+        return "deadline"
+    if re.search(r"\b(?:lead time|delivery (?:takes?|in|is|of)|deliver(?:ed|s)? (?:\w+ ){0,4}in|"
+                 r"arrive(?:s)? in|needs? (?:\w+ ){1,4}to deliver|المورد يسلم|يستغرق التسليم)\b", text):
+        return "unclear"
+    if re.search(rf"\b(?:{work} (?:needs?|requires?|takes?|time|will take|will need)|"
+                 rf"(?:for|of|to allow for|in) (?:the |our )?{work}|"
+                 rf"time for {work}|to (?:produce|manufacture|pack|fill|assemble))\b", text):
+        return "reserve"
+    if re.search(rf"\b(?:{work}|allow for|supplier|المورد)\b", text):
+        return "unclear"
+    return ""
+
+
 def _amt(n):
     if n is None:
         return "—"
@@ -109,9 +133,13 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         return out("approval_policy", t("This question box is read-only. Use the review controls for each named supplier and the final record. Nothing was sent or changed.",
                                        "الأسئلة للقراءة فقط. استخدم أزرار المراجعة لاعتماد كل مورد والسجل النهائي. لم يتغير أو يرسل أي شيء."))
     validity = re.search(r"\b(?:valid|validity|expires?|expiry|expiration|صلاحيه|صلاحية|انتهاء|ينتهي)\b", norm)
-    reserve = re.search(r"\b(?:reserve|set aside|allow for|buffer|after delivery|after arrival|after receipt|"
-                        r"production|manufacturing|filling|packing|packaging|احجز|بعد التسليم|بعد الاستلام|"
-                        r"للتصنيع|للتعبئة|للتعبئه|للاِنتاج|للانتاج|للتغليف)\b", norm)
+    meaning = _window_meaning(norm)
+    reserve = meaning == "reserve"
+    if amounts and not validity and meaning == "unclear":
+        return out("clarify_window", t(
+            "Do you mean the shipping deadline, time after delivery or a supplier promise? "
+            "Try “9-day deadline” or “Reserve 3 days for production”. Use the reply form for a quote.",
+            "هل تقصد موعد الشحن أم الوقت بعد التسليم أم عرض المورد؟ جرّب «مهلة ٩ أيام» أو «احجز ٣ أيام للتصنيع». استخدم نموذج الرد للعرض."))
     if reserve and (amounts or re.search(r"\b(?:days?|weeks?|hours?|ايام|يوم|ساعات)\b", norm)):
         if not amounts or validity:
             return out("clarify_window", t("How many whole calendar days do you need after delivery?",
@@ -119,7 +147,7 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         prediction["intent"] = intent = "deadline"
     elif validity and (amounts or re.search(r"\b(?:quote|quotation|declaration|اقرار|المورد|العرض)\b", norm)) and intent != "documents":
         prediction["intent"] = intent = "quote"
-    elif amounts and (intent in ("deadline", "supplier", "clarify") or
+    elif amounts and (meaning == "deadline" or intent in ("deadline", "supplier", "clarify") or
                     re.search(r"\b(?:what if|instead|suppose|لو|اذا)\b", norm)):
         prediction["intent"] = intent = "deadline"
     elif intent == "clarify" and re.search(r"\b(?:rvc|ctsh|cth|build down|قيمة محلية)\b", norm):

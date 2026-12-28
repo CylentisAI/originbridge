@@ -121,7 +121,7 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     box(15, 67, 180, 29, pale)
     for i, (label, arabic, key) in enumerate((
             ("Buyer duty difference", "فرق رسوم المستورد", "buyer_gross_aed"),
-            ("Extra factory cost", "تكلفة المصنع الإضافية", "switch_cost_aed"),
+            ("Factory cost change", "تغير تكلفة المصنع", "switch_cost_aed"),
             ("Combined potential", "صافي الأثر المشترك", "combined_net_aed"))):
         x = 18+i*60
         put(x, 69, 55, label, 9, muted, strong=True)
@@ -161,7 +161,10 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     box(15, 199, 180, 27, (253, 243, 224))
     put(18, 201, 94, "Terms still need agreement", 10, orange, strong=True)
     ar(110, 201, 82, "يجب الاتفاق على الشروط التجارية", 10, orange, True)
-    put(18, 209, 173, f"At fixed valuation, AED {economics['transfer_to_preserve_exporter_aed']:,.2f} would offset the exporter’s added cost. Modelled transfer AED {economics['assumed_transfer_aed']:,.2f}.", 9)
+    minimum = economics["transfer_to_preserve_exporter_aed"]
+    terms = (f"AED {minimum:,.2f} covers the exporter’s added cost at fixed values."
+             if minimum else "No contribution needed to protect the exporter at fixed values.")
+    put(18, 209, 173, f"{terms} Modelled transfer AED {economics['assumed_transfer_aed']:,.2f}.", 9)
     put(18, 216, 173, f"Assumed customs value AED {s['customs_value_aed']:,.2f}. Rate comparison {v['mfn_duty_rate_pct']:g}% to {v['cepa_preferential_rate_pct']:g}%. Assumed surcharge {v['surcharge_rate_pct']:g}% on duty.", 9)
     pdf.image(io.BytesIO(qr), x=14, y=231, w=38, h=38)
     put(55, 232, 140, "Check the review record", 11, strong=True, link=(base + path) if base else "")

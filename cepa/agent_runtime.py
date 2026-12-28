@@ -271,7 +271,7 @@ def _evaluate_reply(c):
     baseline = _base(c)
     item = next(b for b in baseline.bom_lines if b.line_id == c["target_line_id"])
     gross = c["initial_verdict"]["duty_at_stake_per_shipment_aed"]
-    if q["quoted_price_aed"] is not None and q["quoted_price_aed"] - item.cost_aed >= gross:
+    if q["quoted_price_aed"] is not None and money(q["quoted_price_aed"] - item.cost_aed) >= gross:
         _replan(c, "The new cost consumes all modelled importer relief. Compare the remaining suppliers.")
         return
     reasons = []
@@ -312,8 +312,11 @@ def _evaluate_reply(c):
     commercial = deal(baseline, current.duty_at_stake_per_shipment_aed, q["quoted_price_aed"]-item.cost_aed)
     c.update(shipment=revised.model_dump(), verdict=current.model_dump(), doc_audit=audit, deal=commercial,
              next_action="Review origin evidence, the cost split and remaining assumptions before sealing a simulation record.")
-    note = (f"{days} days fits the {left}-day window. The buyer could save AED {commercial['buyer_gross_aed']:,.0f}. "
-            f"The exporter pays AED {commercial['switch_cost_aed']:,.0f} extra. Review terms before proceeding.")
+    change = commercial["switch_cost_aed"]
+    effect = (f"The exporter pays AED {abs(change):,.2f} {'less' if change < 0 else 'more'}."
+              if change else "The exporter’s cost is unchanged.")
+    note = (f"Delivery in {days} {'day' if days == 1 else 'days'} fits the {left}-day window. "
+            f"The buyer could save AED {commercial['buyer_gross_aed']:,.2f}. {effect} Review terms before proceeding.")
     _event(c, "REVIEW_REQUESTED", "AWAITING_FINAL_APPROVAL", note,
            facts={"joint_aed": commercial["combined_net_aed"], "bom_sha256": current.bom_sha256,
                   "quote_sha256": q["sha256"], "deadline_slack_days": left-days})

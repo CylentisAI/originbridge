@@ -272,9 +272,9 @@ async function check() {
     await click(choice('window',12))
     await click(form('start'))
     await act('approve')
-    const terms = async text => {
+    const terms = async (text, amount=124200) => {
       await panel('reply')
-      await page.fill('#external-quote textarea', 'Total AED 124200. Signed UAE origin declaration attached. '+text)
+      await page.fill('#external-quote textarea', 'Total AED '+amount+'. Signed UAE origin declaration attached. '+text)
       return payload(form('external-quote'),'/supplier-reply')
     }
     for (const input of ['Delivery in 8 days upon payment.', 'Delivery in 8 days. Quote expires 2025-11-01.',
@@ -284,7 +284,7 @@ async function check() {
       assert.equal(await page.locator('#attest').count(),0)
     }
     await render('expired quote')
-    const current = await terms('Delivery in 8 days. Origin declaration valid until 2030-02-28.')
+    const current = await terms('Delivery in 8 days. Origin declaration valid until 2030-02-28.',116900.25)
     assert.equal(current.can_attest, true)
     await page.locator('details:has(#attest) summary').first().click()
     await render('manual review')
@@ -296,6 +296,11 @@ async function check() {
     assert.equal(reviewed.state,'AWAITING_FINAL_APPROVAL')
     assert.equal(reviewed.latest_quote.evidence_review.mode,'USER_ATTESTED')
     assert.equal(reviewed.has_pack,false)
+    assert.equal(reviewed.deal.combined_net_aed,144099.75)
+    assert.match(await page.innerText('.math-line'),/Factory saving/)
+    assert.match(await page.innerText('.math-line'),/1,099\.75/)
+    assert.doesNotMatch(await page.innerText('.math-line'),/[-−]1,099/)
+    await render('lower factory cost')
     await act('restart')
     await click(form('start'))
     await act('approve')
