@@ -188,7 +188,8 @@ def can_attest(case: dict, on: date | None = None) -> bool:
     return bool(case["state"] == "AWAITING_EVIDENCE" and q and q["source"] != "sample_pdf"
                 and not q.get("evidence_review") and not q["issues"] and not q["origin_denied"]
                 and q["quoted_price_aed"] and q["lead_time_days"] and q["origin_declaration_attached"]
-                and not quote_date_issues(q, date.fromisoformat(case["deliver_by"]), on or as_of_today()))
+                and q["lead_time_days"] <= (calendar_day(case["deliver_by"]) - (on or as_of_today())).days
+                and not quote_date_issues(q, calendar_day(case.get("ship_by", case["deliver_by"])), on or as_of_today()))
 
 
 def extract_terms(raw: str) -> dict:

@@ -16,7 +16,7 @@ function changeGraph(c, observed, limit) {
   const row = (text, n, cls) => h`<div class="bar-row ${cls}"><span>${text}</span>
       <div class="track"><i style="--width:${100*n/high}%"></i></div><b>${days(n)}</b></div>`
   return h`<div class="time-chart">
-    ${row(t('Bank limit','مهلة البنك'),limit,'limit')}
+    ${row(c.post_delivery_days?t('Input limit','مهلة التوريد'):t('Bank limit','مهلة البنك'),limit,'limit')}
     ${row(quoteName(c.latest_quote),observed,'short')}
     ${row(vendor(c.selected_supplier),estimated,'possible')}
     <div class="under"><span>${t('New supplier time is an estimate.','مهلة المورد الجديد تقديرية.')}</span>${quoteLink(c.latest_quote)}</div>
@@ -30,10 +30,13 @@ function request(c) {
   const q = c.latest_quote
   const who = vendor(proposal)
   const limit = c.events.at(-1).payload.remaining_days
-  const conflict = again && c.events.at(-2)
+  const refreshed = c.events.at(-1).payload.calendar_changed
+  const conflict = again && c.events.findLast(e=>e.event_type==='CONFLICT_DETECTED_REPLANNING')
   const late = again && q.lead_time_days > limit && conflict?.summary.includes('days to deliver')
   const first = plan.swaps[0]
   return h`<div class="intro">
+    ${refreshed && note(t('The day changed. Review the updated request before approving. Nothing was sent.',
+       'تغيّر اليوم. راجع الطلب المحدّث قبل الاعتماد. لم يُرسل شيء.'),'warm','clock')}
     ${again ? h`${heading(late ? t(`${quoteName(q)} needs ${q.lead_time_days} days. You have ${limit}.`,`${quoteName(q)} يحتاج إلى ${q.lead_time_days} يوماً. المهلة ${limit} يوماً.`)
                                    : t('The previous plan no longer works','الخطة السابقة لم تعد مناسبة'))}
       ${late ? changeGraph(c,q.lead_time_days,limit) : h`${explanation(conflict.summary)}${quoteLink(q)}`}
@@ -52,6 +55,7 @@ function request(c) {
       ${button('panel',t('Compare suppliers','قارن الموردين'),'inline','list','candidates')}
       ${again && h`<span>${t('Cost change','تغير التكلفة')} <b>${aed(proposal.estimated_extra_aed)}</b></span>`}
     </div>
+    ${c.post_delivery_days>0 && h`<p class="micro">${t('Inputs by','المواد بحلول')} ${date(c.deliver_by)} · ${days(c.post_delivery_days)} ${t('reserved before shipment on','محجوزة قبل الشحن في')} ${date(c.ship_by)}</p>`}
     <div class="request">
       <div>${ic('file',20)}<span><b>${t('Quotation request','طلب عرض سعر')}</b><small>${t('Price, delivery and signed origin declaration','السعر والتسليم وإقرار المنشأ الموقّع')}</small></span></div>
       <div dir="ltr">${['en','ar'].map(lang=>button('rfq',lang==='en'?'English':'العربية','choice','',lang,h`lang="${lang}"`))}</div>
@@ -81,7 +85,7 @@ function incoming(c) {
         <div class="inline-actions">${quoteLink(q)}${button('panel',t('Inspect extraction','راجع الاستخراج'),'inline','list','quotes')}</div>`,'warm','warn')}
         ${c.can_attest && details(t('I checked the attached declaration','راجعت الإقرار المرفق'),h`<form id="attest" class="stack">
           <label>${t('Declaration reference','مرجع الإقرار')}<input name="reference" minlength="3" maxlength="140" required></label>
-          <label>${t('Valid through','صالح حتى')}<input name="valid_until" type="date" min="${c.deliver_by}" value="${q.origin_declaration_valid_until||''}" ${q.origin_declaration_valid_until ? 'readonly' : ''} required></label>
+          <label>${t('Valid through','صالح حتى')}<input name="valid_until" type="date" min="${c.ship_by||c.deliver_by}" value="${q.origin_declaration_valid_until||''}" ${q.origin_declaration_valid_until ? 'readonly' : ''} required></label>
           <label class="check"><input name="confirmed" type="checkbox" required>${t('I inspected the declaration for this item and supplier. This records my assertion only.','راجعت إقرار هذا المكوّن والمورد. يسجّل النظام تأكيدي الشخصي فقط.')}</label>
           <button class="btn" type="submit">${t('Record review and recheck','سجّل المراجعة وأعد الفحص')}</button>
         </form>`)}` :
@@ -128,6 +132,9 @@ function terms(c) {
     ${heading(t(`${who} fits in ${days(q.lead_time_days)}`,`${who} يلتزم خلال ${days(q.lead_time_days)}`))}
     <div class="inline-actions"><span>${aed(q.quoted_price_aed)} · ${t('Due by','تاريخ التسليم')} ${date(c.deliver_by)}</span>
        ${quoteLink(q) || button('panel',t('Review quote','راجع العرض'),'inline','file','quotes')}</div>
+    ${q.remaining_after_delivery_days!=null && h`<p class="micro">${t('Time after inputs arrive','المهلة بعد وصول المواد')} · ${days(q.remaining_after_delivery_days)}
+      ${c.post_delivery_days>0 ? t(h` · ${days(c.post_delivery_days)} reserved · Ship by ${date(c.ship_by)}`,h` · حُجز منها ${days(c.post_delivery_days)} · الشحن بحلول ${date(c.ship_by)}`)
+        : t(' · Confirm production and dispatch time.',' · تحقّق من وقت الإنتاج والإرسال.')}</p>`}
     <div class="proof-line">${ic('circle',20)}<div>${t('Origin screen','فحص المنشأ')} <b>${compared(c)}</b></div>
     ${button('panel', t('View evidence','عرض الدليل'),'inline','','quotes')}</div>
     <div class="math-line"><div><small>${t('Buyer relief','وفر المشتري')}</small><b>${aed(d.buyer_gross_aed)}</b></div>

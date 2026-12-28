@@ -21,9 +21,12 @@
 | [Five days](https://originbridge-web-production.up.railway.app/?days=5) | Select **Find a supplier**. None fits, so the case goes to a human. |
 | [Nine days](https://originbridge-web-production.up.railway.app/?days=9) | C becomes the first candidate. |
 | [Twenty days](https://originbridge-web-production.up.railway.app/?days=20) | A’s first response stays viable. |
+| [Three production days](https://originbridge-web-production.up.railway.app/?reserve=3) | Set aside time for filling, checks and dispatch. C has the leading estimate in the nine days left for suppliers. |
 | [Test your judgment](https://originbridge-web-production.up.railway.app/trial/) | Make an unaided decision first, then try the desk. Save an optional local report. |
 | [Material mismatch](https://originbridge-web-production.up.railway.app/?view=notice) | See a public notice reconstructed with fictional inputs. Compare the [matching control](https://originbridge-web-production.up.railway.app/?view=notice&control=1). |
 | [Internal checks](https://originbridge-web-production.up.railway.app/?view=tests) | Inspect the inputs, fixed expectations, actual results and negative control. |
+
+**Add production time** reserves days between arrival and shipment. The supplier’s deadline moves earlier. Declarations still have to cover the shipment date. Try asking **“Reserve 3 days for production”** after the two replies to compare the options without changing any approval. [Check what the factory must confirm](docs/evidence.md#time-for-production-and-certification).
 
 You can also use **Check a shipment** to import the example spreadsheet. Review every extracted field. A quote must be a separate response after a recipient is approved. Try the following text with a twelve-day window.
 

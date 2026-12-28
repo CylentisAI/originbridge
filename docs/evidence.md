@@ -18,6 +18,12 @@ Can a UAE factory change a retail bottle before a bank deadline, and on what ter
 | Ask about twenty days **after** the two valid replies | The read-only tool reuses both quoted prices and delivery times. A now leads. The original case remains at twelve days. |
 | Give a new case nine or five days | At nine days C can be examined. At five, no simulated option fits. The agent escalates. |
 
+### Time for production and certification
+
+The base example uses twelve calendar days for the supplier decision. The actual shipment window is capped by any earlier explicit shipment or credit date. The user can [reserve three days for processing](https://originbridge-web-production.up.railway.app/?reserve=3). The supplier then has nine days. A’s 18 and B’s 10 are too slow. C is an eight-day **estimate** until an acceptable quote arrives. The model would leave one day unallocated after the three reserved days. Neither feasibility nor bank acceptance has been confirmed. With five days reserved, none of these options fits.
+
+The [UAE Ministry of Economy and Tourism’s India certificate service](https://www.moet.gov.ae/en/w/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%85%D9%86%D8%B4%D8%A3-%D9%84%D9%84%D9%87%D9%86%D8%AF) describes factory approval, registration and commercial evidence. For a trading company, check the applicable purchase certificate from the factory. This is a separate manual step. Delivery of bottles alone cannot establish feasibility, an official certificate or acceptance. Check the applicable fees, production and testing plan, application time, loading cut-off and the bank’s actual terms. A credit expiry can differ from the last permitted shipment date. Enter the earlier operational constraint and a realistic allowance. The prototype never verifies government registration or an issuing authority’s decision. Its certificate costs, third-party processing and transport charges remain outside the illustrated difference.
+
 ### Origin calculations
 
 The worked assumption is Indian tariff line **33049990**. Confirm classification, qualifying manufacture, customs valuation, direct consignment, records and the rules applicable on the relevant date with a professional.
@@ -70,6 +76,8 @@ The review record is signed by the demo service. The QR checks the stored record
 ## Market
 
 The first user hypothesis is the documentation lead at a freight forwarder near Jebel Ali. The director or owner controls the purchase. The India desk needs access to factory inputs, origin records and customer authority to negotiate. A forwarder that sees only the finished invoice may be a poor fit.
+
+[Maersk’s UAE customs services](https://www.maersk.com/local-information/imea/uae/local-solutions/customs-services) describe support for origin documentation. The published export clearance checklist asks for commercial and delivery documents. It does not list the manufacturer’s bill of materials. One provider’s list cannot establish practices across the market. This is a reason to test timing before counting a prospect. Ask which desk receives the costed inputs with permission before procurement, who can approve a change, and whether the factory has enough time left to act. If the first contact receives paperwork after the order, try the manufacturer’s export team or a pre-shipment advisory desk.
 
 On 28 December 2026 we counted only the Individual Members section of the [FIATA UAE directory](https://fiata.org/directory/ae/). Uppercase and collapse whitespace in each listed business name, then count distinct names. Of 478 listings, 474 names remain. Filtering the postal city to exactly DUBAI leaves 447 rows and 444 names. Filtering that subset to addresses including JEBEL ALI or JAFZA leaves 41 names. Other spellings and post-office addresses can miss a business. Branches and legal entities may represent one buyer.
 

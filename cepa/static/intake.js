@@ -35,6 +35,10 @@ function edit(s) {
       ${corridor(x.destination_corridor,true)}
       ${text('product_hs_code',t('Destination HS · 8 digits','رمز الوجهة · 8 أرقام'),x.product_hs_code)}
       <label>${t('Planned export date','تاريخ التصدير المتوقع')}<input name="expected_shipment_date" type="date" value="${x.expected_shipment_date||''}"></label>
+      <label>${t('Days after materials arrive','الأيام بعد وصول المواد')}
+        <input name="post_delivery_days" type="number" min="0" max="180" step="1" inputmode="numeric" dir="ltr" required value="${x.post_delivery_days || 0}" aria-describedby="reserve-help">
+        <small id="reserve-help">${t('Reserve calendar days for production, checks and dispatch. Evidence must last through shipment.','احجز أياماً تقويمية للإنتاج والفحص والإرسال. يجب أن تظل الأدلة سارية حتى الشحن.')}</small>
+      </label>
       ${amount('fob_value_aed','FOB · AED',x.fob_value_aed,true)}
       ${amount('ex_works_value_aed','EXW · AED',x.ex_works_value_aed)}
       ${amount('customs_value_aed',t('Assumed customs value · AED','القيمة الجمركية المفترضة'),x.customs_value_aed)}
@@ -112,6 +116,7 @@ export function editPayload(form,s) {
   for(const field of ['fob_value_aed','ex_works_value_aed','customs_value_aed','assumed_surcharge_pct','direct_labor_aed','direct_overhead_aed']) x[field]=data[field]===''?null:Number(data[field])
   x.expected_shipment_date=data.expected_shipment_date||null
   x.assessment_date=null
+  x.post_delivery_days=Number(data.post_delivery_days)
   x.bom_lines.forEach((line,i)=>{
     const country=data[i+'-origin'].trim().toUpperCase()||null
     const price=Number(data[i+'-value'])

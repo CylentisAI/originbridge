@@ -85,6 +85,17 @@ function materials(s) {
     ${details(t('Complete shipment input','كامل بيانات الشحنة'),full(ship))}`
 }
 
+function issuance(audit) {
+  const service = audit.certificate_service
+  if (!service) return ''
+  return h`<section class="fieldline">
+    ${basis(t('India certificate application','طلب شهادة المنشأ للهند'),tag(t('Outside this check','خارج نطاق الفحص'),'warn'))}
+    <p>${t('Confirm factory registration and approval with the UAE ministry. Check the commercial invoice and, for a trading company, the factory purchase certificate. Allow time for processing. Fees are separate.',
+      'تحقق مع الوزارة من تسجيل المصنع واعتماده وراجع الفاتورة التجارية وشهادة الشراء من المصنع إذا كانت الجهة المصدرة شركة تجارية. خصص وقتاً للإجراءات والرسوم منفصلة.')}</p>
+    <div class="links">${sourceLink(service.url,t('UAE ministry · application requirements','الوزارة · متطلبات الطلب'))}</div>
+  </section>`
+}
+
 function documents(r) {
   const d=r.doc_audit
   return h`<h3>${t('Document check','فحص المستندات')}</h3>
@@ -95,6 +106,7 @@ function documents(r) {
       <small dir="auto">${x.fix_action}</small></section>`)}
     ${d.absent_documents.length>0 && h`<h3>${t('Missing documents','مستندات ناقصة')}</h3>${full(d.absent_documents)}`}
     ${d.missing_fields.length>0 && h`<h3>${t('Missing fields','حقول ناقصة')}</h3>${full(d.missing_fields)}`}
+    ${issuance(d)}
     <h3>${t('Submitted fields','الحقول المقدمة')}</h3>
     ${d.documents.map(doc=>details(h`<bdi>${doc.doc_id}</bdi> · ${doc.title}`,
       h`<p dir="auto">${r.shipment.supporting_docs.find(item=>item.doc_id===doc.doc_id)?.text}</p>
@@ -167,6 +179,14 @@ function costs(c) {
     <p>${t('Ex-works less listed material costs, direct labour and direct overhead. Other costs and taxes are outside the estimate.',
       'سعر المصنع مطروحاً منه تكاليف المواد والعمل والمصروفات المباشرة المدرجة. لا يشمل مصاريف أخرى أو الضرائب.')}</p>
     ${kv([[t('Before','قبل'),aed(d.exporter_exw_headroom_before_aed)],[t('After, before any contribution','بعد التغيير وقبل أي مساهمة'),aed(d.exporter_exw_headroom_after_aed)]])}
+    <h3>${t('After the materials arrive','بعد وصول المواد')}</h3>
+    ${kv([[t('Inputs due','آخر موعد للتوريد'),date(c.deliver_by)],
+      [t('Shipment by','آخر موعد للشحن'),date(c.ship_by||c.deliver_by)],
+      [t('Time reserved','الوقت المحجوز'),days(c.post_delivery_days||0)],
+      [t('Days still unallocated','الأيام غير المخصصة'),days(c.latest_quote.unallocated_days)]])}
+    <p>${t('This compares delivery promises with the time you reserved. Confirm production capacity, inspections and dispatch with the factory. Set the allowance in Edit a copy.',
+          'تُقارن مواعيد التسليم بالوقت المحجوز. تأكد من الطاقة الإنتاجية والفحوص والشحن مع المصنع. حدد المهلة عند تعديل نسخة.')}</p>
+    ${issuance(c.doc_audit)}
     ${tariff(c.verdict)}`
 }
 function activity(s) {

@@ -206,6 +206,10 @@ class ShipmentInput(SourceInput):
     material_weight_kg: float | None = Field(default=None, ge=1e-6, le=1e12)
     assessment_date: str | None = None
     expected_shipment_date: str | None = None
+    post_delivery_days: int = Field(
+        default=0, ge=0, le=180, strict=True,
+        description="Calendar days to reserve between arrival of the inputs and shipment, for production and checks.",
+    )
     scenario_kind: Literal["sample", "submitted", "what_if"] = "submitted"
     confirmed_final_manufacture_uae: bool | None = None
     annual_shipments: int = Field(default=1, ge=1, le=100000)

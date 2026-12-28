@@ -4,6 +4,11 @@ from decimal import Decimal
 from cepa.models import ShipmentInput
 from cepa.schedules import as_of_today, calendar_day, hs_digits
 
+INDIA_CERTIFICATE_SERVICE = (
+    "https://www.moet.gov.ae/en/w/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%85%D9%86%D8%B4%D8%A3-%D9%84%D9%84%D9%87%D9%86%D8%AF"
+)
+
+
 DOCS = {
     "commercial_invoice": "Commercial invoice",
     "packing_list": "Packing list",
@@ -148,6 +153,13 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
               else "INCOMPLETE" if absent or missing_fields else "FIELDS_CONSISTENT")
     passed = sum(c["passed"] for c in comparisons)
     return {
+        "certificate_service": ({
+            "url": INDIA_CERTIFICATE_SERVICE,
+            "status": "NOT_ASSESSED", "retrieved": "2026-12-28",
+            "review": ("Confirm the factory's approval and registration, commercial invoice and, for a trading "
+                       "company, the applicable factory purchase certificate. Allow for production and review. "
+                       "Certificate fees and processing time are outside the cost estimate.")
+        } if shipment.destination_corridor == "UAE-IN" else None),
         "overall_status": status, "docs_checked": len(docs), "checks_passed": passed,
         "checks_total": len(comparisons), "discrepancies": findings, "comparisons": comparisons,
         "absent_documents": absent, "missing_fields": missing_fields,

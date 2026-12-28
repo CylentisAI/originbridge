@@ -85,6 +85,7 @@ function start(s) {
   const isSample = s.index === 0 && s.run.shipment.scenario_kind === 'sample'
   const target = p.swaps[0]
   const rescue = canStart(s.run)
+  const reserve = s.run.shipment.post_delivery_days
   const description = isSample ? t('bottles and closures','العبوات والأغطية') : target.description
   const destination = target.target_origin==='AE' ? t('UAE','إماراتي') : target.target_origin
   const changes = p.swaps.map(x=>x.line_id).join(' + ')
@@ -105,13 +106,16 @@ function start(s) {
     ${button('panel',h`${changes}${single&&h` · ${aed(target.current_cost_aed)}`} ${ic('next',14)}`,'inline muted','','materials')}</div>
     ${duty(v)}
     ${rescue ? h`<form id="start" class="start">
-      <label><span>${t('Letter of credit · delivery window','مهلة التسليم في الاعتماد المستندي')}</span>
+      <label><span>${reserve ? t('Letter of credit · shipment window','مهلة الشحن في الاعتماد المستندي') : t('Letter of credit · delivery window','مهلة التسليم في الاعتماد المستندي')}</span>
         <span class="number"><input type="number" name="days" min="1" max="180" step="1" value="${s.days}" inputmode="numeric" required dir="ltr"><span>${t('calendar days','يوماً تقويمياً')}</span></span>
       </label>
       <button class="btn primary" type="submit">${go(t('Find a supplier','ابحث عن مورّد'))}</button>
       </form>
+      ${reserve>0 && h`<div class="under"><span>${t('Reserved after delivery','محجوزة بعد التسليم')} · <b>${days(reserve)}</b></span>
+        ${button('edit',t('Adjust time','تعديل المهلة'),'inline','edit')}</div>`}
       <div class="picks"><span>${t('Try another window','جرّب مهلة أخرى')}</span>
-      ${[5,9,12,20].map(d=>button('window',days(d),'choice','',d,h`aria-pressed="${s.days===d?'true':'false'}"`))}</div>` :
+      ${[5,9,12,20].map(d=>button('window',days(d),'choice','',d,h`aria-pressed="${s.days===d?'true':'false'}"`))}
+      ${!reserve && button('reserve',t('Add production time','أضف وقت الإنتاج'),'inline')}</div>` :
       h`<div class="actions">${button('swap',go(t('Test this sourcing change','اختبر هذا التغيير')),'btn primary','',p.plan_id)}
       ${button('panel',t('Sourcing assumptions','افتراضات التوريد'),'btn','','candidates')}</div>
       ${note(t('The credit workflow needs one change, a simulated UAE supplier and complete documents. This is a cost sensitivity only.','يلزم تغيير مكوّن واحد ومورّد إماراتي تجريبي ومجموعة مستندات كاملة لبدء مسار الاعتماد. هذه محاكاة للتكلفة فقط.'))}`}
@@ -184,12 +188,14 @@ const questionLabels = () => ({
   sources:t('Show me the legal sources','أرني المصادر الرسمية'), deadline:t('What if we had 20 days?','ماذا لو كان لدينا ٢٠ يوماً؟'),
   fast:t('What if we only had 9 days?','لو كانت المهلة ٩ أيام؟'), quote:t('What does the quote say?','ماذا قال المورد؟'),
   privacy:t('Who can see my case?','من يمكنه رؤية ملفي؟'), documents:t('Do my documents agree?','هل يوجد تعارض؟'),
+  reserve:t('Reserve 3 days for production','احجز ٣ أيام للتصنيع'),
   control:t('What does the QR code prove?','ماذا يثبت رمز التحقق؟')
 })
 function suggestions(s) {
   const c = s.c
   if (!c) return s.index===0 ? ['split','fast','sources'] : ['sources','documents','privacy']
-  if (c.has_pack) return ['control','deadline','privacy']
+  if (c.has_pack) return ['control','deadline','reserve']
+  if (c.deal) return ['deadline','split','reserve']
   if (c.state==='ESCALATED') return ['deadline','documents','sources']
   if (c.latest_quote.sha256) return ['deadline','split','quote']
   return ['fast','split','sources']

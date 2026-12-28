@@ -54,11 +54,11 @@ def _amt(n):
 
 def _planning(shipment, days, case, use_quotes):
     today = as_of_today()
-    target, until = dated_shipment(shipment, today, days)
-    available = (until - today).days
+    target, window = dated_shipment(shipment, today, days)
+    available = window.supply_days
     v = evaluate_shipment(target)
     docs = review_documents(target, v.contradictions)
-    result = {"days": days, "available_days": available, "through": until.isoformat(),
+    result = {"days": days, "available_days": available, "through": window.deliver_by.isoformat(), **window.fields(),
               "screen": v.status, "documents": docs["overall_status"], "rows": [], "pick": None}
     if (v.status != "DOES_NOT_QUALIFY" or not v.swap_plans or len(v.swap_plans[0].swaps) != 1
             or docs["overall_status"] != "FIELDS_CONSISTENT"):
@@ -67,7 +67,7 @@ def _planning(shipment, days, case, use_quotes):
     swap = v.swap_plans[0].swaps[0]
     quotes = case.get("quotes", []) if use_quotes and case.get("target_line_id") == swap.line_id else []
     options = rank_candidates(swap, v.duty_at_stake_per_shipment_aed, available, quotes=quotes,
-                              on=today, through=until)
+                              on=today, through=window.ship_by)
     result["rows"] = [{k: row[k] for k in ("name", "basis", "lead_days", "eligible", "exclusions",
                                            "estimated_extra_aed", "estimated_joint_aed")} for row in options]
     result["target_line_id"] = swap.line_id
@@ -109,7 +109,15 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         return out("approval_policy", t("This question box is read-only. Use the review controls for each named supplier and the final record. Nothing was sent or changed.",
                                        "الأسئلة للقراءة فقط. استخدم أزرار المراجعة لاعتماد كل مورد والسجل النهائي. لم يتغير أو يرسل أي شيء."))
     validity = re.search(r"\b(?:valid|validity|expires?|expiry|expiration|صلاحيه|صلاحية|انتهاء|ينتهي)\b", norm)
-    if validity and (amounts or re.search(r"\b(?:quote|quotation|declaration|اقرار|المورد|العرض)\b", norm)) and intent != "documents":
+    reserve = re.search(r"\b(?:reserve|set aside|allow for|buffer|after delivery|after arrival|after receipt|"
+                        r"production|manufacturing|filling|packing|packaging|احجز|بعد التسليم|بعد الاستلام|"
+                        r"للتصنيع|للتعبئة|للتعبئه|للاِنتاج|للانتاج|للتغليف)\b", norm)
+    if reserve and (amounts or re.search(r"\b(?:days?|weeks?|hours?|ايام|يوم|ساعات)\b", norm)):
+        if not amounts or validity:
+            return out("clarify_window", t("How many whole calendar days do you need after delivery?",
+                                           "كم يوماً تقويمياً كاملاً تحتاج بعد استلام المواد؟"))
+        prediction["intent"] = intent = "deadline"
+    elif validity and (amounts or re.search(r"\b(?:quote|quotation|declaration|اقرار|المورد|العرض)\b", norm)) and intent != "documents":
         prediction["intent"] = intent = "quote"
     elif amounts and (intent in ("deadline", "supplier", "clarify") or
                     re.search(r"\b(?:what if|instead|suppose|لو|اذا)\b", norm)):
@@ -131,14 +139,30 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             return out("clarify_window", t("Try one window of 1–180 calendar days, for example “What if we had 20 days?”",
                                            "أدخل مهلة واحدة من 1 إلى 180 يوماً تقويمياً، مثلاً «ماذا لو كان لدينا 20 يوماً؟»"))
         if not amounts and c:
-            left = (date.fromisoformat(c["deliver_by"]) - as_of_today()).days
+            left = max(0, (date.fromisoformat(c["deliver_by"]) - as_of_today()).days)
+            if shipment.post_delivery_days:
+                return out("delivery_clock", t(
+                    f"Inputs are due {c['deliver_by']}. {left} days remain to receive them. "
+                    f"{shipment.post_delivery_days} days are reserved before shipment on {c['ship_by']}.",
+                    f"تسليم المواد حتى {c['deliver_by']}. المتبقي {left} يومًا. حُجز {shipment.post_delivery_days} يومًا حتى الشحن في {c['ship_by']}."))
             return out("delivery_clock", t(f"Delivery is due by {c['deliver_by']}. There are {left} calendar days left. The case started with {c['bank_lc_max_lead_days']} days.",
                                            f"تاريخ التسليم {c['deliver_by']}. المتبقي {left} يوماً تقويمياً من أصل {c['bank_lc_max_lead_days']}."))
-        projected = _planning(shipment, amounts[0] if amounts else days, c, True)
+        if reserve and amounts:
+            # A production allowance shortens the supplier window. Never bring
+            # the shipment itself forward to make expiring evidence pass.
+            if c:
+                shipment = shipment.model_copy(update={"expected_shipment_date": c.get("ship_by", c["deliver_by"])})
+            shipment = shipment.model_copy(update={"post_delivery_days": amounts[0]})
+        projected = _planning(shipment, amounts[0] if amounts and not reserve else days, c, True)
         candidate = projected["pick"]
         count = projected["available_days"]
         sentence = t(f"The usable window is {count} days, through {projected['through']}. ",
                      f"المهلة المتاحة {count} يوماً حتى {projected['through']}. ")
+        if shipment.post_delivery_days:
+            sentence = t(f"Reserve {shipment.post_delivery_days} days after delivery. Inputs have {count} days, "
+                         f"through {projected['through']}. Shipment by {projected['ship_by']}. ",
+                         f"حُجز {shipment.post_delivery_days} يومًا بعد التسليم. مهلة التوريد {count} يومًا حتى {projected['through']}. "
+                         f"الشحن في موعد أقصاه {projected['ship_by']}. ")
         if projected.get("hold"):
             sentence += t("Sourcing is on hold. " + projected["hold"], "التوريد متوقف. راجع نتيجة المنشأ والمستندات. ")
         elif not candidate:

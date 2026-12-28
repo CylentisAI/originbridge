@@ -34,6 +34,9 @@ def draft_bilingual_rfq(shipment: ShipmentInput, verdict: OriginVerdict,
         line = next(b for b in shipment.bom_lines if b.line_id == swap.line_id)
         en_time = f"We need delivery within {deadline_days} calendar days. " if deadline_days else ""
         ar_time = f"نحتاج إلى التسليم خلال {deadline_days} يوماً تقويمياً. " if deadline_days else ""
+        if deadline_days and shipment.post_delivery_days and shipment.expected_shipment_date:
+            en_time += f"Declaration must cover shipment on {shipment.expected_shipment_date}. "
+            ar_time += f"يجب أن يغطي الإقرار تاريخ الشحن {shipment.expected_shipment_date}. "
         origin = ("Provide a dated, signed origin declaration identifying the factory, component, "
                   "manufacturing country, lot and validity period. State any conditions or exclusions.")
         subject = f"Quotation request · {line.line_id} · HS {line.hs_code}"

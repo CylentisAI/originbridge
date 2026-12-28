@@ -202,6 +202,11 @@ async function act(key,value) {
       break
     case 'approve': return advance('approve-outreach',{supplier_id:s.c.selected_supplier_id})
     case 'nudge': return advance('nudge')
+    case 'reserve':
+      await openPanel('edit')
+      $('#edit [name=post_delivery_days]').focus()
+      $('#edit [name=post_delivery_days]').select()
+      return
     case 'window': $('#start input').value=value; updateWindow(); break
     case 'cover': $('#transfer').value=s.c.deal.transfer_to_preserve_exporter_aed; updateSplit(); break
     case 'suggest': return ask(value)
@@ -348,7 +353,10 @@ async function init() {
     s.index=Math.max(0,s.all.findIndex(x=>x.id===params.get('sample')))
     const days=Number(params.get('days'))
     if(Number.isInteger(days)&&days>=1&&days<=180) s.days=days
-    s.run=await request('run',{shipment:s.all[s.index].shipment})
+    const shipment={...s.all[s.index].shipment}
+    const reserve=Number(params.get('reserve'))
+    if(Number.isInteger(reserve)&&reserve>0&&reserve<=180) shipment.post_delivery_days=reserve
+    s.run=await request('run',{shipment})
     paint({focus:false})
     if (params.get('view')==='tests') await openPanel('tests')
   } catch(e) {

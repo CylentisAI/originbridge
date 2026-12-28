@@ -1,12 +1,33 @@
 """Common supplier policy for new cases, re-planning and read-only what-ifs."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date, timedelta
 
 from cepa.economics import money
 from cepa.models import ShipmentInput
 from cepa.quotes import quote_date_issues
 from cepa.schedules import calendar_day
+
+
+@dataclass(frozen=True)
+class SupplyWindow:
+    today: date
+    ship_by: date
+    post_delivery_days: int
+
+    @property
+    def deliver_by(self):
+        # Past dates hold the case. Even a year-one input must remain readable.
+        return date.fromordinal(max(1, self.ship_by.toordinal()-self.post_delivery_days))
+
+    @property
+    def supply_days(self):
+        return max(0, (self.deliver_by-self.today).days)
+
+    def fields(self):
+        return {"ship_by": self.ship_by.isoformat(), "deliver_by": self.deliver_by.isoformat(),
+                "supply_days": self.supply_days, "post_delivery_days": self.post_delivery_days}
 
 
 def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
@@ -22,8 +43,9 @@ def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
             except ValueError:
                 pass  # Invalid credit dates are held by the document checks.
     deadline = min(dates)
+    window = SupplyWindow(today, deadline, shipment.post_delivery_days)
     return shipment.model_copy(update={"assessment_date": today.isoformat(),
-                                       "expected_shipment_date": deadline.isoformat()}), deadline
+                                       "expected_shipment_date": deadline.isoformat()}), window
 
 
 def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None, through=None):

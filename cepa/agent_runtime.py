@@ -33,8 +33,8 @@ from cepa.sourcing import dated_shipment, rank_candidates
 ALLOWED_TRANSITIONS = {
     "RECEIVED": {"ANALYSED"},
     "ANALYSED": {"AWAITING_OUTREACH_APPROVAL", "ESCALATED"},
-    "AWAITING_OUTREACH_APPROVAL": {"RFQ_STAGED", "ESCALATED"},
-    "AWAITING_REPLAN_APPROVAL": {"RFQ_STAGED", "ESCALATED"},
+    "AWAITING_OUTREACH_APPROVAL": {"RFQ_STAGED", "ESCALATED", "AWAITING_OUTREACH_APPROVAL"},
+    "AWAITING_REPLAN_APPROVAL": {"RFQ_STAGED", "ESCALATED", "AWAITING_REPLAN_APPROVAL"},
     "RFQ_STAGED": {"WAITING_FOR_QUOTES"},
     "WAITING_FOR_QUOTES": {"QUOTE_RECEIVED", "REPLANNING"},
     "QUOTE_RECEIVED": {"REVALIDATING"},
@@ -73,7 +73,24 @@ def _base(c):
 
 
 def _remaining(c):
-    return (date.fromisoformat(c["deliver_by"]) - as_of_today()).days
+    return max(0, (calendar_day(c["deliver_by"]) - as_of_today()).days)
+
+
+def _shipment_day(c):
+    return calendar_day(c.get("ship_by", c["deliver_by"]))
+
+
+def _record_timing(c, q):
+    """Record the live window used for this decision, including a later recheck."""
+    today = as_of_today()
+    available = _remaining(c)
+    days = q.get("lead_time_days")
+    q.update(days_available=available, timing_checked_on=today.isoformat(),
+             remaining_after_delivery_days=(_shipment_day(c)-today).days-days if days else None,
+             unallocated_days=available-days if days else None)
+    if c["quotes"]:
+        c["quotes"][-1] = q
+
 
 
 def _revert_proposal(c):
@@ -92,7 +109,7 @@ def _escalate(c, reason):
     _message(c, reason, "يلزم تدخل المراجع البشري. لم يُرسل أي طلب.")
 
 
-def _select(c, *, replan=False):
+def _select(c, *, replan=False, calendar_changed=False):
     shipment = _base(c)
     v = evaluate_shipment(shipment)
     if v.status != "DOES_NOT_QUALIFY" or not v.swap_plans or v.rulebook_sha256 != c["initial_verdict"]["rulebook_sha256"]:
@@ -119,10 +136,13 @@ def _select(c, *, replan=False):
              next_action=f"Review the unsent request to {best['name']}.")
     reason = (f"{best['name']} has the lowest estimated additional cost among untried options inside "
               f"{available} days. The estimate is {best['estimated_lead_time_days']} days. A new approval is required.")
+    if calendar_changed:
+        reason = "The remaining time changed. Review the revised request. " + reason
     _event(c, "AUTONOMOUS_REPLAN_PROPOSED" if replan else "REQUEST_PROPOSED",
            "AWAITING_REPLAN_APPROVAL" if replan else "AWAITING_OUTREACH_APPROVAL", reason,
            facts={"supplier_id": best["supplier_id"], "lead_days": best["estimated_lead_time_days"],
-                  "estimated_extra_aed": best["estimated_extra_aed"], "remaining_days": available})
+                  "estimated_extra_aed": best["estimated_extra_aed"], "remaining_days": available,
+                  "calendar_changed": calendar_changed})
     _message(c, reason, f"البديل المقترح {best['name']} متاح مبدئيًا خلال المهلة. يلزم اعتماد طلب عرض السعر.")
 
 
@@ -142,13 +162,13 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
     desk_sample = (bank_lc_max_lead_days == BANK_DAYS
                    and shipment == ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"]))
     original_date = shipment.expected_shipment_date
-    shipment, deadline = dated_shipment(shipment, today, bank_lc_max_lead_days)
+    shipment, window = dated_shipment(shipment, today, bank_lc_max_lead_days)
     v = evaluate_shipment(shipment)
 
     def create(c):
         c.update(channel=channel, objective="Find a viable sourcing change before the buyer deadline.",
-                 scenario_kind="simulation", deliver_by=deadline.isoformat(), input_deadline=original_date,
-                 bank_lc_max_lead_days=(deadline-today).days, requested_days=bank_lc_max_lead_days,
+                 scenario_kind="simulation", **window.fields(), input_deadline=original_date,
+                 bank_lc_max_lead_days=max(0, (window.ship_by-today).days), requested_days=bank_lc_max_lead_days,
                  shipment=shipment.model_dump(), original_shipment=shipment.model_dump(),
                  verdict=v.model_dump(), initial_verdict=v.model_dump(), rfq=None,
                  doc_audit=review_documents(shipment, v.contradictions), target_line_id=None, active_plan={},
@@ -156,7 +176,7 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
                  candidate_suppliers=[], latest_quote={}, quotes=[], replan_count=0, max_replans=2, seal_hash=None,
                  deal=None, _desk_sample=desk_sample, _sample_pdfs={}, _nudged=[])
         _event(c, "ORIGIN_SCREEN", "ANALYSED", v.headline,
-               facts={"status": v.status, "rule": v.psr_rule_code, "sourcing_options": len(v.swap_plans)})
+               facts={"status": v.status, "rule": v.psr_rule_code, "sourcing_options": len(v.swap_plans), **window.fields()})
         if v.status != "DOES_NOT_QUALIFY" or not v.swap_plans:
             _escalate(c, v.plain_english_summary if v.status != "QUALIFIES" else
                       "The current bill already passes the screen. No replacement is needed.")
@@ -174,8 +194,9 @@ def approve_supplier_outreach(case_id: str, *, approver_name="Export operations"
         selected = c["selected_supplier"]
         if not supplier_id or supplier_id != c["selected_supplier_id"] or supplier_id in c["attempted_supplier_ids"]:
             raise PermissionGateError("Approve the exact current recipient. No other supplier is authorized.")
-        if selected["estimated_lead_time_days"] > _remaining(c):
-            _escalate(c, "The delivery window changed before approval. Review the deadline again.")
+        if c["events"][-1]["payload"].get("remaining_days") != _remaining(c):
+            # A changed lead time is a different request, even for the same recipient.
+            _select(c, replan=c["state"] == "AWAITING_REPLAN_APPROVAL", calendar_changed=True)
             return
         c["approved_recipients"].append(supplier_id)
         c["attempted_supplier_ids"].append(supplier_id)
@@ -194,12 +215,16 @@ def _replan(c, reason):
     _event(c, "CONFLICT_DETECTED_REPLANNING", "REPLANNING", reason, facts={"supplier_id": c["selected_supplier_id"]})
     _message(c, reason, "العرض لا يفي بالشروط. سأراجع الخيارات المتبقية.")
     _select(c, replan=True)
+    c["latest_quote"].update(outcome=c["state"], outcome_note=reason)
+    c["quotes"][-1] = c["latest_quote"]
 
 
 def _hold(c, reasons):
     _revert_proposal(c)
     c["next_action"] = " ".join(reasons)
     c["latest_quote"]["hold_reasons"] = reasons
+    c["latest_quote"].update(outcome="AWAITING_EVIDENCE", outcome_note=c["next_action"])
+    c["quotes"][-1] = c["latest_quote"]
     _event(c, "EVIDENCE_HOLD", "AWAITING_EVIDENCE", c["next_action"])
     _message(c, c["next_action"], "توقّف التقييم حتى يتم توضيح شروط العرض وإثبات المنشأ.")
 
@@ -217,7 +242,7 @@ def _quote_from_fixture(c, scenario):
         sample_price = money(current + supplier["estimated_extra_aed"])
         days = supplier["estimated_lead_time_days"]
     if scenario != "supplier_quote":
-        days = min(10, c["bank_lc_max_lead_days"])
+        days = max(1, min(10, _remaining(c)))
     if scenario == "no_upside":
         sample_price = money(current + c["initial_verdict"]["duty_at_stake_per_shipment_aed"] + 1000)
     note = {"conflicting_delivery": "Delivery in 23 days.",
@@ -234,6 +259,7 @@ def _quote_from_fixture(c, scenario):
 
 def _evaluate_reply(c):
     q = c["latest_quote"]
+    _record_timing(c, q)
     if q["issues"]:
         _hold(c, q["issues"])
         return
@@ -253,7 +279,7 @@ def _evaluate_reply(c):
         reasons.append("Confirm a delivery time in calendar days.")
     if not q["quoted_price_aed"]:
         reasons.append("Confirm a single delivered total in AED.")
-    reasons.extend(quote_date_issues(q, date.fromisoformat(c["deliver_by"]), as_of_today()))
+    reasons.extend(quote_date_issues(q, _shipment_day(c), as_of_today()))
     if q.get("origin_denied"):
         reasons.append("A declaration is missing or expressly denied. Request a corrected document.")
     if not q["origin_declaration_valid_until"]:
@@ -373,7 +399,7 @@ def confirm_evidence(case_id, *, owner="local", revision=None, quote_sha256, ref
             raise InvalidStateTransitionError("The quotation needs correction. Submit a new response.")
         if (q["origin_declaration_valid_until"] and q["origin_declaration_valid_until"] != valid_until):
             raise ValueError("Conflicting expiry dates require a corrected response.")
-        if calendar_day(valid_until) < max(as_of_today(), date.fromisoformat(c["deliver_by"])):
+        if calendar_day(valid_until) < max(as_of_today(), _shipment_day(c)):
             raise ValueError("The declaration would expire before the planned shipment.")
         q["evidence_review"] = {"mode": "USER_ATTESTED", "reference": reference.strip()[:140],
                                 "verified_by_issuer": False, "date": as_of_today().isoformat()}
@@ -403,10 +429,11 @@ def approve_final_pack(case_id: str, *, approver_name="Export operations", owner
         if not q.get("evidence_review") or not q["origin_declaration_valid_until"]:
             raise PermissionGateError("Evidence review required.")
         today = as_of_today()
+        _record_timing(c, q)
         if q["lead_time_days"] > _remaining(c):
             _replan(c, "The remaining delivery window closed before final review.")
             return
-        stale = quote_date_issues(q, date.fromisoformat(c["deliver_by"]), today)
+        stale = quote_date_issues(q, _shipment_day(c), today)
         if stale:
             _hold(c, stale)
             return
@@ -425,7 +452,8 @@ def approve_final_pack(case_id: str, *, approver_name="Export operations", owner
         _event(c, "RECORD_APPROVED", "PACK_GENERATED", "Human approved the simulation record only.",
                actor=approver_name, facts={"quote_sha256": quote_sha256, "cost_acknowledged": True,
                                            "assumed_transfer_aed": transfer_aed})
-        record = {k: c[k] for k in ("case_id", "deliver_by", "original_shipment", "initial_verdict", "deal",
+        record = {k: c.get(k) for k in ("case_id", "deliver_by", "ship_by", "supply_days", "post_delivery_days",
+                                    "original_shipment", "initial_verdict", "deal",
                                     "approved_recipients", "events", "quotes", "doc_audit", "replan_count")}
         dossier = build_coo_dossier_text(shipment=c["shipment"], verdict=c["verdict"], reviewer_name=approver_name,
                                          reviewer_note="Approved for review only.", case_record=record)

@@ -44,7 +44,7 @@ Jebel Ali freight forwarders with India-bound manufacturing customers, a documen
 
 **What task does the agent complete end to end?**
 
-The agent takes a cost sheet through an origin screen, searches for a viable local substitute, rechecks quotes and produces an approved review record or a reason to stop.
+The agent checks a cost sheet, looks for a local substitute, compares quotes with the time left after reserving production days, and produces a human-approved review record or a reason to stop.
 
 **Why use an agent instead of an app or chatbot?**
 
@@ -210,7 +210,7 @@ I need an independent UAE trade specialist, an Indian customs reviewer and a for
 
 **What dependencies and risks could block growth?**
 
-Key risks are legal changes, incorrect classifications, supplier authenticity, access to proprietary costs and a mismatch between who benefits and who pays. Failure on a mandatory hold would stop a pilot.
+The forwarder may first see the invoice after the factory has ordered packaging. I would check when it can see the costs and who can change the order. Other risks include changes to rules, classification errors, registration, supplier authenticity and the split between who pays and who benefits. A missed mandatory hold would stop the pilot.
 
 **How will you handle more users and requests?**
 
@@ -301,7 +301,7 @@ Use fictional or redacted inputs only. Files are processed on the app server. Ca
 
 Built
 - Bilingual desk, workbook intake, rule and document screens, source links and a supplier selection loop.
-- Simulated requests, quote PDFs, evidence holds, deadline replays, human approvals and a signed review bundle.
+- Simulated requests, quote PDFs, evidence holds, time reserved for production, deadline replays, human approvals and a signed review bundle.
 
 Planned
 - Independent broker review, observation of real workflows, customer-approved suppliers, governed rule updates and private deployment controls.

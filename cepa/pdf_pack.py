@@ -131,7 +131,7 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     put(14, 101, 100, "Why the plan changed" if c["replan_count"] else "Sourcing decision", 12, strong=True)
     ar(127, 101, 69, "قرار التوريد", 12, deep, True)
     divider(109)
-    left = c["bank_lc_max_lead_days"]
+    left = c.get("supply_days", c["bank_lc_max_lead_days"])
     for idx, quote in enumerate(c["quotes"][-3:]):
         top = 111 + 7*idx
         status = ("Review" if quote["outcome"] == "AWAITING_EVIDENCE" else
@@ -140,7 +140,8 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
         lead = f"{quote['lead_time_days']} days" if quote['lead_time_days'] else "Days unclear"
         put(14, top, 41, quote["supplier_id"], 9, strong=True)
         put(55, top, 40, price, 9)
-        put(96, top, 53, f"{lead}  /  {left} allowed", 9)
+        window = quote.get("days_available", left)
+        put(96, top, 53, f"{lead}  /  {window} allowed", 9)
         put(149, top, 47, status, 9, deep if status == "Selected" else orange, strong=True, align="R")
     put(14, 134, 181, f"{c['target_line_id']}  /  {supplier['name']}  /  {supplier['zone_or_city']}  /  Delivery deadline {c['deliver_by']}", 9, muted)
     put(14, 141, 181, f"{q['evidence_review']['mode']}  /  {q['evidence_review']['reference']}  /  Valid to {q['origin_declaration_valid_until']}", 9, muted)
@@ -153,6 +154,10 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     refs = [r for r in v["evidence"]["sources"] if r["kind"] in {"schedule", "rule", "notification"}]
     for i, ref in enumerate(refs[:3]):
         put(14, 176 + 6*i, 180, ref["label"] + "   /   Open source", 8.75, deep, link=ref["url"])
+    if c.get("post_delivery_days"):
+        put(14, 192, 180, f"Inputs by {c['deliver_by']}    /    {c['post_delivery_days']} days reserved    /    Shipment by {c['ship_by']}", 9, deep, strong=True)
+    else:
+        put(14, 192, 180, "No production buffer assumed. Confirm time for processing, documents and dispatch.", 9, muted)
     box(15, 199, 180, 27, (253, 243, 224))
     put(18, 201, 94, "Terms still need agreement", 10, orange, strong=True)
     ar(110, 201, 82, "يجب الاتفاق على الشروط التجارية", 10, orange, True)
