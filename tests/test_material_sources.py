@@ -159,10 +159,33 @@ def test_multiple_material_formats_match_at_the_fils():
         currency="USD",
         cost_foreign=250,
     )
-    for item in [row, ship.bom_lines[0], note.bom_lines[0], native]:
+    workbook = Workbook()
+    workbook.active.append(["Item", "HS", "Origin", "Qty", "Unit Price (USD)"])
+    workbook.active.append(["Bottle", "392330", "CN", 100, 2.5])
+    stream = io.BytesIO()
+    workbook.save(stream)
+    (excel,) = parse_bom_csv_or_xlsx(stream.getvalue(), "example.xlsx")
+    for item in [row, excel, ship.bom_lines[0], note.bom_lines[0], native]:
         assert (
             item.cost_aed,
             item.cost_foreign,
             item.currency,
             item.origin_country,
         ) == (918.13, 250, "USD", "CN")
+
+
+def test_original_amount_and_rate_reach_the_desk(client):
+    r = client.post(
+        "/api/upload-bom",
+        files={
+            "file": (
+                "input.csv",
+                b"Item,Origin,Qty,Unit Price (USD)\nBottle,CN,100,2.50\n",
+            )
+        },
+        data={"fob_value_aed": "5000"},
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert data["verdict"]["evidence"]["illustrative_fx_to_aed"] == {"USD": 3.6725}
+    assert data["shipment"]["bom_lines"][0]["cost_aed"] == 918.13

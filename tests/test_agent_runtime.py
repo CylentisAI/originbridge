@@ -365,3 +365,17 @@ def test_trial_observes_only_the_fixed_case_and_standard_replies(client, changed
     b = reply(client, approve(client, a))
     assert b["state"] == "AWAITING_FINAL_APPROVAL"
     assert b["desk_step"] == ("review" if changed == "none" else "outside_sample")
+
+
+@pytest.mark.parametrize("bad_date", ["20300101", "2030-W01-3", "2030-02-29", " 2030-01-01"])
+def test_invalid_calendar_dates_are_never_attested(client,bad_date):
+    c = approve(client, start(client))
+    manual = dict(quoted_price_aed=124200, lead_time_days=10, origin_declaration_attached=True,
+                  supplier_id=c["selected_supplier_id"])
+    act(client, c, "supplier-reply", {**manual,"origin_declaration_valid_until":bad_date}, 400)
+    evidence = act(client, c, "supplier-reply", manual)
+    data = {"checked": True, "reference": "Reviewed example INV-1099",
+            "quote_sha256":evidence["latest_quote"]["sha256"]}
+    act(client,evidence,"confirm-evidence",{**data,"valid_until":bad_date},400)
+    ok = act(client,evidence,"confirm-evidence",{**data,"valid_until":"2030-01-01"})
+    assert ok["state"]=="AWAITING_FINAL_APPROVAL"
