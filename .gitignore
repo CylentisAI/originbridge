@@ -24,3 +24,4 @@ node_modules/
 playwright-report/
 test-results/
 *.sqlite*
+!submission/assets/OriginBridge_Demo.mp4

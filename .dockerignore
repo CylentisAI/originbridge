@@ -21,3 +21,4 @@
 **/*.webm
 **/*.wav
 **/*.pptx
+!submission/assets/OriginBridge_Demo.mp4

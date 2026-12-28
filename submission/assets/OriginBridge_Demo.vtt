@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:03.960
+A Dubai factory has 12 days to get bottles
+
+00:00:04.019 --> 00:00:06.580
+for a shipment of serum to Mumbai.
+
+00:00:06.880 --> 00:00:09.450
+Can it still qualify for lower duty?
+
+00:00:09.800 --> 00:00:13.160
+Let's give OriginBridge the factory's cost sheet.
+
+00:00:13.720 --> 00:00:17.550
+This example uses simulated orders and suppliers.
+
+00:00:18.520 --> 00:00:21.280
+The factory misses the 35% threshold
+
+00:00:21.300 --> 00:00:23.980
+by 25,000 dirhams.
+
+00:00:24.270 --> 00:00:27.950
+Changing one part could fix that. The bottle.
+
+00:00:28.240 --> 00:00:30.980
+The agent compares three suppliers
+
+00:00:31.020 --> 00:00:33.880
+and drafts a request in English and Arabic.
+
+00:00:34.110 --> 00:00:36.100
+A person must approve it.
+
+00:00:37.160 --> 00:00:39.200
+Here's a trap we caught in testing.
+
+00:00:39.480 --> 00:00:41.670
+The price is valid for seven days.
+
+00:00:41.830 --> 00:00:43.940
+Delivery takes 18.
+
+00:00:45.200 --> 00:00:49.400
+Mixing those up would take us
+straight past the bank's deadline.
+
+00:00:50.770 --> 00:00:52.930
+Watch the agent rule out Supplier A
+
+00:00:52.970 --> 00:00:54.910
+and ask permission to approach B.
+
+00:00:56.180 --> 00:00:58.670
+B can deliver in ten days.
+
+00:00:58.820 --> 00:01:02.350
+But this declaration has expired. The agent stops.
+
+00:01:02.570 --> 00:01:04.819
+Replace it with current evidence,
+
+00:01:04.879 --> 00:01:07.870
+and local value reaches 50%.
+
+00:01:09.240 --> 00:01:12.860
+Now ask what happens if the bank gives us 20 days.
+
+00:01:12.940 --> 00:01:15.310
+A wins on price.
+
+00:01:16.020 --> 00:01:19.850
+The buyer could save 143,000 dirhams.
+
+00:01:21.050 --> 00:01:26.250
+The factory, though, would spend 8,850 more.
+
+00:01:28.340 --> 00:01:32.410
+If the buyer covers that cost,
+the factory breaks even on the switch.
+
+00:01:32.510 --> 00:01:34.860
+The buyer keeps the difference.
+
+00:01:36.940 --> 00:01:39.980
+We approve the final review.
+
+00:01:40.060 --> 00:01:42.390
+The seal confirms the file is intact.
+
+00:01:42.500 --> 00:01:45.040
+Customs still decides eligibility.
+
+00:01:45.450 --> 00:01:47.780
+Try five days yourself.
+
+00:01:47.840 --> 00:01:49.650
+When nobody fits,
+
+00:01:49.800 --> 00:01:54.120
+OriginBridge hands the decision back to you.
