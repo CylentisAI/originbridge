@@ -104,6 +104,12 @@ function updateCase(c, run=s.run, index=s.index) {
   Object.assign(s,{c,run,index,ask:null,previous:null,days:c.requested_days})
   paint()
 }
+async function exercise(control = false) {
+  const data=await request('exercises/materials?control='+control)
+  const run=await request('run',{shipment:data.shipment})
+  setRun({...run,exercise:{source:data.source,control:data.control}})
+}
+
 async function pick(index) {
   const shipment = s.all[index].shipment
   setRun(await request('run',{shipment}),index)
@@ -171,6 +177,7 @@ async function act(key,value) {
       break
     }
     case 'reload': location.reload(); break
+    case 'exercise': return exercise(value==='control')
     case 'sample': return pick(Number(value))
     case 'restart':
       if (s.c) setRun(s.run,s.index,false,s.c.requested_days)
@@ -327,6 +334,7 @@ async function init() {
     const [catalog,health] = await Promise.all([request('scenarios'),request('health')])
     s.health=health
     s.all=catalog.scenarios
+    if (params.get('view')==='notice') return await exercise(params.get('control')==='1')
     s.index=Math.max(0,s.all.findIndex(x=>x.id===params.get('sample')))
     const days=Number(params.get('days'))
     if(Number.isInteger(days)&&days>=1&&days<=180) s.days=days

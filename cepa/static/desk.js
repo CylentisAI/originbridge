@@ -118,11 +118,30 @@ function start(s) {
     </div>`
 }
 
+function noticeReplay({source,control},audit) {
+  const observed = audit.documents.flatMap(doc=>doc.observations.map(o=>[doc.doc_id,o.value]))
+  return h`<div class="evidence-replay">
+    <h3>${t('One yarn, two records','خيط واحد وسجلان')}</h3>
+    <div class="grid">${observed.map(([id,value])=>h`<div class="fieldline">
+      <small>${id==='LAB'?t('Lab report','تقرير المختبر'):t('Declared fibre','الألياف المصرح بها')}</small>
+      <strong>${t(value,value==='nylon'?'نايلون':'بوليستر')}</strong>
+    </div>`)}</div>
+    <p>${control ? t('Fictional comparison. Only the lab result changed. Matching labels cannot authenticate a product.',
+       'مقارنة افتراضية تغيّرت فيها نتيجة الفحص فقط. تطابق الاسمين لا يثبت صحة المنتج.') :
+       t('Mundra Customs described a discrepancy in a show cause notice. This exercise recreates the allegation only. The parties, terms and figures are fictional.',
+       'وصفت جمارك موندرا اختلافاً في إخطار لطلب الإيضاح. يعيد هذا التمرين تمثيل الادعاء فقط. الأطراف والشروط والأرقام افتراضية.')}</p>
+    <div class="actions">${button('exercise',control?t('Restore the mismatch','استعادة الاختلاف'):t('Try a matching report','جرّب تقريراً مطابقاً'),
+       'btn','book',control?'mismatch':'control')}
+      ${sourceLink(source.url,t('Mundra notice 42 · `46','إخطار موندرا 42 · الفقرة 46'),'inline')}</div>
+  </div>`
+}
+
 function screen(s) {
   const {verdict:v,doc_audit:d} = s.run
   if (v.status === 'DOES_NOT_QUALIFY' && v.swap_plans.length) return start(s)
   const question = v.blocking_questions[0]
   const conflict = d.discrepancies.length>0
+  const mismatch = v.status==='HOLD_EVIDENCE' && d.discrepancies.some(x=>x.code==='MATERIAL_MISMATCH')
   const pass = v.status === 'QUALIFIES'
   const manual = s.index === -1
   const arabic = {
@@ -137,8 +156,10 @@ function screen(s) {
   return h`<div class="intro">
     <div class="subline">${tag(pass?t('Preliminary','مبدئي'):t('Review required','تلزم المراجعة'),pass?'good':'warn')}
       ${s.run.shipment.scenario_kind === 'what_if' && tag(t('What-if','محاكاة'))}</div>
-    <h2 id="decision" tabindex="-1">${originName(v.status)}</h2>
-    <p class="lead" dir="auto">${question ? t(question.question_en, question.question_ar) : t(v.plain_english_summary, arabic[v.status] || v.plain_english_summary)}</p>
+    <h2 id="decision" tabindex="-1">${mismatch?t('Two records disagree','تعارض بين مستندين'):originName(v.status)}</h2>
+    <p class="lead" dir="auto">${mismatch?t('Check which material went into this batch. The percentage alone cannot resolve the conflict.','تحقق من المواد المستخدمة في هذه الدفعة. النسبة لا تحسم التعارض.') : question ? t(question.question_en, question.question_ar) : t(v.plain_english_summary, arabic[v.status] || v.plain_english_summary)}</p>
+    ${s.run.exercise && noticeReplay(s.run.exercise,d)}
+    ${s.run.exercise && mismatch && valueChart(v)}
     ${question && h`<p dir="auto">${question.why_it_changes_decision}</p>
       <form id="resolve" class="stack">
         <input type="hidden" name="line_id" value="${question.line_id}">
@@ -199,8 +220,8 @@ function evidence(s) {
   const {verdict:v,doc_audit:d,shipment} = s.c || s.run
   const lines = [
     ['origin','calc',t('Origin rule','قاعدة المنشأ'),v.best_rvc_required_pct? pct(v.best_rvc_required_pct) : v.ctc_required],
-    ['materials','box',t('Materials','المواد'),t(shipment.bom_lines.length+' inputs',shipment.bom_lines.length+' مدخلات')],
-    ['docs','docs',t('Documents','المستندات'),d.checks_total ? t(`${d.checks_passed}/${d.checks_total} fields`, `${d.checks_passed}/${d.checks_total} حقلاً`): t('Missing','غير متاحة')],
+    ['materials','box',t('Materials','المواد'),shipment.bom_lines.length===1?t('1 input','مدخل واحد'):t(shipment.bom_lines.length+' inputs',shipment.bom_lines.length+' مدخلات')],
+    ['docs','docs',t('Documents','المستندات'),d.checks_total ? t(`${d.checks_passed}/${d.checks_total} ${d.checks_total===1?'field':'fields'}`, `${d.checks_passed}/${d.checks_total} حقلاً`): t('Missing','غير متاحة')],
     ['tariff','book',t('Tariff & sources','التعرفة والمصادر'), v.evidence.schedule ? t('Year ','سنة ')+v.evidence.schedule.year : '—'],
     ['activity','list',t('Decision log','سجل القرارات'),s.c ? s.c.events.length : s.run.trace.length]
   ]
@@ -235,7 +256,7 @@ export function layout(s) {
             ${(s.c || canStart(s.run)) ? steps(s) : ''}
             ${s.c ? caseView(s) : screen(s)}
             <div class="footlinks">
-              ${s.c ? button('restart',t('Start over','بدء جديد'),'inline muted','reload') : button('edit',t('Edit shipment','تعديل الشحنة'),'inline muted','edit')}
+              ${s.c ? button('restart',t('Start over','بدء جديد'),'inline muted','reload') : s.run.verdict.status==='DOES_NOT_QUALIFY' && s.run.verdict.swap_plans.length>0 && button('edit',t('Edit shipment','تعديل الشحنة'),'inline muted','edit')}
               ${s.c ? button('panel', t('Decision log','سجل القرارات'),'inline muted','list','activity') :
                 button('panel',t('Decision log','سجل القرارات'),'inline muted','list','activity')}
               ${s.c && button('remove', t('Delete case','حذف الملف'),'inline muted','trash',s.c.case_id)}

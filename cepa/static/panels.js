@@ -82,7 +82,7 @@ function materials(s) {
 
 function documents(r) {
   const d=r.doc_audit
-  return h`<h3>${t('Credit document check','فحص مستندات الاعتماد')}</h3>
+  return h`<h3>${t('Document check','فحص المستندات')}</h3>
     ${note(d.summary,d.overall_status==='FIELDS_CONSISTENT'?'good':'warm')}
     ${d.discrepancies.map(x=>h`<section class="fieldline">
       ${basis(x.category,tag(x.doc_ids.join(' · '),'warn'))}
@@ -93,6 +93,7 @@ function documents(r) {
     <h3>${t('Submitted fields','الحقول المقدمة')}</h3>
     ${d.documents.map(doc=>details(h`<bdi>${doc.doc_id}</bdi> · ${doc.title}`,
       h`<p dir="auto">${r.shipment.supporting_docs.find(item=>item.doc_id===doc.doc_id)?.text}</p>
+        ${doc.observations?.length>0 && kv(doc.observations.map(o=>[o.line_id+' · '+o.property.replaceAll('_',' '),o.value]))}
         ${kv(d.comparisons.filter(x=>x.doc_id===doc.doc_id).map(x=>[x.field,x.passed ? t('Matches','متطابق') : t('Review','مراجعة')]))}`))}
     ${raw(d)}`
 }

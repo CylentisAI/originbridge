@@ -8,6 +8,11 @@ function tests([report,treaties]) {
     ${note(report.negative_control_rejected ? t('Negative control passed. The comparison detected an intentionally wrong expectation.',
       'نجح الاختبار السلبي. اكتشفت المقارنة نتيجة متوقعة خاطئة عمداً.') : t('Negative control failed. Stop and check the release.','فشل الاختبار السلبي. راجع الإصدار.'), report.negative_control_rejected?'good':'warm',report.negative_control_rejected?'circle':'warn')}
     <p dir="ltr">${Object.entries(report.topics).map(([k,n])=>h`${tag(n+' '+k)} `)}</p>
+    ${details(t('Public evidence exercise · Fabric from the UAE','تمرين من مستند عام · نسيج إماراتي'),h`
+      <p>${t('A 2025 Mundra Customs notice described a mismatch between declared nylon and reported polyester. Try both a mismatch and a matching result. The inputs are hand-labelled. This is a fictional reconstruction of a disputed point, counted separately from the tests.',
+        'وصف إخطار من جمارك موندرا عام 2025 اختلافاً بين النايلون المصرح به والبوليستر في الفحص. جرّب التطابق والتعارض بمدخلات موسومة يدوياً. هذه محاكاة افتراضية لنقطة نزاع منفصلة عن الاختبارات.')}</p>
+      <div class="actions">${button('exercise',t('Compare the reports','قارن التقريرين'),'btn primary','test','mismatch')}
+        ${a('/api/exercises/materials',t('Inspect exercise data','بيانات التمرين'),'inline','code')}</div>`)}
     ${details(t('What the checks cover','نطاق الاختبارات'),h`
       <p>${t('Inspect the inputs, expected results and observed outputs below. Try searching for 18 days or 18063100.',
         'افحص المدخلات والنتائج المتوقعة والفعلية أدناه. جرّب البحث عن الرمز 18063100.')}</p>

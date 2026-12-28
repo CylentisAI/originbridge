@@ -57,6 +57,17 @@ class SubBomLine(SourceInput):
         return self
 
 
+class MaterialObservation(SourceInput):
+    """A reviewer has explicitly linked comparable properties to one input.
+
+    Deliberately no inference from chemistry, the tariff number or document text.
+    """
+
+    line_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9._/-]+$")
+    property: Literal["material_family", "grade", "specification", "lot"]
+    value: str = Field(min_length=1, max_length=120, pattern=r"\S")
+
+
 class SupportingDoc(SourceInput):
     """Auxiliary export document (Invoice, Packing List, B/L, LC, CoO, Supplier Decl) for CAROTAR & UCP 600 audit."""
     doc_id: str
@@ -70,9 +81,11 @@ class SupportingDoc(SourceInput):
         "supplier_declaration",
         "whatsapp_note",
         "supplier_email",
+        "material_test_report",
     ]
     text: str
     referenced_line_ids: list[str] = Field(default_factory=list)
+    observations: list[MaterialObservation] = Field(default_factory=list, max_length=40)
     doc_hs_code: str | None = None
     doc_value_aed: float | None = Field(default=None, ge=0, le=1e13)
     doc_net_weight_kg: float | None = Field(default=None, ge=0, le=1e12)
@@ -217,6 +230,8 @@ class ShipmentInput(SourceInput):
         for value in (self.assessment_date, self.expected_shipment_date):
             if value is not None and date.fromisoformat(value).isoformat() != value:
                 raise ValueError("Dates must use YYYY-MM-DD.")
+        if sum(len(doc.observations) for doc in self.supporting_docs) > 200:
+            raise ValueError("Too many observations. Compare up to 200 document fields at once.")
         ids = [b.line_id.casefold() for b in self.bom_lines]
         if len(ids) != len(set(ids)):
             raise ValueError("Each bill-of-materials line needs a unique ID.")

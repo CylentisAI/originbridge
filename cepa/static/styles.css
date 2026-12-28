@@ -498,3 +498,8 @@ td bdi{white-space:nowrap}
   .tools{gap:5px}
   .top .language{font-size:.85rem}
 }
+
+.evidence-replay { margin-block: 18px 25px; }
+.evidence-replay p { font-size: .95rem; margin-block: 12px; }
+.evidence-replay .fieldline { padding-block: 9px; margin: 0; }
+.evidence-replay strong { display: block; text-transform: capitalize; font-size: 1.25rem; }

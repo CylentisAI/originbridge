@@ -34,6 +34,8 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
     ship_hs = hs_digits(shipment.product_hs_code)
     findings, comparisons, missing_fields = [], [], []
     seen = set()
+    observations = {}
+    line_ids = {line.line_id for line in shipment.bom_lines}
 
     def check(doc_id, code, passed, category, expected, found, fix="Reconcile the source documents with the exporter."):
         comparisons.append({"doc_id": doc_id, "field": category, "passed": bool(passed)})
@@ -51,9 +53,17 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
     baseline_consignee = shipment.consignee_name
     for doc in docs:
         key, kind = doc.doc_id, doc.doc_type
-        if not key.strip() or key in seen:
+        if not key.strip() or _norm(key) in seen:
             check(key, "DUPLICATE_ID", False, "Document ID", "Unique reference", key)
-        seen.add(key)
+        seen.add(_norm(key))
+        if kind == "material_test_report" and not doc.observations:
+            check(key, "MISSING_TEST_FIELDS", False, "Material report", "A linked test result", "Missing")
+        for item in doc.observations:
+            label = f"{item.line_id} · {item.property.replace('_', ' ')}"
+            if item.line_id not in line_ids:
+                check(key, "UNKNOWN_MATERIAL", False, label, "Existing input ID", item.line_id)
+                continue
+            observations.setdefault((item.line_id, label), []).append((key, item.value))
         for name in required.get(kind, ()):
             if not getattr(doc, name):
                 missing_fields.append(f"{key} · {name.removeprefix('doc_').replace('_', ' ')}")
@@ -110,6 +120,24 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
         if kind == "commercial_invoice" and doc.doc_issuer_country and doc.doc_issuer_country.upper() != "AE":
             check(key, "THIRD_PARTY_INVOICE", shipment.third_party_invoicing_declared, "Third-party invoice",
                   "Check declaration and invoicing rules", doc.doc_issuer_country)
+    for (_, label), rows in observations.items():
+        # No cross-lot inference. Only compare fields explicitly bound to this line.
+        ids = list(dict.fromkeys(key for key, _ in rows))
+        reference, first = rows[0]
+        if len({_norm(name) for name in ids}) != len(rows) or len(rows) < 2:
+            check(reference, "UNPAIRED_OBSERVATION", False, label,
+                  "One observation per document, at least two distinct documents",
+                  ", ".join(ids), "Link independent, comparable fields to the same input.")
+            findings[-1]["doc_ids"] = ids
+            continue
+        for key, observed in rows[1:]:
+            matches = _norm(first) == _norm(observed)
+            check(key, "MATERIAL_MISMATCH", matches, label, f"{reference} · {first}",
+                  f"{key} · {observed}",
+                  "Check the lot and production records with the reviewer. Do not assume these materials are equivalent.")
+            comparisons[-1]["compared_with"] = reference
+            if not matches:
+                findings[-1]["doc_ids"] = [reference, key]
     for conflict in contradictions:
         check(conflict.doc_id, "CAROTAR_ORIGIN_CONFLICT", False, f"Possible origin conflict · {conflict.line_id}",
               conflict.claimed_origin, conflict.evidence_excerpt, conflict.action_taken)
@@ -125,6 +153,7 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
         "checks_total": len(comparisons), "discrepancies": findings, "comparisons": comparisons,
         "absent_documents": absent, "missing_fields": missing_fields,
         "documents": [{"doc_id": d.doc_id, "doc_type": d.doc_type, "title": DOCS.get(d.doc_type, d.doc_type),
+                       "observations": [item.model_dump() for item in d.observations],
                        "expiry": d.doc_expiry_date, "hs_code": d.doc_hs_code, "value_aed": d.doc_value_aed}
                       for d in docs],
         "summary": f"{passed}/{len(comparisons)} supplied-field checks agree. {len(findings)} discrepancies. "

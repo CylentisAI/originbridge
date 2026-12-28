@@ -620,7 +620,9 @@ def evaluate_shipment(shipment: ShipmentInput) -> OriginVerdict:
             issues.append(f"{row.line_id} requires intermediate production and valuation evidence. Roll-up is illustrative.")
     discrepancies = review_documents(shipment, contradictions)["discrepancies"]
     for issue in discrepancies:
-        if issue["code"] != "CAROTAR_ORIGIN_CONFLICT":
+        if issue["code"] == "MATERIAL_MISMATCH":
+            issues.append(f"{issue['category']} differs between {' and '.join(issue['doc_ids'])}. Check the lot and production records.")
+        elif issue["code"] != "CAROTAR_ORIGIN_CONFLICT":
             issues.append(f"{issue['doc_ids'][0]} · {issue['category']} requires review.")
     if not shipment.bom_lines or not any(b.packaging_role != "transport" and not b.is_indirect_material for b in shipment.bom_lines):
         issues.append("Enter the material lines of a real production process.")

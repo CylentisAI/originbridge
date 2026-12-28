@@ -379,6 +379,12 @@ def verify_receipt_endpoint(req: VerifyReceiptRequest):
     return verify_origin_receipt(**req.model_dump())
 
 
+@app.get("/api/exercises/materials")
+def get_material_exercise(control: bool = False):
+    from cepa.exercise import material_exercise
+    return material_exercise(control)
+
+
 @app.get("/api/benchmark")
 @app.get("/api/v1/rulings-validation")
 def get_benchmark():
