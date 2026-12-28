@@ -2,7 +2,7 @@
 
 **Review date 28 December 2026.** A working, open-source prototype for a UAE freight forwarder. Shipment decisions, requests and supplier responses are simulations. This file distinguishes published source material, internal tests and commercial assumptions.
 
-[Open the shipment](https://originbridge-web-production.up.railway.app/) · [Try five days](https://originbridge-web-production.up.railway.app/?days=5) · [Inspect the checks](https://originbridge-web-production.up.railway.app/?view=tests) · [Watch the demo](https://originbridge-web-production.up.railway.app/deck/#5) · [Try the material check](https://originbridge-web-production.up.railway.app/?view=notice)
+[Open the shipment](https://originbridge-web-production.up.railway.app/) · [Try five days](https://originbridge-web-production.up.railway.app/?days=5) · [Inspect the checks](https://originbridge-web-production.up.railway.app/?view=tests) · [Watch the AI-narrated walkthrough](https://originbridge-web-production.up.railway.app/deck/#5) · [Try the material check](https://originbridge-web-production.up.railway.app/?view=notice)
 
 ## The decision
 
