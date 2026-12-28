@@ -236,6 +236,7 @@ class RuleCheckDetail(BaseModel):
     computed_pct: float | None = None
     required_pct: float | None = None
     margin_pct: float | None = None
+    value_gap_aed: float | None = None
     citation: str
     explanation: str
 

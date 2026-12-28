@@ -1,6 +1,7 @@
 """Origin screening and constrained sourcing. Every surface consumes the same decision."""
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_CEILING
 import hashlib
 import json
 import re
@@ -207,6 +208,13 @@ def _evaluate_intermediate_rollup(
     )
 
 
+def precise_pct(value, threshold, decimals=2):
+    """Never round a failing number onto the passing boundary in the UI or a PDF."""
+    if value < threshold and round(value, decimals) >= threshold:
+        return f"below {threshold:g}%"
+    return f"{value:.{decimals}f}%"
+
+
 def _checks(shipment: ShipmentInput, psr: PsrRule, nom: float, originating: float,
             ctc_passed: bool, ctc_exw: bool) -> list[RuleCheckDetail]:
     checks = []
@@ -218,24 +226,30 @@ def _checks(shipment: ShipmentInput, psr: PsrRule, nom: float, originating: floa
     for name, amount, required, ctc_ok in basis:
         if amount is None:
             continue
-        parts = [("Build-Down", amount - nom, f"({amount:,.2f} − {nom:,.2f})")]
-        direct = originating + shipment.direct_labor_aed + shipment.direct_overhead_aed
+        base = Decimal(str(amount))
+        target = Decimal(str(required))
+        parts = [("Build-Down", base - Decimal(str(money(nom))), f"({amount:,.2f} − {nom:,.2f})")]
+        direct = sum(Decimal(str(v)) for v in (money(originating), shipment.direct_labor_aed, shipment.direct_overhead_aed))
         if au:
             if shipment.au_profit_aed is not None and (name != "FOB" or shipment.au_other_export_costs_aed is not None):
-                direct += shipment.au_profit_aed + ((shipment.au_other_export_costs_aed or 0) if name == "FOB" else 0)
+                direct += Decimal(str(shipment.au_profit_aed))
+                if name == "FOB":
+                    direct += Decimal(str(shipment.au_other_export_costs_aed))
                 parts.append(("Build-Up", direct, f"{direct:,.2f} eligible direct costs and profit"))
         else:
             parts.append(("Build-Up", direct, f"({originating:,.2f} + {shipment.direct_labor_aed:,.2f} + {shipment.direct_overhead_aed:,.2f})"))
         for method, numerator, detail in parts:
-            pct = numerator * 100 / amount
-            margin = pct - required
-            valid = -1e-8 <= pct <= 100 + 1e-8
+            pct = numerator * 100 / base
+            margin = pct - target
+            gap = max(Decimal(0), base * target / 100 - numerator)
+            valid = 0 <= pct <= 100
             checks.append(RuleCheckDetail(
-                method=f"{name} {method}", computed_pct=round(pct, 6), required_pct=required,
-                margin_pct=round(margin, 6),
-                passed=valid and margin >= -1e-9,
+                method=f"{name} {method}", computed_pct=float(pct), required_pct=required,
+                margin_pct=float(margin),
+                value_gap_aed=float(gap.quantize(Decimal("0.01"), rounding=ROUND_CEILING)),
+                passed=valid and margin >= 0,
                 citation=f"{psr.citation} · {'Art. 3.4' if au else 'Art. 3.2(2)'}",
-                explanation=f"{detail} ÷ {amount:,.2f} × 100 = {pct:.4f}%."
+                explanation=f"{detail} ÷ {amount:,.2f} × 100 = {precise_pct(pct, target, 4)}."
                             + (" Review inconsistent costs." if not valid else "")
                             + (" Same-basis tariff shift unresolved." if not ctc_ok and psr.logic == "AND" else ""),
             ))
@@ -360,15 +374,14 @@ def _evaluate_bom_math(
                                margin_pct=0, citation=psr.citation, explanation="No value test evaluated.")
         any_va, passed = False, ctc_passed
     gap = max(0, -best.margin_pct)
-    denominator = exw if best.method.startswith("Ex-Works") else fob
     return {
         "orig_aed": money(orig_aed), "bilateral_aed": money(bilateral_aed), "nom_aed": money(nom_aed),
         "unverified_aed": money(unverified_aed), "indirect_excluded_aed": money(indirect_excluded_aed),
         "rollup_evals": rollup_evals, "unverified_lines": unverified_lines, "ctc_failed_lines": ctc_failed_lines,
         "ctc_passed": ctc_passed, "de_minimis_applied": applied, "de_minimis_used": round(used, 4),
         "de_minimis_limit": limit, "rvc_checks": checks, "best_rvc": best, "rvc_any_passed": any_va,
-        "psr_passed": bool(psr.supported and passed), "shortfall_pct": round(gap, 4),
-        "shortfall_aed": money(gap * denominator / 100),
+        "psr_passed": bool(psr.supported and passed), "shortfall_pct": round(gap, 4) or gap,
+        "shortfall_aed": best.value_gap_aed or 0,
     }
 
 
@@ -670,7 +683,7 @@ def evaluate_shipment(shipment: ShipmentInput) -> OriginVerdict:
     else:
         summary = f"{psr.rule_code}. "
         if math["rvc_checks"]:
-            summary += f"{best.method} gives {best.computed_pct:.2f}% against {best.required_pct:g}%. "
+            summary += f"{best.method} gives {precise_pct(best.computed_pct, best.required_pct)} against {best.required_pct:g}%. "
         summary += f"{psr.ctc_level} {'passes' if math['ctc_passed'] else 'fails'} the screen."
         if plans:
             summary += " " + plans[0].summary

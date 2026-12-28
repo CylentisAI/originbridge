@@ -1,6 +1,8 @@
 """A one-page bilingual commercial review. A signed record is not a certificate."""
 from __future__ import annotations
 
+from cepa.engine import precise_pct
+
 import io
 from pathlib import Path
 from typing import Any
@@ -146,7 +148,7 @@ def render_prefiling_pdf(case_pack: dict[str, Any], *, public_base_url: str = ""
     put(14, 152, 100, "Origin screen", 12, strong=True)
     ar(121, 152, 75, "الفحص المبدئي للمنشأ", 12, deep, True)
     divider(160)
-    put(14, 162, 181, f"{v['psr_rule_code']}  /  {first['best_rvc_method']} {first['best_rvc_pct']:.2f}% to {v['best_rvc_method']} {v['best_rvc_pct']:.2f}%", 10, strong=True)
+    put(14, 162, 181, f"{v['psr_rule_code']}  /  {first['best_rvc_method']} {precise_pct(first['best_rvc_pct'], first['best_rvc_required_pct'])} to {v['best_rvc_method']} {precise_pct(v['best_rvc_pct'], v['best_rvc_required_pct'])}", 10, strong=True)
     put(14, 169, 181, f"{audit['checks_passed']} supplied-field checks agree across {audit['docs_checked']} documents. Check originals and issuer independently.", 9, muted)
     refs = [r for r in v["evidence"]["sources"] if r["kind"] in {"schedule", "rule", "notification"}]
     for i, ref in enumerate(refs[:3]):

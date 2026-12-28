@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from zipfile import ZipFile
 import hashlib
+import unicodedata
 
 import base64
 import csv
@@ -34,6 +35,7 @@ from dotenv import load_dotenv
 from openpyxl import load_workbook
 
 from cepa.models import BomLine, ShipmentInput
+from cepa.workbook_input import read_template
 from cepa.schedules import FX_TO_AED, convert_to_aed
 
 # Load local project .env if present (optional; only used for messy text / invoice photo OCR)
@@ -217,7 +219,7 @@ COUNTRY_ALIASES: dict[str, str] = {
     "singapore": "SG",
 }
 
-# Destination country keywords -> OriginBridge corridor ID (all 20 active + 6 pending)
+# Routing hints only. Treaty and tariff availability are evaluated separately.
 CORRIDOR_DEST_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
     ("UAE-AU", ("australia", "sydney", "melbourne", "brisbane", "port botany", "أستراليا", "استراليا")),
     ("UAE-TR", ("türkiye", "turkiye", "turkey", "istanbul", "ambarli", "تركيا")),
@@ -377,6 +379,8 @@ def _parse_money_cell(raw_val: Any, default_currency: str = "AED") -> tuple[floa
         return 0.0, default_currency, None
     if isinstance(raw_val, (int, float)):
         val = float(raw_val)
+        if val < 0:
+            raise ValueError("A material cost cannot be negative.")
         ccy = default_currency.upper() if default_currency.upper() in FX_TO_AED else "AED"
         if ccy != "AED":
             return convert_to_aed(val, ccy), ccy, round(val, 2)
@@ -536,6 +540,8 @@ def _rows_to_bom_lines(
                 row_ccy = c_txt
             elif c_txt.lower() in CURRENCY_SYMBOL_MAP:
                 row_ccy = CURRENCY_SYMBOL_MAP[c_txt.lower()]
+            else:
+                raise ValueError(f"Check currency at row {r_offset}. Enter the converted AED cost for unsupported currencies.")
 
         # Parse cost: prefer total cost column, or fall back to Qty x Unit Price!
         raw_cost_cell = get(col_cost)
@@ -546,10 +552,16 @@ def _rows_to_bom_lines(
             q_raw = get(col_qty)
             u_aed, u_ccy, u_foreign = _parse_money_cell(u_raw, default_currency=row_ccy if raw_ccy_cell else unit_header_ccy)
             qty_num = 1.0
+            if q_raw is None and col_qty is not None and u_aed > 0:
+                raise ValueError(f"Quantity missing in row {r_offset}.")
             if q_raw is not None:
+                if re.search(r"[-−]", str(q_raw)):
+                    raise ValueError(f"Invalid quantity in row {r_offset}.")
                 qm = re.search(r"([0-9][0-9,]*(?:\.[0-9]+)?)", str(q_raw))
                 if qm:
                     qty_num = float(qm.group(1).replace(",", ""))
+                elif u_aed > 0:
+                    raise ValueError(f"Check quantity at row {r_offset}.")
             if u_aed > 0.0:
                 cost_aed = round(u_aed * qty_num, 2)
                 final_ccy = u_ccy
@@ -726,13 +738,21 @@ def _extract_inline_money(line: str) -> tuple[float, str, float | None] | None:
 def _strip_whatsapp_prefix(line: str) -> str:
     """Strip common WhatsApp chat export prefixes like '[26/12/2026, 14:22] Ahmed: '."""
     s = re.sub(r"^\[?\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[APap][Mm])?\]?\s*[-–]?\s*", "", line)
-    # Strip sender prefix if followed by colon and actual item text
-    s = re.sub(r"^[A-Za-z\u0600-\u06FF\s]{2,28}:\s+", "", s)
+    # Preserve field names and prices. Only strip a sender on a timestamped chat line.
+    if s != line:
+        s = re.sub(r"^[A-Za-z\u0600-\u06FF\s]{2,28}:\s+", "", s)
     return s.strip()
 
 
 def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
     """Deterministic parser for WhatsApp chats, forwarded emails, PDFs & mixed-currency notes."""
+    raw_text = unicodedata.normalize("NFKC", raw_text).translate(str.maketrans(
+        "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٬٫؛", "01234567890123456789,.;"))
+    raw_text = re.sub(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", raw_text)
+    raw_text = re.sub(r"رمز\s*المنتج|الرمز الجمركي للمنتج", "Product HS", raw_text)
+    raw_text = re.sub(r"الرمز الجمركي|رمز البند", "HS", raw_text)
+    raw_text = re.sub(r"سعر المصنع", "EXW", raw_text)
+    raw_text = re.sub(r"قيمة التصدير|قيمة الشحنة", "Export value", raw_text)
     lines: list[dict[str, Any]] = []
     # Split lines AND also split semicolon-separated WhatsApp sentences when there's only 1-2 lines
     raw_chunks: list[str] = []
@@ -763,6 +783,8 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
 
         # Capture export / FOB / invoice total without adding it as a fake BOM component
         if any(k in low for k in ("ex-works", "exw")) and "fob" not in low:
+            if exw_val is not None and abs(exw_val - cost_aed) > 0.01:
+                raise ValueError("Multiple ex-works values. Confirm one amount.")
             exw_val = cost_aed
             continue
         if any(k in low for k in ("fob", "export value", "total export", "invoice value", "selling price", "ex-works", "exw", "total shipment")):
@@ -779,9 +801,8 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
         if len(hs) >= 6 and "." not in hs:
             hs = f"{hs[:4]}.{hs[4:6]}" + (f".{hs[6:8]}" if len(hs) >= 8 else "")
         cc = normalize_country(s, free_text=True)
-        unverified_hint = any(
-            k in low for k in ("no coo", "no cert", "no decl", "unverified", "unknown origin", "not sure", "tbd", "?", "غير مؤكد", "غير محدد")
-        )
+        if re.search(r"(?:origin (?:is )?unknown|unknown origin|not sure|tbd|غير مؤكد|غير محدد|غير معروف)", low):
+            cc = None
         # Clean description by removing leading bullets/dashes
         clean_desc = re.sub(r"^[\-\*•\d.)\s]+", "", s).strip()
         lines.append(
@@ -1082,6 +1103,11 @@ def parse_uploaded_file(
             if (len(entries) > 500 or sum(i.file_size for i in entries) > 20 * 1024 * 1024 or
                     any(i.filename.endswith("vbaProject.bin") or i.flag_bits & 1 for i in entries)):
                 raise ValueError("Use a small, unencrypted, macro-free Office document.")
+
+    if lower.endswith(".xlsx"):
+        structured = read_template(file_bytes, infer_category)
+        if structured is not None:
+            return structured
 
     if lower.endswith((".jpg", ".jpeg", ".png", ".webp")):
         ship, meta = _parse_invoice_photo_bytes(file_bytes, filename, use_live_llm=use_live_llm)
