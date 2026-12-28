@@ -1,80 +1,118 @@
-# OriginBridge — Free Open-Source UAE Trade-Deal & Local Sourcing Agent
+# OriginBridge
 
-OriginBridge is a free, MIT-licensed tool built for Dubai factories, exporters, and freight forwarders. Drop in whatever product cost sheet you actually have — messy multi-tab Excel workbooks (English or Arabic headers, mixed currencies, `Qty × Unit Price`, subtotal rows stripped), supplier PDFs, Word tables, WhatsApp chat exports, JSON, or paper invoice photos — and it checks all **20 active UAE free-trade agreements (CEPAs)** in under 15 milliseconds, finds local *Make it in the Emirates* factory swaps when a shipment falls short of 0% duty, audits shipping and bank documents before port, and seals a tamper-proof 5-year audit pack.
+**A Dubai factory has twelve days to source bottles for a shipment to Mumbai. The first supplier asks for eighteen.** OriginBridge reads the offer, proposes another supplier, and asks the exporter to approve the change. The reviewer can see who benefits, who pays and which evidence is missing.
 
-- **Live Demo (No Login Required):** `https://originbridge-web-production.up.railway.app/`
-- **Public MIT Repository:** `https://github.com/CylentisAI/originbridge`
-- **Pitch Deck & API Docs:** `/deck` · `/docs` · `/mcp` · `/api/v1/rulepacks`
+[Try the shipment](https://originbridge-web-production.up.railway.app/) · [العربية](https://originbridge-web-production.up.railway.app/?lang=ar) · [Watch the 1:55 demo](https://originbridge-web-production.up.railway.app/deck/#5) · [Read the evidence](docs/evidence.md) · [Download the sample workbook](cepa/static/OriginBridge-shipment.xlsx)
 
-## What It Does (Start to Finish)
+[![OriginBridge shows an 18-day offer, the 12-day limit and the next 10-day estimate. The request to B awaits fresh approval.](docs/decision.png)](https://originbridge-web-production.up.railway.app/)
 
-1. **Autonomous WhatsApp Trade-Rescue Agent (`AI proposes · Trade Engine verifies · Runtime authorises`):** Durable SQLite finite state machine wired to both a production Meta WhatsApp Cloud API webhook (`POST /api/webhooks/whatsapp`, HMAC-SHA256 verified) and an interactive browser WhatsApp desk. When Supplier #1 replies with a real PDF quote whose delivery lead time misses the buyer's bank Letter of Credit deadline, the agent catches the clash autonomously, pivots to Backup UAE Factory #2, verifies the signed UAE Origin Letter, holds for human sign-off, and generates a **Bilingual English/Arabic Pre-Filing Evidence Pack PDF** with a privacy-safe scannable QR integrity seal (`/verify/{case_id}`).
-2. **20-Country 0% Market Radar & Product Code Check:** Scans one product cost sheet across all **20 officially in-force UAE trade agreements** across 5 continents in under 15 ms, catches excluded look-alike customs codes early, and blocks 6 signed deals not yet in force (Kenya, Philippines, Nigeria, Gabon, Sierra Leone, Central African Republic) so exporters never make an invalid 0% claim.
-3. **Exact Local UAE Factory Swap + Draft Quote Request:** When a shipment falls short of the local UAE content cutoff (for example, 31% vs. 35% into India), OriginBridge solves the lowest-cost supplier swap, matches real operating factories in Jebel Ali, Dubai Investments Park, Dubai Industrial City, and KEZAD, and drafts a bilingual English/Arabic quote and origin-letter request held unsent for human approval.
-4. **Pre-Port Export Document & Bank Check:** Cross-checks the commercial invoice, packing list, shipping bill, Certificate of Origin dates, third-party invoicing rules, and bank letter of credit before cargo hits Jebel Ali, catching mismatched weights, product codes, shipping terms, and conflicting "Made in China" box markings.
-5. **Currency Drift Guard & 5-Year Audit Pack:** Simulates Euro/Yuan/Yen cost spikes live to show exact headroom before a product silently loses 0% status, flags UAE supplier origin letters expiring within 45 days, and seals an offline-verifiable 5-year audit pack.
-6. **Plugs Into Any AI or Shipping System:** Runs as a zero-login web app, a live 10-tool AI plug-in (`POST /mcp` for ChatGPT, Claude, Cursor, or Dubai Chamber AI Hub), a fast stateless web API (`/api/v1/check`, `/docs`), and a self-hosted Docker container for CargoWise, SAP, Odoo, Xero, or Zoho Books.
+**Use fictional or redacted data.** This open-source simulation sends no requests, issues no certificates and files no claims. A qualified professional needs to confirm classification, origin, value, dates and applicable rates before anyone acts. The sample companies and replies are fictional.
 
-## UAE Trade Agreement Coverage (All 20 Active Deals + 6 Pending Guardrails)
+## Try to change the outcome
 
-- **4 Flagship Corridors with Full 8-Digit 2027 Tariff Tables:** UAE–India (May 2022), Australia–UAE (Oct 2025), UAE–Türkiye (Sep 2023), and UAE–Indonesia (Sep 2023), including 2027 phased rates, exclusion lists, extra customs surcharges, gold-jewellery margins (3.5% to 7%), and import-quota permits.
-- **16 Additional Active Corridors with Per-Treaty Origin Rules:** Malaysia (Oct 2025), Chile (Nov 2025), Vietnam (Feb 2026), South Korea (May 2026), New Zealand (Aug 2025), Jordan (May 2025), Serbia (Jun 2025), Mauritius (Apr 2025), Costa Rica (Apr 2025), Georgia (Jun 2024), Cambodia (Jan 2024), Azerbaijan (Apr 2026), Ukraine (Jul 2026), Israel (Apr 2023), the 5-country Eurasian Economic Union bloc (Oct 2026, covering Armenia, Belarus, Kazakhstan, Kyrgyzstan, and Russia), and DR Congo (Oct 2026). Each enforces its treaty's verified valuation basis, small-parts allowance, certificate expiry window (including Israel's 6-month limit vs. 12 months elsewhere), self-certification eligibility, and Free Zone rules, while clearly noting exporters confirm exact 8-digit tariff sub-lines on the partner customs portal.
-- **6 Signed Deals Blocked Until Ratification:** Kenya, Philippines, Nigeria, Gabon, Sierra Leone, and Central African Republic.
+1. Open the serum shipment. Select **Find a supplier**, inspect the request in either language and approve A. The request stays in the simulator.
+2. Read A’s PDF. Its price is valid for **seven** days. It takes **eighteen** to deliver. Inspect the phrases in **Quote evidence**. The agent compares the remaining candidates and asks again before approaching B.
+3. Approve B and try the expired declaration first. Replace it with the standard quote. Compare the revised calculation with the exporter’s actual cost increase.
+4. Ask **“What if we had 20 days?”** The earlier offer becomes viable at its quoted price. The current shipment keeps its twelve-day limit. Change the proposed cost share, acknowledge the terms, and approve only the simulation record.
+5. Download the evidence ZIP. Open the verification page and select the PDF there. It compares the file in your browser without uploading it.
 
-## Blind Head-to-Head Test vs. Raw `gpt-6.3-astra`
+| Try another starting point | What to look for |
+| --- | --- |
+| [Five days](https://originbridge-web-production.up.railway.app/?days=5) | Select **Find a supplier**. None fits, so the case goes to a human. |
+| [Nine days](https://originbridge-web-production.up.railway.app/?days=9) | C becomes the first candidate. |
+| [Twenty days](https://originbridge-web-production.up.railway.app/?days=20) | A’s first response stays viable. |
+| [Test your judgment](https://originbridge-web-production.up.railway.app/trial/) | Make an unaided decision first, then try the desk. Save an optional local report. |
+| [Material mismatch](https://originbridge-web-production.up.railway.app/?view=notice) | See a public notice reconstructed with fictional inputs. Compare the [matching control](https://originbridge-web-production.up.railway.app/?view=notice&control=1). |
+| [Internal checks](https://originbridge-web-production.up.railway.app/?view=tests) | Inspect the inputs, fixed expectations, actual results and negative control. |
 
-Across 10 complex multi-currency shipments (24 to 40 part lines each, with all hints removed):
+You can also use **Check a shipment** to import the example spreadsheet. Review every extracted field. A quote must be a separate response after a recipient is approved. Try the following text with a twelve-day window.
 
-| Metric | OriginBridge | Raw `gpt-6.3-astra` Prompt |
-|---|---|---|
-| **Exact Legal Accuracy** | **10 / 10** | 8 / 10 |
-| **2027 Tariff Schedule Math** | **10 / 10** | 8 / 10 (off by 40% on Australia, 33% on India) |
-| **Total Speed (10 Big Shipments)** | **7.0 ms** (10,780× faster) | 75.5 seconds |
-| **Verified UAE Factory Match + Draft Quote** | **10 / 10** | 0 / 10 |
-| **Offline Tamper-Proof Audit Receipt** | **10 / 10** | 0 / 10 |
-
-Full scorecard: [`results/benchmark_results.json`](results/benchmark_results.json). Connecting ChatGPT, Claude, or Gemini to `POST /mcp` upgrades them to **10 / 10** immediately.
-
-## Tested Against 6 Real Customs Rulings (2022–2026) & All 20 Treaties
-
-Before open-source release, OriginBridge was tested against 6 real court and customs rulings across India and Australia plus every one of the 20 active UAE trade treaties, all messy real-world file formats, and the autonomous WhatsApp Trade-Rescue Agent loop. That audit caught and fixed **26 real legal gaps** (`65/65` automated tests passing):
-
-| # | Real Ruling / Government Notice | Product | Verified Behavior |
-|---|---|---|---|
-| 1 | Haldia Petrochemicals (Indian Customs Tribunal, Jul 2026) | Light Naphtha (`2710.12.21`) | Qualifies at `0.0%` vs exact `2.75%` standard rate |
-| 2 | Tikka Jewellers (Gujarat High Court) & May 2026 Customs Notice | Gold Bullion (`7108.12.00`) | Holds without quota permit; calculates exact `15%` vs `14%` quota rate |
-| 3 | Indian Trade Regulator Notices (2025) | Platinum / Gold Alloys (`7110.11.10`) | Blocks gold-blended loophole alloys unless ≥99% pure platinum or licensed |
-| 4 | Shahnaz Commodities (Mumbai Advance Ruling / Madras HC) | Roasted Areca Nuts (`2008.19.20`) | Separates real roasting from simple sorting; flags India exclusion & price floor |
-| 5 | Rebanta International & Veekay Diamants (2026) + Copper Quota | Apparel / Copper Wire (`7408.11.90`) | Catches mismatched product codes pre-port, seals 5-year audit pack, gates copper quota |
-| 6 | Australian Customs Notices (Oct 2025) | Aluminium Frames (`7610.10.00`) | Emits exact Australian filing codes (`PE` vs `PSR`) and confirms UAE Free Zones qualify |
-
-Live JSON report: [`results/published_rulings_validation.json`](results/published_rulings_validation.json) and `GET /api/v1/rulings-validation`.
-
-## Run Locally or via Docker
-
-No API keys are required for the deterministic trade engine, file intake, or WhatsApp simulator. Copy `.env.example` to `.env` only if you want optional Vision OCR for paper invoice photos or live Meta WhatsApp Cloud API webhook delivery.
-
-```powershell
-# Local Python 3.11+
-git clone https://github.com/CylentisAI/originbridge.git
-cd originbridge
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn cepa.web_app:app --host 127.0.0.1 --port 8890
-
-# Self-Hosted Docker Container
-docker build -t originbridge-uae-cepa .
-docker run -p 8080:8080 originbridge-uae-cepa
+```text
+Total AED 124,200.
+Quote valid for 7 days.
+Delivery in 18 calendar days.
+Signed UAE origin declaration attached.
 ```
 
-## Run Tests & Offline Signature Checker
+Change eighteen to eight. An operator must now inspect the document and record a declaration reference and expiry. An assertion is recorded as such. Substitute “Delivery in 8 days upon payment” or “Origin declaration expired 2025-12-01” and the reviewer must request a correction.
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe tools\verify_origin_receipt.py dossier.txt receipt.openorigin.json public-key.txt
+## What the example means
+
+The [evidence file](docs/evidence.md#origin-calculations) links the agreement, product rule, Indian notification, underlying assumptions and worked figures. In the example, AED 192,000 of AED 620,000 ex works counts toward a 35% test. The shortfall is AED 25,000. A supported change of origin for the AED 118,000 bottle line takes the value share from 30.97% to 50%. A tariff subheading change and other conditions also matter.
+
+At the illustrated valuation and rates, the **importer** could avoid AED 143,000. B costs the **exporter** an extra AED 8,850. The combined difference is AED 134,150 before other costs. With no negotiated contribution, the exporter absorbs the entire increase. The example estimates an opportunity and cannot establish realised savings.
+
+## Where the agent makes a decision
+
+* [The planner](cepa/sourcing.py) ranks available sources using remaining days, extra cost and prior attempts. [The runtime](cepa/agent_runtime.py) stages the approved request, remembers replies, revises its plan when a quote misses a constraint and seeks fresh authority for a new recipient. The same ranking policy handles read-only alternatives using observed replies.
+* [The question classifier](cepa/intent.py) uses a small local nearest-neighbour model trained on bilingual phrases at startup. It routes a question to a [read-only tool](cepa/desk.py) or asks for clarification. The score expresses text similarity. It grants no permissions. A generative service is unnecessary for the demo.
+* [The quote reader](cepa/quotes.py) uses bounded patterns and source spans. A PDF must contain selectable text. Ambiguous timing, missing evidence, conflicting totals and detected instructions can stop a review. Extraction can miss unfamiliar language. Check the actual document and replace unclear offers.
+* [The rules](cepa/engine.py) and [document checks](cepa/controls.py) recompute the screen before final approval. A session, current revision, chosen supplier and current quote bind the decisions. The reviewer approves the simulated record and acknowledges the cost split.
+* [The receipt](cepa/receipt.py) binds a decision and PDF to a signing key. The default key is ephemeral. A valid signature alone cannot establish issuer identity, supplier authenticity or legal entitlement.
+
+## Evidence and limits
+
+The [source manifest](cepa/data/manifest.json) records versions, file digests and row counts. The India and Australia agreement snapshots contain 11,908 and 6,752 rows, including entries that need review. Only supported product rules and interpretable lines can be evaluated. The 24 other destination labels are research leads only. Rates are dated comparisons. Quotas, conditions, amendments, classification versions, local taxes and evidence still require checking.
+
+The [45 internal examples](cepa/data/reference_cases.json) were [committed before the engine repair](https://github.com/CylentisAI/originbridge/commit/a8c32629b7d73f41df9b8e472f1d1e727126b918). The tool checks an intentionally wrong expectation too. A separate [42-example wording set](tests/data/quote_terms.json) records development probes for ambiguous supplier promises. [Question routing](results/routing-2026-12-28.json) and [timed journeys](results/journey-2026-12-28.json) are self-authored development measurements. Replaying one synthetic case 30 times cannot measure real-world accuracy or time saved by staff. [The field protocol](docs/evidence.md#trial) describes the independent work still needed.
+
+## Run on your computer
+
+Use Python 3.11. On Windows, double-click **Run OriginBridge.cmd** in a fresh checkout with the Python launcher available. The first start downloads the locked packages into a local virtual environment. It opens a browser after the server responds. To start manually from the repository root, run the following.
+
+```sh
+python -m venv .venv
+# Activate on Linux or macOS with source .venv/bin/activate
+# In Windows PowerShell use .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python tools/launch.py --no-browser
 ```
 
-## Transparency Disclosures
+Open [the local desk](http://127.0.0.1:8911/), [presentation](http://127.0.0.1:8911/deck/), [API schema](http://127.0.0.1:8911/openapi.json) or [tool list](http://127.0.0.1:8911/mcp). Pass `--port 8912` to the launcher for a second instance. An alternative for a disposable container is below.
 
-- Sample shipments in the app use real published UAE treaty rules and real operating UAE, Indian, and Australian factories, clearly marked as `(Sample SME)`. Indicative local supplier price differences are estimates until confirmed by quote.
-- Draft supplier emails and evidence packs remain **held unsent** for human approval. Final Certificates of Origin are filed through official UAE Ministry of Economy / Dubai Chamber portals.
+```sh
+docker build -t originbridge .
+docker run --rm -p 127.0.0.1:8911:8080 originbridge
+```
+
+**Data handling.** The default app runs without an API key. Use the [example configuration](.env.example) as a reference. The local launcher disables external intake. The optional inbound webhook requires separate credentials and never gives permission to send an order. Keep keys and real documents out of the repository and deployment archive.
+
+The simulation uses SQLite, a private browser cookie and a single app process. Anyone with the full verification link can inspect limited record metadata. Cases stop being accessible 24 hours from creation and expired rows are cleared on later writes. This is a logical expiry, without a secure-erasure guarantee. Delete a case from the desk to remove it sooner. Losing cookies, a restart or a new deployment may end access earlier. The optional trial saves feedback through the participant's browser. Normal case processing still reaches the server.
+
+### Check a downloaded record
+
+Extract the evidence ZIP into a separate directory. From that directory, use a trusted copy of the verifier and compare the key fingerprint independently. Keep your original receipt. The online link may expire.
+
+```sh
+python /path/to/originbridge/tools/verify_origin_receipt.py dossier.json receipt.json public-key.txt review.pdf
+```
+
+This checks the PDF and decision record against the supplied key. The separate sample PDFs can be compared to the quote digests in the dossier. Uploaded supplier PDFs are not bundled.
+
+## Reproduce the checks
+
+Install the development lock in the active environment. The timing script uses an isolated temporary database. Results depend on the machine. The [published scope and methodology](docs/evidence.md#test-evidence) accompany the measurements.
+
+```sh
+python -m pip install -r requirements-test.txt
+python -m pytest -q
+python tools/evaluate_questions.py
+python tools/measure_journeys.py -n 30
+```
+
+For the browser checks, start a disposable local server on port 8911. Use Node.js and npm in a second terminal. These scripts refuse non-local origins. They exercise the app, the presentation and the optional trial separately. Use `ENGINE=firefox` or `ENGINE=webkit` for the desk and pass the engine name to the other two scripts.
+
+```sh
+cd tests/browser
+npm ci
+npx playwright install chromium firefox webkit
+node check.cjs
+node deck.cjs chromium
+node trial.cjs chromium
+```
+
+To refresh the Python locks deliberately, use `uv pip compile requirements.in --python-version 3.11 --universal --no-annotate --no-header -o requirements.txt`, then repeat with `requirements-test.in` and `requirements-test.txt`. Review any changes. The application ships the compact data snapshot. To audit its origin in a throwaway checkout, install PyMuPDF alongside openpyxl, supply the named source files from the manifest and run `python tools/build_schedules.py /path/to/sources`. That tool checks the input digests and rewrites the snapshot. No schedule download occurs on app startup.
+
+## Project
+
+Developed by Aaron Bost at [Cylentis AI](https://www.cylentis.com/about). [MIT licence](LICENSE) for the code. Fonts include their own licences. Official publications, linked material and third-party assets retain their respective rights.
