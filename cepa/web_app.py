@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -128,13 +129,24 @@ def _intake_message(exc):
     return str(exc)[:300]
 
 
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_, exc):
+    # Pydantic includes the entire shipment in some errors. Keep field paths
+    # and messages only, including for invalid UTF-8 and non-finite JSON.
+    problems = []
+    for error in exc.errors()[:12]:
+        location = [str(p)[:70] for p in error["loc"]]
+        problems.append({"loc": location, "msg": str(error["msg"])[:180], "type": error["type"]})
+    return JSONResponse({"detail": problems}, status_code=422)
+
+
 @app.exception_handler(ValueError)
 async def invalid(_, exc):
     return JSONResponse({"detail": _intake_message(exc)}, status_code=400)
 
 
 class Inputs(BaseModel):
-    model_config = ConfigDict(allow_inf_nan=False, extra="forbid", str_max_length=32000)
+    model_config = ConfigDict(allow_inf_nan=False, extra="forbid", strict=True, str_max_length=32000)
 
 
 class RunRequest(Inputs):
@@ -208,7 +220,7 @@ class ApproveOutreachRequest(Revision):
 class SupplierReplyRequest(Revision):
     scenario: str | None = None
     supplier_id: str | None = None
-    quoted_price_aed: float | None = Field(default=None, gt=0, lt=1e12)
+    quoted_price_aed: float | None = Field(default=None, ge=0.01, lt=1e12, multiple_of=0.01)
     lead_time_days: int | None = Field(default=None, ge=1, le=365, strict=True)
     origin_declaration_attached: bool | None = Field(default=None, strict=True)
     origin_declaration_valid_until: str | None = None
@@ -226,7 +238,7 @@ class ApprovePackRequest(Revision):
     approver_name: str = Field(default="Export operations", min_length=1, max_length=90)
     quote_sha256: str | None = None
     acknowledge_cost: bool = Field(default=False, strict=True)
-    transfer_aed: float = Field(default=0.0, ge=0.0)
+    transfer_aed: float = Field(default=0.0, ge=0.0, le=1e13, multiple_of=0.01)
 
 
 @app.get("/")

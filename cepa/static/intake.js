@@ -86,7 +86,7 @@ function reply(c) {
       'يُستبعد الملف الخام بعد التحليل. يُحتفظ باسمه وبصمته والأدلة المستخرجة بما فيها أجزاء النص. استخدم رداً واحداً في كل مرة.')}</p>
     <form class="stack" id="external-quote">
       <label>${t('Text PDF · maximum 2 MB','ملف PDF نصي بحد أقصى 2 ميغابايت')}<input name="file" type="file" accept="application/pdf,.pdf"></label>
-      <label>${t('Or paste one supplier’s terms','أو ألصق شروط مورد واحد')}<textarea name="raw_text" dir="auto" rows="6" maxlength="32000" placeholder="Total AED 126,850. Delivery in 10 calendar days. Signed UAE origin declaration attached."></textarea></label>
+      <label>${t('Or paste one supplier’s terms','أو ألصق شروط مورد واحد')}<textarea name="raw_text" dir="auto" rows="6" maxlength="32000" placeholder="Total AED 126,850. Delivery in 10 calendar days. Signed UAE origin declaration attached. Origin declaration valid until YYYY-MM-DD."></textarea></label>
       <small>${t('Include an AED total, calendar days, declaration status and validity date. A claim of attachment needs your separate review.','أدخل الإجمالي بالدرهم وأيام التسليم وحالة الإقرار وتاريخ الصلاحية. يتطلب ادعاء الإرفاق مراجعة مستقلة.')}</small>
       ${submit(t('Check this response','تحقق من الرد'))}
     </form>`

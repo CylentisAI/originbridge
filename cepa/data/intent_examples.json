@@ -43,7 +43,15 @@
     "هل السلعة مؤهلة وفق شروط المنشأ؟",
     "هل المنتج يستوفي القاعدة؟",
     "كيف نصل للنسبة المطلوبة؟",
-    "ما الحد الأدنى للقيمة؟"
+    "ما الحد الأدنى للقيمة؟",
+    "Where does that threshold come from?",
+    "What percentage is required for this product?",
+    "Show the value formula",
+    "Why use the ex works percentage?",
+    "Why does the value test have two limits?",
+    "Compare the FOB and EXW tests",
+    "احسب لي نسبة القيمة المحلية",
+    "اشرح الفرق بين سعر المصنع وقيمة التصدير"
   ],
   "duty": [
     "How much could the buyer save on duty?",
@@ -121,7 +129,14 @@
     "What would it cost the factory?",
     "How much reimbursement do we need?",
     "هل أعوض كلفة التغيير؟",
-    "كيف نحمي المصدر من الخسارة؟"
+    "كيف نحمي المصدر من الخسارة؟",
+    "Is our buyer better off under this deal?",
+    "What does the exporter retain?",
+    "Who really pays if we switch the supplier?",
+    "Does the importer get the whole benefit?",
+    "كم يكلف تبديل المورد",
+    "من يدفع للمورّد الجديد؟",
+    "ما هي تكلفة تغيير المورد على المصنع؟"
   ],
   "supplier": [
     "Why this supplier?",
@@ -200,7 +215,12 @@
     "Is the time sufficient?",
     "What date is the shipment due?",
     "متى يجب أن تصل البضاعة؟",
-    "ما آخر يوم ممكن للشحن؟"
+    "ما آخر يوم ممكن للشحن؟",
+    "Can we meet a two week delivery window?",
+    "How does a shorter lead time affect my options?",
+    "Can we finish within a fortnight?",
+    "هل يمكننا التسليم خلال أسبوعين؟",
+    "أمامنا أسبوعان فقط"
   ],
   "quote": [
     "What does the quote say?",
@@ -241,7 +261,10 @@
     "ما قيمة العرض المقدم من المورد؟",
     "بكم عرض المورد التوريد؟",
     "ماذا عرضه المورد علينا؟",
-    "هل العرض حقيقي؟"
+    "هل العرض حقيقي؟",
+    "The quote is only valid for a few days",
+    "How long can we rely on a supplier quotation?",
+    "متى تنتهي صلاحية عرض السعر؟"
   ],
   "documents": [
     "Are my documents consistent?",
@@ -360,7 +383,10 @@
     "هل تم إرسال طلب الشراء؟",
     "من يصرح بالاتصال بالمورد؟",
     "من يتحكم بطلب الشراء؟",
-    "هل الختم يثبت أهلية الشحنة؟"
+    "هل الختم يثبت أهلية الشحنة؟",
+    "Can I rely on the result as an official ruling?",
+    "Have the findings been independently verified?",
+    "Is a broker still needed?"
   ],
   "privacy": [
     "Where is my data stored?",

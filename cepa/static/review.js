@@ -35,7 +35,7 @@ function request(c) {
   const first = plan.swaps[0]
   return h`<div class="intro">
     ${again ? h`${heading(late ? t(`${quoteName(q)} needs ${q.lead_time_days} days. You have ${limit}.`,`${quoteName(q)} يحتاج إلى ${q.lead_time_days} يوماً. المهلة ${limit} يوماً.`)
-                                   : t('The first plan no longer works','الخطة السابقة لم تعد مناسبة'))}
+                                   : t('The previous plan no longer works','الخطة السابقة لم تعد مناسبة'))}
       ${late ? changeGraph(c,q.lead_time_days,limit) : h`${explanation(conflict.summary)}${quoteLink(q)}`}
       <p class="lead">${t(h`<strong>${who}</strong> is the lowest-cost remaining estimate inside the window. The previous approval covered ${quoteName(q)} only.`,
          h`<strong>${who}</strong> أقل البدائل المتبقية تكلفةً ضمن المهلة وفق التقديرات. الموافقة السابقة تخص ${quoteName(q)} فقط.`)}</p>` :
@@ -50,7 +50,7 @@ function request(c) {
       </div>`}
     <div class="inline-actions">
       ${button('panel',t('Compare suppliers','قارن الموردين'),'inline','list','candidates')}
-      ${again && h`<span>${t('Extra cost','تكلفة إضافية')} <b>${aed(proposal.estimated_extra_aed)}</b></span>`}
+      ${again && h`<span>${t('Cost change','تغير التكلفة')} <b>${aed(proposal.estimated_extra_aed)}</b></span>`}
     </div>
     <div class="request">
       <div>${ic('file',20)}<span><b>${t('Quotation request','طلب عرض سعر')}</b><small>${t('Price, delivery and signed origin declaration','السعر والتسليم وإقرار المنشأ الموقّع')}</small></span></div>
@@ -128,20 +128,20 @@ function terms(c) {
   const who = vendor(c.selected_supplier)
   return h`<div class="intro">
     ${heading(t(`${who} fits in ${days(q.lead_time_days)}`,`${who} يلتزم خلال ${days(q.lead_time_days)}`))}
-    <div class="inline-actions"><span>${aed(q.quoted_price_aed)} · ${t('Delivery limit','مهلة التسليم')} ${days(c.bank_lc_max_lead_days)}</span>
+    <div class="inline-actions"><span>${aed(q.quoted_price_aed)} · ${t('Due by','تاريخ التسليم')} ${date(c.deliver_by)}</span>
        ${quoteLink(q) || button('panel',t('Review quote','راجع العرض'),'inline','file','quotes')}</div>
     <div class="proof-line">${ic('circle',20)}<div>${t('Origin screen','فحص المنشأ')} <b>${compared(c)}</b></div>
     ${button('panel', t('View evidence','عرض الدليل'),'inline','','quotes')}</div>
     <div class="math-line"><div><small>${t('Buyer relief','وفر المشتري')}</small><b>${aed(d.buyer_gross_aed)}</b></div>
       ${ic('minus',16)}<div><small>${t('Extra cost','تكلفة إضافية')}</small><b>${aed(d.switch_cost_aed)}</b></div>
       <span class="equals">=</span><div><small>${t('Combined net','الصافي المشترك')}</small><b>${aed(d.combined_net_aed)}</b></div></div>
-    ${after != null ? h`<p class="cost-warning">${t(h`At the current price, exporter headroom falls from ${aed(d.exporter_exw_headroom_before_aed)} to <b>${aed(after)}</b> at the factory gate. The buyer receives the relief.`,
-      h`بالسعر الحالي يتراجع هامش المصدّر عند باب المصنع من ${aed(d.exporter_exw_headroom_before_aed)} إلى <b>${aed(after)}</b>. يستفيد المشتري من خفض الرسوم.`)}</p>` : ''}
+    ${after != null ? h`<p class="cost-warning">${t(h`At the current price, exporter headroom changes from ${aed(d.exporter_exw_headroom_before_aed)} to <b>${aed(after)}</b> at the factory gate. The buyer receives the relief.`,
+      h`بالسعر الحالي يتغيّر هامش المصدّر عند باب المصنع من ${aed(d.exporter_exw_headroom_before_aed)} إلى <b>${aed(after)}</b>. يستفيد المشتري من خفض الرسوم.`)}</p>` : ''}
     <form id="seal">
       <div class="split">
         <div class="inline-actions">
           <label for="transfer">${t('Buyer contribution · AED','مساهمة المشتري بالدرهم')}</label>
-          ${button('cover', t('Cover the extra cost','تعويض الزيادة'),'inline','','',h`aria-controls="transfer"`)}
+          ${button('cover', d.switch_cost_aed>0 ? t('Cover the extra cost','تعويض الزيادة') : t('Reset contribution','تصفير المساهمة'),'inline','','',h`aria-controls="transfer"`)}
         </div>
         <div class="split-input">
           <input type="number" id="transfer" name="transfer" value="0" min="0" max="${d.buyer_gross_aed}" step="0.01" dir="ltr" required>

@@ -257,3 +257,49 @@ def test_outbound_numeric_grounding_checker():
     )
     assert ok2 is False
     assert len(bad2) == 2
+
+
+@pytest.mark.parametrize("conflict", [
+    "Country of origin: Japan.", "Made in Mexico.", "Origin country China.", "Origin: CZ.",
+    "Manufacturing country: IN.", "Manufactured in AE or China.", "Not made in UAE.",
+    "بلد المنشأ: ألمانيا.", "صنع في تركيا.", "It is not valid.", "Signature withdrawn.",
+    "Delivery in 10 days subject to availability.", "Dispatch could take 20 days.",
+    "Shipping excluded.", "Tax not included."
+])
+def test_reviewer_cannot_override_explicit_conflicts(client, conflict):
+    first = approve(client, start(client))
+    raw = ("Total AED 124200. Delivery in 10 days. Signed UAE origin declaration attached. "
+           "Declaration of origin valid until 2030-06-01. " + conflict)
+    c = act(client, first, "supplier-reply", {"supplier_id": first["selected_supplier_id"], "raw_text": raw})
+    q = c["latest_quote"]
+    assert c["state"] == "AWAITING_EVIDENCE" and (q["origin_denied"] or q["issues"])
+    assert not c["has_pack"] and not c["deal"]
+    act(client, c, "confirm-evidence", {"checked": True, "reference": "Simulated doc 42",
+        "quote_sha256": q["sha256"], "valid_until": "2030-06-01"}, 409)
+
+
+def test_dates_and_country_are_recorded_separately(client):
+    from datetime import date, timedelta
+    from cepa.schedules import as_of_today
+    from cepa.quotes import extract_terms
+    for positive in ("Made in the United Arab Emirates.", "Manufactured in AE.", "Country of origin: U.A.E.",
+                     "صنع في الإمارات العربية المتحدة.", "بلد المنشأ: الإمارات."):
+        assert not extract_terms(positive)["issues"], positive
+    c = through_quotes(client)
+    q = c["latest_quote"]
+    assert date.fromisoformat(q["quote_valid_until"]) == as_of_today() + timedelta(days=7)
+    assert date.fromisoformat(q["origin_declaration_valid_until"]) == as_of_today() + timedelta(days=220)
+    assert q["lead_time_days"] == 10 and c["state"] == "AWAITING_FINAL_APPROVAL"
+
+
+@pytest.mark.parametrize("field,value", [
+    ("fob_value_aed", 1e-300), ("ex_works_value_aed", 1e-300), ("fob_value_aed", True),
+    ("fob_value_aed", float("nan")), ("fob_value_aed", float("inf")),
+    ("confirmed_final_manufacture_uae", "yes"), ("unexpected_field", "unreviewed")
+])
+def test_invalid_input_is_bounded_and_does_not_echo_the_shipment(client, field, value):
+    shipment = client.get("/api/scenarios").json()["scenarios"][0]["shipment"]
+    shipment.update({field: value, "exporter_name": "Confidential marker"})
+    r = client.post("/api/run", content=json.dumps({"shipment":shipment}), headers={"Content-Type":"application/json"})
+    assert r.status_code == 422
+    assert "Confidential marker" not in r.text and len(r.content) < 1300

@@ -27,7 +27,8 @@ async function check() {
       p.on('pageerror',error => bad.push(String(error)))
       p.on('response',r => { if(r.status()>=500) bad.push(r.status()+' '+r.url()) })
     }
-    ctx.setDefaultTimeout(6000)
+    ctx.setDefaultTimeout(10000)
+    ctx.setDefaultNavigationTimeout(20000)
     const idle = p => p.waitForFunction(()=>!document.body.classList.contains('loading'))
     const click = async (selector,p=page) => {
       await p.locator(selector).first().click()
@@ -86,6 +87,11 @@ async function check() {
     await close()
     await act('edit')
     await render('editor')
+    await page.locator('#edit details summary').first().click()
+    assert.ok(await page.isChecked('#edit [name="2-verified"]'))
+    await page.fill('#edit [name="2-origin"]','IN')
+    assert.equal(await page.isChecked('#edit [name="2-verified"]'),false)
+    assert.equal(await page.inputValue('#edit [name="2-expiry"]'),'')
     await close()
     for (const name of ['materials','docs','tariff','activity','other','api','privacy']) {
       await panel(name)

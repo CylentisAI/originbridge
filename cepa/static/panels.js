@@ -8,7 +8,7 @@ export {editPayload,uploadPayload,formResult}
 const references = items => h`<div class="links">${items.map(x=>sourceLink(x.url,x.label))}</div>`
 const basis = (k,v) => h`<div class="line-head"><b>${k}</b>${v}</div>`
 const raw = v=>details(t('Inspect data','راجع البيانات'),full(v))
-function origin(v,base) {
+function origin(v,base,ship) {
   const current = v.rvc_checks.find(x=>x.method===v.best_rvc_method)
   const other = base?.rvc_checks?.find(x=>x.method===v.best_rvc_method)
   return h`<h3>${v.treaty_name} · ${v.product_hs_code}</h3>
@@ -21,7 +21,7 @@ function origin(v,base) {
         [t('Non-originating inputs','مدخلات غير مستوفية للمنشأ'),aed(v.non_originating_materials_aed)],
         [t('Unverified value included','قيمة غير مؤكدة مدرجة'),aed(v.unverified_materials_aed)],
         [t('Value gap','فجوة القيمة'),aed(v.rvc_shortfall_aed)]])}`}
-    ${v.ctc_required && h`<h3>${t('Tariff shift','تغيير التصنيف الجمركي')} · ${v.ctc_required}</h3>
+    ${v.ctc_required && !['NONE','UNSUPPORTED'].includes(v.ctc_required) && h`<h3>${t('Tariff shift','تغيير التصنيف الجمركي')} · ${v.ctc_required}</h3>
       <p>${v.ctc_required==='CTSH' && t('CTSH tests whether non-originating inputs change six-digit subheading, subject to the rule’s exceptions. ',
         'يفحص شرط CTSH تغير البند الفرعي من ست خانات للمدخلات غير المستوفية للمنشأ، مع مراعاة الاستثناءات. ')}
         ${v.ctc_passed ? t('This check passes.','تم اجتياز الفحص.') : t('Check this requirement before proceeding.','راجع هذا الشرط قبل المتابعة.')}</p>
@@ -33,7 +33,7 @@ function origin(v,base) {
     ${v.unresolved?.length>0 && h`<h3>${t('Open questions','أسئلة مفتوحة')}</h3>${full(v.unresolved)}`}
     <h3>${t('Treaty references','مراجع الاتفاقية')}</h3>
     ${references(v.evidence.sources.filter(x=>['chapter','rule'].includes(x.kind)))}
-    ${v.product_hs_code==="33049990" && h`<p class="micro">${t('Retail bottles follow the product for this tariff shift. Their origin still counts for the value test. Confirm processing and packaging with the issuing authority.',
+    ${ship.destination_corridor==="UAE-IN" && ship.bom_lines.some(x=>x.packaging_role==="retail") && h`<p class="micro">${t('Retail packages follow the product for this tariff shift. Their origin still counts for the value test. Confirm processing and packaging with the issuing authority.',
       'تتبع عبوات البيع بالتجزئة المنتج في فحص تغيير البند، وتُحتسب في فحص القيمة. تحقق من العملية والتغليف مع الجهة المصدرة.')}</p>`}
     ${raw(v)}`
 }
@@ -131,6 +131,7 @@ function quotes(c) {
       <p dir="auto">${q.outcome_note}</p>
       ${quoteLink(q)}
       ${kv([[t('Quoted price','السعر'),aed(q.quoted_price_aed)],[t('Delivery','التسليم'),days(q.lead_time_days)],
+        [t('Quote expires','صلاحية العرض'),date(q.quote_valid_until)],
         [t('Declaration expires','صلاحية الإقرار'),date(q.origin_declaration_valid_until)],
         [t('Review','المراجعة'),q.evidence_review?.reference||t('Unconfirmed','غير مؤكد')]])}
       ${q.evidence_spans?.length>0 && details(t('Extracted phrases','العبارات المستخرجة'),
@@ -177,7 +178,7 @@ function activity(s) {
 export function panel(key,s,value,data) {
   const c=s.c, r=c||s.run
   switch(key) {
-    case 'origin': return [t('Origin calculation','حساب المنشأ'), origin(r.verdict,c?.initial_verdict)]
+    case 'origin': return [t('Origin calculation','حساب المنشأ'), origin(r.verdict,c?.initial_verdict,r.shipment)]
     case 'tariff': return [t('Tariff & sources','التعرفة والمصادر'),tariff(r.verdict)]
     case 'materials': return [t('Shipment details','تفاصيل الشحنة'),materials(s)]
     case 'docs': return [t('Document checks','فحص المستندات'),documents(r)]

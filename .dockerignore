@@ -1,5 +1,6 @@
 **
 !requirements.txt
+!requirements.in
 !cepa/
 !cepa/**
 !submission/

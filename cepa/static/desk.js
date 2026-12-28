@@ -73,22 +73,36 @@ function duty(v) {
   </div>`
 }
 
+function canStart(run) {
+  const swaps=run.verdict.swap_plans[0]?.swaps
+  return run.doc_audit.overall_status==='FIELDS_CONSISTENT' && swaps?.length===1 &&
+    swaps[0].recommended_suppliers.some(row=>row.supplier_id.startsWith('AE-SAMPLE-'))
+}
+
 function start(s) {
   const v = s.run.verdict
   const p = v.swap_plans[0]
   const isSample = s.index === 0 && s.run.shipment.scenario_kind === 'sample'
   const target = p.swaps[0]
-  const rescue = s.run.doc_audit.overall_status === 'FIELDS_CONSISTENT' && p.swaps.length === 1
+  const rescue = canStart(s.run)
+  const description = isSample ? t('bottles and closures','العبوات والأغطية') : target.description
+  const destination = target.target_origin==='AE' ? t('UAE','إماراتي') : target.target_origin
+  const changes = p.swaps.map(x=>x.line_id).join(' + ')
+  const single = p.swaps.length===1
+  const shift = v.ctc_required && v.ctc_required!=='NONE'
   const title = v.rvc_shortfall_aed>0 && v.rvc_shortfall_pct < .01 ?
     t(h`Local value is ${aed(v.rvc_shortfall_aed)} short`, h`فجوة القيمة المحلية ${aed(v.rvc_shortfall_aed)}`) :
     v.rvc_shortfall_pct>0 ? t(`Local value falls ${num(v.rvc_shortfall_pct)} points short`, `القيمة المحلية أقل من المطلوب بـ ${num(v.rvc_shortfall_pct)} نقطة`) : originName(v.status)
   return h`<div class="intro">
     <h2 tabindex="-1" id="decision">${title}</h2>
-    <p class="lead">${isSample ? t(h`The factory can change one input. Sourcing the <strong>bottles and closures</strong> in the UAE could close the gap if their origin is documented.`,
-      h`يمكن للمصنع تغيير مكوّن واحد. شراء <strong>العبوات والأغطية</strong> من الإمارات قد يسد الفجوة إذا توفّر إثبات المنشأ.`) : v.plain_english_summary}</p>
+    <p class="lead">${single ?
+      t(h`${v.rvc_shortfall_aed > 0 && v.rvc_shortfall_pct >= .01 ? h`The gap is <bdi>${aed(v.rvc_shortfall_aed)}</bdi>. ` : ''}The factory could meet the rule by switching the <strong dir="auto">${description}</strong> to a supplier with documented ${destination} origin.`,
+      h`${v.rvc_shortfall_aed > 0 && v.rvc_shortfall_pct >= .01 ? h`تبلغ الفجوة ${aed(v.rvc_shortfall_aed)}. ` : ''}قد يسد المصنع الفجوة بشراء <strong dir="auto">${description}</strong> من مورد لديه إثبات منشأ ${destination}.`) :
+      t(h`Test these inputs together with documented origin, <strong>${changes}</strong>. Recheck each source before proceeding.`,
+        h`اختبر هذه المدخلات معاً بإثبات المنشأ <strong>${changes}</strong>. تحقق من كل مصدر قبل المتابعة.`)}</p>
     ${valueChart(v,p)}
-    <div class="under">${button('panel',h`${v.best_rvc_method} · ${v.ctc_required} ${v.ctc_passed?t('passed','مستوفى'):t('review','مراجعة')} ${ic('next',14)}`,'inline muted','','origin')}
-    ${button('panel',h`${target.line_id} · ${aed(target.current_cost_aed)} ${ic('next',14)}`,'inline muted','','materials')}</div>
+    <div class="under">${button('panel',h`${v.best_rvc_method || t('Rule','القاعدة')}${shift && h` · ${v.ctc_required} ${v.ctc_passed?t('passed','مستوفى'):t('review','مراجعة')}`} ${ic('next',14)}`,'inline muted','','origin')}
+    ${button('panel',h`${changes}${single&&h` · ${aed(target.current_cost_aed)}`} ${ic('next',14)}`,'inline muted','','materials')}</div>
     ${duty(v)}
     ${rescue ? h`<form id="start" class="start">
       <label><span>${t('Letter of credit · delivery window','مهلة التسليم في الاعتماد المستندي')}</span>
@@ -100,7 +114,7 @@ function start(s) {
       ${[5,9,12,20].map(d=>button('window',days(d),'choice','',d,h`aria-pressed="${s.days===d?'true':'false'}"`))}</div>` :
       h`<div class="actions">${button('swap',go(t('Test this sourcing change','اختبر هذا التغيير')),'btn primary','',p.plan_id)}
       ${button('panel',t('Sourcing assumptions','افتراضات التوريد'),'btn','','candidates')}</div>
-      ${note(t('The credit workflow needs one material change and a complete document set. This is a cost sensitivity only.','يلزم تغيير مكوّن واحد ومجموعة مستندات كاملة لبدء مسار الاعتماد. هذه محاكاة للتكلفة فقط.'))}`}
+      ${note(t('The credit workflow needs one change, a simulated UAE supplier and complete documents. This is a cost sensitivity only.','يلزم تغيير مكوّن واحد ومورّد إماراتي تجريبي ومجموعة مستندات كاملة لبدء مسار الاعتماد. هذه محاكاة للتكلفة فقط.'))}`}
     </div>`
 }
 
@@ -112,7 +126,11 @@ function screen(s) {
   const pass = v.status === 'QUALIFIES'
   const manual = s.index === -1
   const arabic = {
-    BLOCKED_INSUFFICIENT_OPERATION: 'لا تكفي إعادة التعبئة البسيطة لإثبات المنشأ. راجع خطوات التصنيع الفعلية مع مختص قبل المتابعة.',
+    BLOCKED_INSUFFICIENT_OPERATION: 'لا تكفي العملية الموصوفة لإثبات المنشأ في هذا الفحص. راجع خطوات التصنيع الفعلية مع مختص قبل المتابعة.',
+    BLOCKED_DIRECT_CONSIGNMENT:'يلزم توثيق مسار العبور والرقابة الجمركية وعدم التلاعب بالشحنة.',
+    HOLD_CLASSIFICATION:'تحقق من رمز التصنيف الجمركي للوجهة المكوّن من ثمانية أرقام.',
+    HOLD_SCOPE:'لا يتوفر فحص تلقائي للقاعدة أو التعرفة في هذه الحالة. راجعها مع مختص.',
+    HOLD_EVIDENCE:v.unresolved?.length===1 && (!s.run.shipment.confirmed_final_manufacture_uae||s.run.shipment.manufacturing_operation==='unconfirmed') ? 'أكّد التصنيع النهائي في الإمارات وحدّد عملية الإنتاج الفعلية في بيانات الشحنة.' : null,
     BLOCKED_ORIGIN_CONTRADICTION: 'تتناقض أدلة بلد التصنيع. طابق المستندات مع الفواتير الأصلية قبل المتابعة.',
     QUALIFIES: 'تجتاز الشحنة فحص المنشأ المبدئي وفق الافتراضات المذكورة. تحقّق مع وسيط جمركي قبل أي إجراء.'
   }
@@ -144,7 +162,7 @@ const questionLabels = () => ({
   split:t('Who pays for the switch?','من يتحمل التكلفة؟'), supplier:t('Why change the bottles?','لماذا نغيّر العبوات؟'),
   sources:t('Show me the legal sources','أرني المصادر الرسمية'), deadline:t('What if we had 20 days?','ماذا لو كان لدينا ٢٠ يوماً؟'),
   fast:t('What if we only had 9 days?','لو كانت المهلة ٩ أيام؟'), quote:t('What does the quote say?','ماذا قال المورد؟'),
-  privacy:t('Who can see my case?','من يمكنه رؤية ملفي؟'), documents:t('Which fields conflict?','هل يوجد تعارض؟'),
+  privacy:t('Who can see my case?','من يمكنه رؤية ملفي؟'), documents:t('Do my documents agree?','هل يوجد تعارض؟'),
   control:t('What does the QR code prove?','ماذا يثبت رمز التحقق؟')
 })
 function suggestions(s) {
@@ -214,7 +232,7 @@ export function layout(s) {
         ${hero(s)}
         <div class="spread">
           <section class="primary-col" aria-label="${t('Decision','القرار')}">
-            ${(s.c || s.index===0 && s.run.verdict.swap_plans.length>0) ? steps(s) : ''}
+            ${(s.c || canStart(s.run)) ? steps(s) : ''}
             ${s.c ? caseView(s) : screen(s)}
             <div class="footlinks">
               ${s.c ? button('restart',t('Start over','بدء جديد'),'inline muted','reload') : button('edit',t('Edit shipment','تعديل الشحنة'),'inline muted','edit')}

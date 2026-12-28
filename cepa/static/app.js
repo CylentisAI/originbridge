@@ -293,6 +293,11 @@ document.addEventListener('submit',e=>{
   guard(e.submitter,()=>submit(e.target,e.submitter))
 })
 document.addEventListener('input',e=>{
+  if (e.target.matches('#edit [name$="-origin"], #edit [name$="-hs"]')) {
+    const line=e.target.closest('.fieldline')
+    line.querySelector('[name$="-verified"]').checked=false
+    line.querySelector('[name$="-expiry"]').value=''
+  }
   if (e.target.id==='transfer') updateSplit()
   if (e.target.matches('#start input')) updateWindow()
   if (e.target.id==='test-filter') {

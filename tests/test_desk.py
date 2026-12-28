@@ -119,3 +119,49 @@ def test_in_house_intent_check_is_reproducible():
     assert result["count"] == 66
     assert result["counts"].get("misroute", 0) == 0
     assert result["counts"]["match"] >= 64
+
+
+@pytest.mark.parametrize("question,days", [
+    ("We have two weeks to deliver.", 14), ("What if we had 3 weeks?", 21),
+    ("عندي أسبوعين", 14), ("لدينا ثلاثة أسابيع", 21),
+    ("What if we only had one week?", 7), ("What if we only had twenty-one days?", 21),
+    ("What if we had 10 to 14 days?", None), ("What if we had five to nine days?", None),
+    ("Quote is valid for 7 days", None), ("Delivery in 8 to 13 business days", None),
+])
+def test_replay_needs_one_clear_window(client, question, days):
+    route, case = open_case(client)
+    result = client.post(route+"/ask", json={"question":question}).json()
+    assert result.get("projection",{}).get("days")==days, result
+    assert client.get(route).json() == case
+
+
+def test_percentage_comparison_uses_actual_bases_and_sealed_terms(client):
+    route, case = open_case(client)
+    why = client.post(route+"/ask", json={"question":"Why 35% instead of 40%?"}).json()["answer"]
+    assert "35% of EXW" in why and "40% of FOB" in why and "25,000" in why
+    case = advance(client, route, case, "expired_declaration")
+    assert "hold" in client.post(route+"/ask", json={"question":"Who pays?"}).json()["answer"]
+    case = client.post(route+"/supplier-reply", json={"scenario":"supplier_quote",
+        "supplier_id":case["selected_supplier_id"], "revision":case["revision"]}).json()
+    case = advance(client, route, case)
+    approved = client.post(route+"/approve-pack", json={"quote_sha256":case["latest_quote"]["sha256"],
+                              "acknowledge_cost":True,"transfer_aed":10000,"revision":case["revision"]}).json()
+    assert approved["has_pack"]
+    split = client.post(route+"/ask", json={"question":"Who benefits?"}).json()["answer"]
+    assert "133,000" in split and "1,150" in split and "134,150" in split
+
+
+@pytest.mark.parametrize("today", [date(2026,12,31),date(2027,1,1),date(2027,3,28),date(2027,5,31)])
+def test_full_journey_stays_usable_at_year_and_stage_boundaries(client,monkeypatch,today):
+    import cepa.examples, cepa.engine, cepa.agent_runtime, cepa.quotes, cepa.desk, cepa.schedules
+    for module in (cepa.examples,cepa.engine,cepa.agent_runtime,cepa.quotes,cepa.desk,cepa.schedules):
+        monkeypatch.setattr(module,"as_of_today",lambda:today)
+    route, case = open_case(client)
+    assert case["deliver_by"] == (today+timedelta(days=12)).isoformat()
+    case = advance(client, route, case)
+    case = advance(client, route, case)
+    assert case["deal"]["combined_net_aed"]==134150
+    assert case["verdict"]["evidence"]["notification"]["matches_stage"] == (today.year==2026 or today.month<3)
+    release = client.post(route+"/approve-pack",json={"quote_sha256":case["latest_quote"]["sha256"],
+                 "revision":case["revision"],"acknowledge_cost":True})
+    assert release.json()["has_pack"]

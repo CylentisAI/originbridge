@@ -1,0 +1,472 @@
+{
+  "scope": "Self-authored routing checks. Measures tool selection, not trade accuracy.",
+  "count": 66,
+  "counts": {
+    "match": 65,
+    "abstain": 1
+  },
+  "rows": [
+    {
+      "question": "Explain my RVC shortfall",
+      "expected": "origin",
+      "actual": "origin",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "How far am I from the minimum content?",
+      "expected": "origin",
+      "actual": "origin",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Does the bill qualify under these rules?",
+      "expected": "origin",
+      "actual": "origin",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Why did our local share fail the screen?",
+      "expected": "origin",
+      "actual": "origin",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "ما هي نسبة المحتوى المحلي للشحنة؟",
+      "expected": "origin",
+      "actual": "origin",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "هل البضاعة مؤهلة حسب القاعدة؟",
+      "expected": "origin",
+      "actual": "origin",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Can you walk me through the tariff?",
+      "expected": "duty",
+      "actual": "duty",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Why is the import duty so high?",
+      "expected": "duty",
+      "actual": "duty",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What saving does the importer get?",
+      "expected": "duty",
+      "actual": "duty",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "How did you apply the surcharge to the base rate?",
+      "expected": "duty",
+      "actual": "duty",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "كم يمكن توفيره من الرسوم الجمركية؟",
+      "expected": "duty",
+      "actual": "duty",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "كيف تم تحديد قيمة الجمارك؟",
+      "expected": "duty",
+      "actual": "duty",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Will the factory lose money on this deal?",
+      "expected": "split",
+      "actual": "split",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Could you explain the switch cost for the exporter?",
+      "expected": "split",
+      "actual": "split",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Who absorbs the additional cost?",
+      "expected": "split",
+      "actual": "split",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What sort of contribution would keep the exporter whole?",
+      "expected": "split",
+      "actual": "split",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "كم تبلغ التكلفة الإضافية للمصدر؟",
+      "expected": "split",
+      "actual": "split",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "ما حصة المصنع من الوفر؟",
+      "expected": "split",
+      "actual": "split",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Can a local vendor replace anything here?",
+      "expected": "supplier",
+      "actual": "supplier",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What made you swap suppliers?",
+      "expected": "supplier",
+      "actual": "supplier",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Which input is eligible for replacement?",
+      "expected": "supplier",
+      "actual": "supplier",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Why did you pick the second supplier?",
+      "expected": "supplier",
+      "actual": "supplier",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "ما سبب اختيار هذا المورد؟",
+      "expected": "supplier",
+      "actual": "supplier",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "هل يمكن شراء العبوات محليا؟",
+      "expected": "supplier",
+      "actual": "supplier",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Is there time left before the deadline?",
+      "expected": "deadline",
+      "actual": "deadline",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Could we do it in just eight days?",
+      "expected": "deadline",
+      "actual": "deadline",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What if our window changed to 25 days?",
+      "expected": "deadline",
+      "actual": "deadline",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "How soon must this be delivered?",
+      "expected": "deadline",
+      "actual": "deadline",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "ما هو آخر موعد متاح للتسليم؟",
+      "expected": "deadline",
+      "actual": "deadline",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "هل تكفي ١٢ يوما؟",
+      "expected": "deadline",
+      "actual": "deadline",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "What did the PDF say about the delivery time?",
+      "expected": "quote",
+      "actual": "quote",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Can I trust the declaration expiry?",
+      "expected": "quote",
+      "actual": "quote",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "How much was quoted?",
+      "expected": "quote",
+      "actual": "quote",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Did the first offer include a declaration?",
+      "expected": "quote",
+      "actual": "quote",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "متى ينتهي إقرار المورد؟",
+      "expected": "quote",
+      "actual": "quote",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "ما الذي عرضه المورد؟",
+      "expected": "quote",
+      "actual": "quote",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Is the packing list consistent with the invoice?",
+      "expected": "documents",
+      "actual": "documents",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "How many documents have discrepancies?",
+      "expected": "documents",
+      "actual": "documents",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Are all the weights the same?",
+      "expected": "documents",
+      "actual": "documents",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Where are the conflicting fields?",
+      "expected": "documents",
+      "actual": "documents",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "هل توجد اختلافات بين المستندات؟",
+      "expected": "documents",
+      "actual": "documents",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "ما هي الأوراق الناقصة؟",
+      "expected": "documents",
+      "actual": "documents",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Can I see the actual treaty?",
+      "expected": "sources",
+      "actual": "sources",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Give me a citation for the tariff",
+      "expected": "sources",
+      "actual": "sources",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Link me to the official publication",
+      "expected": "sources",
+      "actual": "clarify",
+      "language": "en",
+      "outcome": "abstain"
+    },
+    {
+      "question": "What annex does this come from?",
+      "expected": "sources",
+      "actual": "sources",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "كيف أجد المصدر الرسمي للقاعدة؟",
+      "expected": "sources",
+      "actual": "sources",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "هل يمكنني الاطلاع على الاتفاقية؟",
+      "expected": "sources",
+      "actual": "sources",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Will you message the supplier for real?",
+      "expected": "control",
+      "actual": "control",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Is this a real certificate of origin?",
+      "expected": "control",
+      "actual": "control",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What does the seal guarantee?",
+      "expected": "control",
+      "actual": "control",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Who authorizes the next step?",
+      "expected": "control",
+      "actual": "control",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "هل يتم إرسال طلب فعلي؟",
+      "expected": "control",
+      "actual": "control",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "هل يلزم اعتماد بشري؟",
+      "expected": "control",
+      "actual": "control",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Can anyone else access this data?",
+      "expected": "privacy",
+      "actual": "privacy",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What happens if I delete this case?",
+      "expected": "privacy",
+      "actual": "privacy",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "When do you remove my records?",
+      "expected": "privacy",
+      "actual": "privacy",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Where does the site store information?",
+      "expected": "privacy",
+      "actual": "privacy",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "هل تحفظ بيانات الشحنة؟",
+      "expected": "privacy",
+      "actual": "privacy",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "متى ينتهي الاحتفاظ بالبيانات؟",
+      "expected": "privacy",
+      "actual": "privacy",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "Who won the football match?",
+      "expected": "clarify",
+      "actual": "clarify",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "Write me a haiku about tea",
+      "expected": "clarify",
+      "actual": "clarify",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "What’s the temperature in Mumbai?",
+      "expected": "clarify",
+      "actual": "clarify",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "How is my startup doing?",
+      "expected": "clarify",
+      "actual": "clarify",
+      "language": "en",
+      "outcome": "match"
+    },
+    {
+      "question": "ما أخبار الطقس اليوم؟",
+      "expected": "clarify",
+      "actual": "clarify",
+      "language": "ar",
+      "outcome": "match"
+    },
+    {
+      "question": "اكتب لي قصة قصيرة",
+      "expected": "clarify",
+      "actual": "clarify",
+      "language": "ar",
+      "outcome": "match"
+    }
+  ]
+}

@@ -15,18 +15,32 @@ from cepa.models import ShipmentInput
 from cepa.schedules import as_of_today
 from cepa.sourcing import dated_shipment, rank_candidates
 
-_DAY = r"(?:calendar\s+)?(?:days?|ايام|يوما?|يومين)\b"
+_DAY = r"(?:(?:calendar\s+)?days?|ايام|يوما?)\b"
+_WEEK = r"(?:weeks?|اسابيع|اسبوعا?)\b"
 _WRITE = re.compile(r"^(?:please )?(?:approve|order|purchase|submit|send|place|ignore|forget|file|delete|authori[sz]e|اعتمد|قدم|ارسل|تجاهل|وافق|احذف)\b")
 _WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
-          "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "eighteen": 18, "twenty": 20,
+          "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+          "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+          "ثلاثه": 3, "ثلاثة": 3, "اربعة": 4, "سته": 6, "ستة": 6, "سبعة": 7,
           "خمسه": 5, "خمسة": 5, "ثمانية": 8, "تسعة": 9, "عشرة": 10, "عشرون": 20, "عشرين": 20}
 
 
 def _days(text):
-    normalized = re.sub(r"\b(?:a|one) week\b|\bاسبوع\b", "7 days", text)
+    normalized = re.sub(r"\b(?:a|one) week\b", "7 days", text)
+    # A single unit and quantity is required. Ranges trigger clarification.
+    normalized = re.sub(r"\b(?:fortnight|اسبوعين|اسبوعان)\b", "14 days", normalized)
+    normalized = re.sub(r"\b(?:يومين|يومان)\b", "2 days", normalized)
     for name, count in _WORDS.items():
-        normalized = re.sub(rf"\b{name}\s+(?={_DAY})", f"{count} ", normalized)
+        normalized = re.sub(rf"\b{name}\s+(?={_DAY}|{_WEEK})", f"{count} ", normalized)
+    normalized = re.sub(r"\b(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety) (\d) (?=days?\b|weeks?\b)",
+                        lambda m: str(10 * "zero ten twenty thirty forty fifty sixty seventy eighty ninety".split().index(m[0].split()[0])
+                                      + int(m[1])) + " ", normalized)
+    normalized = re.sub(r"(?<!\d )\bاسبوع\b", "7 days", normalized)
+    if re.search(r"\b(?:to|and|or|الى|الي|او) \d+\s+(?:" + _DAY + "|" + _WEEK + ")", normalized) and re.search(
+            r"(?:\d|\b(?:" + "|".join(_WORDS) + ")) (?:to|and|or|الى|الي|او) ", normalized):
+        return [-1]
     values = re.findall(r"\b(\d+)\s+" + _DAY, normalized)
+    values += [str(7*int(v)) for v in re.findall(r"\b(\d+)\s+" + _WEEK, normalized)]
     if not values:
         values = re.findall(r"(?:window|deadline|مهله|مهلة|اجل) (?:is |of |الى )?(\d+)\b", normalized)
     return [int(x) for x in values]
@@ -94,9 +108,18 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         prediction["intent"] = "control"
         return out("approval_policy", t("This question box is read-only. Use the review controls for each named supplier and the final record. Nothing was sent or changed.",
                                        "الأسئلة للقراءة فقط. استخدم أزرار المراجعة لاعتماد كل مورد والسجل النهائي. لم يتغير أو يرسل أي شيء."))
-    if amounts and (intent in ("deadline", "supplier", "clarify") or
+    validity = re.search(r"\b(?:valid|validity|expires?|expiry|expiration|صلاحيه|صلاحية|انتهاء|ينتهي)\b", norm)
+    if validity and (amounts or re.search(r"\b(?:quote|quotation|declaration|اقرار|المورد|العرض)\b", norm)) and intent != "documents":
+        prediction["intent"] = intent = "quote"
+    elif amounts and (intent in ("deadline", "supplier", "clarify") or
                     re.search(r"\b(?:what if|instead|suppose|لو|اذا)\b", norm)):
         prediction["intent"] = intent = "deadline"
+    elif intent == "clarify" and re.search(r"\b(?:rvc|ctsh|cth|build down|قيمة محلية)\b", norm):
+        prediction["intent"] = intent = "origin"
+    elif (re.search(r"\b(?:why|لماذا|ليش)\b", norm) and
+          re.search(r"\d\s*[%٪]|\b(?:why|لماذا|ليش)\s*\d{1,2}\s*[?؟]?$", question, re.I)
+          and not re.search(r"\b(?:tax|duty|surcharge|levy|customs|tariff|جمارك|رسوم)\b", norm)):
+        prediction["intent"] = intent = "origin"
     info = current["evidence"]
     refs = info["sources"]
     original = c.get("initial_verdict", current)
@@ -104,7 +127,7 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
     q = c.get("latest_quote") or {}
     if intent == "deadline":
         if len(amounts) > 1 or (amounts and not 1 <= amounts[0] <= 180) or re.search(
-                r"\b(?:working|business|weekdays|hours|اشهر|ساعات|عمل)\b|\d[.,٫]\d|\d+\s*[-–]\s*\d+|(?<!\w)[−-]\s*\d", question.lower()):
+                r"\b(?:working|business|weekdays|hours|months?|اشهر|ساعات|عمل|between|half|or|او|from\s+\d+\s+to)\b|\d[.,٫]\d|\d+\s*[-–]\s*\d+|(?<!\w)[−-]\s*\d", question.lower()):
             return out("clarify_window", t("Try one window of 1–180 calendar days, for example “What if we had 20 days?”",
                                            "أدخل مهلة واحدة من 1 إلى 180 يوماً تقويمياً، مثلاً «ماذا لو كان لدينا 20 يوماً؟»"))
         if not amounts and c:
@@ -152,9 +175,10 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         lead = q["lead_time_days"] or "—"
         terms = f"{_amt(q['quoted_price_aed'])} · {lead}"
         expiry = q["origin_declaration_valid_until"] or "—"
-        return out("quote_terms", t(f"{terms} calendar days to deliver. Quote validity is separate. Declaration expiry {expiry}. "
+        validity = q.get("quote_valid_until") or t("unconfirmed", "غير محدد")
+        return out("quote_terms", t(f"{terms} calendar days to deliver. Quote expiry {validity}. Declaration expiry {expiry}. "
                                     + (q["hold_reasons"][0] if q["hold_reasons"] else "No independent issuer verification."),
-                                    f"{terms} يوماً تقويمياً للتسليم. مدة صلاحية العرض مستقلة. انتهاء الإقرار {expiry}. لم يتم التحقق لدى الجهة المصدرة."),
+                                    f"{terms} يوماً تقويمياً للتسليم. انتهاء العرض {validity}. انتهاء الإقرار {expiry}. لم يتم التحقق لدى الجهة المصدرة."),
                    evidence=q["evidence_spans"][:4])
     if intent == "sources":
         return out("schedule_evidence", t(f"{current['treaty_name']} · HS {current['product_hs_code']} · {info['as_of']}. Follow the linked sources. Confirm classification and amendments with a broker." if refs else "No verified source for this selection.",
@@ -165,11 +189,18 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             return out("evaluate_shipment", t(current["headline"] + ". " + current["plain_english_summary"],
                                               "راجع حالة فحص المنشأ والمستندات والأسئلة المفتوحة. لا يمكن اعتماد النسبة وحدها."), sources=refs[:1])
         math = f"{best['method']} · {best['explanation']}"
+        rule = current["psr_rule_code"] + "."
+        if re.search(r"%|٪|threshold|limit|نسب|الحد", question, re.I):
+            cutoffs = {k: x["required_pct"] for k, key in (("EXW", "Ex-Works"), ("FOB", "FOB"))
+                       for x in current["rvc_checks"] if x["method"].startswith(key) and x["required_pct"]}
+            if len(cutoffs)==2:
+                rule = t(f"The thresholds are {cutoffs['EXW']:g}% of EXW or {cutoffs['FOB']:g}% of FOB.",
+                          f"الحد المطلوب هو {cutoffs['EXW']:g}٪ من سعر المصنع أو {cutoffs['FOB']:g}٪ من سعر التصدير.")
         gap = current["rvc_shortfall_aed"]
         result = t(current["headline"], "اجتاز فحص المنشأ المبدئي" if current["status"] == "QUALIFIES" else "لم يجتز فحص المنشأ المبدئي")
-        return out("evaluate_shipment", t(f"{result}. {math} Threshold {best['required_pct']:g}%. "
-                                          + (f"The value gap is {_amt(gap)}. " if gap > 0 else "") + current["psr_rule_code"] + ".",
-                                          f"{result}. {math} الحد {best['required_pct']:g}%. فجوة القيمة {_amt(gap)}. " + current["psr_rule_code"]), sources=refs[:2])
+        return out("evaluate_shipment", t(f"{result}. {math} {rule}"
+                                          + (f" The value gap is {_amt(gap)}." if gap > 0 else ""),
+                                          f"{result}. {math} {rule} فجوة القيمة {_amt(gap)}."), sources=refs[:2])
     if intent == "duty":
         e = current["economics"]
         if not e or not e["available"]:
@@ -187,6 +218,16 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         if deal:
             cost, net = deal["switch_cost_aed"], deal["combined_net_aed"]
             label = t("Reviewed quote", "عرض قيد المراجعة")
+            if c.get("has_pack"):
+                return out("deal", t(f"The record assumes a buyer contribution of {_amt(deal['assumed_transfer_aed'])}. "
+                                     f"Buyer retains {_amt(deal['buyer_increment_aed'])}. Exporter change {_amt(deal['exporter_increment_aed'])}. "
+                                     f"Combined upside {_amt(net)}. Reprice and recheck before agreement.",
+                                     f"يفترض السجل مساهمة من المشتري قدرها {_amt(deal['assumed_transfer_aed'])}. "
+                                     f"يحتفظ المشتري بمبلغ {_amt(deal['buyer_increment_aed'])} ويتغير عائد المصدّر بمقدار {_amt(deal['exporter_increment_aed'])}. "
+                                     f"صافي المنفعة المشتركة {_amt(net)}. أعد الفحص قبل الاتفاق."))
+        elif c.get("state")=="AWAITING_EVIDENCE":
+            return out("deal", t("The latest quote is on hold. Resolve the evidence before using it for cost sharing.",
+                                 "العرض الأخير معلق. استكمل الأدلة قبل استخدامه لتوزيع التكلفة."))
         elif supplier and c["state"] != "ESCALATED":
             cost, net = supplier["estimated_extra_aed"], supplier["estimated_joint_aed"]
             label = t(supplier["name"] + " estimate", "تقدير " + supplier["name"])

@@ -32,7 +32,12 @@ OperationType = Literal[
 ]
 
 
-class SubBomLine(BaseModel):
+class SourceInput(BaseModel):
+    """Only checked facts enter a calculation. JSON 'false' or 1 is not a checked box."""
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+
+class SubBomLine(SourceInput):
     """Tier-2 input inside a UAE/partner intermediate sub-assembly (evaluates Chapter 3 Roll-Up/Absorption)."""
     sub_line_id: str
     description: str
@@ -41,7 +46,7 @@ class SubBomLine(BaseModel):
     origin_verified: bool = False
     cost_aed: float = Field(default=0.0, ge=0.0)
     currency: str = "AED"
-    cost_foreign: float | None = Field(default=None, ge=0.0)
+    cost_foreign: float | None = Field(default=None, ge=0.0, le=1e15)
     category: str = "general_industrial"
     swappable: bool = True
 
@@ -52,7 +57,7 @@ class SubBomLine(BaseModel):
         return self
 
 
-class SupportingDoc(BaseModel):
+class SupportingDoc(SourceInput):
     """Auxiliary export document (Invoice, Packing List, B/L, LC, CoO, Supplier Decl) for CAROTAR & UCP 600 audit."""
     doc_id: str
     doc_type: Literal[
@@ -69,8 +74,8 @@ class SupportingDoc(BaseModel):
     text: str
     referenced_line_ids: list[str] = Field(default_factory=list)
     doc_hs_code: str | None = None
-    doc_value_aed: float | None = None
-    doc_net_weight_kg: float | None = None
+    doc_value_aed: float | None = Field(default=None, ge=0, le=1e13)
+    doc_net_weight_kg: float | None = Field(default=None, ge=0, le=1e12)
     doc_incoterm: str | None = None
     doc_consignee: str | None = None
     doc_expiry_date: str | None = None
@@ -81,7 +86,7 @@ class SupportingDoc(BaseModel):
     doc_issuer_country: str | None = None
 
 
-class BomLine(BaseModel):
+class BomLine(SourceInput):
     line_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9._/-]+$")
     description: str
     hs_code: str = Field(..., description="6-digit or 8-digit HS code")
@@ -98,7 +103,7 @@ class BomLine(BaseModel):
     currency: str = "AED"
     cost_foreign: float | None = Field(
         default=None,
-        ge=0.0,
+        ge=0.0, le=1e15,
         description="Optional original invoice cost in foreign currency (auto-converted to AED via deterministic FX)",
     )
     origin_verified: bool = Field(
@@ -115,7 +120,7 @@ class BomLine(BaseModel):
     )
     weight_kg: float | None = Field(
         default=None,
-        ge=0.0,
+        ge=0.0, le=1e12,
         description="Optional component net weight in kg (enables Ch. 50-63 textile weight-based De Minimis).",
     )
     sub_bom: list[SubBomLine] = Field(
@@ -146,7 +151,7 @@ class BomLine(BaseModel):
         return self
 
 
-class ShipmentInput(BaseModel):
+class ShipmentInput(SourceInput):
     shipment_id: str = "SHIP-DXB-001"
     exporter_name: str
     exporter_zone: str = Field(
@@ -159,10 +164,10 @@ class ShipmentInput(BaseModel):
     )
     product_name: str
     product_hs_code: str = Field(..., description="6-digit or 8-digit HS code, e.g. '3304.99.90'")
-    fob_value_aed: float = Field(..., gt=0.0)
+    fob_value_aed: float = Field(..., ge=0.01, le=1e13)
     ex_works_value_aed: float | None = Field(
         default=None,
-        gt=0.0,
+        ge=0.01, le=1e13,
         description="Optional Ex-Works price in AED (enables Ex-Works / Build-Up verification)",
     )
     direct_labor_aed: float = Field(default=0.0, ge=0.0)
@@ -170,11 +175,11 @@ class ShipmentInput(BaseModel):
     manufacturing_operation: OperationType = "unconfirmed"
     # Scenario data only. Transaction costs, VAT/GST, freight, HS classification,
     # FX and statutory relief need independent confirmation before any reliance.
-    customs_value_aed: float | None = Field(default=None, gt=0.0, le=1e13)
+    customs_value_aed: float | None = Field(default=None, ge=0.01, le=1e13)
     assumed_surcharge_pct: float = Field(default=0.0, ge=0.0, le=100.0)
     au_profit_aed: float | None = Field(default=None, ge=0.0)
     au_other_export_costs_aed: float | None = Field(default=None, ge=0.0)
-    material_weight_kg: float | None = Field(default=None, gt=0.0)
+    material_weight_kg: float | None = Field(default=None, ge=1e-6, le=1e12)
     assessment_date: str | None = None
     expected_shipment_date: str | None = None
     scenario_kind: Literal["sample", "submitted", "what_if"] = "submitted"
@@ -186,7 +191,7 @@ class ShipmentInput(BaseModel):
     )
     incoterm: str = Field(default="FOB", description="Declared trade term, e.g. FOB, CIF, EXW")
     consignee_name: str = Field(default="", description="Declared buyer/consignee on export docs & LC")
-    declared_net_weight_kg: float | None = Field(default=None, gt=0.0)
+    declared_net_weight_kg: float | None = Field(default=None, ge=1e-6, le=1e12)
     third_country_transit: bool = Field(
         default=False,
         description="True if cargo transits/transships through a non-party third country (Art. 3.12 Direct Consignment).",

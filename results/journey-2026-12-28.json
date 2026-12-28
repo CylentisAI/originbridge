@@ -1,0 +1,361 @@
+{
+  "scope": "Self-authored synthetic repeats of one flow. Not independent shipments, human elapsed time or accuracy.",
+  "clock": "Local serial FastAPI TestClient, including checks and SQLite. One warm-up excluded. Milliseconds.",
+  "steps": "Excel, plan, approve A, PDF A, replan, approve B, PDF B, 20-day replay, approve record, ZIP and seal match.",
+  "business_date": "2026-12-28",
+  "python": "3.11.9",
+  "system": "Windows",
+  "machine": "AMD64",
+  "runtime": "3.0.0",
+  "rules": "2026.12.28.1",
+  "sheet_sha256": "651a298d12b2296a7aaa9acd9ffde3f494e1f7460bb783f5708c366509df7a90",
+  "n": 30,
+  "approvals_per_finished_flow": 3,
+  "external_model_calls_per_flow": 0,
+  "stats_ms": {
+    "total_ms": {
+      "median": 288.56,
+      "p95_nearest_rank": 343.08
+    },
+    "workbook": {
+      "median": 12.88,
+      "p95_nearest_rank": 14.46
+    },
+    "plan": {
+      "median": 14.19,
+      "p95_nearest_rank": 18.42
+    },
+    "review_A": {
+      "median": 34.77,
+      "p95_nearest_rank": 50.07
+    },
+    "review_B": {
+      "median": 36.17,
+      "p95_nearest_rank": 54.01
+    },
+    "counterfactual": {
+      "median": 8.34,
+      "p95_nearest_rank": 10.84
+    },
+    "approve_and_render": {
+      "median": 155.72,
+      "p95_nearest_rank": 193.35
+    },
+    "bundle_and_verify": {
+      "median": 26.48,
+      "p95_nearest_rank": 29.69
+    }
+  },
+  "warmup": {
+    "total_ms": 393.38,
+    "workbook": 13.53,
+    "plan": 22.54,
+    "review_A": 56.08,
+    "review_B": 38.14,
+    "counterfactual": 13.17,
+    "approve_and_render": 221.37,
+    "bundle_and_verify": 28.54
+  },
+  "rows": [
+    {
+      "total_ms": 331.61,
+      "workbook": 13.73,
+      "plan": 14.41,
+      "review_A": 35.36,
+      "review_B": 38.23,
+      "counterfactual": 9.08,
+      "approve_and_render": 193.35,
+      "bundle_and_verify": 27.45
+    },
+    {
+      "total_ms": 291.57,
+      "workbook": 13.0,
+      "plan": 20.46,
+      "review_A": 36.67,
+      "review_B": 41.68,
+      "counterfactual": 8.45,
+      "approve_and_render": 143.48,
+      "bundle_and_verify": 27.84
+    },
+    {
+      "total_ms": 334.35,
+      "workbook": 12.93,
+      "plan": 14.0,
+      "review_A": 34.0,
+      "review_B": 35.25,
+      "counterfactual": 8.23,
+      "approve_and_render": 204.22,
+      "bundle_and_verify": 25.71
+    },
+    {
+      "total_ms": 279.93,
+      "workbook": 13.13,
+      "plan": 12.85,
+      "review_A": 33.81,
+      "review_B": 36.98,
+      "counterfactual": 9.1,
+      "approve_and_render": 144.49,
+      "bundle_and_verify": 29.57
+    },
+    {
+      "total_ms": 313.5,
+      "workbook": 13.31,
+      "plan": 15.02,
+      "review_A": 36.95,
+      "review_B": 35.65,
+      "counterfactual": 8.76,
+      "approve_and_render": 174.13,
+      "bundle_and_verify": 29.7
+    },
+    {
+      "total_ms": 284.99,
+      "workbook": 15.24,
+      "plan": 14.43,
+      "review_A": 38.63,
+      "review_B": 37.54,
+      "counterfactual": 8.16,
+      "approve_and_render": 143.0,
+      "bundle_and_verify": 27.99
+    },
+    {
+      "total_ms": 330.76,
+      "workbook": 13.34,
+      "plan": 14.43,
+      "review_A": 35.28,
+      "review_B": 37.24,
+      "counterfactual": 8.79,
+      "approve_and_render": 193.02,
+      "bundle_and_verify": 28.66
+    },
+    {
+      "total_ms": 270.24,
+      "workbook": 13.39,
+      "plan": 14.2,
+      "review_A": 34.43,
+      "review_B": 40.8,
+      "counterfactual": 7.74,
+      "approve_and_render": 132.04,
+      "bundle_and_verify": 27.64
+    },
+    {
+      "total_ms": 362.02,
+      "workbook": 13.52,
+      "plan": 14.36,
+      "review_A": 33.39,
+      "review_B": 115.14,
+      "counterfactual": 11.5,
+      "approve_and_render": 144.43,
+      "bundle_and_verify": 29.69
+    },
+    {
+      "total_ms": 343.08,
+      "workbook": 14.08,
+      "plan": 17.65,
+      "review_A": 50.07,
+      "review_B": 54.01,
+      "counterfactual": 10.84,
+      "approve_and_render": 175.99,
+      "bundle_and_verify": 20.44
+    },
+    {
+      "total_ms": 288.93,
+      "workbook": 10.41,
+      "plan": 18.42,
+      "review_A": 41.99,
+      "review_B": 47.25,
+      "counterfactual": 10.74,
+      "approve_and_render": 140.52,
+      "bundle_and_verify": 19.6
+    },
+    {
+      "total_ms": 333.63,
+      "workbook": 13.12,
+      "plan": 15.22,
+      "review_A": 41.37,
+      "review_B": 38.87,
+      "counterfactual": 7.92,
+      "approve_and_render": 193.15,
+      "bundle_and_verify": 23.99
+    },
+    {
+      "total_ms": 266.92,
+      "workbook": 13.13,
+      "plan": 14.96,
+      "review_A": 30.06,
+      "review_B": 35.13,
+      "counterfactual": 7.93,
+      "approve_and_render": 139.07,
+      "bundle_and_verify": 26.63
+    },
+    {
+      "total_ms": 304.31,
+      "workbook": 12.56,
+      "plan": 13.54,
+      "review_A": 37.45,
+      "review_B": 34.34,
+      "counterfactual": 8.03,
+      "approve_and_render": 177.6,
+      "bundle_and_verify": 20.8
+    },
+    {
+      "total_ms": 254.31,
+      "workbook": 12.31,
+      "plan": 12.12,
+      "review_A": 32.4,
+      "review_B": 34.27,
+      "counterfactual": 8.61,
+      "approve_and_render": 126.74,
+      "bundle_and_verify": 27.87
+    },
+    {
+      "total_ms": 310.06,
+      "workbook": 12.62,
+      "plan": 13.18,
+      "review_A": 55.69,
+      "review_B": 38.41,
+      "counterfactual": 9.56,
+      "approve_and_render": 153.99,
+      "bundle_and_verify": 26.61
+    },
+    {
+      "total_ms": 267.06,
+      "workbook": 13.25,
+      "plan": 14.16,
+      "review_A": 35.59,
+      "review_B": 35.03,
+      "counterfactual": 7.18,
+      "approve_and_render": 135.57,
+      "bundle_and_verify": 26.28
+    },
+    {
+      "total_ms": 287.23,
+      "workbook": 10.53,
+      "plan": 11.61,
+      "review_A": 33.26,
+      "review_B": 37.22,
+      "counterfactual": 8.22,
+      "approve_and_render": 166.07,
+      "bundle_and_verify": 20.32
+    },
+    {
+      "total_ms": 279.69,
+      "workbook": 12.83,
+      "plan": 15.34,
+      "review_A": 30.54,
+      "review_B": 34.54,
+      "counterfactual": 7.1,
+      "approve_and_render": 157.44,
+      "bundle_and_verify": 21.9
+    },
+    {
+      "total_ms": 321.63,
+      "workbook": 10.86,
+      "plan": 13.22,
+      "review_A": 35.63,
+      "review_B": 37.51,
+      "counterfactual": 9.34,
+      "approve_and_render": 188.34,
+      "bundle_and_verify": 26.73
+    },
+    {
+      "total_ms": 276.21,
+      "workbook": 14.46,
+      "plan": 14.06,
+      "review_A": 37.79,
+      "review_B": 36.24,
+      "counterfactual": 7.68,
+      "approve_and_render": 137.5,
+      "bundle_and_verify": 28.48
+    },
+    {
+      "total_ms": 302.08,
+      "workbook": 13.43,
+      "plan": 14.18,
+      "review_A": 32.14,
+      "review_B": 31.9,
+      "counterfactual": 8.58,
+      "approve_and_render": 175.51,
+      "bundle_and_verify": 26.34
+    },
+    {
+      "total_ms": 272.97,
+      "workbook": 11.01,
+      "plan": 17.89,
+      "review_A": 31.63,
+      "review_B": 36.14,
+      "counterfactual": 8.52,
+      "approve_and_render": 142.53,
+      "bundle_and_verify": 25.24
+    },
+    {
+      "total_ms": 284.78,
+      "workbook": 10.4,
+      "plan": 11.2,
+      "review_A": 35.1,
+      "review_B": 35.83,
+      "counterfactual": 7.79,
+      "approve_and_render": 164.0,
+      "bundle_and_verify": 20.47
+    },
+    {
+      "total_ms": 247.69,
+      "workbook": 10.69,
+      "plan": 13.96,
+      "review_A": 28.18,
+      "review_B": 32.15,
+      "counterfactual": 7.88,
+      "approve_and_render": 132.87,
+      "bundle_and_verify": 21.96
+    },
+    {
+      "total_ms": 290.36,
+      "workbook": 12.23,
+      "plan": 11.76,
+      "review_A": 30.56,
+      "review_B": 30.56,
+      "counterfactual": 9.09,
+      "approve_and_render": 168.63,
+      "bundle_and_verify": 27.52
+    },
+    {
+      "total_ms": 236.19,
+      "workbook": 12.84,
+      "plan": 14.93,
+      "review_A": 32.85,
+      "review_B": 27.7,
+      "counterfactual": 6.81,
+      "approve_and_render": 122.82,
+      "bundle_and_verify": 18.23
+    },
+    {
+      "total_ms": 288.19,
+      "workbook": 10.04,
+      "plan": 10.6,
+      "review_A": 35.71,
+      "review_B": 30.96,
+      "counterfactual": 7.44,
+      "approve_and_render": 168.01,
+      "bundle_and_verify": 25.43
+    },
+    {
+      "total_ms": 261.92,
+      "workbook": 11.15,
+      "plan": 12.14,
+      "review_A": 30.98,
+      "review_B": 36.2,
+      "counterfactual": 8.35,
+      "approve_and_render": 137.83,
+      "bundle_and_verify": 25.27
+    },
+    {
+      "total_ms": 290.96,
+      "workbook": 11.62,
+      "plan": 14.7,
+      "review_A": 34.15,
+      "review_B": 33.0,
+      "counterfactual": 8.33,
+      "approve_and_render": 161.24,
+      "bundle_and_verify": 27.91
+    }
+  ]
+}

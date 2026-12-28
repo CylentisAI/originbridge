@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import gzip
 import hashlib
 import json
@@ -71,8 +71,12 @@ def convert_to_aed(amount: float, currency: str) -> float:
     return round(amount * rate, 2)
 
 
+DUBAI = timezone(timedelta(hours=4), name="GST")
+
+
 def as_of_today() -> date:
-    return datetime.now(timezone.utc).date()
+    """Business cutoffs follow the exporter in Dubai. Audit instants use UTC."""
+    return datetime.now(DUBAI).date()
 
 
 def hs_digits(code: str) -> str:

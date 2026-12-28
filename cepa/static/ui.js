@@ -98,7 +98,10 @@ export const labels = () => [
 export const originName = status => ({
   QUALIFIES: t('Passes the origin screen','يجتاز فحص المنشأ'),
   DOES_NOT_QUALIFY: t('Short of the origin rule','لا يستوفي قاعدة المنشأ'),
-  BLOCKED_INSUFFICIENT_OPERATION: t('Repacking needs review','إعادة التعبئة تتطلب مراجعة'),
+  BLOCKED_INSUFFICIENT_OPERATION: t('Check the production process','راجع عملية الإنتاج'),
+  BLOCKED_DIRECT_CONSIGNMENT: t('Transit evidence needed','يلزم توثيق العبور'),
+  HOLD_EVIDENCE: t('Complete the shipment facts','أكمل بيانات الشحنة'),
+  HOLD_TREATY_NOT_IN_FORCE: t('Check the treaty date','تحقق من تاريخ الاتفاقية'),
   BLOCKED_ORIGIN_CONTRADICTION: t('Conflicting origin evidence','تعارض في إثبات المنشأ'),
   HOLD_MISSING_ORIGIN_FACTS: t('Origin evidence needed','يلزم إثبات المنشأ'),
   HOLD_CLASSIFICATION: t('Check the product code','تحقق من الرمز الجمركي'),

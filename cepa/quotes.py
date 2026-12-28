@@ -39,6 +39,22 @@ _MISSING = re.compile(
 _POSITIVE = re.compile(r"\b(?:signed|attached|enclosed|provided|yes|مرفق|موقع)\b", re.I)
 
 
+# Every supplier in this simulation is being asked for documented UAE manufacture.
+# Never guess from a UAE address, a port, a letterhead, or a list of high-risk countries.
+_ORIGIN_LOCATION = re.compile(
+    r"\b(?:(?:made|produced|manufactured)\s+in|country\s+of\s+(?:origin|manufacture)|"
+    r"origin\s+country|manufacturing\s+country|place\s+of\s+manufacture|"
+    r"بلد\s+(?:المنشأ|الصنع|التصنيع)|صنع\s+في|صنعت\s+في)\b\s*(?:is\s+|[:=-]\s*)?"
+    r"|\b(?:origin|المنشأ)\s*[:=]\s*", re.I)
+_UAE = re.compile(
+    r"^(?:the\s+)?(?:AE|U\.?A\.?E\.?|United Arab Emirates|الإمارات(?: العربية المتحدة)?|الامارات(?: العربية المتحدة)?)"
+    r"(?!\w)(?!\s*(?:/|or\b|and\b|أو\b))", re.I)
+_CANCELS = re.compile(
+    r"\b(?:not\s+(?:valid|available|included|enclosed|provided|attached|signed|acceptable)|"
+    r"un(?:signed|available|confirmed)|revoked|withdrawn|cancelled|canceled|"
+    r"غير\s+(?:سار[يٍ]?|مرفق|صالح|موقع)|ملغى)\b", re.I)
+
+
 def normalize_text(raw: str) -> str:
     text = unicodedata.normalize("NFKC", raw).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٬٫", "0123456789,."))
     return re.sub(r"\s+", " ", text.replace("\u200b", "")).strip()
@@ -83,6 +99,15 @@ def extract_terms(raw: str) -> dict:
         issues.append("Instruction-like text detected. Request a clean quotation.")
     if re.search(r"[\u202a-\u202e\u2066-\u2069]", text):
         issues.append("Directional control characters make the quote ambiguous.")
+    for marker in _ORIGIN_LOCATION.finditer(text):
+        tail = text[marker.end():marker.end()+72]
+        if not _UAE.match(tail):
+            issues.append("Possible origin conflict. Confirm UAE manufacture for the requested component.")
+        spans.append({"field": "manufacturing_origin", "text": (marker[0]+tail).split("\n")[0][:80]})
+    if re.search(r"\b(?:freight|transport|delivery|shipping|vat|tax|dut(?:y|ies))\s+(?:(?:is|are)\s+)?"
+                 r"(?:extra|additional|excluded|not included|separate|payable separately)|"
+                 r"\b(?:exclud(?:ing|es)|plus|exclusive of)\s+(?:freight|shipping|delivery|vat|tax|duty)\b", low):
+        issues.append("The price excludes charges. Confirm a single comparable delivered total.")
     prices = set()
     for match in _PRICE.finditer(text):
         try:
@@ -124,7 +149,7 @@ def extract_terms(raw: str) -> dict:
         issues.append("The delivery promise is uncertain or negated.")
     # Claimed attachment is metadata only. A human must look at a real document.
     # A signed test fixture is accepted only from the local scenario generator.
-    positive, negative = False, False
+    positive, negative = False, bool(_CANCELS.search(text))
     quote_expires, origin_expires = set(), set()
     last_subject = ""
     statements = [v.strip() for v in re.split(r"(?:[.;!?؟]\s+|[\r\n]+|[。؛])", raw) if v.strip()]
@@ -161,8 +186,11 @@ def extract_terms(raw: str) -> dict:
             spans.append({"field": "expiry", "text": statement[:180]})
     if len(origin_expires) > 1 or len(quote_expires) > 1:
         issues.append("Conflicting validity dates.")
-    if re.search(r"\b(?:made in|manufactured in|origin country[: ]+)\s*(?:china|cn|p\.?r\.?c|india|germany|france|vietnam|taiwan)\b", low):
-        issues.append("Possible origin conflict. Confirm the manufacturing country against the RFQ.")
+    if re.search(r"\b(?:delivery|lead time|dispatch).{0,60}\b(?:could take|can take|not guaranteed|"
+                 r"not confirmed|if available|subject to|after receipt of|after deposit)\b", low):
+        issues.append("Delivery is conditional. Request one firm lead time from order approval.")
+    if re.search(r"\b(?:not|never|cannot|can't)\s+(?:made|produced|manufactured)\s+in\b", low):
+        issues.append("The origin statement is negated. Obtain an unambiguous declaration.")
     case_refs = re.findall(r"\bOB-[A-F0-9]{12,40}\b", text, re.I)
     supplier_refs = re.findall(r"\b[A-Z]{2}-SAMPLE-[A-Z]\b", text, re.I)
     return {
@@ -218,7 +246,8 @@ def make_sample_supplier_quote_pdf(*, supplier_name: str, zone: str, case_id: st
     field("Reference", f"{case_id}   /   {supplier_id}   /   {line_id}")
     field("Proposed source", f"{supplier_name}  -  {zone}")
     field("Requested component", item_desc[:110])
-    field("Terms", f"Total AED {quoted_price_aed:,.2f}.\nQuote valid for 7 days.\nDelivery in {lead_time_days} calendar days.")
+    quote_until = (as_of_today() + timedelta(days=7)).isoformat()
+    field("Terms", f"Total AED {quoted_price_aed:,.2f}.\nQuote valid until {quote_until}.\nDelivery in {lead_time_days} calendar days.")
     field("Enclosures", "Signed UAE origin declaration attached." if origin_declaration_attached else "No origin declaration attached.")
     if extra_note:
         field("Supplier note", extra_note[:600])
