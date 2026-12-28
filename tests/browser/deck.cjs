@@ -66,7 +66,9 @@ const assert=require('assert').strict
     await p.waitForTimeout(340)
     console.log('WebKit at desktop',await id('film').evaluate(v=>[v.clientWidth,v.clientHeight,v.videoWidth,v.videoHeight]))
   }
-  await id('film').evaluate(v=>{v.textTracks[0].mode='showing';v.currentTime=40})
+  assert.equal(await id('film').locator('track[kind="captions"][default]').count(),1)
+  assert.equal(await id('film').evaluate(v=>v.textTracks[0].mode),'showing')
+  await id('film').evaluate(v=>{v.currentTime=40})
   await p.waitForFunction(()=>document.querySelector('video').currentTime>40.1)
   await p.waitForTimeout(350)
   await shot('film')

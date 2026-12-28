@@ -2,7 +2,7 @@
 
 **A Dubai factory has twelve days to source bottles for a shipment to Mumbai. The first supplier asks for eighteen.** OriginBridge reads the offer, proposes another supplier, and asks the exporter to approve the change. The reviewer can see who benefits, who pays and which evidence is missing.
 
-[Try the shipment](https://originbridge-web-production.up.railway.app/) · [العربية](https://originbridge-web-production.up.railway.app/?lang=ar) · [Watch the 1:55 AI-narrated walkthrough](https://originbridge-web-production.up.railway.app/deck/#5) · [Read the evidence](docs/evidence.md) · [Download the sample workbook](cepa/static/OriginBridge-shipment.xlsx)
+[Try the shipment](https://originbridge-web-production.up.railway.app/) · [العربية](https://originbridge-web-production.up.railway.app/?lang=ar) · [Watch the 1:55 captioned silent walkthrough](https://originbridge-web-production.up.railway.app/deck/#5) · [Read the evidence](docs/evidence.md) · [Download the sample workbook](cepa/static/OriginBridge-shipment.xlsx)
 
 [![OriginBridge shows an 18-day offer, the 12-day limit and the next 10-day estimate. The request to B awaits fresh approval.](docs/decision.png)](https://originbridge-web-production.up.railway.app/)
 

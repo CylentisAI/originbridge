@@ -3,6 +3,11 @@ const slides=window.OriginBridgeSlides
 const el=key=>document.getElementById(key)
 const stage=document.querySelector('main')
 const film=el('film')
+// Some browsers ignore the default caption track. Respect the viewer's choice after first play.
+film?.addEventListener('playing',()=>{
+  const captions=film.textTracks[0]
+  if(captions)captions.mode='showing'
+},{once:true})
 const player=el('watch')
 const still=el('still')
 const num=n=>String(n).padStart(2,'0')

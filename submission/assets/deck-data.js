@@ -88,7 +88,7 @@ window.OriginBridgeSlides=[
     "section": "Working demo",
     "copy": [
       "What happens when the first quote fails?",
-      "Sample shipment and simulated quotes. English narration by AI. No messages sent.",
+      "Sample shipment and simulated quotes. Silent demo with English captions. No messages sent.",
       "Cost sheet, origin check, approve A, check the PDF, approve B, review and seal. A missing or expired declaration stops the review."
     ],
     "links": [

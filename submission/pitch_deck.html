@@ -21,9 +21,9 @@
   <main>
     <div class="stage" id="frame">
       <img id="still" src="assets/slide-01.png" width="1920" height="1080" alt="OriginBridge. Can one bottle change the duty on a shipment?">
-      <video hidden id="film" preload="none" controls playsinline width="1920" height="1080" poster="assets/slide-05.png" aria-label="Working demo with simulated suppliers" aria-describedby="transcript">
+      <video hidden id="film" preload="none" controls playsinline width="1920" height="1080" poster="assets/slide-05.png" aria-label="Silent demonstration with English captions and simulated suppliers" aria-describedby="transcript">
         <source src="assets/OriginBridge_Demo.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" src="assets/OriginBridge_Demo.vtt" label="English">
+        <track kind="captions" srclang="en" src="assets/OriginBridge_Demo.vtt" label="English" default>
       </video>
       <button hidden type="button" id="watch" aria-label="Play the full 1 minute 55 second demo"></button>
       <div id="video-error" hidden role="alert">This browser cannot play the film. <a href="assets/OriginBridge_Demo.mp4" download>Save the MP4 instead</a></div>
@@ -37,7 +37,7 @@
     <section class="below" aria-label="Slide details">
       <details id="words"><summary>Read slide</summary><div id="copy"></div></details>
       <div id="links"></div>
-      <details id="transcript" hidden><summary>Demo transcript</summary><p></p></details>
+      <details id="transcript" hidden><summary>Demo captions</summary><p></p></details>
     </section>
     <noscript><a href="OriginBridge_Pitch_Deck.pdf">Download the PDF</a> or <a href="assets/OriginBridge_Demo.mp4">watch the demo</a>.</noscript>
   </main>
