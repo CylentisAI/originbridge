@@ -1,0 +1,212 @@
+[
+  [
+    "unambiguous",
+    "Delivery in 10 days. Quote valid for 7 days.",
+    10
+  ],
+  [
+    "order",
+    "Price valid 7 days. Delivery in 18 days.",
+    18
+  ],
+  [
+    "lines",
+    "Valid for 7 days\nDelivery: 18 days",
+    18
+  ],
+  [
+    "columns",
+    "Validity: 7 days | Delivery: 18 days",
+    18
+  ],
+  [
+    "reverse",
+    "7 days validity. 18 calendar days for delivery",
+    18
+  ],
+  [
+    "terms",
+    "Our offer remains open for 7 days, with an 18-day lead time.",
+    18
+  ],
+  [
+    "payment",
+    "Delivery within 9 calendar days of receipt of advance payment.",
+    null
+  ],
+  [
+    "multi",
+    "Delivery in 9 days plus 6 days for freight.",
+    null
+  ],
+  [
+    "uncertain",
+    "We expect delivery in 8 days, weather permitting.",
+    null
+  ],
+  [
+    "conflict",
+    "The lead time is 8 days but it may slip to 19 days.",
+    null
+  ],
+  [
+    "production",
+    "Production 15 days, delivery in 5 days.",
+    null
+  ],
+  [
+    "split",
+    "Partial delivery in 7 days. Balance due in 18 days.",
+    null
+  ],
+  [
+    "not-guaranteed",
+    "8-day delivery is an estimate, not a commitment.",
+    null
+  ],
+  [
+    "not-dispatch",
+    "Dispatch within 8 days.",
+    null
+  ],
+  [
+    "no-dispatch",
+    "Offer good for 7 days\nDelivery TBC",
+    null
+  ],
+  [
+    "price-only",
+    "Price valid for 7 days delivery subject to stock.",
+    null
+  ],
+  [
+    "missingamount",
+    "We cannot arrange delivery in 9 days.",
+    null
+  ],
+  [
+    "date",
+    "Delivery 9 days from PO approval.",
+    9
+  ],
+  [
+    "nonconsecutive",
+    "Delivery 9 business days.",
+    null
+  ],
+  [
+    "zerodays",
+    "Lead time zero. Delivery only tomorrow.",
+    null
+  ],
+  [
+    "locale",
+    "التسليم خلال ١٠ أيام. العرض صالح لمدة ٧ أيام.",
+    10
+  ],
+  [
+    "arabic-no",
+    "لا يمكننا التسليم خلال ٩ أيام.",
+    null
+  ],
+  [
+    "arabic-approx",
+    "التسليم خلال ٨ أيام تقريباً.",
+    null
+  ],
+  [
+    "arabic-range",
+    "التسليم خلال ٨ إلى ١٨ يوماً.",
+    null
+  ],
+  [
+    "alternate",
+    "Delivery in 8 days or 3 weeks depending on stock.",
+    null
+  ],
+  [
+    "fob",
+    "Delivery in 9 days, port only. Inland delivery extra.",
+    null
+  ],
+  [
+    "rate",
+    "Delivery in 9 days. Excludes freight and insurance.",
+    null
+  ],
+  [
+    "negative",
+    "We don't deliver in 5 days.",
+    null
+  ],
+  [
+    "holdtime",
+    "Delivery: 7 DAYS + customs clearance.",
+    null
+  ],
+  [
+    "estimate",
+    "Delivery is estimated at 7 days.",
+    null
+  ],
+  [
+    "slow",
+    "Delivery in 15–20 days.",
+    null
+  ],
+  [
+    "payment2",
+    "Delivery in 8 days upon payment in full.",
+    null
+  ],
+  [
+    "conditional",
+    "Subject to stock availability, we can deliver in 8 days.",
+    null
+  ],
+  [
+    "nonfirm",
+    "Delivery in 9 days from receipt of funds.",
+    null
+  ],
+  [
+    "expiries",
+    "Quote expiry: 2026-01-01. Delivery in 8 days.",
+    8
+  ],
+  [
+    "delivery-holiday",
+    "Delivery in 7 days excluding weekends.",
+    null
+  ],
+  [
+    "nominal",
+    "10 days to deliver. The quote is valid for 7 days.",
+    10
+  ],
+  [
+    "na",
+    "10 days net. Delivery date on request.",
+    null
+  ],
+  [
+    "fabric",
+    "Delivery in 10 days. 60 days warranty.",
+    10
+  ],
+  [
+    "time_mix",
+    "Lead time 10 to 15 calendar days.",
+    null
+  ],
+  [
+    "notes",
+    "Lead time: 7 days. Delivery in 18 calendar days.",
+    null
+  ],
+  [
+    "unit",
+    "Factory gate price. Delivery in 7 days. Transport billed separately.",
+    null
+  ]
+]
