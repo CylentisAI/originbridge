@@ -270,3 +270,66 @@ def test_india_service_is_a_separate_manual_step(client):
     s["destination_corridor"] = "UAE-AU"
     run = client.post("/api/run", json={"shipment": s}).json()
     assert run["doc_audit"]["certificate_service"] is None
+
+
+@pytest.mark.parametrize("text", [
+    "Can our packaging supplier meet a 9-day deadline?",
+    "What if the shipping deadline is 9 days for packaged goods?",
+    "What if we have a 9 day deadline for all our production?",
+])
+def test_item_names_do_not_change_the_meaning_of_a_deadline(client, text):
+    case = create(client)
+    r = client.post("/api/cases/" + case["case_id"] + "/ask", json={"question": text}).json()
+    p = r["projection"]
+    assert p["days"] == p["available_days"] == 9 and not p["post_delivery_days"]
+    assert p["pick"]["name"] == "Supplier C"
+
+
+@pytest.mark.parametrize("text", [
+    "What if the packaging supplier can deliver in 11 days?",
+    "What if the manufacturer needs 4 days to deliver the packaging?",
+    "What if production lead time is 10 days at the supplier?",
+    "What if packaging is delivered in 9 days?",
+    "Supplier B can deliver the bottles in 6 days",
+    "What if delivery takes 7 days?",
+    "Does a 4-day lead time mean the supplier can meet it?",
+    "What if we need a buffer of 2 to 4 days?",
+    "What if the factory needs more than 3 days after arrival?",
+    "What if we reserve 3 days and have ten days total?",
+])
+def test_never_convert_an_offered_lead_time_or_range_into_a_factory_allowance(client, text):
+    case = create(client)
+    r = client.post("/api/cases/" + case["case_id"] + "/ask", json={"question": text}).json()
+    assert r["tool"] == "clarify_window" and "projection" not in r and r["read_only"]
+
+
+@pytest.mark.parametrize("price,change", [(116900.25, -1099.75), (118000, 0), (118002.25, 2.25)])
+def test_price_direction_from_review_to_seal(client, price, change):
+    c = approve(client, create(client))
+    held = reply(
+        client, c, quoted_price_aed=price, lead_time_days=8,
+        origin_declaration_attached=True, origin_declaration_valid_until=c["ship_by"],
+    )
+    assert held["can_attest"]
+    ready = act(
+        client, held, "confirm-evidence", checked=True, reference="Manual test",
+        quote_sha256=held["latest_quote"]["sha256"], valid_until=c["ship_by"],
+    )
+    summary = ready["events"][-1]["summary"]
+    assert "AED -" not in summary
+    if change < 0:
+        assert "AED 1,099.75 less" in summary
+    elif change > 0:
+        assert "AED 2.25 more" in summary
+    else:
+        assert "unchanged" in summary
+    d = ready["deal"]
+    assert d["switch_cost_aed"] == change and d["combined_net_aed"] == 143000 - change
+    assert d["transfer_to_preserve_exporter_aed"] == max(change, 0)
+    c = act(client, ready, "approve-pack",
+            quote_sha256=ready["latest_quote"]["sha256"], acknowledge_cost=True)
+    pdf = client.get(c["pdf_url"])
+    text = " ".join(PdfReader(io.BytesIO(pdf.content)).pages[0].extract_text().split())
+    assert "Factory cost change" in text and f"AED {change:,.2f}" in text
+    if change <= 0:
+        assert "No contribution needed" in text
