@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import secrets
 import time
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
@@ -30,6 +30,7 @@ from cepa.case_store import (
     InvalidStateTransitionError, PermissionGateError, clear_case, get_case,
     get_case_pack_artifacts, get_quote_pdf, list_cases, owner_digest,
 )
+from cepa.desk import answer
 from cepa.engine import evaluate_shipment
 from cepa.examples import DEMO_SCENARIOS
 from cepa.intake import parse_messy_text_to_shipment, parse_uploaded_file
@@ -187,6 +188,16 @@ class CreateCaseRequest(Inputs):
 
 class Revision(Inputs):
     revision: int | None = Field(default=None, ge=0)
+
+
+class Question(Inputs):
+    question: str = Field(min_length=2, max_length=360)
+    language: Literal["ar", "en", "auto"] = "auto"
+
+
+class PreviewQuestion(Question):
+    shipment: ShipmentInput
+    days: int = Field(default=12, ge=1, le=180, strict=True)
 
 
 class ApproveOutreachRequest(Revision):
@@ -401,7 +412,7 @@ def mcp_manifest_info(request: Request):
 
 @app.get("/api/cases")
 def api_list_cases(request: Request):
-    return {"cases": list_cases(owner=request.state.owner)}
+    return {"cases": list_cases(limit=60, owner=request.state.owner)}
 
 
 @app.post("/api/cases")
@@ -417,6 +428,17 @@ def api_get_case(case_id: str, request: Request):
 @app.delete("/api/cases/{case_id}")
 def api_clear_case(case_id: str, request: Request):
     return clear_case(case_id, owner=request.state.owner)
+
+
+@app.post("/api/ask")
+def preview_question(req: PreviewQuestion):
+    return answer(req.question, shipment=req.shipment, days=req.days, language=req.language)
+
+
+@app.post("/api/cases/{case_id}/ask")
+def case_question(case_id: str, req: Question, request: Request):
+    case = get_case(case_id, owner=request.state.owner)
+    return answer(req.question, case=case, language=req.language)
 
 
 @app.post("/api/cases/{case_id}/approve-outreach")

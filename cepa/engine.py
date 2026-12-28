@@ -422,7 +422,7 @@ def _find_counterfactual_swaps(
 
         top = matches[0]
         premium_pct = line.custom_switch_premium_pct if line.custom_switch_premium_pct is not None else top.indicative_price_delta_pct
-        switch_cost = round(line.cost_aed * (premium_pct / 100.0), 2)
+        switch_cost = money(line.cost_aed * premium_pct / 100)
         ctc_blocker = _fails_ctc(shipment.product_hs_code, line.hs_code, psr.ctc_level)
         cand_items.append(
             {
@@ -445,7 +445,7 @@ def _find_counterfactual_swaps(
     # Cap search space to top 18 best candidates to bound runtime
     pool = cand_items[:18]
     n = len(pool)
-    fob = shipment.fob_value_aed
+    before = _evaluate_bom_math(shipment, treaty, psr, shipment.bom_lines, contradicted)
     best_solutions: list[tuple[float, int, list[dict], dict]] = []
     worst_kept_cost = duty_saved_per_shipment_aed
     max_depth = 4
@@ -499,6 +499,10 @@ def _find_counterfactual_swaps(
         for c in chosen:
             l = c["line"]
             top = c["top"]
+            method = sim["best_rvc"].method
+            single = sim if len(chosen) == 1 else _simulate_combo([c])
+            old_pct = next((x.computed_pct for x in before["rvc_checks"] if x.method == method), None)
+            new_pct = next((x.computed_pct for x in single["rvc_checks"] if x.method == method), None)
             if top.make_in_uae:
                 any_uae = True
             swap_actions.append(
@@ -510,7 +514,8 @@ def _find_counterfactual_swaps(
                     target_origin=top.country,
                     recommended_suppliers=c["matches"],
                     estimated_switch_cost_aed=c["switch_cost"],
-                    rvc_lift_pct=round((l.cost_aed / fob) * 100.0, 2),
+                    rvc_lift_pct=round(new_pct - old_pct, 4) if None not in (old_pct, new_pct) else None,
+                    rvc_lift_method=method,
                 )
             )
         net_per = round(duty_saved_per_shipment_aed - switch_cost, 2)
@@ -523,6 +528,7 @@ def _find_counterfactual_swaps(
                 plan_id=f"SWAP-{'-'.join(sorted(key))}",
                 rank=len(plans) + 1,
                 swaps=swap_actions,
+                new_best_rvc_method=sim["best_rvc"].method,
                 new_best_rvc_pct=sim["best_rvc"].computed_pct or 0.0,
                 required_rvc_pct=sim["best_rvc"].required_pct or 0.0,
                 passes_all_rules=True,

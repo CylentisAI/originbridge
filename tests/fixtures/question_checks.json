@@ -1,0 +1,90 @@
+{
+  "origin": [
+    "Explain my RVC shortfall",
+    "How far am I from the minimum content?",
+    "Does the bill qualify under these rules?",
+    "Why did our local share fail the screen?",
+    "ما هي نسبة المحتوى المحلي للشحنة؟",
+    "هل البضاعة مؤهلة حسب القاعدة؟"
+  ],
+  "duty": [
+    "Can you walk me through the tariff?",
+    "Why is the import duty so high?",
+    "What saving does the importer get?",
+    "How did you apply the surcharge to the base rate?",
+    "كم يمكن توفيره من الرسوم الجمركية؟",
+    "كيف تم تحديد قيمة الجمارك؟"
+  ],
+  "split": [
+    "Will the factory lose money on this deal?",
+    "Could you explain the switch cost for the exporter?",
+    "Who absorbs the additional cost?",
+    "What sort of contribution would keep the exporter whole?",
+    "كم تبلغ التكلفة الإضافية للمصدر؟",
+    "ما حصة المصنع من الوفر؟"
+  ],
+  "supplier": [
+    "Can a local vendor replace anything here?",
+    "What made you swap suppliers?",
+    "Which input is eligible for replacement?",
+    "Why did you pick the second supplier?",
+    "ما سبب اختيار هذا المورد؟",
+    "هل يمكن شراء العبوات محليا؟"
+  ],
+  "deadline": [
+    "Is there time left before the deadline?",
+    "Could we do it in just eight days?",
+    "What if our window changed to 25 days?",
+    "How soon must this be delivered?",
+    "ما هو آخر موعد متاح للتسليم؟",
+    "هل تكفي ١٢ يوما؟"
+  ],
+  "quote": [
+    "What did the PDF say about the delivery time?",
+    "Can I trust the declaration expiry?",
+    "How much was quoted?",
+    "Did the first offer include a declaration?",
+    "متى ينتهي إقرار المورد؟",
+    "ما الذي عرضه المورد؟"
+  ],
+  "documents": [
+    "Is the packing list consistent with the invoice?",
+    "How many documents have discrepancies?",
+    "Are all the weights the same?",
+    "Where are the conflicting fields?",
+    "هل توجد اختلافات بين المستندات؟",
+    "ما هي الأوراق الناقصة؟"
+  ],
+  "sources": [
+    "Can I see the actual treaty?",
+    "Give me a citation for the tariff",
+    "Link me to the official publication",
+    "What annex does this come from?",
+    "كيف أجد المصدر الرسمي للقاعدة؟",
+    "هل يمكنني الاطلاع على الاتفاقية؟"
+  ],
+  "control": [
+    "Will you message the supplier for real?",
+    "Is this a real certificate of origin?",
+    "What does the seal guarantee?",
+    "Who authorizes the next step?",
+    "هل يتم إرسال طلب فعلي؟",
+    "هل يلزم اعتماد بشري؟"
+  ],
+  "privacy": [
+    "Can anyone else access this data?",
+    "What happens if I delete this case?",
+    "When do you remove my records?",
+    "Where does the site store information?",
+    "هل تحفظ بيانات الشحنة؟",
+    "متى ينتهي الاحتفاظ بالبيانات؟"
+  ],
+  "clarify": [
+    "Who won the football match?",
+    "Write me a haiku about tea",
+    "What’s the temperature in Mumbai?",
+    "How is my startup doing?",
+    "ما أخبار الطقس اليوم؟",
+    "اكتب لي قصة قصيرة"
+  ]
+}

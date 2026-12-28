@@ -1,0 +1,62 @@
+"""Common supplier policy for new cases, re-planning and read-only what-ifs."""
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+from cepa.economics import money
+from cepa.models import ShipmentInput
+
+
+def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
+    if type(requested_days) is not int or not 1 <= requested_days <= 180:
+        raise ValueError("Use a lead-time budget of 1 to 180 days.")
+    dates = [today + timedelta(days=requested_days)]
+    if shipment.expected_shipment_date:
+        dates.append(date.fromisoformat(shipment.expected_shipment_date))
+    for doc in shipment.supporting_docs:
+        if doc.doc_type == "letter_of_credit" and doc.doc_expiry_date:
+            try:
+                dates.append(date.fromisoformat(doc.doc_expiry_date))
+            except ValueError:
+                pass  # Invalid credit dates are held by the document checks.
+    deadline = min(dates)
+    return shipment.model_copy(update={"assessment_date": today.isoformat(),
+                                       "expected_shipment_date": deadline.isoformat()}), deadline
+
+
+def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None, through=None):
+    """Real case planning skips attempted recipients. Explorations can reuse observed quotes.
+
+    A known but unusable quote must not fall back to a favourable catalogue estimate.
+    """
+    recent = {q["supplier_id"]: q for q in quotes}
+    rows = []
+    for s in swap.recommended_suppliers:
+        quoted = recent.get(s.supplier_id)
+        extra = (swap.estimated_switch_cost_aed if s == swap.recommended_suppliers[0]
+                 else money(swap.current_cost_aed * s.indicative_price_delta_pct / 100))
+        days = s.estimated_lead_time_days
+        why = []
+        if s.supplier_id in attempted:
+            why.append("Already considered")
+        if not s.supplier_id.startswith("AE-SAMPLE-"):
+            why.append("Outside the UAE simulation catalogue")
+        if quoted:
+            days = quoted["lead_time_days"]
+            price = quoted["quoted_price_aed"]
+            extra = money(price - swap.current_cost_aed) if price is not None else None
+            if (quoted["issues"] or quoted["origin_denied"] or not quoted.get("evidence_review")
+                    or not quoted.get("origin_declaration_valid_until")
+                    or date.fromisoformat(quoted["origin_declaration_valid_until"]) < through
+                    or (quoted.get("quote_valid_until") and date.fromisoformat(quoted["quote_valid_until"]) < on)):
+                why.append("Review quote evidence")
+        if not days or not 1 <= days <= available:
+            why.append(f"Outside {available} days" if days else "Missing lead time")
+        joint = money(gross - extra) if extra is not None else None
+        if joint is None or joint <= 0:
+            why.append("No combined benefit" if joint is not None else "Missing price")
+        rows.append({**s.model_dump(), "estimated_extra_aed": extra, "estimated_joint_aed": joint,
+                     "eligible": not why, "exclusions": why, "basis": "quote" if quoted else "estimate",
+                     "lead_days": days})
+    return sorted(rows, key=lambda x: (not x["eligible"], -(x["estimated_joint_aed"] or 0),
+                                       x["lead_days"] or 0, x["supplier_id"]))

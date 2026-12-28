@@ -299,7 +299,8 @@ class SwapAction(BaseModel):
     target_origin: str
     recommended_suppliers: list[SupplierMatch]
     estimated_switch_cost_aed: float
-    rvc_lift_pct: float
+    rvc_lift_pct: float | None
+    rvc_lift_method: str
 
 
 class CounterfactualSwapPlan(BaseModel):
@@ -307,6 +308,7 @@ class CounterfactualSwapPlan(BaseModel):
     rank: int
     swaps: list[SwapAction]
     new_best_rvc_pct: float
+    new_best_rvc_method: str
     required_rvc_pct: float
     passes_all_rules: bool
     passes_ctc_after_swap: bool

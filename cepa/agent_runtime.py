@@ -27,6 +27,7 @@ from cepa.models import ShipmentInput, SupplierMatch
 from cepa.quotes import extract_terms, make_sample_supplier_quote_pdf, pdf_text
 from cepa.receipt import build_coo_dossier_text, sign_origin_dossier, verify_origin_receipt
 from cepa.schedules import as_of_today
+from cepa.sourcing import dated_shipment, rank_candidates
 
 ALLOWED_TRANSITIONS = {
     "RECEIVED": {"ANALYSED"},
@@ -74,7 +75,17 @@ def _remaining(c):
     return (date.fromisoformat(c["deliver_by"]) - as_of_today()).days
 
 
+def _revert_proposal(c):
+    """Never carry an obsolete favourable verdict forward from a failed release."""
+    if c.get("deal") is not None:
+        original = _base(c)
+        v = evaluate_shipment(original)
+        c.update(deal=None, shipment=original.model_dump(), verdict=v.model_dump(),
+                 doc_audit=review_documents(original, v.contradictions))
+
+
 def _escalate(c, reason):
+    _revert_proposal(c)
     c["next_action"] = reason
     _event(c, "HUMAN_REVIEW_REQUIRED", "ESCALATED", reason)
     _message(c, reason, "يلزم تدخل المراجع البشري. لم يُرسل أي طلب.")
@@ -92,23 +103,8 @@ def _select(c, *, replan=False):
         return
     swap = plan.swaps[0]
     available = _remaining(c)
-    scored = []
-    for supplier in swap.recommended_suppliers:
-        cost = money(swap.current_cost_aed * supplier.indicative_price_delta_pct / 100)
-        margin = money(v.duty_at_stake_per_shipment_aed - cost)
-        why = []
-        if supplier.supplier_id in c["attempted_supplier_ids"]:
-            why.append("Already considered")
-        if not supplier.supplier_id.startswith("AE-SAMPLE-"):
-            why.append("Outside the UAE simulation catalogue")
-        if not 1 <= supplier.estimated_lead_time_days <= available:
-            why.append(f"Estimate outside {available} days")
-        if margin <= 0:
-            why.append("No combined benefit")
-        scored.append({**supplier.model_dump(), "estimated_extra_aed": cost,
-                       "estimated_joint_aed": margin, "eligible": not why, "exclusions": why})
-    scored.sort(key=lambda item: (not item["eligible"], -item["estimated_joint_aed"],
-                                  item["estimated_lead_time_days"], item["supplier_id"]))
+    scored = rank_candidates(swap, v.duty_at_stake_per_shipment_aed, available,
+                             attempted=c["attempted_supplier_ids"])
     c["candidate_suppliers"] = scored
     if not scored or not scored[0]["eligible"] or c["replan_count"] > c["max_replans"]:
         c.update(selected_supplier=None, selected_supplier_id=None, rfq=None)
@@ -142,23 +138,13 @@ def create_rescue_case(*, shipment: ShipmentInput | None = None, raw_whatsapp_te
         else:
             shipment = ShipmentInput.model_validate(DEMO_SCENARIOS["skincare_india"]["shipment"])
     today = as_of_today()
-    dates = [today + timedelta(days=bank_lc_max_lead_days)]
-    if shipment.expected_shipment_date:
-        dates.append(date.fromisoformat(shipment.expected_shipment_date))
-    for d in shipment.supporting_docs:
-        if d.doc_type == "letter_of_credit" and d.doc_expiry_date:
-            try:
-                dates.append(date.fromisoformat(d.doc_expiry_date))
-            except ValueError:
-                pass  # Document control will hold the case.
-    deadline = min(dates)
-    shipment = shipment.model_copy(update={"assessment_date": today.isoformat(),
-                                           "expected_shipment_date": deadline.isoformat()})
+    original_date = shipment.expected_shipment_date
+    shipment, deadline = dated_shipment(shipment, today, bank_lc_max_lead_days)
     v = evaluate_shipment(shipment)
 
     def create(c):
         c.update(channel=channel, objective="Find a viable sourcing change before the buyer deadline.",
-                 scenario_kind="simulation", deliver_by=deadline.isoformat(),
+                 scenario_kind="simulation", deliver_by=deadline.isoformat(), input_deadline=original_date,
                  bank_lc_max_lead_days=(deadline-today).days, requested_days=bank_lc_max_lead_days,
                  shipment=shipment.model_dump(), original_shipment=shipment.model_dump(),
                  verdict=v.model_dump(), initial_verdict=v.model_dump(), rfq=None,
@@ -200,6 +186,7 @@ def approve_supplier_outreach(case_id: str, *, approver_name="Export operations"
 
 
 def _replan(c, reason):
+    _revert_proposal(c)
     c["replan_count"] += 1
     _event(c, "CONFLICT_DETECTED_REPLANNING", "REPLANNING", reason, facts={"supplier_id": c["selected_supplier_id"]})
     _message(c, reason, "العرض لا يفي بالشروط. سأراجع الخيارات المتبقية.")
@@ -207,6 +194,7 @@ def _replan(c, reason):
 
 
 def _hold(c, reasons):
+    _revert_proposal(c)
     c["next_action"] = " ".join(reasons)
     c["latest_quote"]["hold_reasons"] = reasons
     _event(c, "EVIDENCE_HOLD", "AWAITING_EVIDENCE", c["next_action"])
