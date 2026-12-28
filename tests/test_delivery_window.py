@@ -206,3 +206,67 @@ def test_quote_late_for_production_causes_replanning(client):
         and c["selected_supplier_id"] == "AE-SAMPLE-C"
     )
     assert c["latest_quote"]["unallocated_days"] == -1
+
+
+def test_refreshes_stale_request_before_acting(client, monkeypatch):
+    import cepa.agent_runtime as runtime
+
+    today = runtime.as_of_today()
+    case = create(client, 1)
+    assert case["selected_supplier_id"] == "AE-SAMPLE-A"
+    monkeypatch.setattr(runtime, "as_of_today", lambda: today + timedelta(days=1))
+    new = approve(client, case)
+    assert new["state"] == "AWAITING_OUTREACH_APPROVAL"
+    assert new["events"][-1]["payload"]["calendar_changed"] is True
+    assert "10 calendar days" in new["rfq"]["body_en"]
+    assert new["selected_supplier_id"] == "AE-SAMPLE-B"
+    assert new["approved_recipients"] == []
+    assert approve(client, new)["state"] == "WAITING_FOR_QUOTES"
+
+
+def test_clock_recheck_preserves_current_quote_outcome(client, monkeypatch):
+    import cepa.agent_runtime as runtime
+
+    today = runtime.as_of_today()
+    c = reply(client, approve(client, create(client, 2)))
+    assert (
+        c["state"] == "AWAITING_FINAL_APPROVAL"
+        and c["selected_supplier_id"] == "AE-SAMPLE-B"
+    )
+    monkeypatch.setattr(runtime, "as_of_today", lambda: today + timedelta(days=1))
+    c = act(
+        client,
+        c,
+        "approve-pack",
+        quote_sha256=c["latest_quote"]["sha256"],
+        acknowledge_cost=True,
+    )
+    assert c["state"] == "AWAITING_REPLAN_APPROVAL" and c["deal"] is None
+    assert c["quotes"][-1]["outcome"] == c["state"]
+    assert c["quotes"][-1]["days_available"] == 9
+    assert c["quotes"][-1]["unallocated_days"] == -1
+    c = reply(client, approve(client, c))
+    c = act(
+        client,
+        c,
+        "approve-pack",
+        quote_sha256=c["latest_quote"]["sha256"],
+        acknowledge_cost=True,
+    )
+    assert c["has_pack"] and c["selected_supplier_id"] == "AE-SAMPLE-C"
+    pdf = client.get(c["pdf_url"]).content
+    txt = " ".join(PdfReader(io.BytesIO(pdf)).pages[0].extract_text().split())
+    assert txt.count("Selected") == 1 and txt.count("Replanned") == 1
+    assert "10 days / 9 allowed" in txt
+
+
+def test_india_service_is_a_separate_manual_step(client):
+    c = create(client)
+    d = c["doc_audit"]
+    assert d["overall_status"] == "FIELDS_CONSISTENT"
+    assert d["certificate_service"]["status"] == "NOT_ASSESSED"
+    assert d["certificate_service"]["url"].startswith("https://www.moet.gov.ae/")
+    s = c["original_shipment"]
+    s["destination_corridor"] = "UAE-AU"
+    run = client.post("/api/run", json={"shipment": s}).json()
+    assert run["doc_audit"]["certificate_service"] is None
