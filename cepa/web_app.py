@@ -251,6 +251,7 @@ class EvidenceRequest(Revision):
     reference: str = Field(min_length=3, max_length=140)
     valid_until: str
     checked: bool = Field(strict=True)
+    fit_checked: bool = Field(default=False, strict=True)
 
 
 class ApprovePackRequest(Revision):

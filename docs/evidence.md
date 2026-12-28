@@ -14,9 +14,21 @@ Can a UAE factory change a retail bottle before a bank deadline, and on what ter
 | Read A’s PDF | AED 124,200, valid for seven days, supply in eighteen. The price window and delivery period have different meanings. A misses the deadline. |
 | Compare the alternatives | B is the lowest-cost remaining estimate within the deadline. The approval for A cannot be reused for B. |
 | Select an expired declaration for B | The model holds the quote. A replacement that covers the shipment date is needed. |
+| Select Sample approval pending | The proposed delivery is on time, but an outstanding sample decision blocks the quote. A corrected reply is needed. |
 | Read a current B reply | AED 126,850 and ten days. The system recalculates the origin screen and commercial impact. An operator must still approve the review. |
 | Ask about twenty days **after** the two valid replies | The read-only tool reuses both quoted prices and delivery times. A now leads. The original case remains at twelve days. |
 | Give a new case nine or five days | At nine days C can be examined. At five, no simulated option fits. The agent escalates. |
+
+### Is the part actually interchangeable?
+
+[Ashwani’s published private-label process](https://ashwanillc.com/private-labelling/) describes packaging and artwork samples, a bill of materials, minimum quantities that depend on packaging, and production after approval. This is an example of how a cosmetics order can work. We have no relationship with the company and no evidence about its use of this trade route.
+
+The serum example assumes a pre-approved alternative and a comparable delivered total covering the entire order. The earlier importer treated missing replacement permission as a yes. The corrected planner requires explicit permission to seek an alternative. Permission to explore and acceptance of a specific quote are separate decisions.
+
+* For the workbook use Materials H. For a simple table use one **Swappable** column with Yes or No. Blank permission stays off. Conflicting permission and lock fields require correction. In structured input use a Boolean `swappable` on the material. Notes and OCR cannot authorise a search.
+* A response naming another input, disclosing a short quantity or indicating a pending sample can block a proposed supplier. The parser recognises selected phrases. It cannot check physical compatibility, count a consignment or detect every exception.
+* The external quote review requires a matching SHA-256, a declaration reference and expiry, `checked: true` for the declaration and `fit_checked: true` for the specification, quantity and approvals. The record carries the input, quote digest and basis for that assertion. The sample PDF route records a simulation. Neither is issuer verification.
+* [Replacement checks](../tests/test_replacement.py) test missing permission, scope, partial orders and review controls. The [large fixtures](../tests/test_hard_engine.py) are checked first with their original permissions omitted and again with all original alternatives explicitly enabled. The 36- and 40-line examples retain their expected optima.
 
 ### Time for production and certification
 
@@ -94,6 +106,8 @@ TAM, SAM and SOM here describe a bounded list and a sales goal. The number of qu
 [Al-Futtaim Logistics](https://www.aflogistics.com/en/our-services/freight-forwarding-and-customs-clearance) describes its brokerage work. [Badami Logistics](https://badamilogistics.com/) and [Bridgeway Shipping](https://bridgewayshipping.com/contact-us/) are two more directory prospects. No relationship, interest, endorsement or buying decision is implied.
 
 [Trademo](https://www.trademo.com/global-trade-management/fta-qualification) already recalculates qualification when sourcing changes. [MIC](https://www.mic-cust.com/products-services/trade-compliance-software/free-trade-agreement-management/solicitation-of-supplier-declarations/) automates supplier declarations. Our proposed evaluation is a late reply with a hard deadline, a changed offer and separate buyer and factory economics. We have no comparative performance or price study. The code is open. Long-term value would depend on the quality of local review, integrations and customer-approved sourcing data.
+
+There is evidence of adoption in a different market. [MIC reports a deployment at ZF](https://www.mic-cust.com/mic-blog/insights/nd/how-zf-benefits-from-the-new-eu-uk-trade-and-cooperation-agreement-from-the-start/) for preferential origin calculations. [ZF’s purchasing terms, China provisions, p. 15](https://www.zf.com/site/supplierboard/media/zf_media_import/purchasing/conditions_of_purchase/ZF_TERMS_AND_CONDITIONS_OF_PURCHASE_Version_May_2019_EN.pdf#page=15) show how one manufacturer puts origin documents into supplier terms. The deployment is vendor-reported and outside this corridor. It supports testing the manufacturer as a second buyer hypothesis. It says nothing about what a Dubai forwarder would pay.
 
 ## Economics
 

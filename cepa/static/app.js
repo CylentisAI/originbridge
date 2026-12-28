@@ -245,7 +245,7 @@ async function submit(form,submitter) {
       if (!data.raw_text.trim()) throw new Error(t('Provide a PDF or supplier response.','أرفق ملفاً أو أدخل رد المورد.'))
       return advance('supplier-reply',{supplier_id:s.c.selected_supplier_id,raw_text:data.raw_text})
     case 'attest':
-      return advance('confirm-evidence',{quote_sha256:s.c.latest_quote.sha256, reference:data.reference,valid_until:data.valid_until,checked:!!data.confirmed})
+      return advance('confirm-evidence',{quote_sha256:s.c.latest_quote.sha256, reference:data.reference,valid_until:data.valid_until,checked:!!data.confirmed,fit_checked:!!data.fit})
     case 'seal':
       return advance('approve-pack',{quote_sha256:s.c.latest_quote.sha256,acknowledge_cost:!!data.acknowledge,transfer_aed:Number(data.transfer)})
     case 'ask': return ask(data.question)
@@ -318,6 +318,7 @@ document.addEventListener('input',e=>{
   if (e.target.matches('#edit [name$="-origin"], #edit [name$="-hs"]')) {
     const line=e.target.closest('.fieldline')
     line.querySelector('[name$="-verified"]').checked=false
+    line.querySelector('[name$="-switch"]').checked=false
     line.querySelector('[name$="-expiry"]').value=''
   }
   if (e.target.id==='transfer') updateSplit()

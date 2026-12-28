@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 from cepa.economics import money
 from cepa.models import ShipmentInput
-from cepa.quotes import quote_date_issues
+from cepa.quotes import quote_date_issues, review_matches
 from cepa.schedules import calendar_day
 
 
@@ -69,7 +69,7 @@ def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None,
             days = quoted["lead_time_days"]
             price = quoted["quoted_price_aed"]
             extra = money(price - swap.current_cost_aed) if price is not None else None
-            if (quoted["issues"] or quoted["origin_denied"] or not quoted.get("evidence_review")
+            if (not review_matches(quoted, swap.line_id)
                     or not quoted.get("origin_declaration_valid_until")
                     or quote_date_issues(quoted, through, on)):
                 why.append("Review quote evidence")

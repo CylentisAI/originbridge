@@ -192,7 +192,7 @@ A local English and Arabic TF-IDF nearest-neighbour model selects read-only tool
 
 **What are the workflow and approval points?**
 
-Read the cost sheet, test the rule, rank options and ask for approval of one simulated request. Read the reply. If it misses, replan and seek fresh approval. A person must accept the final evidence and economics before release.
+Test the cost sheet, rank permitted alternatives and request approval for one simulated supplier. Check its reply. A missed deadline triggers replanning and fresh approval. A person reviews the declaration, fit, quantity and economics before release.
 
 **How are user data and access protected?**
 
@@ -240,9 +240,9 @@ A person opens the sample or supplies shipment details by workbook, structured t
 
 1. Read the declared costs and dates and identify missing evidence.
 2. Check the exact destination tariff line, origin rule, production and document fields.
-3. Look for a change that could close the shortfall and rank feasible suppliers.
+3. Rank feasible suppliers for inputs the buyer allows us to replace.
 4. Draft an English and Arabic request. Wait for the operator to approve the named simulated request.
-5. Parse the PDF or structured response, separate delivery from validity and recheck the evidence.
+5. Read the reply and separate delivery from validity. Hold unresolved terms. Ask the reviewer to check the declaration, specification and full quantity on external quotes.
 6. Hold, propose another supplier or recalculate the economics. Ask again when the choice changes.
 7. Obtain final approval for the exact review and issue the PDF, decision trail and signed record. Escalate if no option fits.
 
@@ -301,7 +301,7 @@ Use fictional or redacted inputs only. Files are processed on the app server. Ca
 
 Built
 - Bilingual desk, workbook intake, rule and document screens, source links and a supplier selection loop.
-- Simulated requests, quote PDFs, evidence holds, time reserved for production, deadline replays, human approvals and a signed review bundle.
+- Simulated requests, quote PDFs, specification and evidence holds, production time, deadline replays, human approvals and a signed review bundle.
 
 Planned
 - Independent broker review, observation of real workflows, customer-approved suppliers, governed rule updates and private deployment controls.

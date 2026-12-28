@@ -155,6 +155,9 @@ function quotes(c) {
       ${kv([[t('Quoted price','السعر'),aed(q.quoted_price_aed)],[t('Delivery','التسليم'),deliveryTerm(q)],
         [t('Quote expires','صلاحية العرض'),date(q.quote_valid_until)],
         [t('Declaration expires','صلاحية الإقرار'),date(q.origin_declaration_valid_until)],
+        [t('Quantity and specification','الكمية والمواصفات'),q.evidence_review?.fit_basis==='SIMULATED'
+          ? t('Assumed in sample','افتراض في المثال') : q.evidence_review?.fit_basis==='USER_CONFIRMED'
+          ? t('Confirmed by reviewer','أكّدها المراجع') : t('Unconfirmed','غير مؤكد')],
         [t('Review','المراجعة'),q.evidence_review?.reference||t('Unconfirmed','غير مؤكد')]])}
       ${q.evidence_spans?.length>0 && details(t('Extracted phrases','العبارات المستخرجة'),
         h`<ul>${q.evidence_spans.map(x=>h`<li dir="auto">${x.text}</li>`)}</ul>`,true)}

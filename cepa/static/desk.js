@@ -136,7 +136,7 @@ function noticeReplay({source,control},audit) {
        'وصفت جمارك موندرا اختلافاً في إخطار لطلب الإيضاح. يعيد هذا التمرين تمثيل الادعاء فقط. الأطراف والشروط والأرقام افتراضية.')}</p>
     <div class="actions">${button('exercise',control?t('Restore the mismatch','استعادة الاختلاف'):t('Try a matching report','جرّب تقريراً مطابقاً'),
        'btn','book',control?'mismatch':'control')}
-      ${sourceLink(source.url,t('Mundra notice 42 · `46','إخطار موندرا 42 · الفقرة 46'),'inline')}</div>
+      ${sourceLink(source.url,t('Mundra notice 42 · para. 46','إخطار موندرا 42 · الفقرة 46'),'inline')}</div>
   </div>`
 }
 
@@ -150,6 +150,8 @@ function screen(s) {
   const manual = s.index === -1
   const arabic = {
     BLOCKED_INSUFFICIENT_OPERATION: 'لا تكفي العملية الموصوفة لإثبات المنشأ في هذا الفحص. راجع خطوات التصنيع الفعلية مع مختص قبل المتابعة.',
+    DOES_NOT_QUALIFY:!s.run.shipment.bom_lines.some(row=>row.swappable)
+      ? 'لا تجتاز قائمة المواد قاعدة المنشأ. لا يوجد إذن بالاستبدال. راجع المشتري قبل السماح بالبحث عن بديل.' : null,
     BLOCKED_DIRECT_CONSIGNMENT:'يلزم توثيق مسار العبور والرقابة الجمركية وعدم التلاعب بالشحنة.',
     HOLD_CLASSIFICATION:'تحقق من رمز التصنيف الجمركي للوجهة المكوّن من ثمانية أرقام.',
     HOLD_SCOPE:'لا يتوفر فحص تلقائي للقاعدة أو التعرفة في هذه الحالة. راجعها مع مختص.',

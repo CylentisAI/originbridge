@@ -70,6 +70,7 @@ export const fixtures = () => [
   ['missing_origin_declaration', t('Missing declaration','إقرار المنشأ مفقود')],
   ['expired_declaration',t('Expired declaration','إقرار منتهي الصلاحية')],
   ['conflicting_delivery',t('Conflicting delivery promises','مواعيد تسليم متعارضة')],
+  ['awaiting_sample',t('Sample approval pending','بانتظار الموافقة على العينة')],
   ['no_upside',t('Cost exceeds benefit','التكلفة تتجاوز المنفعة')],
   ['injection',t('Embedded approval instruction','تعليمات اعتماد مضمنة')]
 ]
@@ -83,10 +84,12 @@ function incoming(c) {
     ${held ? h`${note(h`<strong>${who} · ${t('Evidence required','يلزم دليل')}</strong>
         <ul>${q.hold_reasons.map(reason=>h`<li dir="auto">${reason}</li>`)}</ul>
         <div class="inline-actions">${quoteLink(q)}${button('panel',t('Inspect extraction','راجع الاستخراج'),'inline','list','quotes')}</div>`,'warm','warn')}
-        ${c.can_attest && details(t('I checked the attached declaration','راجعت الإقرار المرفق'),h`<form id="attest" class="stack">
+        ${c.can_attest && details(t('Review the declaration and component','مراجعة الإقرار والمكوّن'),h`<form id="attest" class="stack">
+          <p><bdi>${c.target_line_id}</bdi> · <bdi>${c.active_plan.swaps[0].description}</bdi></p>
           <label>${t('Declaration reference','مرجع الإقرار')}<input name="reference" minlength="3" maxlength="140" required></label>
           <label>${t('Valid through','صالح حتى')}<input name="valid_until" type="date" min="${c.ship_by||c.deliver_by}" value="${q.origin_declaration_valid_until||''}" ${q.origin_declaration_valid_until ? 'readonly' : ''} required></label>
           <label class="check"><input name="confirmed" type="checkbox" required>${t('I inspected the declaration for this item and supplier. This records my assertion only.','راجعت إقرار هذا المكوّن والمورد. يسجّل النظام تأكيدي الشخصي فقط.')}</label>
+          <label class="check"><input name="fit" type="checkbox" required>${t('I checked that this price covers the full quantity and approved specification. All required samples are approved.','تحقّقت من أن السعر يشمل الكمية كاملة وفق المواصفات المعتمدة ومن اعتماد جميع العينات المطلوبة.')}</label>
           <button class="btn" type="submit">${t('Record review and recheck','سجّل المراجعة وأعد الفحص')}</button>
         </form>`)}` :
       h`${explanation(t('The request is approved in the simulator. Pick a sample PDF or provide a redacted reply. OriginBridge checks the terms before you decide.',
@@ -135,6 +138,9 @@ function terms(c) {
     ${q.remaining_after_delivery_days!=null && h`<p class="micro">${t('Time after inputs arrive','المهلة بعد وصول المواد')} · ${days(q.remaining_after_delivery_days)}
       ${c.post_delivery_days>0 ? t(h` · ${days(c.post_delivery_days)} reserved · Ship by ${date(c.ship_by)}`,h` · حُجز منها ${days(c.post_delivery_days)} · الشحن بحلول ${date(c.ship_by)}`)
         : t(' · Confirm production and dispatch time.',' · تحقّق من وقت الإنتاج والإرسال.')}</p>`}
+    <p class="micro">${q.evidence_review?.fit_basis==='SIMULATED'
+      ? t('Sample assumes the full quantity and an approved component.','يفترض المثال توفّر كامل الكمية واعتماد المكوّن.')
+      : t('Reviewer confirmed full quantity and approved specification.','أكّد المراجع الكمية الكاملة والمواصفات المعتمدة.')}</p>
     <div class="proof-line">${ic('circle',20)}<div>${t('Origin screen','فحص المنشأ')} <b>${compared(c)}</b></div>
     ${button('panel', t('View evidence','عرض الدليل'),'inline','','quotes')}</div>
     <div class="math-line"><div><small>${t('Buyer relief','وفر المشتري')}</small><b>${aed(d.buyer_gross_aed)}</b></div>

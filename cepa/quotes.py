@@ -182,6 +182,17 @@ def quote_date_issues(q: dict, through: date, on: date) -> list[str]:
     return issues
 
 
+def review_matches(q, line_id):
+    """The assertion covers one approved input, its delivered quantity and the exact reply."""
+    review = q.get("evidence_review") or {}
+    simulated = q.get("source") == "sample_pdf"
+    return bool(line_id and review.get("reference") and review.get("line_id") == line_id
+                and q.get("sha256") and review.get("quote_sha256") == q["sha256"]
+                and review.get("mode") == ("SIMULATED" if simulated else "USER_ATTESTED")
+                and review.get("fit_basis") == ("SIMULATED" if simulated else "USER_CONFIRMED")
+                and not q["issues"] and not q["origin_denied"] and q["origin_declaration_attached"])
+
+
 def can_attest(case: dict, on: date | None = None) -> bool:
     """One policy for rendering and accepting review of a current external reply."""
     q = case.get("latest_quote")
@@ -190,6 +201,31 @@ def can_attest(case: dict, on: date | None = None) -> bool:
                 and q["quoted_price_aed"] and q["lead_time_days"] and q["origin_declaration_attached"]
                 and q["lead_time_days"] <= (calendar_day(case["deliver_by"]) - (on or as_of_today())).days
                 and not quote_date_issues(q, calendar_day(case.get("ship_by", case["deliver_by"])), on or as_of_today()))
+
+
+# We can reject explicit exceptions. Absence of an exception is never
+# evidence of a match. A reviewer still checks the requested item and quantity.
+_FIT_CONFLICT = re.compile(
+    r"\b(?:incompatible|not compatible|does not (?:meet|match|fit|conform)|do not (?:meet|match|fit)|"
+    r"out of spec(?:ification)?|(?:different|alternative|wrong) (?:size|grade|specification|dimension|material)|"
+    r"(?:specification|quantity|grade|material|size|cap|lot) mismatch|"
+    r"(?:requires?|needs?|pending|awaiting|subject to) (?:\w+ ){0,3}(?:approval|sign[ -]?off|qualification)|"
+    r"(?:approval|sign[ -]?off|qualification|compatibility|sample|tooling|testing) (?:is )?(?:still )?"
+    r"(?:pending|needed|required|unconfirmed|outstanding)|"
+    r"partial (?:delivery|shipment|order|quantity|supply|fulfilment|fulfillment)|"
+    r"(?:samples?|bottles?|closures?|caps?) only|"
+    r"(?:caps?|closures?|bottles?|tooling) (?:are |is )?(?:missing|excluded|not included|extra)|"
+    r"(?:cannot|unable to|can t) (?:fulfil|fulfill|supply|cover|meet|provide)|"
+    r"(?:quantity|supply|stock) (?:is )?(?:insufficient|limited|short|only)|"
+    r"(?:covers?|supply|deliver|includes?) (?:only )?(?:half|part of|a portion of)|"
+    r"(?:moq|minimum order(?: quantity)?) (?:exceeds|higher than|above)|"
+    r"غير مطابق(?:ة)?|غير متوافق(?:ة)?|كمية جزئية|الكمية غير كافية|بانتظار الموافقة|رهن الموافقة)\b",
+    re.I,
+)
+_LINE_REF = re.compile(
+    r"(?<![\w./-])(?:BOM-\d[\w./-]*|(?:requested line|line id|material id|رقم البند)"
+    r"\s*[:#=]\s*[a-z0-9_./-]+)", re.I
+)
 
 
 def extract_terms(raw: str) -> dict:
@@ -203,6 +239,13 @@ def extract_terms(raw: str) -> dict:
     spans = []
     if flags:
         issues.append("Instruction-like text detected. Request a clean quotation.")
+    simplified = " ".join(low.replace("’"," ").replace("'"," ").split())
+    exception = _FIT_CONFLICT.search(simplified)
+    if exception:
+        issues.append("Confirm the approved specification, full quantity and any pending approvals in a corrected quote.")
+        spans.append({"field": "scope_exception", "text": exception[0][:120]})
+    line_refs = sorted({re.split(r"[:#=]",m[0])[-1].strip().rstrip(".").upper()
+                        for m in _LINE_REF.finditer(text)})
     if re.search(r"[\u202a-\u202e\u2066-\u2069]", text):
         issues.append("Directional control characters make the quote ambiguous.")
     for marker in _ORIGIN_LOCATION.finditer(text):
@@ -284,6 +327,7 @@ def extract_terms(raw: str) -> dict:
         "origin_declaration_valid_until": next(iter(origin_expires)) if len(origin_expires) == 1 else None,
         "quote_valid_until": next(iter(quote_expires)) if len(quote_expires) == 1 else None,
         "issues": list(dict.fromkeys(issues)), "prompt_injection_flags": flags, "evidence_spans": spans[:24],
+        "line_refs": line_refs,
         "case_refs": sorted({v.upper() for v in case_refs}), "supplier_refs": sorted({v.upper() for v in supplier_refs}),
     }
 

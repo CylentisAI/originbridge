@@ -5,8 +5,37 @@ from cepa.engine import evaluate_shipment
 from cepa.agent import run_cepa_agent, apply_swap_plan
 
 
+# The original optimiser fixtures left permission implicit. Keep their raw
+# inputs untouched. Test them locked first, then allow ALL originally
+# competing lines so every price and expected optimum stays unchanged.
+CANDIDATES = {
+    "H01": {f"SW-{i:02d}" for i in range(1, 11)},
+    "H08": {"SW-CTC", "SW-A", "SW-B", "SW-C", "SW-D"},
+    "C10": {"B2", "B3"},
+}
+
+
+@pytest.mark.parametrize("case_id", CANDIDATES)
+def test_unknown_authority_prevents_switches_on_legacy_bills(case_id):
+    original = fixture(case_id)
+    assert not any(line.swappable for line in original.bom_lines)
+    v = evaluate_shipment(original)
+    assert v.status == "DOES_NOT_QUALIFY" and not v.swap_plans
+    assert "No replacement is authorised" in v.plain_english_summary
+
+
+def with_permission(case_id):
+    ship = fixture(case_id)
+    selected = CANDIDATES[case_id]
+    assert selected == {line.line_id for line in ship.bom_lines if "swappable" not in line.model_fields_set}
+    return ship.model_copy(update={"bom_lines": [
+        row.model_copy(update={"swappable": True}) if row.line_id in selected else row
+        for row in ship.bom_lines
+    ]})
+
+
 def test_h01_36_line_knapsack_beats_greedy():
-    ship = fixture("H01")
+    ship = with_permission("H01")
     assert len(ship.bom_lines) == 36
     v = evaluate_shipment(ship)
     assert v.status == "DOES_NOT_QUALIFY" and v.indirect_neutral_excluded_aed == 60000
@@ -64,7 +93,7 @@ def test_h07_neutral_elements():
 
 
 def test_h08_dual_ctc_and_value_40_lines():
-    ship = fixture("H08")
+    ship = with_permission("H08")
     assert len(ship.bom_lines) == 40
     v = evaluate_shipment(ship)
     assert v.status == "DOES_NOT_QUALIFY" and not v.ctc_passed and "SW-CTC" in v.ctc_failed_lines
@@ -92,4 +121,5 @@ def test_original_scenarios_with_explicit_tariff_lines(cid, status):
     if cid == "C08":
         assert v.de_minimis_applied and v.de_minimis_limit_pct == 15
     if cid == "C10":
+        v = evaluate_shipment(with_permission(cid))
         assert {b.line_id for b in v.swap_plans[0].swaps} == {"B2", "B3"}

@@ -22,7 +22,7 @@ const originBox = (line,i) => h`<section class="fieldline"><strong dir="auto">${
     ${text(i+'-hs',t('Input HS','رمز المدخل'),line.hs_code)}
     <label>${t('Declaration expiry','انتهاء الإقرار')}<input type="date" name="${i}-expiry" value="${line.declaration_expiry_date||''}"></label>
     ${box(i+'-verified',t('Origin supported by evidence','يوجد إثبات منشأ'),line.origin_verified)}
-    ${box(i+'-switch',t('May replace this input','يمكن تبديل المكوّن'),line.swappable)}
+    ${box(i+'-switch',t('Approved to seek a replacement','مصرّح بالبحث عن بديل'),line.swappable)}
   </div></section>`
 
 function edit(s) {
@@ -30,6 +30,8 @@ function edit(s) {
   return h`${warning()}
     <p>${t('Changes create a separate analysis. Existing case approvals and documents stay unchanged. If a new value conflicts with a document, resolve it in the full input below.',
       'يؤدي التعديل إلى إنشاء تحليل منفصل دون تغيير موافقات الملف الحالي أو مستنداته. عدّل المدخل الكامل أدناه لحل تعارض المستندات.')}</p>
+    <p class="micro">${t('Only enable replacements the buyer permits. Changing the origin or HS resets the evidence and permission on that line.',
+      'اسمح بالتبديل بموافقة المشتري فقط. تغيير المنشأ أو الرمز يمسح إثبات ذلك المكوّن والإذن باستبداله.')}</p>
     <form id="edit" class="stack"><div class="grid">
       ${text('product_name',t('Product','المنتج'),x.product_name,h`required`)}
       ${corridor(x.destination_corridor,true)}
@@ -64,6 +66,8 @@ function upload(s) {
     ${details(t('Upload cost sheet','رفع قائمة التكاليف'),h`<form id="upload" class="stack">
       <label>${t('Choose file · 4 MB maximum','اختر ملفاً بحجم 4 ميغابايت كحد أقصى')}<input type="file" name="file" required accept=".csv,.xlsx,.tsv,.txt,.json,.docx,.pdf"></label>
       <small>CSV · XLSX · TXT · JSON · DOCX · ${t('text PDF only','ملف PDF نصي')}</small>
+      <small>${t('For other tables, use a Swappable column with Yes or No. Missing permission keeps an input locked. You can review it in Edit shipment.',
+        'في الجداول الأخرى أضف عمود «يمكن استبداله» بقيمة نعم أو لا. يبقى المكوّن مقفلاً دون إذن. راجعه في تعديل الشحنة.')}</small>
       ${a('/static/OriginBridge-shipment.xlsx',t('Download the editable shipment workbook','تنزيل نموذج الشحنة القابل للتعديل'),'inline','download',true)}
       <small>${t('The three-sheet template loads the shipment, materials and credit documents. Its values take precedence over the optional fields below.','يتضمن النموذج ثلاث صفحات للشحنة والمواد والمستندات. تعطى بياناته الأولوية على الحقول الاختيارية أدناه.')}</small>
       <div class="grid">
@@ -91,7 +95,7 @@ function reply(c) {
     <form class="stack" id="external-quote">
       <label>${t('Text PDF · maximum 2 MB','ملف PDF نصي بحد أقصى 2 ميغابايت')}<input name="file" type="file" accept="application/pdf,.pdf"></label>
       <label>${t('Or paste one supplier’s terms','أو ألصق شروط مورد واحد')}<textarea name="raw_text" dir="auto" rows="6" maxlength="32000" placeholder="Total AED 126,850. Delivery in 10 calendar days. Signed UAE origin declaration attached. Origin declaration valid until YYYY-MM-DD."></textarea></label>
-      <small>${t('Include an AED total, calendar days, declaration status and validity date. A claim of attachment needs your separate review.','أدخل الإجمالي بالدرهم وأيام التسليم وحالة الإقرار وتاريخ الصلاحية. يتطلب ادعاء الإرفاق مراجعة مستقلة.')}</small>
+      <small>${t('Include the full AED total, calendar days, declaration status and expiry. Check the actual item, quantity and declaration yourself.','أدخل الإجمالي بالدرهم وأيام التسليم وحالة الإقرار وتاريخ الصلاحية. تحقّق بنفسك من المكوّن والكمية والإقرار.')}</small>
       ${submit(t('Check this response','تحقق من الرد'))}
     </form>`
 }
@@ -123,6 +127,7 @@ export function editPayload(form,s) {
     const hs=data[i+'-hs'].trim()
     const checked=!!data[i+'-verified']
     if (country!==line.origin_country || hs!==line.hs_code || checked!==line.origin_verified || price!==line.cost_aed ||
+        !!data[i+'-switch']!==line.swappable ||
         (data[i+'-expiry']||null)!==line.declaration_expiry_date) {
       if (price!==line.cost_aed) {line.cost_foreign=null; line.currency='AED'}
       if (country!==line.origin_country) line.supplier_name=''

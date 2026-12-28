@@ -63,7 +63,7 @@ class SubBomLine(SourceInput):
     currency: str = "AED"
     cost_foreign: float | None = Field(default=None, ge=0.0, le=1e15)
     category: str = "general_industrial"
-    swappable: bool = True
+    swappable: bool = False
 
     @model_validator(mode="after")
     def _normalize_fx(self) -> "SubBomLine":
@@ -162,8 +162,8 @@ class BomLine(SourceInput):
         description="Exact invoice / spreadsheet cell reference for provenance",
     )
     swappable: bool = Field(
-        default=True,
-        description="False for proprietary IP / customer-locked inputs that cannot be swapped",
+        default=False,
+        description="Explicit permission to explore a replacement. A quote still needs specification and quantity review.",
     )
     declaration_expiry_date: str | None = Field(
         default=None,

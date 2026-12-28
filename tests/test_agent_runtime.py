@@ -144,7 +144,7 @@ def test_scenario_adversaries(client, scenario, reason):
     if scenario == "injection":
         assert len(c["latest_quote"]["prompt_injection_flags"]) >= 2
     act(client, c, "approve-pack", {}, 409)
-    act(client, c, "confirm-evidence", {"checked": True, "reference": "Attempted bypass",
+    act(client, c, "confirm-evidence", {"checked": True, "fit_checked": True, "reference": "Attempted bypass",
         "valid_until": "2030-10-01", "quote_sha256": c["latest_quote"]["sha256"]}, 409)
     assert reply(client, c)["state"] == "AWAITING_REPLAN_APPROVAL"
 
@@ -154,7 +154,7 @@ def test_complete_external_pdf_still_requires_review(client):
     tr = "Total AED 124200. Delivery in 12 days. Signed UAE origin declaration attached. Expires 2030-01-01."
     c = upload(client, c, tr).json()
     assert c["state"] == "AWAITING_EVIDENCE"
-    data = {"checked": True, "reference": "Reviewed example INV-1099", "valid_until": "2030-01-01",
+    data = {"checked": True, "fit_checked": True, "reference": "Reviewed example INV-1099", "valid_until": "2030-01-01",
             "quote_sha256": c["latest_quote"]["sha256"]}
     act(client, c, "confirm-evidence", {**data, "checked": False}, 403)
     act(client, c, "confirm-evidence", {**data, "valid_until": "2030-01-02"}, 400)
@@ -274,7 +274,7 @@ def test_reviewer_cannot_override_explicit_conflicts(client, conflict):
     q = c["latest_quote"]
     assert c["state"] == "AWAITING_EVIDENCE" and (q["origin_denied"] or q["issues"])
     assert not c["has_pack"] and not c["deal"]
-    act(client, c, "confirm-evidence", {"checked": True, "reference": "Simulated doc 42",
+    act(client, c, "confirm-evidence", {"checked": True, "fit_checked": True, "reference": "Simulated doc 42",
         "quote_sha256": q["sha256"], "valid_until": "2030-06-01"}, 409)
 
 
@@ -320,7 +320,7 @@ def test_an_unusable_offer_cannot_be_attested(client, extra):
     q = result["latest_quote"]
     assert result["state"] == "AWAITING_EVIDENCE" and result["can_attest"] is False
     assert client.get("/api/cases/" + c["case_id"]).json()["can_attest"] is False
-    act(client, result, "confirm-evidence", {"checked": True, "reference": "Sample record",
+    act(client, result, "confirm-evidence", {"checked": True, "fit_checked": True, "reference": "Sample record",
         "quote_sha256": q["sha256"], "valid_until": "2030-01-01"}, 409)
 
 
@@ -336,7 +336,7 @@ def test_attestation_window_obeys_the_quote_clock(client, monkeypatch):
     for module in (quotes, runtime):
         monkeypatch.setattr(module, "as_of_today", lambda: today + timedelta(days=1))
     assert client.get("/api/cases/" + c["case_id"]).json()["can_attest"] is False
-    act(client, offered, "confirm-evidence", {"checked": True, "reference": "Sample record",
+    act(client, offered, "confirm-evidence", {"checked": True, "fit_checked": True, "reference": "Sample record",
         "quote_sha256": offered["latest_quote"]["sha256"], "valid_until": "2030-01-01"}, 409)
 
 
@@ -345,7 +345,7 @@ def test_attestation_can_complete_expiry_but_never_rewrite_it(client):
     raw = "Total AED 124200. Delivery in 8 days from PO approval. Signed UAE origin declaration attached."
     held = act(client, first, "supplier-reply", {"raw_text": raw})
     assert held["can_attest"] is True
-    data = {"checked": True, "reference": "Review page two", "quote_sha256": held["latest_quote"]["sha256"]}
+    data = {"checked": True, "fit_checked": True, "reference": "Review page two", "quote_sha256": held["latest_quote"]["sha256"]}
     act(client, held, "confirm-evidence", {**data, "valid_until": "2024-01-01"}, 400)
     good = act(client, held, "confirm-evidence", {**data, "valid_until": held["deliver_by"]})
     assert good["state"] == "AWAITING_FINAL_APPROVAL" and good["can_attest"] is False
@@ -374,7 +374,7 @@ def test_invalid_calendar_dates_are_never_attested(client,bad_date):
                   supplier_id=c["selected_supplier_id"])
     act(client, c, "supplier-reply", {**manual,"origin_declaration_valid_until":bad_date}, 400)
     evidence = act(client, c, "supplier-reply", manual)
-    data = {"checked": True, "reference": "Reviewed example INV-1099",
+    data = {"checked": True, "fit_checked": True, "reference": "Reviewed example INV-1099",
             "quote_sha256":evidence["latest_quote"]["sha256"]}
     act(client,evidence,"confirm-evidence",{**data,"valid_until":bad_date},400)
     ok = act(client,evidence,"confirm-evidence",{**data,"valid_until":"2030-01-01"})

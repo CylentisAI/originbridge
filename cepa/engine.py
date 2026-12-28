@@ -694,6 +694,8 @@ def evaluate_shipment(shipment: ShipmentInput) -> OriginVerdict:
         summary += f"{psr.ctc_level} {'passes' if math['ctc_passed'] else 'fails'} the screen."
         if plans:
             summary += " " + plans[0].summary
+        elif status == "DOES_NOT_QUALIFY" and not any(row.swappable for row in shipment.bom_lines):
+            summary += " No replacement is authorised. Check permission with the buyer before enabling an input."
         if not econ["available"]:
             summary += " " + econ["reason"]
         if status == "QUALIFIES":

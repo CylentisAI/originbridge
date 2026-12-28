@@ -101,7 +101,7 @@ def test_evidence_must_reach_shipment_not_just_delivery(client):
     )
     body = dict(
         reference="Check AB123",
-        checked=True,
+        checked=True, fit_checked=True,
         quote_sha256=c["latest_quote"]["sha256"],
         revision=c["revision"],
     )
@@ -312,7 +312,7 @@ def test_price_direction_from_review_to_seal(client, price, change):
     )
     assert held["can_attest"]
     ready = act(
-        client, held, "confirm-evidence", checked=True, reference="Manual test",
+        client, held, "confirm-evidence", checked=True, fit_checked=True, reference="Manual test",
         quote_sha256=held["latest_quote"]["sha256"], valid_until=c["ship_by"],
     )
     summary = ready["events"][-1]["summary"]

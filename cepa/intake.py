@@ -37,7 +37,7 @@ from openpyxl import load_workbook
 from cepa.models import BomLine, ShipmentInput
 from cepa.workbook_input import read_template
 from cepa.origins import normalize_country
-from cepa.material_columns import find_columns
+from cepa.material_columns import find_columns, may_replace
 from cepa.material_values import (
     header_currency,
     inline_money as _extract_inline_money,
@@ -207,6 +207,8 @@ def _rows_to_bom_lines(
         raw_origin = get(col_origin)
         cc = normalize_country(str(raw_origin) if raw_origin is not None else None, places=True)
         sup = str(get(col_supplier) or "").strip()
+        if sup.casefold() in {"yes", "no", "true", "false", "نعم", "لا"}:
+            sup = ""
         verified_raw = get(col_verified)
         if verified_raw is None:
             origin_verified = False
@@ -237,7 +239,7 @@ def _rows_to_bom_lines(
                 cost_foreign=cost_foreign,
                 origin_verified=origin_verified,
                 source_reference=f"{source_label} Row {r_offset}",
-                swappable=True,
+                swappable=may_replace(get(columns.get("replace")), get(columns.get("locked")), r_offset),
             )
         )
 
@@ -399,7 +401,7 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
                 "cost_foreign": cost_foreign,
                 "origin_verified": False,
                 "source_reference": f"Text line {item_idx}",
-                "swappable": True,
+                "swappable": False,
             }
         )
 
@@ -580,7 +582,7 @@ def _parse_json_bytes(file_bytes: bytes, filename: str) -> tuple[ShipmentInput |
                 cost_foreign=cost_foreign,
                 origin_verified=item.get("origin_verified") is True and bool(cc),
                 source_reference=f"{filename} item {idx}",
-                swappable=item.get("swappable", True),
+                swappable=may_replace(item.get("swappable"), item.get("locked"), idx, typed=True),
             )
         )
     return None, lines, meta
@@ -650,6 +652,7 @@ def _parse_invoice_photo_bytes(
         data.update(confirmed_final_manufacture_uae=None, scenario_kind="submitted", customs_value_aed=None)
         for item in data.get("bom_lines", []):
             item["origin_verified"] = False
+            item["swappable"] = False
         return ShipmentInput(**data), {"detected_format": "invoice_photo_vision_ocr", "filename": filename}
     except Exception as exc:
         return None, {
@@ -836,6 +839,7 @@ def parse_messy_text_to_shipment(
                 item["line_id"] = item.get("line_id") or f"BOM-{idx:02d}"
                 item["origin_country"] = normalize_country(item.get("origin_country"))
                 item["origin_verified"] = False
+                item["swappable"] = False
                 item["category"] = item.get("category") or infer_category(
                     str(item.get("description", "")), str(item.get("hs_code", ""))
                 )

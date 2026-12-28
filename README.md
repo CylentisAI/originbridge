@@ -37,7 +37,9 @@ Delivery in 18 calendar days.
 Signed UAE origin declaration attached.
 ```
 
-Change eighteen to eight. An operator must now inspect the document and record a declaration reference and expiry. An assertion is recorded as such. Substitute “Delivery in 8 days upon payment” or “Origin declaration expired 2025-12-01” and the reviewer must request a correction.
+Change eighteen to eight. An operator must now inspect the document, record a declaration reference and expiry, and confirm the approved specification and full quantity. An assertion is recorded as such. Substitute “Delivery in 8 days upon payment” or “Origin declaration expired 2025-12-01” and the reviewer must request a correction.
+
+Try **Sample approval pending** before the standard reply. Even an on-time price and a signed declaration cannot clear a component awaiting approval. The standard fixture assumes an interchangeable part at full quantity. For your own sheet, the **Swappable** column or a reviewer must explicitly allow a search. A blank field leaves the input locked.
 
 ## What the example means
 

@@ -16,6 +16,22 @@ def _role(raw):
     def has(expression):
         return re.search(rf"(?<!\w)(?:{expression})(?!\w)", title)
 
+    # Only an explicit permission field can expand the search. A supplier
+    # name, origin proof or a blank lock field cannot authorise a change.
+    title_flag = title.rstrip(" ?؟:")
+    if re.fullmatch(
+        r"(?:(?:supplier|material|component|input) )?(?:swappable|switchable|replaceable|"
+        r"(?:may|can) (?:replace|swap|switch|substitute)(?: this (?:input|component))?|"
+        r"allow(?:s|ed)? (?:replacement|substitution|swap)|"
+        r"(?:replacement|substitution|swap) (?:allowed|permitted|approved))|"
+        r"يمكن (?:استبداله|تبديله)|قابل للاستبدال|يسمح بالاستبدال", title_flag
+    ):
+        return "replace"
+    if re.fullmatch(
+        r"(?:(?:customer|supplier|material|input) )?(?:locked|fixed|do not substitute|no substitution|"
+        r"no replacements?|not (?:replaceable|swappable|switchable))|غير قابل للاستبدال|مقفل", title_flag
+    ):
+        return "locked"
     # Origin proof, supplier country and origin itself are separate facts.
     if has(
         r"dispatch|warehouse|destination|shipping|arrival|consignee|address|exporter|شحن|الوجهة"
@@ -61,6 +77,25 @@ def _role(raw):
     ):
         return "description"
     return None
+
+
+def may_replace(value, locked, row, *, typed=False):
+    """A negative lock never grants authority on its own."""
+    def flag(item):
+        if item is None or isinstance(item, bool):
+            return bool(item)
+        if not typed:
+            word = str(item).strip().casefold()
+            if word in {"yes", "y", "true", "1", "نعم"}:
+                return True
+            if word in {"no", "n", "false", "0", "لا", ""}:
+                return False
+        raise ValueError(f"Check replacement permission and lock at row {row}. Supply an explicit yes or no.")
+
+    allow, fixed = flag(value), flag(locked)
+    if allow and fixed:
+        raise ValueError(f"Conflicting replacement permission and lock at row {row}.")
+    return allow
 
 
 def find_columns(rows):
