@@ -412,7 +412,9 @@ def test_two_equal_monetary_lines_remain_individually_allocatable(lab):
 def test_foreign_payment_identity_precedes_exchange_rate_conversion(lab):
     first, second = _multi_lot(lab)
     body = "Reference: REF-ALPINE-3005\nNet duty paid: USD 822.66"
-    source = {"currency": "USD", "rate_source": "Demo bank 29 Dec"}
+    # Use the exercise date. A yearless December rate would be in the future each January.
+    issued = state(lab, "outcomes", first["case_id"])["day"]
+    source = {"currency": "USD", "rate_source": f"Demo bank {issued}"}
     answer, receipt = _payment(lab, first, body, rate="3.66", **source)
     assert answer.is_success
     act(lab, "outcomes", "dispute", {"id": receipt, "confirm": True, "note": "Verify this bank reference."},

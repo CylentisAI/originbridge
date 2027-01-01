@@ -138,6 +138,15 @@ def test_dated_exchange_source_formats(bank):
     assert scope.conversion_issue("USD", bank, "2026-12-25", date(2026, 12, 29)) is None
 
 
+def test_yearless_rate_uses_the_payment_year_even_across_new_year():
+    today = date(2027, 1, 1)
+    issued = today.isoformat()
+    assert scope.conversion_issue("USD", "Bank 29 Dec", issued, today)["key"] == "source_fx"
+    assert scope.conversion_issue("USD", "Bank 29 Dec 2026", issued, today) is None
+    assert scope.conversion_issue("USD", "Bank 29 Dec", "2026-12-30", today) is None
+    assert scope.conversion_issue("USD", "Bank 2027-01-01", issued, today) is None
+
+
 def test_foreign_source_can_be_checked_directly_in_arabic():
     doc = dict(kind="payment", pages=["RECORD-241\nصافي الرسم المدفوع: USD ٥٠٠\nShipment: DXB-217"],
                signature="test")
