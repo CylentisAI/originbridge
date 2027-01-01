@@ -135,7 +135,7 @@ async function pick(index) {
 function caseURL(action='') { return 'cases/'+s.c.case_id+(action?'/'+action:'') }
 async function openCase(id) {
   const c=await request('cases/'+id)
-  const base = {...c.original_shipment, expected_shipment_date:c.input_deadline, assessment_date:null}
+  const base = {sourcing_mode:"exercise", ...c.original_shipment, expected_shipment_date:c.input_deadline, assessment_date:null}
   const index = base.scenario_kind==='sample' ? s.all.findIndex(x=>x.shipment.shipment_id===base.shipment_id):-1
   updateCase(c, await request('run',{shipment:base}), index)
 }
@@ -213,6 +213,7 @@ async function act(key,value) {
       if (s.c?.case_id===value) setRun(s.run,s.index)
       else await openPanel('history')
       break
+    case 'recheck-rules': return advance('recheck-rules')
     case 'approve': return advance('approve-outreach',{supplier_id:s.c.selected_supplier_id})
     case 'nudge': return advance('nudge')
     case 'reserve':
@@ -278,6 +279,11 @@ async function submit(form,submitter) {
       return advance('supplier-reply',{supplier_id:s.c.selected_supplier_id,raw_text:data.raw_text})
     case 'attest':
       return advance('confirm-evidence',{quote_sha256:s.c.latest_quote.sha256, reference:data.reference,valid_until:data.valid_until,checked:!!data.confirmed,fit_checked:!!data.fit})
+    case 'seal-materials': {
+      const req=s.c.materials_request
+      return advance('approve-materials',{bom_sha256:req.bom_sha256,evidence_sha256:req.evidence_sha256,
+        checked:!!data.checked,reference:data.reference.trim(),page:Number(data.page)})
+    }
     case 'seal':
       return advance('approve-pack',{quote_sha256:s.c.latest_quote.sha256,acknowledge_cost:!!data.acknowledge,transfer_aed:Number(data.transfer)})
     case 'ask': return ask(data.question)
@@ -347,6 +353,31 @@ document.addEventListener('submit',e=>{
   guard(e.submitter,()=>submit(e.target,e.submitter))
 })
 document.addEventListener('input',e=>{
+  if(e.target.matches('#edit [name="corridor"], #lookup [name="corridor"]')){
+    const form=e.target.form
+    const controls=form.elements
+    const product=controls.namedItem('product_hs_code')||controls.namedItem('code')
+    const entered=product.value.trim().replace(/[٠-٩۰-۹]/g,x=>String(x.charCodeAt(0)%16))
+    const family=/^[0-9]+(?:[ .-][0-9]+)*(?:[A-Za-z]|\/[0-9])?$/.test(entered)?entered.replace(/\D/g,'').slice(0,6):''
+    product.value=family.length===6?family:''
+    if(form.id==='edit'){
+      for(const key of ['expected_import_date','import_country','parts_heading','customs_value_aed'])controls.namedItem(key).value=''
+      controls.namedItem('assumed_surcharge_pct').value='0'
+      form.querySelector('[data-member]').hidden=e.target.value!=='UAE-EAEU'
+      form.querySelector('[data-destination-warning]').hidden=false
+      for(const box of form.querySelectorAll('[name$="-verified"], [name$="-switch"]'))box.checked=false
+      for(const date of form.querySelectorAll('[name$="-expiry"]'))date.value=''
+    }
+  }
+  if(e.target.matches('#edit [name="product_hs_code"]'))e.target.form.elements.namedItem('parts_heading').value=''
+  if(e.target.matches('#edit [name="corridor"],#edit [name="product_hs_code"],#edit [name="product_name"],#edit [name="manufacturing_operation"],#edit [name$="-hs"]')){
+    // A previous record does not describe a new manufacturing scope.
+    const section=e.target.form.querySelector('[data-production]')
+    if(section){
+      section.hidden=true
+      for(const el of section.querySelectorAll('input,select'))el.disabled=true
+    }
+  }
   if (e.target.matches('#edit [name$="-origin"], #edit [name$="-hs"]')) {
     const line=e.target.closest('.fieldline')
     line.querySelector('[name$="-verified"]').checked=false
@@ -382,6 +413,8 @@ async function init() {
     const [catalog,health] = await Promise.all([request('scenarios'),request('health')])
     s.health=health
     s.all=catalog.scenarios
+    const current=params.get('case')
+    if (/^OB-[A-F0-9]{24}$/.test(current||'')) return await openCase(current)
     if (params.get('view')==='notice') return await exercise(params.get('control')==='1')
     const early=params.get('view')==='plan'
     s.index=early?0:Math.max(0,s.all.findIndex(x=>x.id===params.get('sample')))

@@ -1,0 +1,1794 @@
+{
+  "purpose": "Derived from table boundaries, six-digit rule strings and workbook XML. Forecast rates only. Review implementation, classification, proof, safeguards, quotas, applicable duty and all conditions separately.",
+  "version": "2026.12.28.1",
+  "payload_sha256": "248960ea5c9e1d50b8b01998859529e424714ce628a7057a8f460d05691a3b2d",
+  "sources": {
+    "india2026.pdf": {
+      "url": "https://egazette.gov.in/WriteReadData/2026/271472.pdf",
+      "sha256": "05a561d08b6943656ef0386f51128e886e06fc271c5cce5ded27a038476b1ede"
+    },
+    "annex2a.pdf": {
+      "url": "https://www.commerce.gov.in/files/2025-04/Chapter-2-Annex-2A-Copy-of-India-UAE-CEPA-Final-Offer-to-UAE-Schedule-of-Tariff-Concessions-As-shared-on-20.12.21-1045AM.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac"
+    },
+    "annex3b.pdf": {
+      "url": "https://www.commerce.gov.in/files/2025-04/Chapter-3-Annex-3B.pdf",
+      "sha256": "604edc3595c239e1ab237d4b3ae148bdd0ba17f87494f16c75333c5f2ef5de89"
+    },
+    "india3.pdf": {
+      "url": "https://www.commerce.gov.in/files/2025-04/Chapter-3.pdf",
+      "sha256": "a6a07fa60f863b89e5388efd7543a3a0052f67b8b40b9b906c8a2137e33bd17a"
+    },
+    "uaecepa-official-text-chapter-2-annex-a-part-b-schedule-of-australia.xlsx": {
+      "url": "https://www.dfat.gov.au/sites/default/files/uaecepa-official-text-chapter-2-annex-a-part-b-schedule-of-australia.xlsx",
+      "sha256": "266dec4e2e737f479d26ae28227a0c59c1a9f5dc820fe38c846116b0487edbd8"
+    },
+    "au3a.docx": {
+      "url": "https://www.dfat.gov.au/sites/default/files/uaecepa-official-text-chapter-03-annex-3a-product-specific-rules-inc-appendix-3a-a.docx",
+      "sha256": "5f2683ab1cff0f1cfbde36afa6f086a1cfb385477e008b70c8e36cafb2e89f07"
+    },
+    "in-notification2025.pdf": {
+      "url": "https://egazette.gov.in/WriteReadData/2025/262096.pdf",
+      "sha256": "97b057a22cc0a71ec1279410559b941e6da9e768b1e8b033ebf241b7bc34ae8b"
+    }
+  },
+  "coverage": {
+    "IN_2025": {
+      "table_i": 10869,
+      "simple": 10857,
+      "qualified_or_split": 12,
+      "held_serials": [
+        841,
+        1029,
+        1030,
+        1046,
+        1047,
+        1637,
+        4183,
+        9612,
+        9613,
+        9755,
+        9756,
+        9820
+      ],
+      "existing": {
+        "numeric_annex": 9952,
+        "matching_all_goods": 9445,
+        "conflicting_rate": 0,
+        "annex_without_simple_match": 507,
+        "simple_without_priced_annex_match": 1412
+      },
+      "proposed": {
+        "numeric_annex": 9961,
+        "matching_all_goods": 9454,
+        "conflicting_rate": 0,
+        "annex_without_simple_match": 507,
+        "simple_without_priced_annex_match": 1403
+      }
+    },
+    "IN_2026": {
+      "table_i": 10967,
+      "simple": 10955,
+      "qualified_or_split": 12,
+      "held_serials": [
+        844,
+        1032,
+        1033,
+        1049,
+        1050,
+        1643,
+        4281,
+        9710,
+        9711,
+        9853,
+        9854,
+        9918
+      ],
+      "existing": {
+        "numeric_annex": 9952,
+        "matching_all_goods": 9392,
+        "conflicting_rate": 0,
+        "annex_without_simple_match": 560,
+        "simple_without_priced_annex_match": 1563
+      },
+      "proposed": {
+        "numeric_annex": 9961,
+        "matching_all_goods": 9401,
+        "conflicting_rate": 0,
+        "annex_without_simple_match": 560,
+        "simple_without_priced_annex_match": 1554
+      }
+    },
+    "IN": {
+      "total": 11908,
+      "existing_modes": {
+        "CHECK": 764,
+        "EXC": 1156,
+        "QUOTA": 36,
+        "TEI": 6956,
+        "TEP": 2395,
+        "TR": 601
+      },
+      "proposed_modes": {
+        "CHECK": 759,
+        "EXC": 1157,
+        "QUOTA": 31,
+        "TEI": 6964,
+        "TEP": 2395,
+        "TR": 602
+      },
+      "category_mismatches": 18,
+      "price_changes_to_already_priced_lines": 0
+    },
+    "AU": {
+      "rows_all": 9634,
+      "national_lines": 6752,
+      "modes": {
+        "TEI": 6630,
+        "CHECK": 9,
+        "TEP": 113
+      },
+      "differences": 0,
+      "simple_base_percent": {
+        "0": 3347,
+        "5.0": 3383,
+        "4.0": 13
+      },
+      "docx_rows_all": 7694,
+      "docx_rows_six_digit": 5612,
+      "docx_rules": {
+        "CHECK": 556,
+        "CC": 930,
+        "WO": 282,
+        "CTH": 2566,
+        "CTSH": 1278
+      },
+      "rule_differences": 0
+    }
+  },
+  "IN": {
+    "27090000": {
+      "existing": [
+        1962,
+        38,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        1962,
+        38,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "27090000",
+        "serial": 1962,
+        "page": 38,
+        "description": "Petroleum oils and oils obtained from bituminous minerals, crude.",
+        "standard": "5",
+        "effective": "Re. 1 per tonne",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          254.98,
+          269.14
+        ],
+        "category_y": [
+          254.98,
+          269.14
+        ],
+        "period_y": [
+          254.98,
+          269.14
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 38,
+      "serial": 1962,
+      "basis": "The effective rate is per tonne. No percentage conversion."
+    },
+    "32041938": {
+      "existing": [
+        3726,
+        69,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        3726,
+        69,
+        "TEI",
+        7.5,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "32041938",
+        "serial": 3726,
+        "page": 69,
+        "description": "Azoic Diazo Component 11 (Fast Red TR Base) <br> Azoic Diazo Component 12,13,20,24,32,41,48 and others:",
+        "standard": "10",
+        "effective": "7.5",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          100.1,
+          121.25
+        ],
+        "category_y": [
+          100.1,
+          121.25
+        ],
+        "period_y": [
+          100.1,
+          121.25
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 3350,
+          "code": "32041938",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 412,
+          "y": [
+            321.41,
+            337.73
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 3428,
+          "code": "32041938",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 511,
+          "y": [
+            304.85,
+            320.33
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 69,
+      "serial": 3726,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "39041010": {
+      "existing": [
+        4384,
+        83,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        4384,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "39041010",
+        "serial": 4384,
+        "page": 83,
+        "description": "Emulsion grade PVC resin / PVC Pasteresin/ PVC dispersion resin",
+        "standard": "10",
+        "effective": "10",
+        "category": "TR (Year-wise TRQ )",
+        "periods": [
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5"
+        ],
+        "product_y": [
+          170.95,
+          185.11
+        ],
+        "category_y": [
+          170.95,
+          220.39
+        ],
+        "period_y": [
+          170.95,
+          220.39
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4384,
+      "basis": "Merged Year-wise TRQ. Notification 09/2026 Table III p. 689 item 8, condition 1. The 60,000 MT cell is shared with items 9–11. No unconditional percentage.",
+      "table_iii": {
+        "source": "india2026.pdf",
+        "serial": 8,
+        "page": 689,
+        "quota_mt_shared": 60000,
+        "bcd_pct": 5,
+        "aidc_pct": 0,
+        "condition": 1
+      }
+    },
+    "39041020": {
+      "existing": [
+        4385,
+        83,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        4385,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "39041020",
+        "serial": 4385,
+        "page": 83,
+        "description": "Suspension grade PVC resin",
+        "standard": "10",
+        "effective": "10",
+        "category": "TR (Year-wise TRQ )",
+        "periods": [
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5"
+        ],
+        "product_y": [
+          185.11,
+          192.07
+        ],
+        "category_y": [
+          170.95,
+          220.39
+        ],
+        "period_y": [
+          170.95,
+          220.39
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4385,
+      "basis": "Merged Year-wise TRQ. Notification 09/2026 Table III p. 689 item 8, condition 1. The 60,000 MT cell is shared with items 9–11. No unconditional percentage.",
+      "table_iii": {
+        "source": "india2026.pdf",
+        "serial": 8,
+        "page": 689,
+        "quota_mt_shared": 60000,
+        "bcd_pct": 5,
+        "aidc_pct": 0,
+        "condition": 1
+      }
+    },
+    "39041090": {
+      "existing": [
+        4386,
+        83,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        4386,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "39041090",
+        "serial": 4386,
+        "page": 83,
+        "description": "Other Poly (vinyl chloride), not mixed with any other substances",
+        "standard": "10",
+        "effective": "10",
+        "category": "TR (Year-wise TRQ )",
+        "periods": [
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5"
+        ],
+        "product_y": [
+          192.07,
+          206.23
+        ],
+        "category_y": [
+          170.95,
+          220.39
+        ],
+        "period_y": [
+          170.95,
+          220.39
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4386,
+      "basis": "Merged Year-wise TRQ. Notification 09/2026 Table III p. 689 item 8, condition 1. The 60,000 MT cell is shared with items 9–11. No unconditional percentage.",
+      "table_iii": {
+        "source": "india2026.pdf",
+        "serial": 8,
+        "page": 689,
+        "quota_mt_shared": 60000,
+        "bcd_pct": 5,
+        "aidc_pct": 0,
+        "condition": 1
+      }
+    },
+    "39042100": {
+      "existing": [
+        4387,
+        83,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        4387,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "39042100",
+        "serial": 4387,
+        "page": 83,
+        "description": "Non-plasticised poly (vinyl chloride), mixed with other substances",
+        "standard": "10",
+        "effective": "10",
+        "category": "TR (Year-wise TRQ )",
+        "periods": [
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5"
+        ],
+        "product_y": [
+          206.23,
+          220.39
+        ],
+        "category_y": [
+          170.95,
+          220.39
+        ],
+        "period_y": [
+          170.95,
+          220.39
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4387,
+      "basis": "Merged Year-wise TRQ. Notification 09/2026 Table III p. 689 item 8, condition 1. The 60,000 MT cell is shared with items 9–11. No unconditional percentage.",
+      "table_iii": {
+        "source": "india2026.pdf",
+        "serial": 8,
+        "page": 689,
+        "quota_mt_shared": 60000,
+        "bcd_pct": 5,
+        "aidc_pct": 0,
+        "condition": 1
+      }
+    },
+    "39043010": {
+      "existing": [
+        4389,
+        83,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        4389,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "39043010",
+        "serial": 4389,
+        "page": 83,
+        "description": "Poly(vinyl derivatives)",
+        "standard": "10",
+        "effective": "10",
+        "category": "TR (Year-wise TRQ )",
+        "periods": [
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5"
+        ],
+        "product_y": [
+          234.58,
+          241.54
+        ],
+        "category_y": [
+          234.58,
+          248.5
+        ],
+        "period_y": [
+          234.58,
+          248.5
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4389,
+      "basis": "Merged Year-wise TRQ. Notification 09/2026 Table III p. 689 item 8, condition 1. The 60,000 MT cell is shared with items 9–11. No unconditional percentage.",
+      "table_iii": {
+        "source": "india2026.pdf",
+        "serial": 8,
+        "page": 689,
+        "quota_mt_shared": 60000,
+        "bcd_pct": 5,
+        "aidc_pct": 0,
+        "condition": 1
+      }
+    },
+    "39043090": {
+      "existing": [
+        4390,
+        83,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        4390,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "39043090",
+        "serial": 4390,
+        "page": 83,
+        "description": "Other Vinyl chloride-vinyl acetate copolymers",
+        "standard": "10",
+        "effective": "10",
+        "category": "TR (Year-wise TRQ )",
+        "periods": [
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5"
+        ],
+        "product_y": [
+          241.54,
+          248.5
+        ],
+        "category_y": [
+          234.58,
+          248.5
+        ],
+        "period_y": [
+          234.58,
+          248.5
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4390,
+      "basis": "Merged Year-wise TRQ. Notification 09/2026 Table III p. 689 item 8, condition 1. The 60,000 MT cell is shared with items 9–11. No unconditional percentage.",
+      "table_iii": {
+        "source": "india2026.pdf",
+        "serial": 8,
+        "page": 689,
+        "quota_mt_shared": 60000,
+        "bcd_pct": 5,
+        "aidc_pct": 0,
+        "condition": 1
+      }
+    },
+    "39076110": {
+      "existing": [
+        4425,
+        83,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        4425,
+        83,
+        "TR",
+        7.5,
+        [
+          7.0,
+          6.5,
+          6.0,
+          5.0,
+          3.75,
+          3.75,
+          3.75,
+          3.75,
+          3.75,
+          3.75
+        ]
+      ],
+      "raw": {
+        "code": "39076110",
+        "serial": 4425,
+        "page": 83,
+        "description": "PET flake (chip) Having a viscosity number of 78 ml/g or higher",
+        "standard": "10",
+        "effective": "7.5",
+        "category": "TR",
+        "periods": [
+          "7",
+          "6.5",
+          "6",
+          "5",
+          "3.75",
+          "3.75",
+          "3.75",
+          "3.75",
+          "3.75",
+          "3.75"
+        ],
+        "product_y": [
+          535.42,
+          549.58
+        ],
+        "category_y": [
+          535.42,
+          549.58
+        ],
+        "period_y": [
+          535.42,
+          549.58
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 3966,
+          "code": "39076110",
+          "description": "All Goods",
+          "rate": "5",
+          "page": 426,
+          "y": [
+            548.95,
+            565.15
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 4064,
+          "code": "39076110",
+          "description": "All Goods",
+          "rate": "3.75",
+          "page": 525,
+          "y": [
+            614.86,
+            630.34
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 83,
+      "serial": 4425,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "48119094": {
+      "existing": [
+        5502,
+        113,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        5502,
+        113,
+        "TEI",
+        10.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "48119094",
+        "serial": 5502,
+        "page": 113,
+        "description": "Thermal paper in jumbo rolls (size 1 mt and above in width and 5000 mt And above in length)",
+        "standard": "10",
+        "effective": "10",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          501.31,
+          515.47
+        ],
+        "category_y": [
+          501.31,
+          515.47
+        ],
+        "period_y": [
+          501.31,
+          515.47
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 4782,
+          "code": "48119094",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 445,
+          "y": [
+            549.07,
+            565.27
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 4880,
+          "code": "48119094",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 544,
+          "y": [
+            304.85,
+            320.33
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 113,
+      "serial": 5502,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "52082920": {
+      "existing": [
+        5910,
+        129,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        5910,
+        129,
+        "TEI",
+        10.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "52082920",
+        "serial": 5910,
+        "page": 129,
+        "description": "Dedsuti, Doosuti fabrics, ceretonnes and Osamburge of other fabrics of cotton, bleached, >85% wt of cotton",
+        "standard": "25",
+        "effective": "10",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          199.51,
+          213.67
+        ],
+        "category_y": [
+          199.51,
+          213.67
+        ],
+        "period_y": [
+          199.51,
+          213.67
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 5175,
+          "code": "52082920",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 454,
+          "y": [
+            646.54,
+            662.74
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 5273,
+          "code": "52082920",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 553,
+          "y": [
+            258.29,
+            273.77
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 129,
+      "serial": 5910,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "52092920": {
+      "existing": [
+        6010,
+        134,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        6010,
+        134,
+        "TEI",
+        10.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "52092920",
+        "serial": 6010,
+        "page": 134,
+        "description": "Dedsuti, Doosuti fabricss, ceretonnes and Osamburge of other fabrics of woven fabrics of cotton, bleached, >85% wt of cotton",
+        "standard": "25",
+        "effective": "10",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          426.17,
+          447.29
+        ],
+        "category_y": [
+          426.17,
+          447.29
+        ],
+        "period_y": [
+          426.17,
+          447.29
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 5275,
+          "code": "52092920",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 457,
+          "y": [
+            175.22,
+            191.54
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 5373,
+          "code": "52092920",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 555,
+          "y": [
+            444.31,
+            459.79
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 134,
+      "serial": 6010,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "52102920": {
+      "existing": [
+        6068,
+        139,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        6068,
+        139,
+        "TEI",
+        10.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "52102920",
+        "serial": 6068,
+        "page": 139,
+        "description": "Dedsuti, Doosuti, ceretonnes and Osamburge other fabrics of woven fabrics of cotton, mainly man-made fibres, bleached, weighing <200 g/m, <85% wt of cotton",
+        "standard": "25",
+        "effective": "10",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          51.38,
+          72.5
+        ],
+        "category_y": [
+          51.38,
+          72.5
+        ],
+        "period_y": [
+          51.38,
+          72.5
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 5333,
+          "code": "52102920",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 458,
+          "y": [
+            418.97,
+            435.17
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 5431,
+          "code": "52102920",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 556,
+          "y": [
+            661.3,
+            676.9
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 139,
+      "serial": 6068,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "52112092": {
+      "existing": [
+        6116,
+        141,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        6116,
+        141,
+        "TEI",
+        10.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "52112092",
+        "serial": 6116,
+        "page": 141,
+        "description": "Dedsuti, Doosuti, ceretonnes and Osamburge of woven fabrics of cotton, mainly man-made fibres, other bleached, weighing >200 g/m, <85% wt of cotton",
+        "standard": "25",
+        "effective": "10",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          495.07,
+          516.19
+        ],
+        "category_y": [
+          495.07,
+          516.19
+        ],
+        "period_y": [
+          495.07,
+          516.19
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 5381,
+          "code": "52112092",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 459,
+          "y": [
+            500.35,
+            516.55
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 5479,
+          "code": "52112092",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 557,
+          "y": [
+            723.34,
+            738.82
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 141,
+      "serial": 6116,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "71131120": {
+      "existing": [
+        7995,
+        220,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        7995,
+        220,
+        "EXC",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "71131120",
+        "serial": 7995,
+        "page": 220,
+        "description": "Silver Jewellery with gems",
+        "standard": "20",
+        "effective": "20",
+        "category": "EXC",
+        "periods": [
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC",
+          "EXC"
+        ],
+        "product_y": [
+          537.58,
+          544.54
+        ],
+        "category_y": [
+          537.58,
+          544.54
+        ],
+        "period_y": [
+          537.58,
+          544.54
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 220,
+      "serial": 7995,
+      "basis": "Exclusion across all ten year cells."
+    },
+    "72026000": {
+      "existing": [
+        8040,
+        221,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        8040,
+        221,
+        "TEI",
+        2.5,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "72026000",
+        "serial": 8040,
+        "page": 221,
+        "description": "Ferro-nickel",
+        "standard": "15",
+        "effective": "2.5",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          545.02,
+          551.98
+        ],
+        "category_y": [
+          545.02,
+          551.98
+        ],
+        "period_y": [
+          545.02,
+          551.98
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 7266,
+          "code": "72026000",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 503,
+          "y": [
+            386.57,
+            402.77
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 7364,
+          "code": "72026000",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 600,
+          "y": [
+            614.86,
+            630.34
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 221,
+      "serial": 8040,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "74093100": {
+      "existing": [
+        8850,
+        244,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        8850,
+        244,
+        "TEI",
+        5.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "code": "74093100",
+        "serial": 8850,
+        "page": 244,
+        "description": "Copper plate/sheets/strips, thickness >0.15mm of copper-tin based alloys (bronze) in coils",
+        "standard": "5",
+        "effective": "5",
+        "category": "TEI",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "product_y": [
+          536.14,
+          550.3
+        ],
+        "category_y": [
+          536.14,
+          550.3
+        ],
+        "period_y": [
+          536.14,
+          550.3
+        ]
+      },
+      "table_i": {
+        "2025": {
+          "source": "in-notification2025.pdf",
+          "serial": 8083,
+          "code": "74093100",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 522,
+          "y": [
+            386.45,
+            402.65
+          ],
+          "simple": true
+        },
+        "2026": {
+          "source": "india2026.pdf",
+          "serial": 8181,
+          "code": "74093100",
+          "description": "All Goods",
+          "rate": "0",
+          "page": 619,
+          "y": [
+            320.33,
+            335.81
+          ],
+          "simple": true
+        }
+      },
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 244,
+      "serial": 8850,
+      "basis": "Straight percentage in the effective-rate cell and ten year cells. Year 4 and Year 5 match the two All Goods notifications."
+    },
+    "87041010": {
+      "existing": [
+        11129,
+        332,
+        "QUOTA",
+        null,
+        []
+      ],
+      "proposed": [
+        11129,
+        332,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "code": "87041010",
+        "serial": 11129,
+        "page": 332,
+        "description": "Dumpers for off highway use with net weight (excluding pay- load) exceeding 8 tonnes and maximum pay-load capacity not less than 10 tonnes",
+        "standard": "40",
+        "effective": "Motor vehicles (including electrically operated vehicles), if imported, (1) as a Completely Knocked Down (CKD) kit containing all the necessary components, parts or sub-assemblies, for assembling a complete vehicle, with, - (a) engine, gearbox and transmission mechanism not in a pre-assembled condition -attracts 15% BCD; (b) engine, gearbox and transmission mechanism in a pre-assembled form but not mounted on a chassis or a body assembly -attracts 25% BCD; (2) any form other than (1) above, attracts 40% BCD.",
+        "category": "TR",
+        "periods": [
+          "1 (a) 13.5%; 1(b) 22.5%; 2) 36%",
+          "1 (a) 12.0%; 1(b) 20.0%; 2) 32%",
+          "1 (a) 10.5%; 1(b) 17.5%; 2) 28%",
+          "1 (a) 9.0%; 1(b) 15.0%; 2) 24%",
+          "1 (a) 7.5%; 1(b) 12.5%; 2) 20%",
+          "2 (a) 7.5%; 1(b) 12.5%; 2) 20%",
+          "3 (a) 7.5%; 1(b) 12.5%; 2) 20%",
+          "4 (a) 7.5%; 1(b) 12.5%; 2) 20%",
+          "5 (a) 7.5%; 1(b) 12.5%; 2) 20%",
+          "6 (a) 7.5%; 1(b) 12.5%; 2) 20%"
+        ],
+        "product_y": [
+          291.24,
+          438.89
+        ],
+        "category_y": [
+          291.24,
+          438.89
+        ],
+        "period_y": [
+          291.24,
+          438.89
+        ]
+      },
+      "table_i": {},
+      "source": "annex2a.pdf",
+      "sha256": "0149d5a38096ef731cd6f28c29afec8de11ac975b589299036816215718904ac",
+      "page": 332,
+      "serial": 11129,
+      "basis": "Configuration-dependent rate and staged alternatives. Manual review."
+    }
+  },
+  "AU": {},
+  "AU_rules": {},
+  "AU_special": {
+    "04061000": {
+      "existing": [
+        446,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        446,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 446,
+        "description": "- Fresh (unripened or uncured) cheese, including whey cheese, and curd",
+        "base_and_years": [
+          "$1.220/kg",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "04062000": {
+      "existing": [
+        447,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        447,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 447,
+        "description": "- Grated or powdered cheese, of all kinds",
+        "base_and_years": [
+          "$1.220/kg",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "04063000": {
+      "existing": [
+        448,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        448,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 448,
+        "description": "- Processed cheese, not grated or powdered",
+        "base_and_years": [
+          "$1.220/kg",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "04064090": {
+      "existing": [
+        451,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        451,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 451,
+        "description": "-- Other",
+        "base_and_years": [
+          "$1.220/kg",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "04069090": {
+      "existing": [
+        454,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        454,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 454,
+        "description": "-- Other",
+        "base_and_years": [
+          "$1.220/kg",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "20092100": {
+      "existing": [
+        1237,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        1237,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 1237,
+        "description": "-- Of a Brix value not exceeding 20",
+        "base_and_years": [
+          "5%, or, if lower, $0.45/kg TSS*",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "20092900": {
+      "existing": [
+        1238,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        1238,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 1238,
+        "description": "-- Other",
+        "base_and_years": [
+          "5%, or, if lower, $0.45/kg TSS*",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "20093190": {
+      "existing": [
+        1243,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        1243,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 1243,
+        "description": "--- Other",
+        "base_and_years": [
+          "5%, or, if lower, $0.45/kg TSS*",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "20093990": {
+      "existing": [
+        1247,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "proposed": [
+        1247,
+        null,
+        "CHECK",
+        null,
+        []
+      ],
+      "raw": {
+        "row": 1247,
+        "description": "--- Other",
+        "base_and_years": [
+          "5%, or, if lower, $0.45/kg TSS*",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    }
+  },
+  "IN_2026": {}
+}

@@ -1,2 +1,2 @@
 """OriginBridge. Review a shipment before asking for supplier quotes."""
-__version__ = "3.1.0"
+__version__ = "3.2.0"

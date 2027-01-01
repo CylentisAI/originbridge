@@ -1,14 +1,26 @@
 import {h,t,button,go,note,details,a} from './ui.js'
+import {productionForm,productionRecord} from './production.js'
+import {markets,watch,destination} from './destinations.js'
 const operationCodes = ['unconfirmed','substantial_manufacturing','chemical_formulation_blending','machining_assembly_testing','extrusion_fabrication','roasting_conching_processing','simple_repackaging_labeling','simple_dilution_mixing','simple_sorting_washing','simple_preservation_freezing_drying','simple_assembly_disassembly','simple_cutting_slicing_peeling','simple_painting_polishing_ironing','simple_slaughter_of_animals','simple_combining_sets']
 const option = (key,label,selected)=>h`<option value="${key}" ${key===selected&&h`selected`}>${label}</option>`
 export function corridor(value, unknown=false) {
   return h`<label>${t('Destination','الوجهة')}<select name="corridor">
     ${unknown && option('UAE-UNSET',t('Read from file','من الملف'),value)}
-    ${!['UAE-IN','UAE-AU','UAE-UNSET'].includes(value) && option(value,value,value)}
-    ${option('UAE-IN',t('India','الهند'),value)}${option('UAE-AU',t('Australia','أستراليا'),value)}</select></label>`
+    <optgroup label="${t('National shipment screens','فحوص الشحنات الوطنية')}">${markets.map(k=>option('UAE-'+k,destination(k),value))}</optgroup>
+    <optgroup label="${t('Watchlist','قائمة المتابعة')}">${watch.map(k=>option('UAE-'+k,destination(k),value))}</optgroup></select></label>`
+}
+const operationNames={
+  unconfirmed:'لم يتأكد بعد',substantial_manufacturing:'تصنيع جوهري',
+  chemical_formulation_blending:'تركيب ومزج كيميائي',machining_assembly_testing:'تشغيل وتجميع واختبار',
+  extrusion_fabrication:'بثق وتصنيع',roasting_conching_processing:'تحميص ومعالجة وخلط',
+  simple_repackaging_labeling:'إعادة تعبئة ووضع ملصقات فقط',simple_dilution_mixing:'تخفيف أو مزج بسيط',
+  simple_sorting_washing:'فرز وغسل بسيط',simple_preservation_freezing_drying:'حفظ أو تجميد أو تجفيف بسيط',
+  simple_assembly_disassembly:'تجميع أو تفكيك بسيط',simple_cutting_slicing_peeling:'تقطيع أو تقشير بسيط',
+  simple_painting_polishing_ironing:'طلاء أو تلميع أو كي بسيط',simple_slaughter_of_animals:'ذبح الحيوانات فقط',
+  simple_combining_sets:'جمع السلع في مجموعات فقط'
 }
 const operation = value => h`<label class="full">${t('Manufacturing process','عملية التصنيع')}<select name="manufacturing_operation">
-  ${operationCodes.map(k=>option(k,k.replaceAll('_',' '),value))}</select></label>`
+  ${operationCodes.map(k=>option(k,t(k.replaceAll('_',' '),operationNames[k]),value))}</select></label>`
 const box = (field,text,checked)=>h`<label class="check"><input name="${field}" type="checkbox" ${checked&&h`checked`}>${text}</label>`
 const text = (field,title,v,props=null)=>h`<label>${title}<input type="text" name="${field}" value="${v}" dir="auto" ${props}></label>`
 const amount = (field,title,v,required=false)=>h`<label>${title}<input name="${field}" type="number" dir="ltr" min="0" max="10000000000000" step="0.01" value="${v??''}" ${required&&h`required`}></label>`
@@ -35,8 +47,14 @@ function edit(s) {
     <form id="edit" class="stack"><div class="grid">
       ${text('product_name',t('Product','المنتج'),x.product_name,h`required`)}
       ${corridor(x.destination_corridor,true)}
-      ${text('product_hs_code',t('Destination HS · 8 digits','رمز الوجهة · 8 أرقام'),x.product_hs_code)}
+      ${text('product_hs_code',t('HS · full destination code','الرمز الجمركي الكامل للوجهة'),x.product_hs_code)}
       <label>${t('Planned export date','تاريخ التصدير المتوقع')}<input name="expected_shipment_date" type="date" value="${x.expected_shipment_date||''}"></label>
+      <label>${t('Expected customs entry','تاريخ الاستيراد المتوقع')}<input name="expected_import_date" type="date" value="${x.expected_import_date||''}">
+         <small>${t('Leave blank to use the dispatch date as an assumption.','اتركه فارغاً لاستخدام تاريخ الشحن كافتراض.')}</small></label>
+      <label data-member ${x.destination_corridor!=='UAE-EAEU'&&h`hidden`}>${t('Importing EAEU member','الدولة المستوردة في الاتحاد الأوراسي')}
+        <select name="import_country">${option('',t('Confirm the member','أكّد الدولة العضو'),x.import_country)}
+          ${['KZ','AM','BY','KG','RU'].map(k=>option(k,k==='KZ'?destination('EAEU'):k,x.import_country))}</select>
+        <small>${t('Domestic duty evidence covers Kazakhstan only.','الدليل الجمركي المحلي متاح لكازاخستان فقط.')}</small></label>
       <label>${t('Days after materials arrive','الأيام بعد وصول المواد')}
         <input name="post_delivery_days" type="number" min="0" max="180" step="1" inputmode="numeric" dir="ltr" required value="${x.post_delivery_days || 0}" aria-describedby="reserve-help">
         <small id="reserve-help">${t('Reserve calendar days for production, checks and dispatch. Evidence must last through shipment.','احجز أياماً تقويمية للإنتاج والفحص والإرسال. يجب أن تظل الأدلة سارية حتى الشحن.')}</small>
@@ -49,7 +67,14 @@ function edit(s) {
       ${amount('direct_overhead_aed',t('Direct overhead · AED','المصروفات المباشرة'),x.direct_overhead_aed,true)}
       ${operation(x.manufacturing_operation)}
     </div>
+    ${productionForm((s.c||s.run).verdict,x)}
     ${box('confirmed_final_manufacture_uae',t('Final manufacturing takes place in the UAE.','التصنيع النهائي تم في الإمارات.'),x.confirmed_final_manufacture_uae)}
+    ${details(t('Parts classification and optional rules','تصنيف القطع والقواعد الاختيارية'),h`<label>${t('Do the parts share the product’s four-digit heading?','هل تقع القطع تحت بند المنتج نفسه من أربع خانات؟')}
+      <select name="parts_heading">${option('',t('Unconfirmed or not applicable','غير مؤكّد أو لا ينطبق'),x.parts_heading)}
+      ${option('same_heading',t('Same heading','نفس البند'),x.parts_heading)}
+      ${option('otherwise',t('Different heading','بند مختلف'),x.parts_heading)}</select>
+      <small>${t('Used only where the product rule distinguishes parts.','يُستخدم فقط عندما تميز قاعدة المنتج بين أنواع القطع.')}</small></label>`)}
+    <p hidden data-destination-warning role="status">${t('New market. Confirm the full destination code, customs value, import date and evidence. Previous sourcing permissions stay with the original case.','سوق جديدة. أكّد الرمز الكامل والقيمة الجمركية وتاريخ الاستيراد والأدلة. تبقى أذونات التوريد في الملف السابق.')}</p>
     ${details(t('Edit materials','تعديل المواد')+' · '+x.bom_lines.length,x.bom_lines.map(originBox))}
     ${submit(t('Run a fresh check','ابدأ فحصاً جديداً'))}</form>
     ${details(t('Full input · JSON','المدخل الكامل · JSON'),jsonForm(x))}`
@@ -61,8 +86,8 @@ function jsonForm(ship) {
 }
 function upload(s) {
   return h`${warning()}
-    <p>${t('Use a cost sheet, a short note or the full shipment format. India and Australia have schedule lookups. Unsupported cases stop for review.',
-      'استخدم قائمة تكاليف أو رسالة قصيرة أو نموذج الشحنة. تتوفر جداول للهند وأستراليا. تتوقف الحالات غير المدعومة للمراجعة.')}</p>
+    <p>${t('Start with a cost sheet, a short note or a full shipment. Check destination schedules across 20 markets. Enter the destination’s full code to check the material rule and any supported duty comparison.',
+      'ابدأ بكشف تكلفة أو رسالة قصيرة أو شحنة كاملة. يمكنك مراجعة جداول ٢٠ سوقاً. أدخل رمز الوجهة الكامل لفحص قاعدة المواد ومقارنة الرسوم المتاحة.')}</p>
     ${details(t('Upload cost sheet','رفع قائمة التكاليف'),h`<form id="upload" class="stack">
       <label>${t('Choose file · 4 MB maximum','اختر ملفاً بحجم 4 ميغابايت كحد أقصى')}<input type="file" name="file" required accept=".csv,.xlsx,.tsv,.txt,.json,.docx,.pdf"></label>
       <small>CSV · XLSX · TXT · JSON · DOCX · ${t('text PDF only','ملف PDF نصي')}</small>
@@ -115,7 +140,14 @@ export function editPayload(form,s) {
   }
   const x=structuredClone((s.c||s.run).shipment)
   x.scenario_kind='submitted'
+  const newMarket=x.destination_corridor!==data.corridor
   x.destination_corridor=data.corridor
+  x.expected_import_date=data.expected_import_date||null
+  x.import_country=data.corridor==='UAE-EAEU'?data.import_country||null:null
+  x.parts_heading=data.parts_heading||null
+  if(x.process_record||(s.c||s.run).verdict?.evidence?.national?.process_check){
+    x.process_record=newMarket?null:productionRecord(data,(s.c||s.run).verdict)
+  }
   x.confirmed_final_manufacture_uae=!!data.confirmed_final_manufacture_uae
   for(const field of ['product_name','product_hs_code','manufacturing_operation']) x[field]=data[field].trim()
   for(const field of ['fob_value_aed','ex_works_value_aed','customs_value_aed','assumed_surcharge_pct','direct_labor_aed','direct_overhead_aed']) x[field]=data[field]===''?null:Number(data[field])
@@ -127,6 +159,7 @@ export function editPayload(form,s) {
     const price=Number(data[i+'-value'])
     const hs=data[i+'-hs'].trim()
     const checked=!!data[i+'-verified']
+    if(newMarket)for(const sub of line.sub_bom||[]){sub.origin_verified=false;sub.swappable=false}
     if (country!==line.origin_country || hs!==line.hs_code || checked!==line.origin_verified || price!==line.cost_aed ||
         !!data[i+'-switch']!==line.swappable ||
         (data[i+'-expiry']||null)!==line.declaration_expiry_date) {

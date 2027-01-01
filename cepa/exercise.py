@@ -6,8 +6,10 @@ NOTICE = {
     "issuer": "Mundra Customs",
     "reference": "Show cause notice 42/2025-26, 26 December 2025, paragraph 46",
     "status": "Allegation in a notice, not a ruling. No party is identified in this exercise.",
+    "assessment_date": "2025-01-31",
     "scope": ("Only the contrast between declared nylon and reported polyester is drawn from the notice. "
               "We manually mapped comparable fields to one input for this demonstration. "
+              "The fictional assessment is dated 31 January 2025, before the 2 February mixed duty. "
               "All other shipment details are synthetic. No lab evidence is authenticated."),
 }
 
@@ -20,6 +22,7 @@ def material_exercise(control: bool = False) -> dict:
     shipment = ShipmentInput(
         shipment_id="FABRIC-EXERCISE", exporter_name="Sample textile mill", scenario_kind="sample",
         product_name="Synthetic knit · training file", product_hs_code="60063100",
+        assessment_date=NOTICE["assessment_date"],
         destination_corridor="UAE-IN", fob_value_aed=100000, ex_works_value_aed=95000,
         manufacturing_operation="substantial_manufacturing", confirmed_final_manufacture_uae=True,
         bom_lines=[BomLine(line_id="YARN-01", description="Primary yarn", hs_code="55091100",

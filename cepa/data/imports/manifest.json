@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-12-29",
+  "direction": "AE exports",
+  "packs": {
+    "AU": {
+      "file": "AU.json.gz",
+      "sha256": "bbbaf5435e766d5c9e8969ec03811dcb76aeef65002718fe429f0a8f546ac763",
+      "uncompressed_bytes": 3114714,
+      "version": "AU.2026-12-29.1"
+    },
+    "IN": {
+      "file": "IN.json.gz",
+      "sha256": "bc924b94d089cef961041b539882dfd65a0f08359bd354e8b65b23737625ef79",
+      "uncompressed_bytes": 4851318,
+      "version": "IN.2026-12-29.4"
+    }
+  },
+  "schema": 1
+}

@@ -73,7 +73,7 @@ class CorrectionImport(SourceInput):
 class EvidenceLocator(SourceInput):
     item: str = Field(min_length=1, max_length=100)
     reference: str = Field(min_length=2, max_length=100)
-    page: int = Field(ge=1, le=9999)
+    page: int = Field(strict=True, ge=1, le=9999)
 
 
 class ReturnResponse(SourceInput):
@@ -104,7 +104,8 @@ def offer_history(c):
         if row["supplier_id"] != q["supplier_id"]:
             continue
         selected = q["index"] == row["index"]
-        cited = _declaration(c, row)
+        replacement = (row.get("evidence_review") or {}).get("replacement")
+        cited = None if replacement else _declaration(c, row)
         expiry = row.get("origin_declaration_valid_until")
         status = (
             "selected"
@@ -123,6 +124,13 @@ def offer_history(c):
                 "status": status,
                 "valid_to": expiry,
                 "citation": cited,
+                # Price evidence stays tied to the quote. A later declaration
+                # has its own hash and cannot be cited as a line on that PDF.
+                **({"replacement": [
+                    {k: evidence[k] for k in ("reference", "page", "page_basis", "valid_until", "sha256",
+                                              "received_at", "source")}
+                    for evidence in replacement
+                ]} if replacement else {}),
                 "same_terms": not selected
                 and row["lead_time_days"] == q["lead_time_days"]
                 and row["quoted_price_aed"] == q["quoted_price_aed"],
@@ -336,15 +344,25 @@ def _document_fields(c, scope):
             "Request process, quantity and cost evidence through an authorised channel. Costs are withheld here.",
             "اطلب أدلة التصنيع والكمية والتكلفة عبر قناة مخولة. لا تظهر التكاليف هنا.",
         )
-        item(
-            "declaration",
-            "Supplier declaration",
-            "إقرار المورد",
-            "Inspect the signed original and confirm the input, quantity, issuer and validity.",
-            "افحص الأصل الموقع وتحقق من المدخل والكمية والجهة المصدرة والصلاحية.",
-            value=c["latest_quote"]["origin_declaration_valid_until"],
-            status="reported",
-        )
+        if c.get("review_basis") == "current_materials":
+            item(
+                "materials",
+                "Evidence for the current inputs",
+                "أدلة المواد الحالية",
+                "The exporter reports checking the originals. Verify each claimed origin, quantity and date.",
+                "أفاد المصدّر بمراجعة الأصول. تحقق من منشأ كل مادة وكميتها وتاريخها.",
+                status="reported",
+            )
+        else:
+            item(
+                "declaration",
+                "Supplier declaration",
+                "إقرار المورد",
+                "Inspect the signed original and confirm the input, quantity, issuer and validity.",
+                "افحص الأصل الموقع وتحقق من المدخل والكمية والجهة المصدرة والصلاحية.",
+                value=c["latest_quote"]["origin_declaration_valid_until"],
+                status="reported",
+            )
         if s["third_country_transit"]:
             item(
                 "transit",
@@ -376,7 +394,14 @@ def project(c, scope):
         "checks": rows,
         "links": SOURCES.get(route, []),
     }
-    if scope == "origin":
+    if scope == "origin" and c.get("review_basis") == "current_materials":
+        result["basis"] = c["materials_review"]["mode"]
+        result["materials"] = [
+            {"line": b["line_id"], "input": b["description"], "country": b["origin_country"],
+             "verified": b["origin_verified"], "expiry": b.get("declaration_expiry_date")}
+            for b in s["bom_lines"]
+        ]
+    elif scope == "origin":
         prior = c["initial_verdict"]
         target = c["target_line_id"]
         old = next(b for b in c["original_shipment"]["bom_lines"] if b["line_id"] == target)
@@ -393,7 +418,8 @@ def project(c, scope):
             "new_percent": v["best_rvc_pct"],
             "threshold": v["best_rvc_required_pct"],
             "offers": offer_history(c),
-            "basis": c["latest_quote"]["evidence_review"]["mode"],
+            "basis": ("USER_ATTESTED" if c["latest_quote"]["evidence_review"].get("replacement")
+                      else c["latest_quote"]["evidence_review"]["mode"]),
         }
     request = c.get("correction")
     if request and request["scope"] == scope:
@@ -502,6 +528,18 @@ def record_answers(c, reply: ReturnResponse):
     needed = {row["id"] for row in request["issues"] if row["source"] is None}
     if len(external) != len(reply.sources) or set(external) != needed:
         raise ValueError("Provide a source reference and page for each requested supporting record.")
+    if request.get("review_request") and "declaration" in needed:
+        reviewed = request.get("resolved_evidence")
+        proposed = external["declaration"]
+        current = c.get("latest_quote") or {}
+        attestation = current.get("evidence_review") or {}
+        if (not reviewed or reviewed.get("request_id") != request["review_request"]
+                or reviewed.get("quote_sha256") != current.get("sha256")
+                or reviewed.get("line_id") != c["target_line_id"]
+                or reviewed.get("sha256") != attestation.get("evidence_sha256")
+                or not attestation.get("replacement")
+                or (proposed.reference.strip(), proposed.page) != (reviewed.get("reference"), reviewed.get("page"))):
+            raise ValueError("Inspect and reconcile the requested declaration in the review workspace first.")
     answers = {}
     for row in request["issues"]:
         if row["source"] is not None:

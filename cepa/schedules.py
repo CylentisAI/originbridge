@@ -25,6 +25,18 @@ def _read_payload():
 
 
 TABLES = _read_payload()
+# Classification sanity only. The published India schedule and Australian
+# Annex 3A cover different HS editions. A recognised family cannot establish
+# the correct description, tariff year or destination-specific suffix.
+_COMPONENT_FAMILIES=frozenset(k[:6] for name in ("IN","AU_rules") for k in TABLES[name])
+
+
+def known_component(raw: str) -> bool:
+    code=hs_digits(raw)
+    return len(code) in (6,8) and code[:6] in _COMPONENT_FAMILIES and not code.startswith(("00","98","99"))
+
+
+
 DFAT = "https://www.dfat.gov.au/trade/agreements/in-force/australia-uae-comprehensive-economic-partnership-agreement-cepa/australia-uae-cepa-official-text"
 INDIA_OFFER = MANIFEST["sources"]["annex2a.pdf"]["url"]
 INDIA_RULES = MANIFEST["sources"]["annex3b.pdf"]["url"]
@@ -32,8 +44,21 @@ INDIA_CHAPTER = MANIFEST["sources"]["india3.pdf"]["url"]
 AUSTRALIA_OFFER = next(v["url"] for k, v in MANIFEST["sources"].items() if k.endswith(".xlsx"))
 AUSTRALIA_RULES = DFAT + "/chapter-3-rules-origin/annex-3a-product-specific-rules"
 AUSTRALIA_CHAPTER = DFAT + "/chapter-3-rules-origin"
+AUSTRALIA_IMPORT_SOURCES = (
+    ("Customs Act 1901 s 153ZSE(4)–(6)",
+     "https://www.legislation.gov.au/C1901A00006/2026-10-27/2026-10-27/text/original/epub/OEBPS/document_2/document_2.html"),
+    ("Customs (United Arab Emirates Rules of Origin) Regulations 2025 ss 6–7",
+     "https://www.legislation.gov.au/F2025L00957/asmade/2025-08-22/text/1/epub/OEBPS/document_1/document_1.html"),
+    ("Australian Border Force · calculation methods and tolerances · pp. 20, 32–33, 45",
+     "https://www.abf.gov.au/fta/Documents/CEPA-rules-of-origin.pdf#page=32"),
+)
 AUSTRALIA_STAGING = DFAT + "/chapter-2-trade-goods/annex-2a-schedules-tariff-commitments"
 INDIA_NOTIFICATION = "https://egazette.gov.in/WriteReadData/2026/271472.pdf"
+INDIA_WEIGHT_SOURCES = (
+    ("India CEPA · Article 3.4(1)(b) · p. 5", INDIA_CHAPTER+"#page=5"),
+    ("India 39/2022-Customs (NT) · Rule 5(1)(b) · p. 31",
+     "https://egazette.gov.in/WriteReadData/2022/235479.pdf#page=31"),
+)
 INDIA_SURCHARGE = "https://www.cbic.gov.in/resources/htdocs-cbec/social_welfare_surcharge_levy.pdf"
 ENTRY = {"UAE-IN": date(2022, 5, 1), "UAE-AU": date(2025, 10, 1)}
 
@@ -80,7 +105,8 @@ DUBAI = timezone(timedelta(hours=4), name="GST")
 
 def as_of_today() -> date:
     """Business cutoffs follow the exporter in Dubai. Audit instants use UTC."""
-    return datetime.now(DUBAI).date()
+    from cepa.business_clock import now
+    return now().astimezone(DUBAI).date()
 
 
 def calendar_day(value: str) -> date:
@@ -117,10 +143,12 @@ class TariffLine8:
     serial: int
     page: int | None
     series: tuple[float, ...]
+    annex_base_pct: float | None
+    import_note: dict
 
     @property
     def priced(self) -> bool:
-        return self.mfn_bcd_pct is not None and self.preferential_pct is not None
+        return not self.import_note['issue'] and self.mfn_bcd_pct is not None and self.preferential_pct is not None
 
 
 def stage_year(corridor: str, on: date) -> int:
@@ -133,15 +161,26 @@ def stage_year(corridor: str, on: date) -> int:
     return on.year - 2024
 
 
+def active_row(iso: str, code: str):
+    """Keep the original downloaded payload intact, with reviewed corrections alongside it."""
+    row = TABLES[iso].get(code)
+    if iso == "IN":
+        from cepa.import_duty import corrected
+        return corrected(code, row)
+    return row
+
+
 def lookup_tariff_8digit(corridor: str, product_hs_code: str, on: date | None = None) -> TariffLine8 | None:
     hs = hs_digits(product_hs_code)
     if corridor not in ENTRY or len(hs) != 8:
         return None
-    row = TABLES[corridor[-2:]].get(hs)
+    from cepa import import_duty
+    row = active_row(corridor[-2:], hs)
     if row is None:
         return None
     serial, page, mode, base, years = row
-    year = stage_year(corridor, on or as_of_today())
+    when = on or as_of_today()
+    year = stage_year(corridor, when)
     if corridor == "UAE-IN":
         source = f"India Annex 2A · p. {page} · line {serial} · HS {hs}"
         link, staging = f"{INDIA_OFFER}#page={page}", INDIA_NOTIFICATION
@@ -155,5 +194,22 @@ def lookup_tariff_8digit(corridor: str, product_hs_code: str, on: date | None = 
     priced = treatment in {"IMMEDIATE", "PHASED", "REDUCED"}
     pref = years[min(year, len(years))-1] if priced else None
     label = f"{mode} · year {year} · {pref:g}%" if priced else treatment.replace("_", " ").title()
-    return TariffLine8(corridor, hs, base if priced else None, pref, treatment, label,
-                       source, link, staging, mode, year, serial, page, tuple(years))
+    inspect = import_duty.india if corridor == "UAE-IN" else import_duty.australia
+    note = inspect(hs, when, row, pref)
+    comparison = note["comparison_pct"] if priced else None
+    return TariffLine8(corridor, hs, comparison, pref, treatment, label,
+                       source, link, staging, mode, year, serial, page, tuple(years), base, note)
+
+
+def lookup_tariff(corridor: str, product_hs_code: str, on: date | None = None) -> TariffLine8 | None:
+    """A dated entry for a submitted national code, preserving the printed identifier.
+
+    The historical API above retains its eight-digit contract. This entry point
+    accepts each destination's own code and never derives its suffix from HS6.
+    Do not call this from a national source reader.
+    """
+    if corridor in ENTRY:
+        return lookup_tariff_8digit(corridor, product_hs_code, on)
+    from cepa.partner_screen import screen
+
+    return screen(corridor, product_hs_code, on or as_of_today()).line

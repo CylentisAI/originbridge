@@ -1,5 +1,12 @@
 {
   "origin": [
+    "Is our local contribution high enough?",
+    "How do we work out the domestic value contribution?",
+    "Could our goods count as made in the UAE?",
+    "هل المنتج إماراتي المنشأ؟",
+    "هل تعتبر هذه البضاعة محلية الصنع؟",
+    "هل بضاعتنا إماراتية المنشأ؟",
+    "كيف تحسب المساهمة المحلية للسلعة؟",
     "Why did my shipment fail?",
     "How much local content do I need?",
     "What is our value added shortfall?",
@@ -139,6 +146,10 @@
     "ما هي تكلفة تغيير المورد على المصنع؟"
   ],
   "supplier": [
+    "What other bids would still work?",
+    "Which vendor could replace the preferred supplier?",
+    "مين البديل لو انسحب المورد؟",
+    "أي مورد عنده فرصة أحسن؟",
     "Why this supplier?",
     "Why switch the bottles?",
     "Why Supplier B?",
@@ -179,6 +190,15 @@
     "ما هي خيارات الموردين؟"
   ],
   "deadline": [
+    "Will the lead time fit the shipping window?",
+    "Do we have enough lead time?",
+    "هل وقت التوريد يناسب مهلة الشحن؟",
+    "Can this still go out on time?",
+    "Is time too tight for dispatch?",
+    "Are we cutting it close to the shipment deadline?",
+    "باقي لنا وقت كافي؟",
+    "يمدينا على الموعد؟",
+    "موعد الشحن قريب، نلحق؟",
     "How many days do we have?",
     "What is the time limit?",
     "Change the deadline",
@@ -223,6 +243,10 @@
     "أمامنا أسبوعان فقط"
   ],
   "quote": [
+    "How long is the supplier’s certificate good for?",
+    "Will the declarations last until shipment?",
+    "إلى متى يبقى إقرار المنشأ سارياً؟",
+    "هل صلاحية شهادة المورد تغطي تاريخ الشحن؟",
     "What does the quote say?",
     "How did you read the PDF?",
     "Show the delivery terms",
@@ -425,6 +449,20 @@
     "هل هناك صلاحية لاطلاع الغير على الملف؟"
   ],
   "clarify": [
+    "Track the location of my package",
+    "Where is my parcel now?",
+    "Does he have Emirati citizenship?",
+    "Is she Emirati?",
+    "My credit card has expired",
+    "Where can I order coffee?",
+    "How much time until the match starts?",
+    "هل هو من الإمارات؟",
+    "هل أنت إماراتي؟",
+    "من هو؟",
+    "مين المقصود؟",
+    "ممكن بس؟",
+    "ما موقع الطرد الآن؟",
+    "متى تبدأ المباراة؟",
     "Give me today’s sports scores",
     "What is the weather forecast?",
     "Who scored the winning goal?",

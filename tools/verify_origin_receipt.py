@@ -31,7 +31,7 @@ def main() -> int:
             errors.append("PDF does not match the signed review.")
     elif receipt.get("pdf_sha256"):
         print("PDF not supplied. Checking the decision record only.")
-    if receipt.get("profile") != "OpenOrigin/0.2":
+    if receipt.get("profile") not in ("OpenOrigin/0.1", "OpenOrigin/0.2"):
         errors.append(f"Unexpected profile: {receipt.get('profile')}")
     if actual_hash != receipt.get("dossier_sha256"):
         errors.append("TAMPER DETECTED: Dossier SHA-256 does not match signed receipt.")
@@ -67,7 +67,7 @@ def main() -> int:
         return 1
 
     print(
-        f"INTEGRITY VERIFIED for supplied key (OpenOrigin/0.2)\nCheck the key fingerprint independently. This is a simulation record.\n"
+        f"INTEGRITY VERIFIED for supplied key ({receipt.get('profile')})\nCheck the key fingerprint independently. This is a simulation record.\n"
         f"  Corridor : {receipt.get('corridor')}\n"
         f"  Verdict  : {receipt.get('verdict_status')}\n"
         f"  BOM Hash : {receipt.get('bom_sha256')}\n"

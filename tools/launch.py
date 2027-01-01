@@ -48,6 +48,9 @@ def main():
     os.chdir(ROOT)
     os.environ["CEPA_OFFLINE_ONLY"] = "1"
     os.environ["ORIGINBRIDGE_ALLOW_EXTERNAL_INTAKE"] = "0"
+    for name in ("WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET",
+                 "WHATSAPP_VERIFY_TOKEN", "WHATSAPP_TEST_CONTACTS", "ORIGINBRIDGE_WHATSAPP_MODE"):
+        os.environ.pop(name, None)
     host = "127.0.0.1"
     address = f"http://{host}:{options.port}/"
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:

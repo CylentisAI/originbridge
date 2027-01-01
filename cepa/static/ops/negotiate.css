@@ -1,0 +1,197 @@
+/* Exporter procurement panel and the isolated supplier page share shell.css. */
+.ng-root, .ng-phone { container-type:inline-size }
+:is(.ng-root,.ng-phone) .ob-ref { white-space:nowrap }
+.ng-root :is(.card,.ng-offer) { scroll-margin-block-start:18px }
+.ng-root .ng-form:not(:first-child) { display:block }
+.ng-root .card + .ng-form { margin-block-start:18px }
+.ng-root #phone-link { margin-block-end:14px;scroll-margin-block-start:18px }
+.ng-root #phone-link details { padding-block:10px }
+.ng-root #phone-link details[open] { padding-block-end:18px }
+.ng-root #phone-link label { margin-block:12px;max-width:560px }
+.ng-root .ng-pair-code { display:block;padding:14px;background:var(--soft);font-size:1.05rem;margin-block:16px }
+.ng-root .ng-row,.ng-root .ng-links,.ng-phone .ng-tools {
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center
+}
+.ng-root .ng-row { justify-content:space-between;margin-block-end:12px }
+.ng-row :is(h2,h3,.actions,.eyebrow) { margin-block:0 }
+.ng-row .eyebrow { margin-block-end:5px }
+.ng-root .ng-question {
+  margin:12px 0;padding:15px;background:var(--soft);border-radius:3px 14px 14px;
+  color:#143c30;line-height:1.6;white-space:pre-line;font-size:.96rem
+}
+.ng-root .ng-question h3 { margin-bottom:4px }
+.ng-form .ng-grid,.ng-maker .ng-grid,.ng-root .ng-sellers,.ng-root .ng-mailboxes {
+  display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));align-items:end
+}
+.ng-root .ng-stats,.ng-root .ng-facts {
+  display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));margin:13px 0 18px
+}
+.ng-root .ng-stats {
+  padding:15px 0;border-block:1px solid var(--line);grid-template-columns:repeat(4,minmax(0,1fr))
+}
+.ng-root :is(.ng-stats,.ng-facts) dt {
+  font-size:.85rem;color:var(--muted);margin-block-end:3px;line-height:1.3
+}
+.ng-root :is(.ng-stats,.ng-facts) dd { margin:0;line-height:1.35;font-weight:620 }
+.ng-stats dd { font-size:1.075rem;letter-spacing:-.015em }
+.ng-facts dd { font-size:.955rem }
+.ng-root .ng-private { margin:15px 0 0;font-size:.905rem;color:var(--muted) }
+.ng-root .ng-private svg { margin-inline-end:3px;color:var(--teal) }
+.ng-root .ng-sellers>div,.ng-root .ng-peer,.ng-root .ng-offer {
+  border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0
+}
+.ng-root .ng-sellers>div { align-self:stretch;display:flex;flex-direction:column }
+.ng-root .ng-sellers small { margin-bottom:10px;display:block }
+.ng-root .ng-sellers select { margin-top:auto;font-size:.94rem }
+.ng-root .ng-sellers>div:has(option[value="exclude"]:checked) { background:#fff7f3;border-color:#efd9cd }
+.ng-root .ng-sellers>div:has(option[value="ask"]:checked) { background:#f0f8f4;border-color:#b1d6c5 }
+.ng-root .ng-sellers>div:has(option[value="hold"]:checked) { background:#f7f8f7 }
+.ng-root .ng-spec { margin:18px 0 13px }
+.ng-root .ng-toggles { margin:18px 0 9px;gap:6px 14px }
+.ng-root .ng-toggles + p { font-size:.9rem }
+.ng-root label.ng-check, .ng-phone label.ng-check {
+  display:flex;gap:9px;align-items:center;cursor:pointer;min-height:34px;font-weight:545
+}
+.ng-root label.ng-check input,.ng-phone label.ng-check input { margin:0 }
+.ng-root label.ng-check:has(bdi) { flex-wrap:wrap }
+.ng-root label.ng-check bdi { font-weight:690 }
+.ng-root .ng-fold { margin-top:12px }
+.ng-root .ng-fold + p { margin-top:13px }
+.ng-root .ng-hash,.ng-root .ng-log code { display:block;overflow-wrap:anywhere;color:var(--muted);font-size:.8rem }
+.ng-root .ng-copy { white-space:pre-line;line-height:1.6 }
+.ng-root .ng-mailboxes { align-items:start;gap:13px }
+.ng-root .ng-peer .ng-state { color:var(--teal);font-size:.91rem;font-weight:610 }
+.ng-root .ng-peer .ng-facts { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px }
+.ng-root .ng-peer .ng-facts>div:nth-child(3) { grid-column:1/-1 }
+.ng-root .ng-peer .ng-row { margin-block-end:4px }
+.ng-root .ng-peer .ng-question { max-height:12.5em;overflow:auto;font-size:.9rem;padding:10px }
+.ng-root .ng-peer .ng-links { margin-bottom:6px }
+.ng-conditions { margin-block:12px;overflow-wrap:anywhere }
+.ng-conditions h4 { margin-block-end:3px }
+.ng-conditions ul { padding:0;margin-block:9px;list-style:none }
+.ng-conditions li { padding:7px 11px;border-inline-start:3px solid var(--teal);background:var(--bg);margin-block:7px }
+.ng-conditions li:not([data-condition=verified]) { border-inline-start-color:#a95820 }
+.ng-conditions b,.ng-conditions small { display:block;line-height:1.5 }
+.ng-conditions p { margin:6px 0;font-size:.94rem;line-height:1.55 }
+.ng-root .ng-thread,.ng-root .ng-log { margin:0;padding:0;list-style:none }
+.ng-root .ng-thread li,.ng-root .ng-log li { padding-block:10px;border-block-start:1px solid var(--line) }
+.ng-root .ng-thread p,.ng-root .ng-log p { font-size:.94rem;margin:6px 0 }
+.ng-root .ng-thread small,.ng-root .ng-log small { display:block }
+.ng-root .ng-log .ng-fold { margin-top:0 }
+.ng-root .ng-log pre { padding:12px;background:#f7f8f7;border-radius:8px }
+.ng-root .ng-offer { padding:clamp(14px,2vw,23px) }
+.ng-root .ng-offer + .ng-offer { margin-block-start:14px }
+.ng-root .ng-offer[data-eligible=true] { border-inline-start:4px solid var(--teal) }
+.ng-root .ng-offer[data-eligible=false] .eyebrow,.ng-root .ng-block { color:var(--red) }
+.ng-root .ng-total { font-size:1.34rem;letter-spacing:-.02em;font-weight:680 }
+.ng-root .ng-source { background:var(--bg);padding:13px;margin-bottom:13px;border-radius:8px }
+.ng-root .ng-lot { margin:12px 0 }
+.ng-root .ng-lot legend { font-weight:680;max-width:100%;padding:0 8px }
+.ng-root .ng-lot .ng-links { margin-bottom:12px }
+.ng-root .ng-lot .ng-check { margin-top:12px }
+:is(.ng-root,.ng-phone) button.ng-danger { color:var(--red) }
+:is(.ng-root,.ng-phone) button.ng-danger:hover { background:#fff2ed;border-color:#bd6342 }
+dialog.ng-confirm {
+  width:min(440px,calc(100vw - 30px));max-height:90dvh;overflow:auto;padding:24px;
+  border:none;border-radius:14px;box-shadow:0 20px 70px #142d2933;color:var(--ink);overflow-wrap:anywhere
+}
+dialog.ng-confirm::backdrop { background:#16272178 }
+dialog.ng-confirm .actions { justify-content:flex-end }
+@container (max-width:740px) {
+  .ng-root .ng-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ng-root .ng-facts { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ng-root .ng-grid.ng-basic { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ng-basic>label:first-child { grid-column:1/-1 }
+}
+@container (max-width:455px) {
+  .ng-root .ng-grid.ng-basic { grid-template-columns:minmax(0,1fr) }
+  .ng-root .ng-row>label { width:100% }
+  .ng-root .ng-stats dd { font-size:.975rem }
+  .ng-root .ng-row .actions { margin-top:3px }
+  .ng-root .ng-actions button { flex-grow:1 }
+  .ng-root .ng-lot { padding:10px }
+  .ng-root .ng-facts { gap:11px }
+}
+
+/* Standalone guest. No exporter navigation, third-party scripts or remote fonts. */
+body.neg-handset { margin:0;background:#eef2ef }
+body.neg-handset #supplier-handset {
+  display:grid;place-items:center;min-height:100dvh;padding:0;
+  background:radial-gradient(ellipse at 0 0,#deeee6 0,transparent 70%),#eef2ef
+}
+.ng-ended { width:min(460px,94vw);margin:0 auto }
+.ng-phone {
+  width:min(100%,610px);height:min(990px,100dvh);display:grid;overflow:hidden;
+  grid-template-rows:auto auto minmax(0,1fr) auto;background:#f4f6f3;
+  box-shadow:0 6px 40px #0e40251a
+}
+.ng-phone header {
+  display:flex;align-items:center;gap:12px;padding:17px 20px;background:#084c41;color:white;
+  padding-top:max(17px,env(safe-area-inset-top))
+}
+.ng-phone header img { background:white;border-radius:10px;padding:4px }
+.ng-phone header h1 { font-size:1.28rem;line-height:1.35;letter-spacing:-.01em;color:white;margin:0 }
+.ng-phone header .ng-caption { display:block;font-size:.85rem;color:#b9e3d4 }
+.ng-phone header button {
+  margin-inline-start:auto;background:#174f45;border-color:#78a79a;color:white;min-height:36px;padding:5px 11px
+}
+.ng-phone .ng-notice {
+  color:#774713;background:#fff4de;padding:6px 12px;text-align:center;font-size:.84rem;font-weight:610
+}
+.ng-phone .ng-messages {
+  padding:20px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;
+  background:#edf3ef;gap:13px;scrollbar-gutter:stable
+}
+.ng-phone .ng-messages:focus-visible { outline-offset:-3px }
+.ng-phone .ng-messages article {
+  flex:none;width:fit-content;max-width:93%;padding:12px 16px;background:white;border-radius:14px;
+  box-shadow:0 1px 3px #182d2420
+}
+.ng-phone .ng-messages .ng-in { border-start-start-radius:2px }
+.ng-phone .ng-messages .ng-out { align-self:flex-end;border-start-end-radius:2px;background:#d3f3df }
+.ng-phone .ng-messages article>span { display:block;color:var(--teal);font-size:.86rem;font-weight:690 }
+.ng-phone .ng-messages article>p { margin:4px 0;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere }
+.ng-phone .ng-messages article>small { display:block;margin-top:9px;text-align:end;font-size:.79rem;color:#48635b }
+.ng-phone .ng-messages article>small:empty { margin:0 }
+.ng-phone .ng-compose {
+  max-height:min(82dvh,620px);overflow:auto;overscroll-behavior:contain;background:#fff;
+  border-block-start:1px solid #cddfd5;padding:10px 18px max(14px,env(safe-area-inset-bottom))
+}
+.ng-phone #phone-notice { font-size:.91rem;line-height:1.4;padding-bottom:6px }
+.ng-phone .ng-text { display:flex;gap:10px;align-items:end }
+.ng-phone .ng-text textarea { min-height:54px;max-height:21dvh;font-size:16px }
+.ng-phone .ng-text button { min-height:49px;flex:none;white-space:nowrap }
+.ng-phone .ng-text textarea { flex:1 }
+.ng-phone .ng-tools { margin-block:9px 3px;gap:7px }
+.ng-phone .ng-tools button { min-height:36px;padding:6px 10px;font-size:.89rem }
+.ng-phone .ng-tools [data-stop] { margin-inline-start:auto }
+.ng-phone .ng-tools label.ng-check { font-size:.9rem;gap:6px }
+.ng-phone #phone-file { display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-block-end:8px }
+.ng-phone #phone-file span { overflow-wrap:anywhere;font-size:.92rem }
+.ng-phone #phone-file audio { max-width:100% }
+.ng-phone [data-phone-cover] { flex:1 0 100%;min-width:0;padding:8px 12px;background:var(--bg);border-inline-start:3px solid var(--teal);overflow-wrap:anywhere }
+.ng-phone [data-phone-cover] p { margin-block:5px;white-space:pre-wrap }
+.ng-phone #phone-file button { margin-inline-start:auto;font-size:.9rem;padding:6px 9px;min-height:35px }
+.ng-phone .ng-maker summary { margin:0 0 5px;font-size:.94rem }
+.ng-phone .ng-maker .ng-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px }
+.ng-phone .ng-maker label input { font-size:16px }
+.ng-phone .ng-maker .actions { margin-bottom:15px }
+.ng-phone .ng-maker label+label:not(.ng-check) { margin-top:8px }
+.ng-phone .ng-maker form { padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:13px }
+@container (max-width:475px) {
+  .ng-phone header { padding:12px 14px }
+  .ng-phone .ng-messages { padding:13px;scrollbar-gutter:auto }
+  .ng-phone .ng-messages article { padding:10px 12px;max-width:96% }
+  .ng-phone .ng-compose { padding-inline:12px }
+  .ng-phone .ng-maker .ng-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ng-phone .ng-maker .ng-grid label:first-child { grid-column:1/-1 }
+}
+@media (min-width:650px) and (min-height:730px) {
+  .ng-phone { height:min(960px,calc(100dvh - 32px));border-radius:18px }
+}
+@media (max-height:500px) {
+  .ng-phone .ng-compose { max-height:56dvh }
+  .ng-phone header { padding-block:6px }
+  .ng-phone .ng-notice { padding-block:2px }
+  .ng-phone .ng-caption { display:none }
+}

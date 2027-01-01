@@ -1,0 +1,46 @@
+# Public supplier discovery in ten partner markets
+
+The importer covers Australia, Cambodia, India, Indonesia, Israel, Malaysia, New Zealand, South Korea, Türkiye and Vietnam. Public registers also contribute matching entries for other OriginBridge locations. Check `cepa/data/discovery/east.json.gz` for the exact source inventory for any build. Each source records its publisher, link, observation date and response SHA-256. Each row links to one source and identifies the relevant plant, directory card, register row or product section.
+
+## Interpreting the evidence
+
+- `country` identifies the listed company or operating site. Shipment origin, preferential origin, availability, price, grade equivalence and contact permission all require separate evidence.
+- `product` marks a stated item. Even a current government product listing cannot prove that a particular shipment qualifies. A company may offer a product without manufacturing it. The role then stays unknown.
+- `sector` records hold a directory category, service, plant code or general capability for follow-up. They cannot establish a product match on their own. A semiconductor foundry service, for example, cannot establish inventory of a particular chip.
+- `reference` stores a public plant or establishment identifier where available. Registration for a particular activity in a foreign market does not establish a business licence, in-country approval, current sale offer or approval by Dubai Chambers.
+- The parser retains only relevant public business facts. Contact details, addresses, employee counts, advertising copy, and purported supplier prices have no place in these rows. A printed date controls freshness where available. An observation date records when the source was checked.
+- Refreshes can add previously unseen businesses from the structured sources. The smaller company profile selectors verify a known supplier and specific terms on an identified page. They cannot discover arbitrary new firms. Missing selectors, unsupported products and empty or malformed sources yield no new supporting evidence.
+
+## Published data and attribution
+
+**UK Department for Environment, Food and Rural Affairs.** [Establishments approved to export to Great Britain](https://www.data.gov.uk/dataset/595901f1-b613-475e-a32b-c02c0085675d/establishments-approved-to-export-gb), non-EU data. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Only named corporate processing establishments in selected food sections with activity PP are retained. Narrow sections identify collagen, gelatine or animal casings. General fish, milk, meat and egg categories stay at sector level. A request date has no bearing on approval duration.
+
+**Department of Agriculture, Fisheries and Forestry. 2026.** [Export Registered Dairy Processing Establishments](https://www.agriculture.gov.au/sites/default/files/documents/dairy-export-registered-processing-establishments.pdf). © Department of Agriculture, Fisheries and Forestry 2026. Adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in accordance with the [department's attribution notice](https://www.agriculture.gov.au/about/copyright). Selected Australian operation names and registration numbers are extracted by page and establishment, with addresses removed and spacing normalised. Product evidence requires a named item in a producing operation. Blending, cutting, freeze drying and further processing remain sector evidence.
+
+**US National Highway Traffic Safety Administration.** [vPIC equipment plant codes](https://vpic.nhtsa.dot.gov/api/) cover tyres, hoses, glazing and retreads. The all-years report includes historical plants. The importer excludes closed and unstated codes. An active code alone leaves the plant's present operation, corporation status and supplier role unconfirmed, so it stays at sector level. It cannot qualify a tyre supplier by itself.
+
+**Wikidata contributors.** [Wikidata structured data under CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). Programmatic requests use the [documented SPARQL GET endpoint](https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual#SPARQL_endpoint), with a fixed, bounded query per market. Queries require country and headquarters country, an official URL statement and a product statement. The selector excludes recorded dissolutions and people. A bounded vocabulary selects tangible inputs and equipment. An omitted dissolution or incorrect entry on Wikidata is possible. An item ID allows review of the underlying statements. These records keep the role unknown.
+
+## Other evidence sources
+
+- [Koh Kong Special Economic Zone](https://kksez.org/about-us/our-customers) and [Royal Group Phnom Penh SEZ](https://rgppsez.com.kh/en/about/customer) supply tenant listings. The first four Phnom Penh pages contain the relevant export activities. The remaining pages reviewed list projects, discontinued operations and services. The importer requires an explicit operating commencement, named product and export classification. The commencement does not prove a plant still operates. The country is Cambodia regardless of the owner's nationality. Domestic-only, supporting and planned entries stay out of the export results. [GS Electech](https://www.gset.co.th/Article/Detail/175378) identifies plant manufacturing activities separately for Cambodia and Indonesia.
+- [H&M Group supplier transparency](https://hmgroup.com/sustainability/supply-chain/) provides factory locations and production categories. The factory name stays separate from the contractual supplier. Factory-level entries cover the selected markets only. The date uses the first day of the stated month. Product groups such as woven textiles remain sector evidence.
+- [Malaysian Plastics Manufacturers Association](https://www.mpmadirectory.org.my/members-by-product-category) lists companies by category. Each feed must confirm that the requested category is checked and the whole page of results is present. A bottle-category membership cannot prove a particular polymer or size.
+- [Malaysia External Trade Development Corporation](https://www.matrade.gov.my/en/source-from-malaysia/directories/malaysian-brands) provides selected company and product fields. A marketing arm or fabless designer keeps its role unknown. The [SilTerra profile](https://www.matrade.gov.my/en/source-from-malaysia/directories/malaysian-brands/silterra) describes foundry capabilities.
+- [ALENZ](https://alenz.nz/about-us/) supplies member statements, including a distributor. Separately linked company profiles may support the same product.
+- [Silicon Peninsula](https://silicon-peninsula.com/suppliers) supplies Korean component categories linked by the page's own KRX identifiers. Service categories stay separate. [Korea.net](https://www.korea.net/Resources/Website-Directory/view?firstSort=A090500&secondSort=A090501) identifies the supplier role of SK hynix for memory without establishing chip origin.
+- [Agence Kampuchea Presse](https://www.akp.gov.kh/post/detail/376981) identifies operating products for a Cambodian plant. The records exclude future investment plans. [SEPA](https://sepa.org.tr/en/company-profile/?p=qA0%3D) identifies packaging made by a Turkish company. [IsraelAgri](https://israelagri.com/agrotech-index/bermad/) supplies a water equipment company profile.
+- Other company evidence is credited individually in the source catalogue. For [Gtekal](https://gtekal.com.tr/en/aluminium-extrusion-profiles/), retain the source reference with search results as directed in its [terms](https://gtekal.com.tr/en/terms/).
+
+The last group of public pages carries no implied blanket licence or supplier endorsement. Reuse here is confined to factual identifiers, business roles and short normalised product terms with references. Original pages, supplier spreadsheets and media stay outside the application. The local audit excludes sources with identified restrictions on commercial or automated use. It does not establish public redistribution rights. Review updated publication terms and data rights before redistribution.
+
+## Offline replay and validation
+
+Use the pinned environment from the repository root. Keep the observation cache separate from app files. Each receipt binds a public source ID and URL to its original response hash, observation date and, where needed, a separate landing-page hash. The replay verifies the bytes before parsing and preserves the dates.
+
+```shell
+python -m tools.discovery.east --cache PRIVATE_DIRECTORY --out east-review.json.gz
+python -m pytest -p no:cacheprovider tests/test_discovery_east.py
+```
+
+For fresh observations use the shared public collector in `tools.discovery.collect`, which restricts destinations, limits requests and isolates parsers. The standalone replay command also accepts `--refresh` for a complete source collection in a separate private directory. It fails the build if a response is missing, mismatched or unreadable. The two dated workbook sources accept only a single matching file at the fixed publisher path. None of these operations contacts suppliers, submits parts lists or publishes the output.

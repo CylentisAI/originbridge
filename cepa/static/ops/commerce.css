@@ -1,0 +1,62 @@
+.ob-margin,.ob-invest{container-type:inline-size}
+:is(.ob-margin,.ob-invest) .ob-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+:is(.ob-margin,.ob-invest) .ob-line>*, :is(.ob-margin,.ob-invest) .ob-fields>*{min-width:0}
+:is(.ob-margin,.ob-invest) .ob-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:13px;margin:13px 0 17px;align-items:start}
+:is(.ob-margin,.ob-invest) .ob-check{display:flex;align-items:flex-start;gap:10px;margin:14px 0;font-size:.94rem}
+:is(.ob-margin,.ob-invest) .ob-check input{margin:2px 0 0}
+:is(.ob-margin,.ob-invest) small{display:block;font-weight:450;line-height:1.5}
+:is(.ob-margin,.ob-invest) label small{margin-block-start:4px}
+:is(.ob-margin,.ob-invest) .ob-links{display:flex;gap:9px 20px;flex-wrap:wrap;margin:13px 0 16px;font-size:.91rem}
+:is(.ob-margin,.ob-invest) .ob-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;line-height:1.4;margin:16px 0}
+:is(.ob-margin,.ob-invest) .ob-pairs>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-block-end:1px solid var(--line);padding:10px 0}
+:is(.ob-margin,.ob-invest) .ob-pairs dt{color:var(--muted);font-size:.9rem}
+:is(.ob-margin,.ob-invest) .ob-pairs dd{font-weight:680;margin:0;min-width:0}
+:is(.ob-margin,.ob-invest) .ob-returns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 14px;padding:19px 0;border-block:1px solid var(--line)}
+:is(.ob-margin,.ob-invest) .ob-returns>div{display:flex;flex-direction:column;align-items:start;gap:3px;min-width:0;padding-inline-end:13px;color:var(--muted);line-height:1.4;font-size:.94rem;font-weight:590}
+:is(.ob-margin,.ob-invest) .ob-returns>div+div{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+:is(.ob-margin,.ob-invest) .ob-returns strong{line-height:1.2;color:var(--teal);font-size:clamp(1.5rem,3.25cqw,2.6rem);letter-spacing:-.045em;font-weight:650;max-width:100%;padding-block:3px}
+:is(.ob-margin,.ob-invest) .ob-returns strong.danger{color:var(--red)}
+:is(.ob-margin,.ob-invest) h2{font-weight:650}
+:is(.ob-margin,.ob-invest) .ob-head h2{font-size:clamp(1.3rem,2.3cqw,1.9rem);margin-bottom:7px}
+:is(.ob-margin,.ob-invest) .ob-head:focus{outline:none}
+:is(.ob-margin,.ob-invest) .ob-head .warning{margin-block:12px 0}
+:is(.ob-margin,.ob-invest) details>summary{padding-block:15px}
+:is(.ob-margin,.ob-invest) details[open]>summary{padding-block-end:5px}
+:is(.ob-margin,.ob-invest) details[open]{padding-block-end:17px}
+:is(.ob-margin,.ob-invest) details>summary:hover{text-decoration:underline;text-underline-offset:4px}
+:is(.ob-margin,.ob-invest) .ob-inset{margin:15px 0;background:var(--bg);border-radius:10px;padding:14px}
+:is(.ob-margin,.ob-invest) .ob-caption{font-size:.92rem;margin-block:12px 0}
+:is(.ob-margin,.ob-invest) .ob-duty-basis{display:block;font-size:.91rem;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+:is(.ob-margin,.ob-invest) td .ob-duty-basis{white-space:normal;font-size:.8rem;font-weight:500;min-width:11em;max-width:17em}
+:is(.ob-margin,.ob-invest) table thead th:not(:first-child),:is(.ob-margin,.ob-invest) table td{text-align:end}
+:is(.ob-margin,.ob-invest) table :is(td,th){max-width:23em;font-variant-numeric:tabular-nums}
+:is(.ob-margin,.ob-invest) li+li{margin-top:6px}
+:is(.ob-margin,.ob-invest) ul{padding-inline-start:20px}
+:is(.ob-margin,.ob-invest) .scrolltable{max-width:100%;overflow:auto}
+:is(.ob-margin,.ob-invest) .scrolltable table :is(td,th){overflow-wrap:normal}
+:is(.ob-margin,.ob-invest) .money{unicode-bidi:isolate}
+:is(.ob-margin,.ob-invest) [data-error]{margin:0}
+:is(.ob-margin,.ob-invest) .actions button{min-height:43px}
+@container(max-width:740px){
+ :is(.ob-margin,.ob-invest) .ob-pairs{grid-template-columns:minmax(0,1fr)}
+ :is(.ob-margin,.ob-invest) .ob-pairs>div{gap:4px 12px}
+ :is(.ob-margin,.ob-invest) .ob-returns>div+div{padding-inline-start:14px}
+ :is(.ob-margin,.ob-invest) .ob-returns strong{font-size:clamp(1.3rem,4cqw,1.75rem)}
+ :is(.ob-margin,.ob-invest) .ob-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:560px){
+ :is(.ob-margin,.ob-invest) .ob-returns{grid-template-columns:minmax(0,1fr);gap:0;padding:0;margin:14px 0}
+ :is(.ob-margin,.ob-invest) .ob-returns>div,:is(.ob-margin,.ob-invest) .ob-returns>div+div{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:baseline;padding:10px 0;border-inline:0;font-size:.92rem}
+ :is(.ob-margin,.ob-invest) .ob-returns>div+div{border-block-start:1px solid var(--line)}
+ :is(.ob-margin,.ob-invest) .ob-returns strong{font-size:1.43rem}
+ :is(.ob-margin,.ob-invest) .ob-returns small{grid-column:1/-1}
+ :is(.ob-margin,.ob-invest) .ob-line{gap:5px}
+ :is(.ob-margin,.ob-invest) .ob-line .eyebrow{margin-block-end:4px}
+ :is(.ob-margin,.ob-invest) .ob-head h2{margin-top:10px}
+ :is(.ob-margin,.ob-invest) table :is(td,th){padding:9px 6px}
+ :is(.ob-margin,.ob-invest) details>summary{padding-block:12px}
+}
+@container(max-width:400px){
+ :is(.ob-margin,.ob-invest) .ob-fields{grid-template-columns:minmax(0,1fr)}
+ :is(.ob-margin,.ob-invest) .actions>button{flex:1 1 auto}
+}

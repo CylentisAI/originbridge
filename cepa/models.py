@@ -82,7 +82,7 @@ class MaterialObservation(SourceInput):
 
 
 PageField = Literal["doc_issuer_name", "doc_issue_date", "doc_origin_country", "doc_consignee",
-                    "doc_hs_code", "doc_net_weight_kg"]
+                    "doc_hs_code", "doc_net_weight_kg", "doc_value_aed", "doc_incoterm", "doc_expiry_date"]
 
 
 class SupportingDoc(SourceInput):
@@ -122,7 +122,7 @@ class SupportingDoc(SourceInput):
 
     @model_validator(mode="after")
     def _page_numbers(self):
-        if any(not 1 <= p <= 9999 or not getattr(self, k) for k, p in self.field_pages.items()):
+        if any(not 1 <= p <= 9999 or getattr(self, k) in (None, "") for k, p in self.field_pages.items()):
             raise ValueError("Cite a page between 1 and 9999 only for a supplied field.")
         return self
 
@@ -190,6 +190,23 @@ class BomLine(SourceInput):
         return _normalize_material(self)
 
 
+class ProcessRecord(SourceInput):
+    """Owner-reported production evidence for a specific product, classification and market."""
+
+    scope_sha256: str = Field(pattern="^[0-9a-f]{64}$")
+    finding: Literal["not_caused_by_separation", "exception_documented", "separation_without_exception"]
+    reference: str = Field(min_length=2, max_length=120)
+    page: int = Field(ge=1, le=9999)
+
+    @model_validator(mode="after")
+    def _locatable(self):
+        import unicodedata
+        if (len(self.reference.strip()) < 2 or not any(x.isalnum() for x in self.reference)
+                or any(unicodedata.category(c).startswith("C") for c in self.reference)):
+            raise ValueError("Give a single readable record reference.")
+        return self
+
+
 class ShipmentInput(SourceInput):
     shipment_id: str = "SHIP-DXB-001"
     exporter_name: str
@@ -202,7 +219,7 @@ class ShipmentInput(SourceInput):
         description="Active or signed UAE CEPA corridor code (e.g. UAE-IN, UAE-AU, UAE-KR, UAE-JO, UAE-MY)",
     )
     product_name: str
-    product_hs_code: str = Field(..., description="6-digit or 8-digit HS code, e.g. '3304.99.90'")
+    product_hs_code: str = Field(..., description="HS family or full destination code (6 to 12 digits), e.g. '3304.99.90'")
     fob_value_aed: float = Field(..., ge=0.01, le=1e13)
     ex_works_value_aed: float | None = Field(
         default=None,
@@ -221,10 +238,21 @@ class ShipmentInput(SourceInput):
     material_weight_kg: float | None = Field(default=None, ge=1e-6, le=1e12)
     assessment_date: str | None = None
     expected_shipment_date: str | None = None
+    # Omit absent additions so a confirmed existing shipment keeps its signed
+    # snapshot. An actual change is included in the evidence and BOM digest.
+    expected_import_date: str | None = Field(default=None, exclude_if=lambda v: v is None,
+        description="Expected customs entry date at destination. If absent, use dispatch as a planning assumption.")
+    process_record: ProcessRecord | None = Field(default=None, exclude_if=lambda v: v is None,
+        description="Exporter check of the separation rule, tied to the production scope shown on the origin screen.")
+    import_country: str | None = Field(default=None, exclude_if=lambda v: v is None, pattern="^[A-Z]{2}$",
+        description="Destination member state. The EAEU statutory screen currently covers Kazakhstan only.")
+    parts_heading: Literal["same_heading", "otherwise"] | None = Field(default=None, exclude_if=lambda v: v is None,
+        description="Confirmed relationship of parts to finished goods, for rules that explicitly distinguish it.")
     post_delivery_days: int = Field(
         default=0, ge=0, le=180, strict=True,
         description="Calendar days to reserve between arrival of the inputs and shipment, for production and checks.",
     )
+    sourcing_mode: Literal["directory", "exercise"] = "directory"
     scenario_kind: Literal["sample", "submitted", "what_if"] = "submitted"
     confirmed_final_manufacture_uae: bool | None = None
     annual_shipments: int = Field(default=1, ge=1, le=100000)
@@ -256,14 +284,21 @@ class ShipmentInput(SourceInput):
     bom_lines: list[BomLine] = Field(default_factory=list, max_length=250)
     supporting_docs: list[SupportingDoc] = Field(default_factory=list, max_length=80)
 
+    def import_day(self):
+        from cepa.schedules import as_of_today
+        day = self.expected_import_date or self.expected_shipment_date or self.assessment_date
+        return calendar_day(day) if day else as_of_today()
+
     @model_validator(mode="after")
     def _validate_incoterms_hierarchy(self) -> "ShipmentInput":
         for country in (self.declared_origin_country, *(d.doc_origin_country for d in self.supporting_docs)):
             if country is not None and country not in COUNTRY_CODES:
                 raise ValueError("Use a two-letter country code for the declared origin.")
-        for value in (self.assessment_date, self.expected_shipment_date):
+        for value in (self.assessment_date, self.expected_shipment_date, self.expected_import_date):
             if value is not None:
                 calendar_day(value)
+        if self.import_country is not None and self.import_country not in COUNTRY_CODES:
+            raise ValueError("Use a two-letter destination country code.")
         if sum(len(doc.observations) for doc in self.supporting_docs) > 200:
             raise ValueError("Too many observations. Compare up to 200 document fields at once.")
         ids = [b.line_id.casefold() for b in self.bom_lines]
@@ -276,7 +311,7 @@ class ShipmentInput(SourceInput):
                       *(b.cost_aed for b in self.bom_lines), *(t.cost_aed for b in self.bom_lines for t in b.sub_bom)]:
             if value > 1e13:
                 raise ValueError("Amount outside the supported range.")
-        if self.ex_works_value_aed is not None and self.ex_works_value_aed > self.fob_value_aed + 1e-6:
+        if self.ex_works_value_aed is not None and self.ex_works_value_aed > self.fob_value_aed:
             raise ValueError(
                 f"Ex-Works value (AED {self.ex_works_value_aed:,.2f}) cannot exceed FOB value "
                 f"(AED {self.fob_value_aed:,.2f}); FOB equals Ex-Works plus UAE inland haulage and port loading."
@@ -426,10 +461,11 @@ class OriginVerdict(BaseModel):
     rule_logic: Literal["AND", "OR"]
     psr_rule_code: str
     ctc_required: str
-    ctc_passed: bool
+    ctc_passed: bool = Field(description="Declared-input tariff shift arithmetic. See the effective check and evidence holds.")
+    effective_ctc_passed: bool | None = Field(default=None, description="Shift after material-weight reconciliation. Older editions may omit it.")
     ctc_failed_lines: list[str]
     de_minimis_applied: bool
-    de_minimis_pct_used: float
+    de_minimis_pct_used: float | None
     de_minimis_limit_pct: float
     rvc_checks: list[RuleCheckDetail]
     best_rvc_method: str
@@ -456,7 +492,7 @@ class OriginVerdict(BaseModel):
 
 class RfqDraft(BaseModel):
     draft_id: str
-    status: Literal["HELD_FOR_HUMAN_APPROVAL", "APPROVED_UNSENT"] = "HELD_FOR_HUMAN_APPROVAL"
+    status: Literal["HELD_FOR_HUMAN_APPROVAL", "APPROVED_UNSENT", "APPROVED_TEST_ONLY", "APPROVED_FOR_REQUEST"] = "HELD_FOR_HUMAN_APPROVAL"
     supplier_name: str
     supplier_country: str
     supplier_zone: str

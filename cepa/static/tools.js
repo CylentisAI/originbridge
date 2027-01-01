@@ -1,5 +1,6 @@
 import {h,t,button,a,kv,full,note,sourceLink,details,tag,num,pct,aed,date,originName,stateName} from './ui.js'
 import {corridor} from './intake.js'
+import {nationalReading,destination} from './destinations.js'
 
 function tests([report,treaties]) {
   return h`<h3>${report.passed}/${report.total_cases} ${t('internal checks matched','اختباراً داخلياً مطابقاً')}</h3>
@@ -9,8 +10,8 @@ function tests([report,treaties]) {
       'نجح الاختبار السلبي. اكتشفت المقارنة نتيجة متوقعة خاطئة عمداً.') : t('Negative control failed. Stop and check the release.','فشل الاختبار السلبي. راجع الإصدار.'), report.negative_control_rejected?'good':'warm',report.negative_control_rejected?'circle':'warn')}
     <p dir="ltr">${Object.entries(report.topics).map(([k,n])=>h`${tag(n+' '+k)} `)}</p>
     ${details(t('Public evidence exercise · Fabric from the UAE','تمرين من مستند عام · نسيج إماراتي'),h`
-      <p>${t('A 2025 Mundra Customs notice described a mismatch between declared nylon and reported polyester. Try both a mismatch and a matching result. The inputs are hand-labelled. This is a fictional reconstruction of a disputed point, counted separately from the tests.',
-        'وصف إخطار من جمارك موندرا عام 2025 اختلافاً بين النايلون المصرح به والبوليستر في الفحص. جرّب التطابق والتعارض بمدخلات موسومة يدوياً. هذه محاكاة افتراضية لنقطة نزاع منفصلة عن الاختبارات.')}</p>
+      <p>${t('A 2025 Mundra Customs notice described a mismatch between declared nylon and reported polyester. Try both results on a fictional shipment dated 31 January 2025. The inputs are hand-labelled. This is a fictional reconstruction of a disputed point, counted separately from the tests.',
+        'وصف إخطار من جمارك موندرا عام 2025 اختلافاً بين النايلون المصرح به والبوليستر في الفحص. جرّب التطابق والتعارض لشحنة افتراضية بتاريخ 31 يناير 2025 بمدخلات موسومة يدوياً. هذه محاكاة افتراضية لنقطة نزاع منفصلة عن الاختبارات.')}</p>
       <div class="actions">${button('exercise',t('Compare the reports','قارن التقريرين'),'btn primary','test','mismatch')}
         ${a('/api/exercises/materials',t('Inspect exercise data','بيانات التمرين'),'inline','code')}</div>`)}
     ${details(t('What the checks cover','نطاق الاختبارات'),h`
@@ -18,9 +19,9 @@ function tests([report,treaties]) {
         'افحص المدخلات والنتائج المتوقعة والفعلية أدناه. جرّب البحث عن الرمز 18063100.')}</p>
       <code dir="ltr">v${report.version}<br>SHA-256 ${report.fixture_sha256}</code>
       <div class="actions">${a('/api/benchmark',t('Raw results','النتائج الخام'),'inline','code')}</div>`)}
-    ${details(t('Coverage and source limits','التغطية وحدود المصادر'),h`<p>${t('The two schedules below include lines held for manual review. No fallback tariff is supplied for unsupported codes.',
+    ${details(t('Coverage and source limits','التغطية وحدود المصادر'),h`<p>${t('The totals include rows held for review. Only a supported code and rule can unlock a calculation.',
        'يشمل العدد بنوداً تحتاج إلى مراجعة يدوية. لا تقدَّم تعرفة افتراضية للرموز غير المدعومة.')}</p>
-       ${kv(treaties.treaties.map(z=>[z.name,num(z.lines)]))}
+       ${kv(treaties.treaties.map(z=>[destination(z.corridor),num(z.lines)]))}
        ${a('/api/v1/rulepacks',t('Source manifest','قائمة المصادر'),'inline','external')}`)}
     <div class="filters"><input type="search" id="test-filter" placeholder="${t('Search by code, case or phrase','البحث بالرمز أو الملف أو العبارة')}" aria-label="${t('Filter checks','تصفية الاختبارات')}"><output id="match-count">${report.cases.length}</output></div>
     ${report.cases.map(row=>details(h`<small>${row.id}</small> <bdi>${row.reason}</bdi>
@@ -42,8 +43,9 @@ function api([mcp,pack]) {
     <div class="links">${Object.entries(pack.manifest.sources).map(([name,x])=>sourceLink(x.url,name))}</div>
     <div class="actions">${a('/api/v1/rulepacks',t('Manifest','السجل'),'btn','file')}
       ${a('/api/v1/rulepacks/snapshot',t('Download snapshot','تنزيل النسخة'),'inline','download',true)}</div>
-    <h3>MCP · ${mcp.tools.length} ${t('read-only tools','أدوات للقراءة فقط')}</h3>
-    <p>${t('Use HTTP POST at /mcp with a JSON-RPC request. These tools cannot contact suppliers or approve records.',
+    <h3>MCP · ${mcp.tools.length} ${t('tools','أدوات')}</h3>
+    <div class="actions">${a('/protocol?lang='+document.documentElement.lang,t('Try MCP and draft signing','جرّب الأدوات وتوقيع المسودة'),'btn','shield')}</div>
+    <p>${t('Use HTTP POST at /mcp with a JSON-RPC request. Authorised draft signing records a model. These tools cannot contact suppliers or approve a case.',
       'أرسل طلب JSON-RPC إلى مسار /mcp عبر HTTP POST. لا يمكن الاتصال بالموردين أو اعتماد السجلات هنا.')}</p>
     ${full({jsonrpc:'2.0',id:1,method:'tools/list'})}
     <ul dir="ltr">${mcp.tools.map(x=>h`<li><code>${x}</code></li>`)}</ul>`
@@ -61,7 +63,7 @@ function other(r) {
     <h3>${t('Look up a tariff line','البحث عن بند تعرفة')}</h3>
     <form id="lookup" class="stack">
       <div class="grid">${corridor(x.destination_corridor)}
-      <label>${t('8-digit code','رمز من 8 أرقام')}<input name="code" dir="ltr" maxlength="16" pattern="[0-9. ]+" value="${x.product_hs_code}" required></label></div>
+      <label>${t('HS family or national code','الفئة أو الرمز الوطني')}<input name="code" dir="ltr" maxlength="28" value="${x.product_hs_code}" required></label></div>
       <button class="btn" type="submit">${t('Check today’s schedule','تحقق من جدول اليوم')}</button>
     </form>
     <div id="lookup-result" tabindex="-1"></div>
@@ -77,11 +79,15 @@ export function formResult(id,res) {
   if(id==='stress') return h`${kv([[t('Exposed materials','المواد المعرضة للتغير'),aed(res.floating_fx_exposure_aed)],
       [t('Stress tested','التغير المختبر'),pct(res.fx_shock_tested_pct)],
       [t('Value added','القيمة المضافة'),pct(res.shocked_rvc_pct)],
-      [t('Screen','الفحص'),originName(res.shocked_status)]])}${details(t('Calculation detail','تفاصيل الحساب'),full(res))}`
-  if(id==='lookup') return h`<h4 dir="auto">${res.rule}</h4>
-      ${res.evidence.schedule?full(res.evidence.schedule):note(t('No exact line. Check the national code.','لا يوجد بند مطابق. راجع الرمز الوطني.'),'warm','warn')}
+      [t('Screen','الفحص'),originName(res.shocked_status)],
+      [t('Cost rise at origin threshold','زيادة التكلفة عند حد المنشأ'),res.break_even_foreign_cost_rise_pct==null?'—':pct(res.break_even_foreign_cost_rise_pct)],
+      [t('Cost rise requiring valuation review','زيادة التكلفة التي تتطلب مراجعة التقييم'),res.valuation_review_rise_pct==null?'—':pct(res.valuation_review_rise_pct)]])}${details(t('Calculation detail','تفاصيل الحساب'),full(res))}`
+  if(id==='lookup') return h`${nationalReading(res.national)}
+      ${res.evidence.schedule&&details(t('Agreement row','بند الاتفاقية'),full(res.evidence.schedule))}
       <div class="links">${res.evidence.sources.map(x=>sourceLink(x.url,x.label))}</div><p>${res.notice}</p>`
   return h`${note(res.notice)}
+    ${res.national?.map(n=>nationalReading(n))}
+    ${res.national?.length>0&&h`<h4>${t('Original planning leads','مقترحات التخطيط الأصلية')}</h4>`}
     ${res.candidates.length?res.candidates.map(x=>h`<div class="fieldline">${sourceLink(x.source_url,x.hs8+' · '+x.title)}<p>${x.rule}</p></div>`):t('No keyword candidates.','لم يُعثر على رمز.')}`
 }
 export function support(key,s,value,data) {
@@ -90,24 +96,24 @@ export function support(key,s,value,data) {
     case 'other': return [t('More checks','فحوص إضافية'),other(data)]
     case 'tests': return [t('Tests & sources','الاختبارات والمصادر'),tests(data),true]
     case 'privacy': return [t('Privacy & limits','الخصوصية والحدود'),h`
-      ${note(t('Use sample or redacted data only. This is a planning exercise. No supplier is contacted. No order, customs claim or certificate is issued.',
-        'استخدم بيانات تجريبية أو منقحة فقط. المحاكاة للتخطيط. لا يتصل النظام بمورد أو يرسل طلباً أو يصدر شهادة.'),'warm','shield')}
+      ${note(t('Use sample or redacted data only. Local handsets stay in the simulation. An authorised WhatsApp connection can contact approved recipients. Check the activity log for receipts. No purchase, customs claim or certificate is issued.',
+        'استخدم بيانات تجريبية أو منقحة فقط. هواتف المحاكاة محلية. يمكن لاتصال واتساب المفوّض مراسلة المستلمين المعتمدين. راجع إيصالات النشاط. لا يتم شراء أو تقديم طلب جمركي أو إصدار شهادة.'),'warm','shield')}
       <h3>${t('What stays here','ما يتم الاحتفاظ به')}</h3>
       <p>${t('Analysis runs on this server. Case details, extracted quote evidence, input names and signed records are linked to a browser cookie. Anyone using this session can open them. This sandbox has no application-level database encryption or user accounts.',
         'يتم التحليل على الخادم. ترتبط تفاصيل الحالة والنصوص المستخرجة وأسماء الملفات والسجلات بملف تعريف ارتباط. تتاح لمن يستخدم الجلسة. لا توفر المحاكاة حسابات أو تشفير قاعدة البيانات على مستوى التطبيق.')}</p>
-      <p>${t('Case access ends within 24 hours. Expired data is removed on a later write. A restart or redeployment can end access sooner. Delete a case from history to withdraw its online seal. Previously downloaded files remain with the recipient.',
-        'ينتهي الوصول خلال 24 ساعة وقد ينتهي قبل ذلك عند إعادة النشر. تُزال السجلات المنتهية في عملية كتابة لاحقة. يمكن حذف الملف لإلغاء التحقق عبر الإنترنت، وتبقى النسخ المنزّلة لدى المستلم.')}</p>
+      <p>${t('Default sessions last up to 24 hours. An exercise or retained journal has a separate expiry. Check session settings. Expired records are removed on a later write. Delete a case from history to withdraw its online seal. Previously downloaded files remain with the recipient.',
+        'مدة الجلسة الافتراضية ٢٤ ساعة. للمحاكاة والسجل المحفوظ تواريخ انتهاء مستقلة. راجع إعدادات الجلسة. تُزال السجلات المنتهية في عملية كتابة لاحقة. يمكن حذف الملف لإلغاء التحقق عبر الإنترنت، وتبقى النسخ المنزّلة لدى المستلم.')}</p>
       <p>${t('The PDF and full ZIP contain costs. Share only a reviewed recipient copy. The JSON reader runs locally. Importing a correction stores the selected fields and note in the case. Keep sensitive information out of free text.',
         'يحتوي ملف PDF والحزمة الكاملة على التكاليف. شارك نسخة المراجع بعد فحصها فقط. يعمل قارئ JSON محلياً. يحفظ استيراد التصحيح الحقول المطلوبة والملاحظة في الملف. تجنب النصوص الحساسة.')}</p>
       <h3>${t('What the seal proves','ماذا يثبت الختم؟')}</h3>
       <p>${t('Anyone with the full QR link can check record integrity and see the screening status and file fingerprints. The check hides names, costs and inputs. It does not authenticate the supplier, goods or issuer.',
         'يمكن لحامل رابط التحقق الاطلاع على نتيجة الفحص وبصمات الملفات دون الأسماء أو التكاليف أو المدخلات. لا يثبت الختم هوية المورد أو صحة البضائع أو الجهة المصدرة.')}</p>
       <h3>${t('Scope','النطاق')}</h3>
-      <p>${t('India and Australia have dated agreement schedules and partial origin rules. A reviewer must confirm classification, conditions, current law and commercial terms. Compare suppliers for one approved change before shipping documents arrive. Conflicts stop sourcing. Sealing requires four consistent document types.',
-        'تتوفر جداول للهند وأستراليا وقواعد منشأ جزئية. على مختص تأكيد التصنيف والشروط والقانون الجاري. يمكن مقارنة الموردين لتغيير مدخل واحد معتمد قبل وصول مستندات الشحن. يتوقف التوريد عند التعارض. يلزم توافق أربعة أنواع من المستندات لختم السجل.')}</p>
+      <p>${t('All twenty markets support shipment checks. The exact code and date determine which product rules and duty comparisons are available. A reviewer must confirm classification, conditions, current law and commercial terms. Compare suppliers for one approved change before shipping documents arrive. Conflicts stop sourcing. Sealing requires four consistent document types.',
+        'تتاح فحوص الشحنات في عشرين سوقاً. يحدد الرمز الدقيق والتاريخ قواعد المنتج ومقارنات الرسوم المتاحة. على مختص تأكيد التصنيف والشروط والقانون الجاري. يمكن مقارنة الموردين لتغيير مدخل واحد معتمد قبل وصول مستندات الشحن. يتوقف التوريد عند التعارض. يلزم توافق أربعة أنواع من المستندات لختم السجل.')}</p>
       ${button('history',t('Manage cases','إدارة الملفات'),'btn','history')}`]
     case 'history': return [t('Case history','سجل الملفات'),h`
-      <p>${t('Only cases in this browser session. Download sealed records before access expires within 24 hours.','ملفات جلسة المتصفح الحالية فقط. نزّل السجلات قبل انتهاء الوصول خلال 24 ساعة.')}</p>
+      <p>${t('This workspace only. Download sealed records before access expires.','ملفات مساحة العمل الحالية فقط. نزّل السجلات قبل انتهاء الوصول.')}</p>
       ${data.cases.length?data.cases.map(c=>h`<div class="case-row">
         ${button('resume',h`<span>${stateName(c.state)}</span><small dir="ltr">${c.case_id.slice(0,11)} · ${date(c.updated_at,true)}</small>`,'','',c.case_id)}
         ${button('remove',h`<span class="sr">${t('Delete case','حذف ملف')} ${c.case_id.slice(0,11)}</span>`,'square','trash',c.case_id)}

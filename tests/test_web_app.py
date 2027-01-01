@@ -24,8 +24,14 @@ def test_health_and_catalog_routes():
     assert data["simulated_suppliers"] >= 18 and data["outbound"] is False
     assert client.get("/").status_code == 200
     assert len(client.get("/api/scenarios").json()["scenarios"]) >= 5
-    assert len(client.get("/api/treaties").json()["treaties"]) == 2
-    assert len(client.get("/api/treaties").json()["research_only"]) == 24
+    assert len(client.get("/api/treaties").json()["treaties"]) == 20
+    assert len(client.get("/api/treaties").json()["research_only"]) == 6
+    directory = client.get("/api/treaties").json()
+    assert len(directory["screened"]) == 20
+    assert set(directory["screened"]) == {row["corridor"] for row in directory["treaties"]}
+    assert all(row["national"]["shipment_screen"] for row in directory["treaties"])
+    assert not set(directory["screened"]).intersection(directory["research_only"])
+    assert len(client.get("/api/suppliers").json()["suppliers"]) == 20
     assert len(client.get("/api/suppliers").json()["research_leads"]) == 3
 
 

@@ -8,7 +8,9 @@ from __future__ import annotations
 from datetime import date
 import re
 
+from cepa.duration_text import days_ar, days_en
 from cepa.controls import review_documents
+from cepa.import_duty import basis_text
 from cepa.engine import evaluate_shipment
 from cepa.intent import MODEL, normalize
 from cepa.models import ShipmentInput
@@ -81,7 +83,10 @@ def _planning(shipment, days, case, use_quotes):
     target, window = dated_shipment(shipment, today, days)
     available = window.supply_days
     v = evaluate_shipment(target)
-    docs = review_documents(target, v.contradictions)
+    # Hypotheticals must earn their own document check. Only reuse any invoice
+    # receipt for an identical case. The receipt is independently revalidated.
+    current = case if case and target.model_dump() == case.get("shipment") else None
+    docs = review_documents(target, v.contradictions, case=current)
     result = {"days": days, "available_days": available, "through": window.deliver_by.isoformat(), **window.fields(),
               "screen": v.status, "documents": docs["overall_status"], "release_ready": docs["release_ready"], "rows": [], "pick": None}
     if (v.status != "DOES_NOT_QUALIFY" or not v.swap_plans or len(v.swap_plans[0].swaps) != 1
@@ -91,7 +96,8 @@ def _planning(shipment, days, case, use_quotes):
     swap = v.swap_plans[0].swaps[0]
     quotes = case.get("quotes", []) if use_quotes and case.get("target_line_id") == swap.line_id else []
     options = rank_candidates(swap, v.duty_at_stake_per_shipment_aed, available, quotes=quotes,
-                              on=today, through=window.ship_by)
+                              on=today, through=window.ship_by, excluded=case.get("excluded_suppliers", []),
+                              limit=case.get("max_extra_aed"))
     result["rows"] = [{k: row[k] for k in ("name", "basis", "lead_days", "eligible", "exclusions",
                                            "estimated_extra_aed", "estimated_joint_aed")} for row in options]
     result["target_line_id"] = swap.line_id
@@ -99,7 +105,75 @@ def _planning(shipment, days, case, use_quotes):
     return result
 
 
-def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, days=12, language="auto"):
+def _named_options(question, current):
+    """Bind the comparison to the named catalogue options. Don't treat an article as supplier A."""
+    requested = set(re.findall(r"\b(?:supplier|vendor|option|factory|المورد|مصنع|الخيار)\s+([a-z])\b",
+                               question.lower()))
+    available = {s["supplier_id"].split("-")[-1] for s in current.get("candidate_suppliers", [])}
+    for letter in re.findall(r"\b([a-zA-Z])\b", question):
+        if letter.upper() in available and (letter != "a" or re.search(r"\ba\s*(?:[?؟!]|$)", question)):
+            requested.add(letter)
+    labels = {f"Supplier {v.upper()}" for v in requested}
+    for row in current.get("candidate_suppliers", []):
+        key = row["supplier_id"]
+        if "-SAMPLE-" in key:
+            continue
+        aliases = (key, row["name"], key.split("-")[1], row["name"].split(" (")[0])
+        if any(len(a) >= 3 and re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", question, re.I) for a in aliases):
+            labels.add(row["name"])
+    return labels
+
+
+def _compare(projected, names, ar):
+    """Render costs, dates and exclusions from the same ranked projection as the agent."""
+    def t(en, arabic):
+        return arabic if ar else en
+
+    rows = projected["rows"]
+    chosen = projected["pick"]
+    days = projected["available_days"]
+    target = {r["name"] for r in rows if r["name"] in names}
+    outside = names - target
+    if chosen:
+        target.add(chosen["name"])
+    if not names or len(target) == 1 and not outside:
+        target.update(r["name"] for r in rows[:3])
+    phrases = []
+    if outside:
+        subjects = ", ".join(sorted(outside))
+        phrases.append(t(f"{subjects} is outside the options for this input.", f"لا توجد بيانات للمورد المحدد هنا ({subjects})."))
+    for row in rows:
+        if row["name"] not in target:
+            continue
+        source = t("quote", "عرض") if row["basis"] == "quote" else t("estimate", "تقدير")
+        time = row["lead_days"]
+        delta = row["estimated_extra_aed"]
+        timing = t(days_en(time), days_ar(time)) if time else t("timing unclear", "المدة غير معروفة")
+        cost = (t("cost unclear", "التكلفة غير معروفة") if delta is None else
+                t(f"{_amt(abs(delta))} " + ("less" if delta < 0 else "extra"),
+                  f"{_amt(abs(delta))} " + ("توفير" if delta < 0 else "إضافية")))
+        detail = f"{row['name']} ({source}) · {timing} · {cost}"
+        reasons = []
+        if time and time > days:
+            reasons.append(t(f"{days_en(time-days)} late", f"تأخير بمقدار {days_ar(time-days, oblique=True)}"))
+        for reason in row["exclusions"]:
+            if reason.startswith("Outside ") or reason.startswith("Missing "):
+                continue
+            reasons.append(t(reason, {"Already considered":"سبق النظر فيه", "Declined by exporter":"استبعده المصدّر",
+                "Review quote evidence":"يلزم مراجعة الأدلة", "Above exporter cost limit":"فوق سقف التكلفة",
+                "No combined benefit":"لا توجد منفعة مشتركة"}.get(reason, "يلزم التحقق")))
+        if reasons:
+            detail += " · " + ", ".join(reasons)
+        elif row["eligible"] and chosen == row:
+            detail += t(" · lowest eligible cost", " · أقل تكلفة مستوفية")
+        phrases.append(detail)
+    phrases.append(t(f"The window is {days_en(days)}. No change to your case.",
+                     f"المهلة {days_ar(days)}. لم تتغيّر الشحنة."))
+    return "\n".join(phrases)
+
+
+def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, days=12, language="auto",
+           suggested_tool=None):
     c = case or {}
     if not c and shipment is None:
         raise ValueError("Select a shipment before asking a question.")
@@ -132,9 +206,29 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         prediction["intent"] = "control"
         return out("approval_policy", t("This question box is read-only. Use the review controls for each named supplier and the final record. Nothing was sent or changed.",
                                        "الأسئلة للقراءة فقط. استخدم أزرار المراجعة لاعتماد كل مورد والسجل النهائي. لم يتغير أو يرسل أي شيء."))
+    from cepa import case_activity
+    if c and case_activity.requested(question):
+        prediction["intent"] = "control"
+        rows = (c.get("conversation") or {}).get("receipts", [])
+        introduction = t("Supplier delivery receipts", "إيصالات مراسلة الموردين")
+        if rows:
+            return out("delivery_receipts", introduction + "\n" + "\n".join(
+                row["ar" if ar else "en"] for row in rows))
+        return out("delivery_receipts", t(
+            "No WhatsApp delivery receipt is recorded for this shipment. Approval and drafts alone do not establish delivery.",
+            "لا يوجد إيصال تسليم عبر واتساب لهذه الشحنة. لا يثبت الاعتماد أو إعداد المسودة وصول الرسالة."))
+    from cepa import levy_chat
+    if result:=levy_chat.query(question,{"shipment":shipment.model_dump(),"verdict":current}):
+        _,messages,detail=result
+        prediction["intent"]="duty"
+        return out("schedule_evidence",t(*messages),**detail)
     validity = re.search(r"\b(?:valid|validity|expires?|expiry|expiration|صلاحيه|صلاحية|انتهاء|ينتهي)\b", norm)
     meaning = _window_meaning(norm)
     reserve = meaning == "reserve"
+    if amounts and not validity and re.search(r"\b(?:forward by|back by|push(?:ed)? back|earlier|later|sooner|extend by|"
+                                             r"extra days?|more days?|fewer days?|days? (?:less|more)|أبكر|قبل الموعد|بعد الموعد)\b",norm):
+        return out("clarify_window", t("How many calendar days in total from today? I won’t treat a change in days as the new deadline.",
+                                      "كم يوماً تقويمياً متبقياً من اليوم بعد التعديل؟ لن أعتبر عدد أيام التغيير المهلة الجديدة."))
     if amounts and not validity and meaning == "unclear":
         return out("clarify_window", t(
             "Do you mean the shipping deadline, time after delivery or a supplier promise? "
@@ -156,6 +250,17 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
           re.search(r"\d\s*[%٪]|\b(?:why|لماذا|ليش)\s*\d{1,2}\s*[?؟]?$", question, re.I)
           and not re.search(r"\b(?:tax|duty|surcharge|levy|customs|tariff|جمارك|رسوم)\b", norm)):
         prediction["intent"] = intent = "origin"
+    # A local language model may select a read-only tool. It supplies no facts
+    # or arguments, and it cannot bypass the window, validity or write guards.
+    if (suggested_tool in {"split", "origin", "deadline", "documents", "quote", "supplier", "duty", "sources"}
+            and not amounts and not validity and not reserve):
+        prediction["intent"] = intent = suggested_tool
+        prediction["model_tool"] = suggested_tool
+    named = _named_options(question, c) if c else set()
+    compare = bool(re.search(r"\b(?:compare|alternatives|options|fastest|cheapest|faster|cheaper|versus|vs|قارن|البدائل|الاسرع|الارخص)\b", norm))
+    if c and not amounts and not validity and (named or compare and intent in {"supplier","clarify"}):
+        prediction.pop("model_tool",None)
+        prediction["intent"] = intent = "supplier"
     info = current["evidence"]
     refs = info["sources"]
     original = c.get("initial_verdict", current)
@@ -174,11 +279,11 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             left = max(0, (date.fromisoformat(c["deliver_by"]) - as_of_today()).days)
             if shipment.post_delivery_days:
                 return out("delivery_clock", t(
-                    f"Inputs are due {c['deliver_by']}. {left} days remain to receive them. "
-                    f"{shipment.post_delivery_days} days are reserved before shipment on {c['ship_by']}.",
-                    f"تسليم المواد حتى {c['deliver_by']}. المتبقي {left} يومًا. حُجز {shipment.post_delivery_days} يومًا حتى الشحن في {c['ship_by']}."))
-            return out("delivery_clock", t(f"Delivery is due by {c['deliver_by']}. There are {left} calendar days left. The case started with {c['bank_lc_max_lead_days']} days.",
-                                           f"تاريخ التسليم {c['deliver_by']}. المتبقي {left} يوماً تقويمياً من أصل {c['bank_lc_max_lead_days']}."))
+                    f"Inputs are due {c['deliver_by']}. {days_en(left)} {'remain' if left != 1 else 'remains'} to receive them. "
+                    f"{days_en(shipment.post_delivery_days)} {'is' if shipment.post_delivery_days == 1 else 'are'} reserved before shipment on {c['ship_by']}.",
+                    f"تسليم المواد حتى {c['deliver_by']}. المتبقي {days_ar(left)}. المدة المحجوزة {days_ar(shipment.post_delivery_days)} حتى الشحن في {c['ship_by']}."))
+            return out("delivery_clock", t(f"Delivery is due by {c['deliver_by']}. There {'is' if left == 1 else 'are'} {days_en(left, 'calendar')} left. The case started with {days_en(c['bank_lc_max_lead_days'])}.",
+                                           f"تاريخ التسليم {c['deliver_by']}. المتبقي {days_ar(left, calendar=True)} من أصل {c['bank_lc_max_lead_days']}."))
         if reserve and amounts:
             # A production allowance shortens the supplier window. Never bring
             # the shipment itself forward to make expiring evidence pass.
@@ -188,21 +293,23 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         projected = _planning(shipment, amounts[0] if amounts and not reserve else days, c, True)
         candidate = projected["pick"]
         count = projected["available_days"]
-        sentence = t(f"The usable window is {count} days, through {projected['through']}. ",
-                     f"المهلة المتاحة {count} يوماً حتى {projected['through']}. ")
+        sentence = t(f"The usable window is {days_en(count)}, through {projected['through']}. ",
+                     f"المهلة المتاحة {days_ar(count)} حتى {projected['through']}. ")
         if shipment.post_delivery_days:
-            sentence = t(f"Reserve {shipment.post_delivery_days} days after delivery. Inputs have {count} days, "
+            sentence = t(f"Reserve {days_en(shipment.post_delivery_days)} after delivery. Inputs have {days_en(count)}, "
                          f"through {projected['through']}. Shipment by {projected['ship_by']}. ",
-                         f"حُجز {shipment.post_delivery_days} يومًا بعد التسليم. مهلة التوريد {count} يومًا حتى {projected['through']}. "
+                         f"المدة المحجوزة بعد التسليم {days_ar(shipment.post_delivery_days)}. مهلة التوريد {days_ar(count)} حتى {projected['through']}. "
                          f"الشحن في موعد أقصاه {projected['ship_by']}. ")
+        if named and projected["rows"]:
+            return out("rank_candidates", _compare(projected, named, ar), projection=projected)
         if projected.get("hold"):
             sentence += t("Sourcing is on hold. " + projected["hold"], "التوريد متوقف. راجع نتيجة المنشأ والمستندات. ")
         elif not candidate:
             sentence += t("No option fits. Escalate to the buyer.", "لا يوجد خيار مناسب. راجع المشتري.")
         else:
             source = t("quote", "العرض") if candidate["basis"] == "quote" else t("estimate", "التقدير")
-            sentence += t(f"{candidate['name']} leads on cost at {candidate['lead_days']} days ({source}). The modelled combined benefit is {_amt(candidate['estimated_joint_aed'])}.",
-                          f"أقل تكلفة متاحة من {candidate['name']} خلال {candidate['lead_days']} يوماً حسب {source}. صافي المنفعة المشتركة {_amt(candidate['estimated_joint_aed'])}.")
+            sentence += t(f"{candidate['name']} leads on cost at {days_en(candidate['lead_days'])} ({source}). The modelled combined benefit is {_amt(candidate['estimated_joint_aed'])}.",
+                          f"أقل تكلفة متاحة من {candidate['name']} خلال {days_ar(candidate['lead_days'], oblique=True)} حسب {source}. صافي المنفعة المشتركة {_amt(candidate['estimated_joint_aed'])}.")
         if candidate and not projected["release_ready"]:
             sentence += t(" Planning only. Complete the document checks before release.",
                           " للتخطيط فقط. أكمل فحص المستندات قبل إصدار السجل.")
@@ -210,9 +317,24 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
                       " هذه محاكاة بالشروط المعروفة والتقديرات من اليوم. لم يتغير الملف.")
         return out("rank_candidates", sentence, projection=projected)
     if intent == "privacy":
-        return out("retention_policy", t("Use redacted samples only. Server cases are scoped to a browser cookie. Access expires after 24 hours or earlier on restart or deletion. Expired rows are purged on a later write. The sandbox database is not application-encrypted. The public seal check hides shipment details.",
-                                         "استخدم بيانات تجريبية منقحة فقط. ترتبط الملفات بملف تعريف الارتباط وتتاح لمدة 24 ساعة كحد أقصى. تُزال السجلات المنتهية عند عملية كتابة لاحقة. لا يشفّر التطبيق قاعدة البيانات. التحقق العام لا يعرض تفاصيل الشحنة."))
+        if c.get("channel","").startswith("whatsapp_"):
+            return out("retention_policy",t("Use redacted test data. The default window is 24 hours. An exercise or a retained journal can have its own expiry. Check the session before sharing. The local database is not application-encrypted. Copies on phones and downloaded files are outside this timer.",
+                                             "استخدم بيانات اختبار منقحة. المدة الافتراضية ٢٤ ساعة. قد تختلف مدة المحاكاة أو السجل المحفوظ، فراجع إعدادات الجلسة قبل المشاركة. قاعدة البيانات المحلية غير مشفّرة على مستوى التطبيق. لا تشمل المهلة النسخ المنزّلة أو الموجودة على الهواتف."))
+        return out("retention_policy", t("Use redacted samples only. Your browser session normally lasts 24 hours. Exercises and retained journals have separate expiry settings. Deletion can end access earlier. Expired rows are purged on a later write. The sandbox database is not application-encrypted. The public seal check hides shipment details.",
+                                         "استخدم بيانات تجريبية منقحة فقط. مدة الجلسة الافتراضية ٢٤ ساعة. للمحاكاة والسجلات المحفوظة تواريخ انتهاء مستقلة، وقد ينهي الحذف الوصول قبل ذلك. تُزال السجلات المنتهية عند عملية كتابة لاحقة. لا يشفّر التطبيق قاعدة البيانات. التحقق العام لا يعرض تفاصيل الشحنة."))
     if intent == "control":
+        conversation = c.get("conversation") or {}
+        if conversation.get("receipts") or conversation.get("mode") == "paired" and c.get("channel") == "whatsapp_directory":
+            en = [r["en"] for r in conversation.get("receipts", [])]
+            ar = [r["ar"] for r in conversation.get("receipts", [])]
+            return out("approval_policy", t(
+                "WhatsApp supplier requests need explicit authority. No orders, certificates or filings. "
+                + ("Latest receipts · " + " / ".join(en[-4:]) if en else "No delivery receipt recorded."),
+                "تتطلب مراسلة المورد عبر واتساب تفويضاً صريحاً. لا شراء أو إصدار شهادات أو تقديم رسمي. "
+                + ("أحدث الإيصالات · " + " / ".join(ar[-4:]) if ar else "لا يوجد إيصال تسليم مسجّل.")))
+        if conversation.get("mode") == "paired":
+            return out("approval_policy", t("Only an approved test handset can receive a sample request and one same-terms follow-up. Say “Activity” for delivery receipts. No purchases, certificates or filings.",
+                                           "يمكن إرسال طلب تجريبي ومتابعة واحدة بالشروط نفسها لهاتف الاختبار المعتمد فقط. أرسل «النشاط» للإيصالات. لا شراء أو إصدار أو تقديم."))
         action = c.get("next_action", "Review the shipment and any gaps before sourcing.")
         return out("approval_policy", t(f"{action} Each simulated recipient and the final record need human approval. No external message, purchase, certificate or filing. A seal verifies record integrity only.",
                                         "راجع خطوة الملف المعروضة. يتطلب كل مورد والسجل النهائي موافقة بشرية. لا يتم إرسال طلب أو شراء أو إصدار شهادة أو تقديم جمركي. الختم يتحقق من سلامة السجل فقط."))
@@ -242,23 +364,37 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             return out("quote_terms", t("Conflicting or unsafe text. Get a corrected reply. " + q["issues"][0],
                                         "يتضمن الرد نصاً متعارضاً أو غير آمن. اطلب عرضاً مصححاً."))
         lead = q["lead_time_days"] or "—"
-        terms = f"{_amt(q['quoted_price_aed'])} · {lead}"
+        price = _amt(q["quoted_price_aed"])
         expiry = q["origin_declaration_valid_until"] or "—"
         validity = q.get("quote_valid_until") or t("unconfirmed", "غير محدد")
-        return out("quote_terms", t(f"{terms} calendar days to deliver. Quote expiry {validity}. Declaration expiry {expiry}. "
+        return out("quote_terms", t(f"{price} · {days_en(lead, 'calendar')} to deliver. Quote expiry {validity}. Declaration expiry {expiry}. "
                                     + (q["hold_reasons"][0] if q["hold_reasons"] else "No independent issuer verification."),
-                                    f"{terms} يوماً تقويمياً للتسليم. انتهاء العرض {validity}. انتهاء الإقرار {expiry}. لم يتم التحقق لدى الجهة المصدرة."),
+                                    f"{price} · {days_ar(lead, calendar=True)} للتسليم. انتهاء العرض {validity}. انتهاء الإقرار {expiry}. لم يتم التحقق لدى الجهة المصدرة."),
                    evidence=q["evidence_spans"][:4])
     if intent == "sources":
         return out("schedule_evidence", t(f"{current['treaty_name']} · HS {current['product_hs_code']} · {info['as_of']}. Follow the linked sources. Confirm classification and amendments with a broker." if refs else "No verified source for this selection.",
                                           f"{current['treaty_name']} · HS {current['product_hs_code']} · {info['as_of']}. راجع المراجع وتحقق من التصنيف والتعديلات مع وسيط جمركي." if refs else "لا يوجد مصدر مؤكد لهذا الاختيار."), sources=refs)
+    if (intent in ("origin", "duty") and current["status"] == "HOLD_EVIDENCE"
+            and (check := current["evidence"].get("national", {}).get("process_check")) and check["required"]):
+        return out("evaluate_shipment", t(*check["note"]) + " " + t(*check["place"]),
+                   sources=[dict(label=f"Rule 7 · p. {p['page']}", url=p["url"], kind="rule")
+                            for p in check["sources"]])
+    advisory = current["evidence"].get("indonesia_advisory")
+    if advisory and intent in ("origin", "duty"):
+        from cepa.indonesia_advisory import message
+        return out("evaluate_shipment", t(*message(advisory)), sources=advisory["sources"])
     if intent == "origin":
+        if current["status"] in ("QUALIFIES", "DOES_NOT_QUALIFY") and current["evidence"].get("material_test"):
+            from cepa.formula_labels import materials_answer
+            return out("evaluate_shipment", materials_answer(current, ar=ar), sources=refs[:2])
         best = next((x for x in current["rvc_checks"] if x["method"] == current["best_rvc_method"]), None)
         if not best or current["status"] not in ("QUALIFIES", "DOES_NOT_QUALIFY"):
             return out("evaluate_shipment", t(current["headline"] + ". " + current["plain_english_summary"],
                                               "راجع حالة فحص المنشأ والمستندات والأسئلة المفتوحة. لا يمكن اعتماد النسبة وحدها."), sources=refs[:1])
-        math = f"{best['method']} · {best['explanation']}"
-        rule = current["psr_rule_code"] + "."
+        from cepa.formula_labels import arabic
+        math = f"{arabic(best['method']) if ar else best['method']} · {best['explanation']}"
+        code = current["psr_rule_code"]
+        rule = (arabic(code) if ar else code) + "."
         if re.search(r"%|٪|threshold|limit|نسب|الحد", question, re.I):
             cutoffs = {k: x["required_pct"] for k, key in (("EXW", "Ex-Works"), ("FOB", "FOB"))
                        for x in current["rvc_checks"] if x["method"].startswith(key) and x["required_pct"]}
@@ -269,26 +405,44 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
         result = t(current["headline"], "اجتاز فحص المنشأ المبدئي" if current["status"] == "QUALIFIES" else "لم يجتز فحص المنشأ المبدئي")
         return out("evaluate_shipment", t(f"{result}. {math} {rule}"
                                           + (f" The value gap is {_amt(gap)}." if gap > 0 else ""),
-                                          f"{result}. {math} {rule} فجوة القيمة {_amt(gap)}."), sources=refs[:2])
+                                          f"{result}. {math} {rule}" + (f" فجوة القيمة {_amt(gap)}." if gap > 0 else "")), sources=refs[:2])
+    duty_basis = t(*basis_text(current["economics"].get("comparison_basis")))
     if intent == "duty":
         e = current["economics"]
         if not e or not e["available"]:
             return out("estimate", t("No supported duty comparison. " + current["headline"],
                                      "لا تتوفر مقارنة للرسوم. راجع نطاق الفحص والأدلة."), sources=refs[:1])
-        math = (f"{_amt(e['basis_aed'])} × ({e['comparison_pct']:g}% − {e['preference_pct']:g}%) × "
-                f"{1+e['assumed_surcharge_pct']/100:g} = {_amt(e['buyer_gross_aed'])}.")
-        return out("estimate", t(f"{math} This is conditional importer relief. The customs value and {e['assumed_surcharge_pct']:g}% surcharge on duty are assumptions. No claim has been made.",
-                                 f"{math} فرق مشروط لصالح المستورد. القيمة الجمركية والرسم الإضافي البالغ {e['assumed_surcharge_pct']:g}% على الرسوم افتراضات. لم يقدم طلب."),
-                   sources=[x for x in refs if x["kind"] in ("schedule", "notification", "surcharge")])
+        from cepa.economics import comparison_sources, lower_duty_message
+        from cepa.channel_policy import duty_message, number
+        title = duty_basis + ". "
+        rates = t(
+            f"On {_amt(e['basis_aed'])}, reference {e['comparison_pct']:g}%, published {e['preference_pct']:g}%. ",
+            f"على قيمة {_amt(e['basis_aed'])}، النسبة المرجعية {e['comparison_pct']:g}٪ والمنشورة {e['preference_pct']:g}٪. ")
+        if lower := lower_duty_message(e):
+            summary = rates + t(*lower)
+        else:
+            # Deduct the separately rounded levies, including the assumed surcharge.
+            difference = (f"{_amt(e['comparison_aed'])} − {_amt(e['preference_aed'])}"
+                          f" = {_amt(e['buyer_gross_aed'])}. ")
+            summary = rates + difference + t(*duty_message(e, number(e["buyer_gross_aed"])))
+        explanation = t(
+            f" Customs value and {e['assumed_surcharge_pct']:g}% surcharge on duty are assumptions. No claim has been made.",
+            f" القيمة الجمركية والرسم الإضافي البالغ {e['assumed_surcharge_pct']:g}% على الرسوم افتراضات. لم يقدم طلب.")
+        return out("estimate", title + summary + explanation, sources=comparison_sources(info))
     if intent == "split":
         deal = c.get("deal")
         buyer = original.get("duty_at_stake_per_shipment_aed")
         supplier = c.get("selected_supplier")
+        from cepa.economics import duty_payer
+        payer = duty_payer(shipment)
         if deal:
             cost, net = deal["switch_cost_aed"], deal["combined_net_aed"]
             label = t("Reviewed quote", "عرض قيد المراجعة")
+            if not payer or deal.get("buyer_increment_aed") is None:
+                return out("deal", t(f"Combined change {_amt(net)}. Confirm the trade term and duty payer to split it.",
+                                     f"التغير المشترك {_amt(net)}. أكد شرط التجارة ومن يدفع الرسم لتوزيع المنفعة."))
             if c.get("has_pack"):
-                return out("deal", t(f"The record assumes a buyer contribution of {_amt(deal['assumed_transfer_aed'])}. "
+                return out("deal", duty_basis + ". " + t(f"The record assumes a buyer contribution of {_amt(deal['assumed_transfer_aed'])}. "
                                      f"Buyer retains {_amt(deal['buyer_increment_aed'])}. Exporter change {_amt(deal['exporter_increment_aed'])}. "
                                      f"Combined upside {_amt(net)}. Reprice and recheck before agreement.",
                                      f"يفترض السجل مساهمة من المشتري قدرها {_amt(deal['assumed_transfer_aed'])}. "
@@ -305,7 +459,16 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             label = t("Initial estimate", "تقدير أولي")
         else:
             return out("deal", t("There is no current priced sourcing proposal to split.", "لا يوجد مقترح توريد قابل للتسعير حالياً."))
-        return out("deal", t(f"{label}. The buyer could save {_amt(buyer)}. The exporter’s cost changes by {_amt(cost)}. Combined upside is {_amt(net)}. A transfer of {_amt(max(cost,0))} would cover any extra cost at fixed values. Recheck revised terms.",
+        if not payer:
+            return out("deal", t("Confirm the trade term and duty payer to split this estimate.",
+                                 "أكد شرط التجارة ومن يدفع الرسم لتوزيع المنفعة."))
+        if payer == "seller":
+            return out("deal", duty_basis + ". " + t(
+                f"{label}. At a fixed DDP price the seller pays duty. Conditional duty difference {_amt(buyer)}. "
+                f"Exporter cost change {_amt(cost)}. Exporter net {_amt(net)}. Buyer change AED 0.",
+                f"{label}. عند ثبات سعر DDP يدفع البائع الرسوم. فرق الرسم المشروط {_amt(buyer)}. "
+                f"تغير تكلفة المصدّر {_amt(cost)}. صافي المصدّر {_amt(net)}. لا تغيير للمشتري."))
+        return out("deal", duty_basis + ". " + t(f"{label}. The buyer could save {_amt(buyer)}. The exporter’s cost changes by {_amt(cost)}. Combined upside is {_amt(net)}. A transfer of {_amt(max(cost,0))} would cover any extra cost at fixed values. Recheck revised terms.",
                              f"{label}. وفر المشتري المحتمل {_amt(buyer)}. تغير تكلفة المصدر {_amt(cost)}. الصافي المشترك {_amt(net)}. يغطي تحويل {_amt(max(cost,0))} أي زيادة عند ثبات القيم. أعد التقييم عند تغيير الشروط."))
     if intent == "supplier":
         if not c:
@@ -314,6 +477,12 @@ def answer(question: str, *, shipment: ShipmentInput | None = None, case=None, d
             swap = plans[0]["swaps"][0]
             return out("find_swaps", t(f"Test {swap['line_id']} · {swap['description']}. It is marked replaceable. Its {_amt(swap['current_cost_aed'])} counts as non-originating. The plan needs evidence of origin and a confirmed quote.",
                                        f"اختبر {swap['line_id']} وهو قابل للاستبدال. قيمته {_amt(swap['current_cost_aed'])} ضمن المدخلات غير المستوفية للمنشأ. يلزم عرض مؤكد وإثبات منشأ."))
+        if named or compare:
+            # A current comparison keeps the actual due date even after midnight.
+            fixed = shipment.model_copy(update={"expected_shipment_date": c["ship_by"]})
+            projection = _planning(fixed, days, c, True)
+            if projection["rows"]:
+                return out("rank_candidates", _compare(projection, named, ar), projection=projection)
         conflicts = [e["summary"] for e in c["events"] if e["event_type"] == "CONFLICT_DETECTED_REPLANNING"]
         s = c.get("selected_supplier")
         if not s or c["state"] == "ESCALATED":

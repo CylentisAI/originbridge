@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4e44">
+  <title>OriginBridge · WhatsApp agent</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/conversation.css">
+  <script type="module" src="/static/conversation.js"></script>
+</head>
+<body>
+  <div id="frame">
+    <header id="toolbar"></header>
+    <main id="room">
+      <section id="conversation" aria-labelledby="agent-name">
+        <div id="profile"></div>
+        <div id="progress"></div>
+        <div id="scroll"><div id="wa-stream"><div id="stream"></div></div></div>
+        <div id="notice" role="status" aria-live="polite" hidden></div>
+        <form id="compose" autocomplete="off"></form>
+      </section>
+      <aside id="summary" aria-labelledby="summary-heading"></aside>
+    </main>
+  </div>
+  <dialog id="overlay"></dialog>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to use the WhatsApp agent.</noscript>
+</body>
+</html>

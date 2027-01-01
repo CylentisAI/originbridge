@@ -1,0 +1,3030 @@
+{
+  "ID": {
+    "entry": "2023-09-01",
+    "entry_source": "https://jdih.kemenkeu.go.id/dok/pmk-87-tahun-2023",
+    "nomenclature": "Indonesian eight-digit import lines in PMK 87/2023 using the BTKI 2022 classification. The separate treaty schedule uses HS 2017.",
+    "staging": "PMK 87/2023 Art. 1 and Annex A apply from 1 September 2023, then each 1 January through 2033 and later. Compare any lower ordinary duty under Art. 3(2). Quota provisions in Annex B require separate evidence.",
+    "limitations": "Confirm the operative PSR list, national classification, remedies, quotas, consignment and Form IUAE. The treaty gives 12 months for a PSR annex. Publication and current scope for these codes remain unconfirmed. Recheck the ordinary rate and any special classification before estimating.",
+    "references": [
+      {
+        "title": "Indonesia · tariff schedule and lower ordinary duty",
+        "url": "https://jdih.kemenkeu.go.id/api/download/4c80abfe-9780-4cc5-a8ad-631b880a7187/2023pmkeuangan087.pdf#page=3",
+        "where": "Arts. 1–4, pp. 3–5 and Annex A"
+      },
+      {
+        "title": "Indonesia · import origin criteria",
+        "url": "https://jdih.kemenkeu.go.id/api/download/2e1419b5-2419-4629-a7d8-47900e7c065a/2023pmkeuangan088.pdf#page=8",
+        "where": "Art. 4(2)–(3), pp. 7–8 and Annex A, pp. 24–28"
+      },
+      {
+        "title": "Indonesia · classification and Form IUAE",
+        "url": "https://jdih.kemenkeu.go.id/api/download/2e1419b5-2419-4629-a7d8-47900e7c065a/2023pmkeuangan088.pdf#page=15",
+        "where": "Art. 11(3)(e), p. 15. Form IUAE notes, p. 30, boxes 7 and 8"
+      },
+      {
+        "title": "IUAE CEPA · origin and PSR mandate",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae_indonesia_cepa_eng#page=32",
+        "where": "Arts. 3.4–3.9, pp. 32–36. Consignment, free zones and proof, pp. 37–40. Form IUAE, p. 52"
+      },
+      {
+        "title": "Indonesia · official IUAE document register",
+        "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/document-perjanjian-iuae-cepa-as-of-9jan26.pdf",
+        "where": "Document index dated 9 January 2026 in filename. This register alone cannot exclude later changes."
+      },
+      {
+        "title": "Indonesia · HS 2017 agreement schedule",
+        "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/03---indonesias-schedule-of-commitments-on-tig.pdf#page=463",
+        "where": "PDF pp. 72, 155, 193, 378, 463. Compare the different 8481.80 splits on p. 463."
+      },
+      {
+        "title": "Indonesia · general classification and amendment history",
+        "url": "https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022/overview",
+        "where": "PMK 26/2022 and amendments 10/2024, 62/2025, 50/2026, 68/2026."
+      },
+      {
+        "title": "Indonesia · Chapter 98 provisions",
+        "url": "https://jdih.kemenkeu.go.id/api/download/11a0ec3c-7cde-4dac-a02a-9f06d7e650f0/2026pmkeuangan050.pdf#page=422",
+        "where": "PMK 50/2026, Annex III, pp. 422–425. Aircraft components only."
+      },
+      {
+        "title": "Indonesia · temporary plastics measure",
+        "url": "https://jdih.kemenkeu.go.id/api/download/ad3eaf94-d53c-46c7-98c4-dddd0cc4c2d6/2026pmkeuangan068.pdf#page=3",
+        "where": "PMK 68/2026, Art. I inserting Art. 4B, p. 3. Only six listed 3901 and 3902 lines."
+      },
+      {
+        "title": "Indonesia · PMK 87/2023, Annex A",
+        "url": "https://jdih.kemenkeu.go.id/api/download/4c80abfe-9780-4cc5-a8ad-631b880a7187/2023pmkeuangan087.pdf",
+        "where": "Arts. 1–5 pp. 3–5 and Annex A pp. 7–489"
+      },
+      {
+        "title": "Indonesia · PMK 88/2023, implementation and origin",
+        "url": "https://jdih.kemenkeu.go.id/api/download/2e1419b5-2419-4629-a7d8-47900e7c065a/2023pmkeuangan088.pdf",
+        "where": "Arts. 3–5, Annex A pp. 23–28"
+      },
+      {
+        "title": "Indonesia · IUAE legal text on goods",
+        "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/iuae-cepa-legal-text-in-goods.pdf",
+        "where": "Chapter 3 Art. 3.4(1)–(3), pp. 24–25 including development of a PSR annex"
+      }
+    ],
+    "checks": [
+      {
+        "code": "18069010",
+        "locator": 62,
+        "label": "Chocolate confectionery in tablets or pastilles",
+        "base": "",
+        "category": "",
+        "periods": [
+          "17.1",
+          "14.3",
+          "11.4",
+          "8.6",
+          "5.7",
+          "2.9",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 1453
+      },
+      {
+        "code": "18069030",
+        "locator": 62,
+        "label": "Flour, meal, starch or malt-extract preparations with 40–50% cocoa by weight on a totally defatted basis",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8",
+          "6",
+          "4",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 1454
+      },
+      {
+        "code": "18069040",
+        "locator": 63,
+        "label": "Preparations of headings 0401–0404 for infants or young children, 5–10% cocoa by weight on a totally defatted basis, outside retail packs",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 1455
+      },
+      {
+        "code": "18069090",
+        "locator": 63,
+        "label": "Other food preparations with cocoa",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 1456
+      },
+      {
+        "code": "33041000",
+        "locator": 128,
+        "label": "Lip make-up",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3009
+      },
+      {
+        "code": "33042000",
+        "locator": 128,
+        "label": "Eye make-up",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8",
+          "6",
+          "4",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3010
+      },
+      {
+        "code": "33043000",
+        "locator": 128,
+        "label": "Manicure or pedicure preparations",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3011
+      },
+      {
+        "code": "33049100",
+        "locator": 128,
+        "label": "Powders, including pressed",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3012
+      },
+      {
+        "code": "33049920",
+        "locator": 128,
+        "label": "Anti-acne preparations",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3013
+      },
+      {
+        "code": "33049930",
+        "locator": 128,
+        "label": "Other face or skin creams and lotions",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3014
+      },
+      {
+        "code": "33049990",
+        "locator": 128,
+        "label": "Other preparations in 3304.99",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3015
+      },
+      {
+        "code": "39233020",
+        "locator": 158,
+        "label": "Multilayer glass-reinforced vessels for compressed or liquefied gas",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3719
+      },
+      {
+        "code": "39233090",
+        "locator": 158,
+        "label": "Other carboys, bottles and similar plastic containers",
+        "base": "",
+        "category": "",
+        "periods": [
+          "12.9",
+          "10.7",
+          "8.6",
+          "6.4",
+          "4.3",
+          "2.1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 3720
+      },
+      {
+        "code": "76101010",
+        "locator": 302,
+        "label": "Aluminium doors, door frames and door thresholds",
+        "base": "",
+        "category": "",
+        "periods": [
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN",
+          "MFN"
+        ],
+        "staging_verified": false,
+        "stage_note": "PMK 87/2023 p. 302 shows MFN in all eleven periods. The HS 2017 schedule p. 378 marks this line EX. No preferential rate is provided.",
+        "rule_verified": false,
+        "rule_note": "No tariff concession on this line. PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 7057
+      },
+      {
+        "code": "76101090",
+        "locator": 302,
+        "label": "Other articles of 7610.10",
+        "base": "",
+        "category": "",
+        "periods": [
+          "18",
+          "16",
+          "14",
+          "12",
+          "10",
+          "8",
+          "6",
+          "4",
+          "2",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list.",
+        "serial": 7058
+      },
+      {
+        "code": "84818083",
+        "locator": 367,
+        "label": "Specified plastic vehicle fuel shut-off valves, inlet under 1 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.6",
+          "7.1",
+          "5.7",
+          "4.3",
+          "2.9",
+          "1.4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8516
+      },
+      {
+        "code": "84818084",
+        "locator": 367,
+        "label": "Specified plastic vehicle fuel shut-off valves, inlet 1 to 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.6",
+          "7.1",
+          "5.7",
+          "4.3",
+          "2.9",
+          "1.4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8517
+      },
+      {
+        "code": "84818093",
+        "locator": 367,
+        "label": "Specified vehicle fuel shut-off valves of other materials",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4",
+          "3",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8518
+      },
+      {
+        "code": "84818094",
+        "locator": 367,
+        "label": "Other plastic valves, inlet under 1 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.6",
+          "7.1",
+          "5.7",
+          "4.3",
+          "2.9",
+          "1.4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8519
+      },
+      {
+        "code": "84818095",
+        "locator": 367,
+        "label": "Other plastic valves, inlet 1 to 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.6",
+          "7.1",
+          "5.7",
+          "4.3",
+          "2.9",
+          "1.4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8520
+      },
+      {
+        "code": "84818096",
+        "locator": 367,
+        "label": "Other plastic valves, inlet over 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.6",
+          "7.1",
+          "5.7",
+          "4.3",
+          "2.9",
+          "1.4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8521
+      },
+      {
+        "code": "84818097",
+        "locator": 367,
+        "label": "Specified manual valves under 3 kg, treated or stainless steel or nickel",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.6",
+          "7.1",
+          "5.7",
+          "4.3",
+          "2.9",
+          "1.4",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8522
+      },
+      {
+        "code": "84818098",
+        "locator": 367,
+        "label": "Copper or copper-alloy water taps up to 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4",
+          "3",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8523
+      },
+      {
+        "code": "84818099",
+        "locator": 367,
+        "label": "Other items within 8481.80",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4",
+          "3",
+          "2",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "PMK 87/2023 Art. 1 and Annex A. Eleven calendar columns from 2023, with the final column covering 2033 onward. Apply any lower general rate under Art. 3(2).",
+        "rule_verified": false,
+        "rule_note": "PMK 88/2023 Art. 4(2)–(3), p. 8. CTH, QVC of at least 40% FOB or 35% ex-works. A listed PSR overrides all three. The Art. 3.4(2) deadline on treaty p. 32 does not establish which PSR applies. Confirm the current list. Reconcile PMK 87/2023 p. 367 with the different HS 2017 splits on treaty schedule p. 463.",
+        "serial": 8524
+      }
+    ],
+    "verification_notes": [
+      "Apply the Indonesia Customs classification if it differs from Form IUAE under Art. 11(3)(e) on p. 15. Conditions and all documentary requirements still apply.",
+      "The PMK 88/2023 Form IUAE notes p. 30 use EWP in box 8 where the English treaty p. 52 uses EXW. Request the issuer's accepted notation. Do not infer a different QVC formula.",
+      "De minimis under Art. 3.9, pp. 35–36 and PMK 88/2023 Annex A p. 27 concerns a PSR tariff shift. Do not apply it to the general CTH route by default.",
+      "The non-originating value basis in Art. 3.4(3), p. 33 and PMK 88/2023 Annex A, pp. 24–25 differs from an unadjusted BOM total."
+    ]
+  },
+  "VN": {
+    "entry": "2026-02-03",
+    "entry_source": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/143-ndcp.signed.pdf#page=2",
+    "nomenclature": "Vietnam 8-digit tariff, PSRs in HS 2022",
+    "staging": "Decree 143/2026/NĐ-CP Arts. 3, 6. The first column covers 3 February through 31 December 2026. The second covers 2027. Issued 5 May, with overpayment provisions for earlier eligible imports.",
+    "limitations": "An asterisk denies the preference in that period. Confirm UAE import path and valid proof under Art. 4, annual tariff changes and tariff amendments. No 2028 rate. Part numbers 1–3 restart PDF page numbering.",
+    "references": [
+      {
+        "title": "Vietnam · Decree 143/2026/NĐ-CP",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/143-ndcp.signed.pdf",
+        "where": "Arts. 1–6, pp. 2–3"
+      },
+      {
+        "title": "Vietnam · Circular 24/2026/TT-BCT",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/24-bct.pdf",
+        "where": "Circular 24/2026/TT-BCT, Appendix I"
+      },
+      {
+        "title": "Vietnam · consolidated Circular 49/VBHN-BCT",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/49-vbhn-bct.pdf",
+        "where": "Consolidation 49/VBHN-BCT, changes under Circular 26, Art. 7 pp. 5–6, Appendix I pp. 19–27"
+      }
+    ],
+    "checks": [
+      {
+        "code": "18069010",
+        "locator": 72,
+        "label": "Chocolate confectionery in tablets or pastilles",
+        "base": "",
+        "category": "",
+        "periods": [
+          "11.8",
+          "10.6"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 18, p. 22. CTSH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "18069030",
+        "locator": 72,
+        "label": "Flour or malt-based preparation, 40–50% cocoa by weight on a defatted basis",
+        "base": "",
+        "category": "",
+        "periods": [
+          "22.7",
+          "20.5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 18, p. 22. CTSH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "18069040",
+        "locator": 73,
+        "label": "Specified infant or young-child preparations, 5–10% defatted cocoa, non-retail",
+        "base": "",
+        "category": "",
+        "periods": [
+          "22.7",
+          "20.5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 18, p. 22. CTSH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "18069090",
+        "locator": 73,
+        "label": "Other food preparations with cocoa",
+        "base": "",
+        "category": "",
+        "periods": [
+          "16.7",
+          "13.3"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 18, p. 22. CTSH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33041000",
+        "locator": 152,
+        "label": "Lip make-up",
+        "base": "",
+        "category": "",
+        "periods": [
+          "16.7",
+          "13.3"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33042000",
+        "locator": 152,
+        "label": "Eye make-up",
+        "base": "",
+        "category": "",
+        "periods": [
+          "18.3",
+          "14.7"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33043000",
+        "locator": 152,
+        "label": "Manicure or pedicure preparations",
+        "base": "",
+        "category": "",
+        "periods": [
+          "18.3",
+          "14.7"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33049100",
+        "locator": 152,
+        "label": "Powders, including pressed",
+        "base": "",
+        "category": "",
+        "periods": [
+          "18.3",
+          "14.7"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33049920",
+        "locator": 152,
+        "label": "Anti-acne preparations",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33049930",
+        "locator": 152,
+        "label": "Other face or skin creams and lotions",
+        "base": "",
+        "category": "",
+        "periods": [
+          "13.5",
+          "9"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "33049990",
+        "locator": 152,
+        "label": "Other preparations in 3304.99",
+        "base": "",
+        "category": "",
+        "periods": [
+          "13.5",
+          "9"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 33, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "39233020",
+        "locator": 190,
+        "label": "Multilayer glass-reinforced vessels for compressed or liquefied gas",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 39, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "39233090",
+        "locator": 190,
+        "label": "Other carboys, bottles and similar plastic containers",
+        "base": "",
+        "category": "",
+        "periods": [
+          "11.3",
+          "7.5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 39, p. 23. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "76101010",
+        "locator": 364,
+        "label": "Aluminium doors, frames and thresholds",
+        "base": "",
+        "category": "",
+        "periods": [
+          "13.1",
+          "11.3"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 76, p. 26. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "76101090",
+        "locator": 364,
+        "label": "Other articles of 7610.10",
+        "base": "",
+        "category": "",
+        "periods": [
+          "13.1",
+          "11.3"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 76, p. 26. CTH, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818083",
+        "locator": 437,
+        "label": "Specified plastic vehicle fuel shut-off valves, inlet under 1 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818084",
+        "locator": 437,
+        "label": "Specified plastic vehicle fuel shut-off valves, inlet 1 to 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818093",
+        "locator": 437,
+        "label": "Specified vehicle fuel shut-off valves of other materials",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818094",
+        "locator": 438,
+        "label": "Other plastic valves, inlet under 1 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818095",
+        "locator": 438,
+        "label": "Other plastic valves, inlet 1 to 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818096",
+        "locator": 438,
+        "label": "Other plastic valves, inlet over 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818097",
+        "locator": 438,
+        "label": "Specified manual valves under 3 kg, treated or stainless steel or nickel",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818098",
+        "locator": 438,
+        "label": "Copper or copper-alloy water taps up to 2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      },
+      {
+        "code": "84818099",
+        "locator": 438,
+        "label": "Other items within 8481.80",
+        "base": "",
+        "category": "",
+        "periods": [
+          "7.5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "Decree 143/2026 Art. 3(3), Annex. Only 2026 from 3 February and calendar 2027.",
+        "rule_verified": true,
+        "rule_note": "49/VBHN-BCT, Art. 7 and Appendix I HS 2022, notes 1–8 and Ch. 84, p. 26. CTH, with CTSH instead for same-heading goods and their parts or accessories, or QVC of at least 35% ex works."
+      }
+    ]
+  },
+  "KH": {
+    "entry": "2024-01-31",
+    "entry_source": "https://www.trade.gov.ae/sv/uae-cambodia-cepa",
+    "nomenclature": "AHTN 2022",
+    "staging": "Article 2.4 and Annex 2A. A0 starts on entry. A5, A10 and A15 reach duty-free treatment in years 5, 10 and 15 respectively. EX is excluded. Compare lower applied MFN treatment under Art. 2.4(3).",
+    "limitations": "The appendix gives annual percentages. Further confirmation of dated tranche cutovers, any lower general duty and trade remedies is needed. The repeated tail of the PDF is excluded.",
+    "references": [
+      {
+        "title": "Cambodia · Cambodian tariff schedule, AHTN 2022",
+        "url": "https://storageftaportal.moc.gov.kh/1271_UAE%20Cambodia%20CEPA%20Legal%20Text-compressed%C2%A0(1).pdf",
+        "where": "Annex 2A pp. 18–687, footers and annual columns"
+      },
+      {
+        "title": "Cambodia · Ministry of Industry, CEPA chapters and product rules",
+        "url": "https://www.khmersme.gov.kh/wp-content/uploads/2025/01/Comprehensives-Economic-Partnership-Agreement-between-UAE-and-Cambodia_EN_.pdf",
+        "where": "Articles 2.4 p. 9, 3.4 pp. 20–21 and Annex 3A pp. 38–42"
+      }
+    ],
+    "checks": [
+      {
+        "code": "18063100",
+        "locator": 93,
+        "label": "Filled chocolate in blocks, slabs or bars",
+        "base": "35",
+        "category": "EX",
+        "periods": [
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX",
+          "EX"
+        ],
+        "staging_verified": true,
+        "stage_note": "Excluded throughout the table. No preference.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 1451
+      },
+      {
+        "code": "18063200",
+        "locator": 93,
+        "label": "Unfilled chocolate in blocks, slabs or bars",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 1452
+      },
+      {
+        "code": "18069010",
+        "locator": 93,
+        "label": "Chocolate confectionery in tablets or pastilles",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 1453
+      },
+      {
+        "code": "18069030",
+        "locator": 93,
+        "label": "Flour or malt-based preparation, 40–50% cocoa by weight on a defatted basis",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 1454
+      },
+      {
+        "code": "18069040",
+        "locator": 93,
+        "label": "Specified infant or young-child preparations, 5–10% defatted cocoa, non-retail",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 1455
+      },
+      {
+        "code": "18069090",
+        "locator": 93,
+        "label": "Other food preparations with cocoa",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 1456
+      },
+      {
+        "code": "33041000",
+        "locator": 181,
+        "label": "Lip make-up",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3009
+      },
+      {
+        "code": "33042000",
+        "locator": 181,
+        "label": "Eye make-up",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3010
+      },
+      {
+        "code": "33043000",
+        "locator": 182,
+        "label": "Manicure or pedicure preparations",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3011
+      },
+      {
+        "code": "33049100",
+        "locator": 182,
+        "label": "Powders, including pressed",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3012
+      },
+      {
+        "code": "33049920",
+        "locator": 182,
+        "label": "Anti-acne preparations",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3013
+      },
+      {
+        "code": "33049930",
+        "locator": 182,
+        "label": "Other face or skin creams and lotions",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3014
+      },
+      {
+        "code": "33049990",
+        "locator": 182,
+        "label": "Other preparations in 3304.99",
+        "base": "35",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3015
+      },
+      {
+        "code": "39233020",
+        "locator": 223,
+        "label": "Multilayer glass-reinforced vessels for compressed or liquefied gas",
+        "base": "15",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3719
+      },
+      {
+        "code": "39233090",
+        "locator": 223,
+        "label": "Other carboys, bottles and similar plastic containers",
+        "base": "15",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 3720
+      },
+      {
+        "code": "76101010",
+        "locator": 408,
+        "label": "Aluminium doors, frames and thresholds",
+        "base": "7",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 7057
+      },
+      {
+        "code": "76101090",
+        "locator": 408,
+        "label": "Other articles of 7610.10",
+        "base": "7",
+        "category": "A0",
+        "periods": [
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": true,
+        "stage_note": "Article 2.4 and Annex 2A. Day-one access and zero shown in every annual column.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 7058
+      },
+      {
+        "code": "84818083",
+        "locator": 496,
+        "label": "Specified plastic vehicle fuel shut-off valves, inlet under 1 cm",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8516
+      },
+      {
+        "code": "84818084",
+        "locator": 497,
+        "label": "Specified plastic vehicle fuel shut-off valves, inlet 1 to 2.5 cm",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8517
+      },
+      {
+        "code": "84818093",
+        "locator": 497,
+        "label": "Specified vehicle fuel shut-off valves of other materials",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8518
+      },
+      {
+        "code": "84818094",
+        "locator": 497,
+        "label": "Other plastic valves, inlet under 1 cm",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8519
+      },
+      {
+        "code": "84818095",
+        "locator": 497,
+        "label": "Other plastic valves, inlet 1 to 2.5 cm",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8520
+      },
+      {
+        "code": "84818096",
+        "locator": 497,
+        "label": "Other plastic valves, inlet over 2.5 cm",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8521
+      },
+      {
+        "code": "84818097",
+        "locator": 497,
+        "label": "Specified manual valves under 3 kg, treated or stainless steel or nickel",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8522
+      },
+      {
+        "code": "84818098",
+        "locator": 497,
+        "label": "Copper or copper-alloy water taps up to 2.5 cm",
+        "base": "15",
+        "category": "A15",
+        "periods": [
+          "14.00",
+          "13.00",
+          "12.00",
+          "11.00",
+          "10.00",
+          "9.00",
+          "8.00",
+          "7.00",
+          "6.00",
+          "5.00",
+          "4.00",
+          "3.00",
+          "2.00",
+          "1.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8523
+      },
+      {
+        "code": "84818099",
+        "locator": 497,
+        "label": "Other items within 8481.80",
+        "base": "15",
+        "category": "A10",
+        "periods": [
+          "13.50",
+          "12.00",
+          "10.50",
+          "9.00",
+          "7.50",
+          "6.00",
+          "4.50",
+          "3.00",
+          "1.50",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "staging_verified": false,
+        "stage_note": "Fifteen periods checked. Confirm calendar versus anniversary cutovers before using a year.",
+        "rule_verified": true,
+        "rule_note": "Article 3.4(1)–(2) pp. 20–21 and HS 2022 Annex 3A pp. 38–42. This heading is outside the listed overrides. CTH, QVC ≥40% FOB or QVC ≥35% ex works. Check sufficient production.",
+        "serial": 8524
+      }
+    ]
+  },
+  "JO": {
+    "entry": "2025-05-15",
+    "entry_source": "https://www.trade.gov.ae/nl/web/guest/uae-jordan-cepa",
+    "nomenclature": "Jordan Annex 2A normally uses ten digits. The nine digits on p. 102 are preserved separately. Jordan Customs displayed eleven-digit subdivisions on 29 December 2026. Confirm the applicable edition and filing code.",
+    "staging": "Art. 2.3 maintains GAFTA preference from entry for covered originating goods. Jordan’s printed MFN and GAFTA cells do not establish current rates or an extra saving over GAFTA. Art. 2.4 provides for tariff revisions.",
+    "limitations": "Confirm the import classification, GAFTA or CEPA route, prohibitions, quarantine, trade remedies and any end-use conditions. Check sufficient processing, non-alteration and route-specific proof. Hold the amount pending confirmation of the actual comparator and applicable preference.",
+    "references": [
+      {
+        "title": "Jordan · implementation date",
+        "url": "https://www.dubaicustoms.gov.ae/en/PoliciesAndNotices/Notices/CN8_2025.pdf",
+        "where": "Customs Notice 08/2025, effective 15 May 2025. Date only."
+      },
+      {
+        "title": "Jordan · interaction with GAFTA and separate instruments",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa#page=10",
+        "where": "Arts. 1.4–1.5, pp. 6–7. Arts. 2.3–2.4, p. 10"
+      },
+      {
+        "title": "Jordan · substantial processing and exclusions",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa#page=338",
+        "where": "Definitions and Arts. 7.1–7.7, pp. 336–340"
+      },
+      {
+        "title": "Jordan · transport and proof",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa#page=343",
+        "where": "Arts. 7.12–7.20, pp. 342–345. Claim and denial, pp. 346–347. Certificate, p. 365"
+      },
+      {
+        "title": "Jordan · reading the alternatives",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa#page=351",
+        "where": "Annex 7A, notes 1–8, pp. 351–352"
+      },
+      {
+        "title": "Jordan · coffee and Chapter 84",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa#page=355",
+        "where": "Annex 7A, 0901 p. 355, Chapter 84 p. 360"
+      },
+      {
+        "title": "Jordan · chemical and processing alternatives",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa#page=362",
+        "where": "Annex 7A note 8 and Attachment 1, pp. 362–364"
+      },
+      {
+        "title": "Jordan Customs · classification leads",
+        "url": "https://asytrade.customs.gov.jo/customs/tariff",
+        "where": "Search by HS code. Observed 29 December 2026. No legal effective date supplied."
+      },
+      {
+        "title": "Jordan Customs · integrated tariff",
+        "url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search",
+        "where": "Compare descriptions, duty and agreement displays by code. Observed 29 December 2026. Confirm effective rates with Jordan Customs."
+      },
+      {
+        "title": "Jordan · Article 2.3",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa",
+        "where": "Art. 2.3, PDF p. 10"
+      }
+    ],
+    "checks": [
+      {
+        "code": "0901210000",
+        "locator": 26,
+        "label": "Roasted coffee, not decaffeinated",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3(3) and Annex 7A, p. 355. The 0901 exception to the Chapter 9 rule permits CTSH for non-originating inputs or all materials used worth at most 65% of the ex-works price. Check the value basis with Customs. Notes 5–7, p. 352, concern tariff changes."
+      },
+      {
+        "code": "1806900000",
+        "locator": 33,
+        "label": "Other cocoa preparations",
+        "base": "0.15",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Chapter 18 has no separate entry in Annex 7A, pp. 353–361."
+      },
+      {
+        "code": "3304100000",
+        "locator": 57,
+        "label": "Lip make-up",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. The mixing rule covers heading 3302 within Chapter 33. It does not cover 3304."
+      },
+      {
+        "code": "3304200000",
+        "locator": 57,
+        "label": "Eye make-up",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. The mixing rule covers heading 3302 within Chapter 33. It does not cover 3304."
+      },
+      {
+        "code": "3304300000",
+        "locator": 57,
+        "label": "Manicure and pedicure preparations",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. The mixing rule covers heading 3302 within Chapter 33. It does not cover 3304."
+      },
+      {
+        "code": "3304910000",
+        "locator": 57,
+        "label": "Powders, including pressed",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. The mixing rule covers heading 3302 within Chapter 33. It does not cover 3304."
+      },
+      {
+        "code": "3304990000",
+        "locator": 57,
+        "label": "Other preparations in 3304.99",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. The mixing rule covers heading 3302 within Chapter 33. It does not cover 3304."
+      },
+      {
+        "code": "3923303000",
+        "locator": 66,
+        "label": "Plastic containers imported by factories as production inputs",
+        "base": "0",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. Mixing under rule 3 does not cover Chapter 39."
+      },
+      {
+        "code": "3923309000",
+        "locator": 66,
+        "label": "Other within 3923.30",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Annex 7A note 8 and Attachment 1 rules 1, 2 and 4, pp. 352, 362–363, also allow qualifying reaction, purification or controlled particle-size change. Mixing under rule 3 does not cover Chapter 39."
+      },
+      {
+        "code": "7610100000",
+        "locator": 110,
+        "label": "Aluminium doors and windows with frames and thresholds",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3, p. 338. CTH for non-originating inputs or their value at most 65% of the ex-works price. Chapter 76 has no separate entry in Annex 7A, pp. 353–361."
+      },
+      {
+        "code": "8481801000",
+        "locator": 128,
+        "label": "Water-saving appliances",
+        "base": "0",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3(3) and Annex 7A, Chapter 84, p. 360. CTSH for non-originating inputs or all materials used worth at most 65% of the ex-works price. Check the value basis with Customs. Notes 5–7, p. 352, concern tariff changes."
+      },
+      {
+        "code": "8481802000",
+        "locator": 128,
+        "label": "Medical valves",
+        "base": "0",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3(3) and Annex 7A, Chapter 84, p. 360. CTSH for non-originating inputs or all materials used worth at most 65% of the ex-works price. Check the value basis with Customs. Notes 5–7, p. 352, concern tariff changes."
+      },
+      {
+        "code": "8481804000",
+        "locator": 128,
+        "label": "Other taps and similar appliances imported by factories as production inputs",
+        "base": "0",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3(3) and Annex 7A, Chapter 84, p. 360. CTSH for non-originating inputs or all materials used worth at most 65% of the ex-works price. Check the value basis with Customs. Notes 5–7, p. 352, concern tariff changes."
+      },
+      {
+        "code": "8481807000",
+        "locator": 128,
+        "label": "Other taps and similar appliances imported by factories as production supplies for their own use",
+        "base": "0",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3(3) and Annex 7A, Chapter 84, p. 360. CTSH for non-originating inputs or all materials used worth at most 65% of the ex-works price. Check the value basis with Customs. Notes 5–7, p. 352, concern tariff changes."
+      },
+      {
+        "code": "8481809000",
+        "locator": 128,
+        "label": "Other within 8481.80",
+        "base": "0.05",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": false,
+        "stage_note": "The GAFTA cell is zero. Check coverage, exclusions, current classification and the rate otherwise payable under Arts. 2.3–2.4, p. 10. Avoid counting relief already available under GAFTA.",
+        "rule_verified": false,
+        "rule_note": "Art. 7.3(3) and Annex 7A, Chapter 84, p. 360. CTSH for non-originating inputs or all materials used worth at most 65% of the ex-works price. Check the value basis with Customs. Notes 5–7, p. 352, concern tariff changes."
+      }
+    ],
+    "verification_notes": [
+      "For all groups, the current exact national concordance and filing treatment remain unresolved. The first two digits define the chapter, four the heading and six the subheading. See pp. 336 and 351–352.",
+      "Annex 7A p. 355 and p. 360 alternative 2 refers to all materials. Art. 7.3(2) expressly refers to non-originating materials. Do not substitute a 35% regional value rule for the PSR or stack value tolerance. Check Arts. 7.6–7.7, pp. 339–340.",
+      "Art. 7.16(3), p. 343 requires an Arabic certificate valid for one year from issue. Art. 7.17(1)(a), p. 344 cites 7A although the contents p. 2 and Art. 7.15 identify 7B. The PSRs start on p. 351. Confirm the authorised form shown on p. 365.",
+      "Five portal observations differ from a percentage reading of the MFN fractions on pp. 26, 110 and 128. Check both coffee lines, doors and windows, fire valves and residual valves. Portal dates are retrieval dates only."
+    ]
+  },
+  "CL": {
+    "entry": "2025-11-24",
+    "entry_source": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes/emiratos-arabes-unidos",
+    "nomenclature": "HS 2022, eight digits",
+    "staging": "Annex 2A. Base as of 1 January 2023. E(0) is immediate. E(3) is reduced on entry, 1 January 2026 and 1 January 2027. EX remains excluded.",
+    "limitations": "The base is historical. Confirm current duties, any lower MFN rate, product scope, trade remedies and origin. Annex 2B from p. 459 is UAE import treatment and is excluded.",
+    "references": [
+      {
+        "title": "Chile · Annex 2A tariff schedule",
+        "url": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1",
+        "where": "Annex 2A pp. 24–458"
+      },
+      {
+        "title": "Chile · General notes, staging and rounding",
+        "url": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1",
+        "where": "General notes 1–5 pp. 21–23"
+      },
+      {
+        "title": "Chile · Chapter 3 and Annex 3A",
+        "url": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1",
+        "where": "Art. 3.4 pp. 880–881 and Annex 3A pp. 863–870"
+      },
+      {
+        "title": "Chile · Annex 3A product-specific rules",
+        "url": "https://www.prochile.gob.cl/docs/default-source/certificación-de-origen/certificación-por-entidad/emiratos-arabes-unidos/anexo-3a-requisitos-especificos.pdf?sfvrsn=7aa6de65_1",
+        "where": "HS 2022, notes on alternative criteria and processing, 8401–8487 p. 8"
+      }
+    ],
+    "checks": [
+      {
+        "code": "18069000",
+        "locator": 109,
+        "label": "Other cocoa preparations",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works."
+      },
+      {
+        "code": "33041000",
+        "locator": 190,
+        "label": "Lip make-up",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33042000",
+        "locator": 190,
+        "label": "Eye make-up",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33043010",
+        "locator": 190,
+        "label": "Nail polish solvents",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33043020",
+        "locator": 190,
+        "label": "Other manicure preparations",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33043030",
+        "locator": 190,
+        "label": "Other pedicure preparations",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33049100",
+        "locator": 190,
+        "label": "Powders, including pressed",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33049960",
+        "locator": 190,
+        "label": "Play make-up kits",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33049970",
+        "locator": 190,
+        "label": "Tanning or sun protection preparations",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33049980",
+        "locator": 190,
+        "label": "Skin care preparations",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "33049990",
+        "locator": 190,
+        "label": "Other preparations in 3304.99",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works. Also check alternative processing rules in Annex 3A note 8, pp. 865–868."
+      },
+      {
+        "code": "39233010",
+        "locator": 219,
+        "label": "Plastic bottles and flasks",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works."
+      },
+      {
+        "code": "39233040",
+        "locator": 219,
+        "label": "PET preforms",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works."
+      },
+      {
+        "code": "39233090",
+        "locator": 219,
+        "label": "Other within 3923.30",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works."
+      },
+      {
+        "code": "76101000",
+        "locator": 327,
+        "label": "Aluminium doors, windows, frames and thresholds",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Article 3.4 and Annex 3A. No listed heading override. CTH, RVC ≥40% FOB or RVC ≥35% ex works."
+      },
+      {
+        "code": "84818010",
+        "locator": 383,
+        "label": "For domestic use",
+        "base": "6",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) from 24 Nov 2025. All three Annex 2A columns print zero.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A pp. 863–865 and 870, 8401–8487. CTSH plus RVC ≥30% FOB, or RVC ≥40% FOB. The equivalent ex-works thresholds are five percentage points lower."
+      },
+      {
+        "code": "84818090",
+        "locator": 383,
+        "label": "Other within 8481.80",
+        "base": "6",
+        "category": "E(3)",
+        "periods": [
+          "4",
+          "2",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(3) is 4% on entry, 2% from 1 Jan 2026 and zero from 1 Jan 2027 (Annex 2A pp. 22–23, 383).",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A pp. 863–865 and 870, 8401–8487. CTSH plus RVC ≥30% FOB, or RVC ≥40% FOB. The equivalent ex-works thresholds are five percentage points lower."
+      }
+    ]
+  },
+  "NZ": {
+    "entry": "2025-08-28",
+    "entry_source": "https://www.customs.govt.nz/information-releases-and-legislation/legislation/international-agreements/free-trade-agreements/new-zealand-united-arab-emirates-comprehensive-economic-partnership-agreement",
+    "nomenclature": "HS 2022 PSRs and ten-digit CusMod item plus check letter",
+    "staging": "Annex 2A-a p. 24 removes customs duties at entry for originating UAE goods. The following pages concern UAE imports. National detail and rate groups are joined separately at the CusMod snapshot timestamp.",
+    "limitations": "D identifies the Tariff_Details.csv row and check letter. N and U are normal and UAE Tariff_Rates.csv rows including the header. Formula 1 means free, 3 is ad valorem and 4 is per unit. Check current tariff, excise, levies, GST and other requirements independently.",
+    "references": [
+      {
+        "title": "New Zealand MFAT · Annex 2A-a",
+        "url": "https://www.mfat.govt.nz/assets/Trade-agreements/UAE-CEPA/Full-Text-of-the-Agreement.pdf",
+        "where": "Art. 2.4, Annex 2A-a p. 24"
+      },
+      {
+        "title": "New Zealand Customs · CusMod details and rates, 29 Dec 2026",
+        "url": "https://www.customs.govt.nz/media/0nmaamqd/tariff.tar.gz",
+        "where": "CusMod 29 Dec 2026 04:00:01 NZDT. Active details, NML and UAE rate groups"
+      },
+      {
+        "title": "New Zealand Customs · tariff files, factors and formulas",
+        "url": "https://www.customs.govt.nz/media/y1dmuyec/tariff-and-concession-readme.pdf",
+        "where": "pp. 1–3 including formula definitions"
+      },
+      {
+        "title": "New Zealand · Chapter 3 and HS 2022 origin rules",
+        "url": "https://www.mfat.govt.nz/assets/Trade-agreements/UAE-CEPA/Full-Text-of-the-Agreement.pdf",
+        "where": "Art. 3.4 and Annex 3A pp. 265–266, 280, 295, 298, 331, 368"
+      },
+      {
+        "title": "New Zealand Customs · origin guidance",
+        "url": "https://www.customs.govt.nz/media/l1oblrtd/uae-cepa-roo-guidance-information.pdf",
+        "where": "New Zealand Customs guidance, rules and process route pp. 3–4"
+      }
+    ],
+    "checks": [
+      {
+        "code": "1806900001",
+        "locator": "D17490-H N36341 U36097",
+        "label": "Other chocolate preparations exceeding 15 g",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 280. Heading 18.06 requires CTH."
+      },
+      {
+        "code": "1806900011",
+        "locator": "D17510-E N34946 U36098",
+        "label": "Chocolate pieces in retail packs",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 280. Heading 18.06 requires CTH."
+      },
+      {
+        "code": "1806900019",
+        "locator": "D17530-L N35048 U36099",
+        "label": "Chocolate pieces outside retail packs",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 280. Heading 18.06 requires CTH."
+      },
+      {
+        "code": "1806900029",
+        "locator": "D17550-H N34832 U36100",
+        "label": "Other preparations except chocolate pieces",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 280. Heading 18.06 requires CTH."
+      },
+      {
+        "code": "3304100000",
+        "locator": "D39041-C N132658 U134419",
+        "label": "Lip make-up",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304200000",
+        "locator": "D39052-G N132249 U134420",
+        "label": "Eye make-up",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304300002",
+        "locator": "D39069-G N132353 U134421",
+        "label": "Manicure or pedicure preparations in CFC aerosols",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304300008",
+        "locator": "D39082-F N132417 U134422",
+        "label": "Manicure or pedicure preparations in CFC-free aerosols",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304300019",
+        "locator": "D39094-A N132013 U134423",
+        "label": "Other manicure or pedicure preparations",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304910000",
+        "locator": "D39105-G N132099 U134424",
+        "label": "Make-up powders, including pressed",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304990002",
+        "locator": "D39121-K N131709 U134425",
+        "label": "Skin care in CFC aerosols",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304990008",
+        "locator": "D39135-J N131776 U134426",
+        "label": "Skin care in CFC-free aerosols",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3304990019",
+        "locator": "D39147-D N131871 U134427",
+        "label": "Other skin care including non-aerosol preparations",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 295. Chapter 33 provides CTSH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3923300001",
+        "locator": "D47860-C N172521 U186060",
+        "label": "Plastic bottles and similar containers under 250 mL",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 298. Heading 39.23 provides CTH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3923300009",
+        "locator": "D47878-J N172606 U186061",
+        "label": "Plastic bottles and similar containers, 250 mL to 5 L",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 298. Heading 39.23 provides CTH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "3923300019",
+        "locator": "D47897-F N172196 U186062",
+        "label": "Plastic bottles and similar containers over 5 L",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 298. Heading 39.23 provides CTH, RVC (40) or the process rule. Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "7610100001",
+        "locator": "D124232-G N554264 U559490",
+        "label": "Aluminium window sashes and frames",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 331. Heading 76.10 provides CTH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "7610100009",
+        "locator": "D124250-B N557234 U559491",
+        "label": "Aluminium door frames",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 331. Heading 76.10 provides CTH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "7610100019",
+        "locator": "D124268-K N557330 U559492",
+        "label": "Other aluminium doors and windows",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 331. Heading 76.10 provides CTH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801100",
+        "locator": "D136821-H N619188 U655438",
+        "label": "Petrol dispensing nozzles",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801901",
+        "locator": "D136840-G N619284 U655439",
+        "label": "Aerosol valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801909",
+        "locator": "D136859-B N619381 U655440",
+        "label": "Air or pneumatic control valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801911",
+        "locator": "D136878-D N618987 U655441",
+        "label": "Air relief valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801919",
+        "locator": "D136896-K N619083 U655442",
+        "label": "Anti-vacuum valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801921",
+        "locator": "D136626-A N641022 U655443",
+        "label": "Automatic process control valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801929",
+        "locator": "D136645-G N641118 U655444",
+        "label": "Ball or spherical plug valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801931",
+        "locator": "D136664-J N641214 U655445",
+        "label": "Float or level control valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801939",
+        "locator": "D136683-D N624180 U655446",
+        "label": "Butterfly valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801941",
+        "locator": "D136702-F N624277 U655447",
+        "label": "Diaphragm valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801949",
+        "locator": "D136721-A N624866 U655448",
+        "label": "Gate valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801951",
+        "locator": "D136740-C N624962 U655449",
+        "label": "Globe, stop and piston valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801959",
+        "locator": "D137703-J N625059 U655450",
+        "label": "Hydraulic or flow control valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801961",
+        "locator": "D137722-L N624664 U655451",
+        "label": "Pinch valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801969",
+        "locator": "D137741-F N624760 U655452",
+        "label": "Plug cocks and valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801971",
+        "locator": "D137760-H N640757 U655453",
+        "label": "Quick-release couplings",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801979",
+        "locator": "D137779-C N640854 U655454",
+        "label": "Refrigeration valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801981",
+        "locator": "D137798-E N640951 U655455",
+        "label": "Solenoid valves",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801989",
+        "locator": "D137817-L N625882 U655456",
+        "label": "Steam traps",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801991",
+        "locator": "D137836-B N625978 U655457",
+        "label": "Water plumbing taps and cocks",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801994",
+        "locator": "D139842-G N651808 U655458",
+        "label": "Other thermostatic or thermoscopic mechanisms",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      },
+      {
+        "code": "8481801997",
+        "locator": "D137644-A N651827 U655459",
+        "label": "Other appliances of 8481",
+        "base": "5",
+        "category": "UAE-1",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "Annex 2A-a immediate elimination. Confirms NML formula 3 factor A 5 and UAE formula 1 at the snapshot. Separate levies excluded.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Annex 3A p. 368. Subheading 8481.80 provides CTSH or RVC (40). Art. 3.4 and Annex 3A headnotes apply 40% FOB or 35% ex works to RVC (40)."
+      }
+    ]
+  }
+}

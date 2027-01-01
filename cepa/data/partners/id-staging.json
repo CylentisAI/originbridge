@@ -1,0 +1,862 @@
+{
+  "jurisdiction": "ID",
+  "direction": "UAE to Indonesia",
+  "start": "2023-09-01",
+  "periods": "calendar 2023 through 2032, 2033 and later",
+  "scope": "Schedule observations. Confirm present customs classification, lower general duty, remedies, operative PSR, evidence and shipment date. No current MFN, PSR, tax or claim adjudication.",
+  "sources": {
+    "pmk87": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/4c80abfe-9780-4cc5-a8ad-631b880a7187/2023pmkeuangan087.pdf",
+      "sha256": "c12e0bdec9a059f38896fd88ecd8489a4f112a1f3b63d45d69bd33e64bb80c04",
+      "file": "ID.pdf",
+      "checked": "2026-12-29"
+    },
+    "pmk88": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/2e1419b5-2419-4629-a7d8-47900e7c065a/2023pmkeuangan088.pdf",
+      "sha256": "1fed6b23de1505d9ddfc1cb08c22e0420de07b01dda7dff3595a3fbc1782440f",
+      "file": "ID-Rules.pdf",
+      "checked": "2026-12-29"
+    },
+    "treaty": {
+      "url": "https://www.trade.gov.ae/documents/d/guest/uae_indonesia_cepa_eng",
+      "sha256": "92424175f7e2220281c33577e703d074c60982e4f4d4c53c8ff6cd24e3191c9f",
+      "file": "U-ID.pdf",
+      "checked": "2026-12-29"
+    },
+    "bm2022": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/04d90736-33d5-4b72-92a3-0d2b7c6bb8bd/26~PMK.010~2022Per.pdf",
+      "sha256": "ae0caa3d9f49fbdd3378af0ff4cbf84350cfe29f28ef767d07e2a063bf5e1fd6",
+      "file": "id-26-pmk-010-2022.pdf",
+      "checked": "2026-12-29T11:12:34.562140+00:00"
+    },
+    "pmk50": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/11a0ec3c-7cde-4dac-a02a-9f06d7e650f0/2026pmkeuangan050.pdf",
+      "sha256": "31d89a89d01af2e90da1e06d9a75a84f5eaede6fa59123fbec973e018b1e940f",
+      "file": "id-pmk-50-tahun-2026.pdf",
+      "checked": "2026-12-29T11:12:05.816328+00:00"
+    },
+    "pmk68": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/ad3eaf94-d53c-46c7-98c4-dddd0cc4c2d6/2026pmkeuangan068.pdf",
+      "sha256": "5a60d7b21f8ee936a675b1a6e97e589bda321d9cf9ab1b6eb5a684a50d6c69e7",
+      "file": "id-pmk-68-tahun-2026.pdf",
+      "checked": "2026-12-29T11:12:30.401960+00:00"
+    },
+    "schedule2017": {
+      "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/03---indonesias-schedule-of-commitments-on-tig.pdf",
+      "sha256": "199a2e2da8515007e6ee4acf6ba7121e10acfff1515ceae85c5bca5e7dd72114",
+      "file": "id-schedule.pdf",
+      "checked": "2026-12-29T11:11:28.740272+00:00"
+    },
+    "index": {
+      "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/document-perjanjian-iuae-cepa-as-of-9jan26.pdf",
+      "sha256": "9c228981c0f113d82d888e4c81a2a8343c14cbb287ee2de25e6e979064b3d7db",
+      "file": "id-index-20260109.pdf",
+      "checked": "2026-12-29T11:09:16.691463+00:00"
+    },
+    "bm2024": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/f81eaacb-b3f2-478f-945f-40b3a640b0bc/2024pmkeuangan010.pdf",
+      "sha256": "64e06248fde98c13cc311f8afd97bd2b9a3e7e491623b1b3c79e4dcd3360eb43",
+      "file": "id-pmk-10-tahun-2024.pdf",
+      "checked": "2026-12-29T11:12:13.116701+00:00"
+    },
+    "bm2025": {
+      "url": "https://jdih.kemenkeu.go.id/api/download/68f2717a-1383-48a2-a7e0-8a624030550a/2025pmkeuangan062.pdf",
+      "sha256": "87b58a44df61e2f78dfa950294043659b7b747305b08f21a16e9130a0ed8022b",
+      "file": "id-pmk-62-tahun-2025.pdf",
+      "checked": "2026-12-29T11:12:11.029093+00:00"
+    }
+  },
+  "lines": {
+    "18069010": {
+      "locator": 62,
+      "serial": 1453,
+      "periods": [
+        "17.1",
+        "14.3",
+        "11.4",
+        "8.6",
+        "5.7",
+        "2.9",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 72,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "20"
+      },
+      "ordinary_2022": {
+        "page": 279,
+        "printed_pct": "20",
+        "pmk50_page": 92
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "18069030": {
+      "locator": 62,
+      "serial": 1454,
+      "periods": [
+        "8",
+        "6",
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 72,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT5",
+        "baseline_pct": "10"
+      },
+      "ordinary_2022": {
+        "page": 279,
+        "printed_pct": "10",
+        "pmk50_page": 92
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "18069040": {
+      "locator": 63,
+      "serial": 1455,
+      "periods": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 72,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "EHP",
+        "baseline_pct": "5"
+      },
+      "ordinary_2022": {
+        "page": 279,
+        "printed_pct": "5",
+        "pmk50_page": 92
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "18069090": {
+      "locator": 63,
+      "serial": 1456,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 72,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 279,
+        "printed_pct": "15",
+        "pmk50_page": 92
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33041000": {
+      "locator": 128,
+      "serial": 3009,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "15",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33042000": {
+      "locator": 128,
+      "serial": 3010,
+      "periods": [
+        "8",
+        "6",
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT5",
+        "baseline_pct": "10"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "10",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33043000": {
+      "locator": 128,
+      "serial": 3011,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "15",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33049100": {
+      "locator": 128,
+      "serial": 3012,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "15",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33049920": {
+      "locator": 128,
+      "serial": 3013,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "15",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33049930": {
+      "locator": 128,
+      "serial": 3014,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "15",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "33049990": {
+      "locator": 128,
+      "serial": 3015,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 155,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 338,
+        "printed_pct": "15",
+        "pmk50_page": 140
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "39233020": {
+      "locator": 158,
+      "serial": 3719,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 193,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 366,
+        "printed_pct": "15",
+        "pmk50_page": 163
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "39233090": {
+      "locator": 158,
+      "serial": 3720,
+      "periods": [
+        "12.9",
+        "10.7",
+        "8.6",
+        "6.4",
+        "4.3",
+        "2.1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 193,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT7",
+        "baseline_pct": "15"
+      },
+      "ordinary_2022": {
+        "page": 366,
+        "printed_pct": "15",
+        "pmk50_page": 163
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "76101010": {
+      "locator": 302,
+      "serial": 7057,
+      "periods": [
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN",
+        "MFN"
+      ],
+      "staging_verified": false,
+      "agreement_2017": {
+        "page": 378,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "EX",
+        "baseline_pct": "20"
+      },
+      "ordinary_2022": {
+        "page": 494,
+        "printed_pct": "20",
+        "pmk50_page": 273
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "no preferential rate in schedule"
+    },
+    "76101090": {
+      "locator": 302,
+      "serial": 7058,
+      "periods": [
+        "18",
+        "16",
+        "14",
+        "12",
+        "10",
+        "8",
+        "6",
+        "4",
+        "2",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 378,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT10",
+        "baseline_pct": "20"
+      },
+      "ordinary_2022": {
+        "page": 494,
+        "printed_pct": "20",
+        "pmk50_page": 273
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    },
+    "84818083": {
+      "locator": 367,
+      "serial": 8516,
+      "periods": [
+        "8.6",
+        "7.1",
+        "5.7",
+        "4.3",
+        "2.9",
+        "1.4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "10",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "84818084": {
+      "locator": 367,
+      "serial": 8517,
+      "periods": [
+        "8.6",
+        "7.1",
+        "5.7",
+        "4.3",
+        "2.9",
+        "1.4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "10",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "84818093": {
+      "locator": 367,
+      "serial": 8518,
+      "periods": [
+        "4",
+        "3",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "5",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status"
+    },
+    "84818094": {
+      "locator": 367,
+      "serial": 8519,
+      "periods": [
+        "8.6",
+        "7.1",
+        "5.7",
+        "4.3",
+        "2.9",
+        "1.4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "10",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    },
+    "84818095": {
+      "locator": 367,
+      "serial": 8520,
+      "periods": [
+        "8.6",
+        "7.1",
+        "5.7",
+        "4.3",
+        "2.9",
+        "1.4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "10",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    },
+    "84818096": {
+      "locator": 367,
+      "serial": 8521,
+      "periods": [
+        "8.6",
+        "7.1",
+        "5.7",
+        "4.3",
+        "2.9",
+        "1.4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "10",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    },
+    "84818097": {
+      "locator": 367,
+      "serial": 8522,
+      "periods": [
+        "8.6",
+        "7.1",
+        "5.7",
+        "4.3",
+        "2.9",
+        "1.4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "10",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    },
+    "84818098": {
+      "locator": 367,
+      "serial": 8523,
+      "periods": [
+        "4",
+        "3",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": false,
+        "staging_match": null,
+        "reason": "different HS edition, compare descriptions and concordance"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "5",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    },
+    "84818099": {
+      "locator": 367,
+      "serial": 8524,
+      "periods": [
+        "4",
+        "3",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "staging_verified": true,
+      "agreement_2017": {
+        "page": 463,
+        "same_digits": true,
+        "staging_match": true,
+        "category": "NT5",
+        "baseline_pct": "5"
+      },
+      "ordinary_2022": {
+        "page": 553,
+        "printed_pct": "5",
+        "pmk50_page": 320
+      },
+      "rule_verified": false,
+      "calculation_supported": false,
+      "resolution": "confirm operative PSR status",
+      "check_special_classification": "PMK 50/2026 Annex III pp. 422–425, aircraft component provision only"
+    }
+  }
+}

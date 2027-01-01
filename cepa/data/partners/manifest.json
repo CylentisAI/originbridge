@@ -1,0 +1,314 @@
+{
+  "checks": {
+    "az-checked.json.gz": "df91df7af5ece690a2a76250e71da4f3e42fe1c58286ca910c7dae5293188f15",
+    "az-sources.json": "a686f318e7677382cfd4a650526bcc1687a554ca9221aac962bd04f54ebff65e",
+    "cd-checked.json.gz": "c4106ff814be0dabb14b9c77984e5f515eb986b6193da7c02c6fe64fbc5216ab",
+    "cd-sources.json": "a68d7660f9c8aa6cba5da9abd27f935f52fc7b1c9002f1030ab9de1d8e0220cf",
+    "cl-checked.json.gz": "e49dfa7fd87dd168cf92b7bb39d905483fac52743aeabd0ff73010baa5f7dccb",
+    "cl-sources.json": "6c70f1c9f0cf960882331af53ed429f9dd00db433eb774f24effc1b05602a245",
+    "cr-checked.json.gz": "ff20069cec5c69d4fbfa936d98d28760d4f326e84bffa4db9f99127ec2191747",
+    "cr-sources.json": "904391b203f14d9c1aa07317c8891f770de56754b48f608fa94b8cf1514d0f63",
+    "eaeu-checked.json.gz": "68ece0c832a514d8dc168559d5b3d29a1d99f7aaa87058d081e47173690e510d",
+    "eaeu-sources.json": "9cfe715b6c61060cbb910944aa445e4b31695355a0720ce17a4b1de5084fc967",
+    "ge-checked.json.gz": "a63184550fdfedab2eec495cc28ddf36f8448248b8728c032e5f1f20840d75cc",
+    "ge-sources.json": "4459073dcb969d0dc106c96ec382a29b045eac9fd31b3d54a8940fbff6d61046",
+    "id-allocations.json": "869e78b4aeadd02620021d6821229e8d5557ce0f221927f9b83b2d9594cc4694",
+    "id-annual.json": "531eee592acfcd8b6a397d1059e929cbadad9a545d355f12777de2e623ecca3e",
+    "id-cells.json": "c690266ccdcf06b3e42bf0261f13e68a01cf9c98109bc86e5cba8d1d36828590",
+    "id-customs-v1.json": "cc5729b80cec5882709b62339686ca3b12fee67a586b56991ce775496c0a5863",
+    "id-law-chapters.json": "c95e6e89cebacfa5ce6b55d82a1b8191bf972ae17d94b28fb4e4c79f1dc5830c",
+    "id-law-measures.json": "de333c4b0e270a6825c200883ee648accf9f1836b29c04e0a9edf5caa81010e9",
+    "id-law-sources.json": "b8be71645da24ed4f7f76b7a0a69fa27b2cf94cf8e8038b6a2f04788f1b25459",
+    "id-law-v1.json.gz": "661f9bed723c43e226132fca002f4a4b53432718024713bead0b126533d96a5a",
+    "id-periods.json.gz": "c49e867cfb48960b2bc6267367676e2c099c26a0887d2f411514f17da5eb4a74",
+    "id-staging.json": "ff91ae1ffd16bf5e20ab9017dcdf71397e783289f402c32a414ded15f52891de",
+    "il-checked.json.gz": "e4b70550a062149d4fda2c5d6aababd1ddd6ff5a4418537118cd2fb1a1462ccf",
+    "il-sources.json": "78ab0089c4809903cfe103f440dc1a07d6b14fc567dcc7b9b0112a8bc544dedb",
+    "jo-candidates.json": "e40430ee8de9f4ae758143f1cc8b0b1d01840c3122f67473df828f5886afa331",
+    "jo-cells.json": "a06a3dc64cc249a034b57b7da5fc5384ae03971a80e2ca1ff87b88f7b74ea572",
+    "jo-classification.json": "b97cf34d9d5389dd9b66ff7caddca3b43d9494a422d2888a8aa2397e087b0504",
+    "jo-gazette-lines.json.gz": "b7614f4c0177d9eb671a0762602bf43586437e2b3adee49a5749a3e75bc25308",
+    "jo-gazette.json": "43d3f2c359bf7b0d729963c878591c0a9e38536fbe5e404018ead363a4a00ea2",
+    "jo-integrated.json": "ea52be221b7de35434e9c568384c27c0be132bf34ff0d3f1212505f2f55dfa4c",
+    "kh-annual.json": "133a7553a972d2d3c046fa3e99387db9962236cc00195d07bd2fb7e05c154a2d",
+    "kh-customs.json.gz": "72b3e9f3b3892cf1160a9057a4bbb6f6679653601158f80c9a30a9af435529e5",
+    "kh-ordinary.json.gz": "92d7046c38875303eec6c95c0056de91a7c9fee0350463e4a38b6be1d9fb1119",
+    "kh-sources.json": "256f0ff8ddf5febf391d2cd2388db07ad26b60e9c267cf8c2369b6b26d4fc862",
+    "kr-checked.json.gz": "ab0adfab5d14cd63b93c9bb8b7a7fe39f6624c01d1748fecee442c8793ec4c52",
+    "kr-sources.json": "fd4d26cb5ea2813024a27fa63f2d63a07b1345a40a687f29feb00c9309a8f9b8",
+    "mu-checked.json.gz": "089c299d5278fb139cd8a393c7ca24255bbb29392a1d1f012dc1dc365d9f1645",
+    "mu-sources.json": "cd3cb69df6dc1df3c353b5c2c8b202d9885af5a5ea744bb1b7e8e7633d9ba7ff",
+    "my-checked.json.gz": "2195aea904d77d2d83330c0cea2d6596d69db64300757f8e5db6f8a0da3e0dd4",
+    "my-sources.json": "c82a4881f6136906215e56949a247ce24e51cd8042927975076773a4be653ba6",
+    "nz-checked.json.gz": "461b229309ab92ab8ad6f6c588635ae151d26f64004109faa3686bf6d70b8986",
+    "nz-sources.json": "4bf9e449343389105b4e13ebf75364e0513c425724115603a193fd851910fd7a",
+    "quotas-id.json": "829e43995902495228bc024896683ca0bec5a57f56d918aac9620c30557d8ae0",
+    "reviewed-1.json": "cdf60124868e4e93e2b224373391d0f4545eb54abbff34b1a88b7d15c9d1ad37",
+    "reviewed-2.json": "85eaf83e2016b32acb60072ac935046d585424bc4bf9504592165c07ddea897f",
+    "reviewed-3.json": "383ddcfe5c2aaec1f66e9f6a33a9d3046ca250b4dc53c57500cbbaeb65bf80e1",
+    "rs-checked.json.gz": "2f5135628495575311082fc1ecd401ff31321b3747e68f2eea37d16d2cc78161",
+    "rs-sources.json": "60a42a0ad000042e609cd9d4f3d61d95e9878215e568d595b7e352fcbee4053d",
+    "tr-checked.json.gz": "2069e70e8f12848daceaa8479bca9f1291793b73ef4ffeb424c0a02d594ef18f",
+    "tr-sources.json": "1dba515145651ef799d560ab91b4e5adf1ac609437e2ebfd23f62e7d90047846",
+    "ua-checked.json.gz": "9cc995081d74ed156836e0740ed07b1765eb113014bbda96a507942cc819e8b9",
+    "ua-sources.json": "f775d4b0ecdc754b532a5182e2777d7f3f8a1480ec6eb474ac4f92cccf03b555",
+    "vn-checks.json": "cbf36d6ffad5f456ab24ace8d6e4d9e20f472e223c74207b01f06faeb6d6271e",
+    "vn-eicn.json.gz": "c65bf3cae06ec1f5902b1408653ee94d8effaf5d73eb933d6bad2d7389864eb1",
+    "vn-ordinary.json.gz": "244961ddac1917ebbe242b435e2cb117ff056017f1edfa374835dc06614f9d9f",
+    "vn-origin.json.gz": "0b997cc7fa63bee6cd95db0035379d622482b0cf87bf4502c397b0b459b7fa51",
+    "vn-sources.json": "9aa56a9c2d435c18ca53475f0250f0f5f253472a70dab76a775912e065d95b7f",
+    "vn-stage.json.gz": "d24ec26e470b92441b911af9fe6a27913dcb93984bf9ae2ac68e7a69c5906415"
+  },
+  "direction": "AE exports",
+  "markets": {
+    "AZ": {
+      "cells": 0,
+      "multiple": 0,
+      "review": {
+        "": 9797,
+        "terms": 776
+      },
+      "rows": 10573,
+      "sha256": "161762b251b3dc65215dce5af1d3f50daf514e9b0716cf386925b8dabd51dff6",
+      "unique": 10573,
+      "with_category": 10573,
+      "with_series": 0
+    },
+    "CD": {
+      "cells": 64500,
+      "multiple": 0,
+      "review": {
+        "": 6450
+      },
+      "rows": 6450,
+      "sha256": "0cf8f6bc1af837362545baf77cc8e0ab625427ce21098841b1d4f50be12f50d7",
+      "unique": 6450,
+      "with_category": 6450,
+      "with_series": 6450
+    },
+    "CL": {
+      "cells": 26091,
+      "multiple": 0,
+      "review": {
+        "": 8697,
+        "terms": 41
+      },
+      "rows": 8738,
+      "sha256": "d495633583188da886ce136b130d103ee87d70252f58e3d8908d27395a1c18f5",
+      "unique": 8738,
+      "with_category": 8738,
+      "with_series": 8697
+    },
+    "CR": {
+      "cells": 0,
+      "multiple": 0,
+      "review": {
+        "": 7530,
+        "terms": 1
+      },
+      "rows": 7531,
+      "sha256": "ac20568637a5f9561b99873f2a04329e600df2f4bca8c6408a7b24d37f40252a",
+      "unique": 7531,
+      "with_category": 7530,
+      "with_series": 0
+    },
+    "EAEU": {
+      "cells": 98264,
+      "multiple": 0,
+      "review": {
+        "": 11833,
+        "quota": 146,
+        "terms": 1145
+      },
+      "rows": 13124,
+      "sha256": "94ba5e6c9ff84c8d638b68da1ffe589eb5155e679e6cf692343c6c4e3cad6406",
+      "unique": 13124,
+      "with_category": 13124,
+      "with_series": 12283
+    },
+    "GE": {
+      "cells": 0,
+      "multiple": 0,
+      "review": {
+        "": 9762,
+        "terms": 296
+      },
+      "rows": 10058,
+      "sha256": "c52b3516c8e0e08497f6dab5b9f1c39a2919502315a8956af0e9b34f0c821cee",
+      "unique": 10058,
+      "with_category": 10058,
+      "with_series": 0
+    },
+    "ID": {
+      "cells": 124289,
+      "multiple": 0,
+      "review": {
+        "checked_scan": 24,
+        "locator": 63,
+        "quota": 89,
+        "scan": 11224,
+        "split": 26,
+        "transcribed": 51
+      },
+      "rows": 11477,
+      "sha256": "bee9635f055354fe500e387a1461ab05252a9604c693590a7d2b574b784172d7",
+      "unique": 11477,
+      "with_category": 115,
+      "with_series": 11299
+    },
+    "IL": {
+      "cells": 0,
+      "multiple": 0,
+      "review": {
+        "": 8353,
+        "quota": 184,
+        "terms": 401
+      },
+      "rows": 8938,
+      "sha256": "b68b5c0a2fffd194dced708fd7115b284029df1661c4757fb0c64521e9fb8c8e",
+      "unique": 8938,
+      "with_category": 8780,
+      "with_series": 0
+    },
+    "JO": {
+      "cells": 6996,
+      "multiple": 1,
+      "review": {
+        "checked_scan": 15,
+        "jo_litre": 36,
+        "jo_percent": 2,
+        "scan": 6838,
+        "source_order": 4,
+        "visual": 101
+      },
+      "rows": 6996,
+      "sha256": "8695d3f7a4264392ee628ae614df778203e5b487c82a6d54aadd51ced67bc8c2",
+      "unique": 6995,
+      "with_category": 0,
+      "with_series": 6996
+    },
+    "KH": {
+      "cells": 171210,
+      "multiple": 0,
+      "review": {
+        "checked_scan": 26,
+        "scan": 11373,
+        "stage_unclear": 1,
+        "unit": 14
+      },
+      "rows": 11414,
+      "sha256": "26df783399ee2e9da20881434a11fad06481110b25a43884987c0b2a9bbd09c6",
+      "unique": 11414,
+      "with_category": 11413,
+      "with_series": 11414
+    },
+    "KR": {
+      "cells": 0,
+      "multiple": 0,
+      "review": {
+        "": 11123,
+        "terms": 170
+      },
+      "rows": 11293,
+      "sha256": "754c6767c0ed38580404bf776c0bd797515b29bdce85aab085ba8f84454a079e",
+      "unique": 11293,
+      "with_category": 11222,
+      "with_series": 0
+    },
+    "MU": {
+      "cells": 33600,
+      "multiple": 0,
+      "review": {
+        "": 6720,
+        "terms": 154
+      },
+      "rows": 6874,
+      "sha256": "4127dd0e57db96527e4e1c136a1b2d11c2c98a1d8d5426cfb27accf3c0578932",
+      "unique": 6874,
+      "with_category": 6720,
+      "with_series": 6720
+    },
+    "MY": {
+      "cells": 91360,
+      "multiple": 0,
+      "review": {
+        "": 11420,
+        "terms": 12
+      },
+      "rows": 11432,
+      "sha256": "7bf7f92d7a8e4cbbc20e892ac570ef963085e31c1c98eddb854721fda80d4662",
+      "unique": 11432,
+      "with_category": 0,
+      "with_series": 11420
+    },
+    "NZ": {
+      "cells": 6432,
+      "multiple": 0,
+      "review": {
+        "": 6426,
+        "normal": 10053,
+        "terms": 374
+      },
+      "rows": 16853,
+      "sha256": "31597df954cce62d750c5f838d268d34f04bcd2ee5f1bca78b20b68fc7f4efb4",
+      "unique": 16853,
+      "with_category": 16853,
+      "with_series": 6432
+    },
+    "RS": {
+      "cells": 50995,
+      "multiple": 2,
+      "review": {
+        "": 9983,
+        "terms": 460
+      },
+      "rows": 10443,
+      "sha256": "61b7876b38d2aedfb615fcf31bf699b20eff747e873dd292dd1e9507580f0c0e",
+      "unique": 10441,
+      "with_category": 10439,
+      "with_series": 10199
+    },
+    "TR": {
+      "cells": 15658,
+      "multiple": 0,
+      "review": {
+        "": 13763,
+        "terms": 1986
+      },
+      "rows": 15749,
+      "sha256": "c2214861715d969b3e878ef53321137ae49234fe3861214fa9f649efebe07d31",
+      "unique": 15749,
+      "with_category": 0,
+      "with_series": 15658
+    },
+    "UA": {
+      "cells": 55040,
+      "multiple": 0,
+      "review": {
+        "": 10857,
+        "excluded": 17,
+        "specific": 134
+      },
+      "rows": 11008,
+      "sha256": "fcb102483496abc6e4309f8fbae4f3dbca7665d750ab00bb258cb8a155f9ea36",
+      "unique": 11008,
+      "with_category": 11008,
+      "with_series": 11008
+    },
+    "VN": {
+      "cells": 22828,
+      "multiple": 0,
+      "review": {
+        "checked_scan": 24,
+        "gazette": 11390
+      },
+      "rows": 11414,
+      "sha256": "e1391abe0c79eb3402d04918db1aff5d40a4c4f199dcdc78948a092cc7a8be92",
+      "unique": 11414,
+      "with_category": 0,
+      "with_series": 11414
+    }
+  },
+  "register_sha256": "b18b8544492ae8fe950de97f3066e36e70f949989a5dbe0d6be9e5780378440f",
+  "schema": 2
+}

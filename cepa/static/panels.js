@@ -1,8 +1,12 @@
 import {h,t,date,days,ic,pct,threshold,aed,vendor,originName,stateName,num,sourceLink,a,button,note,tag,kv,table,details,full,go} from './ui.js'
-import {checklist,counts,currentFields} from './shipping.js'
-import {rfq,quoteLink,quoteName} from './review.js'
+import {checklist,counts,currentFields,invoiceReview} from './shipping.js'
+import {rfq,quoteLink,quoteName,talks} from './review.js'
 import {inspectScreen,editPayload,uploadPayload} from './intake.js'
+import {eventBody,eventActor,delivery} from './case-log.js'
 import {support,formResult} from './tools.js'
+import {ruleText} from './rule-text.js'
+import {materialCheck,generalRule} from './material-check.js'
+import {shipmentScope,importResult,nationalReading,importFacts,comparisonLabel,comparisonBasis} from './destinations.js'
 
 export {editPayload,uploadPayload,formResult}
 
@@ -13,27 +17,35 @@ function origin(v,base,ship) {
   const current = v.rvc_checks.find(x=>x.method===v.best_rvc_method)
   const other = base?.rvc_checks?.find(x=>x.method===v.best_rvc_method)
   return h`<h3>${v.treaty_name} · ${v.product_hs_code}</h3>
-    <p>${v.psr_rule_code}</p>
+    <p><bdi>${ruleText(v.psr_rule_code)}</bdi></p>
     ${note(h`<strong>${originName(v.status)}</strong><p dir="auto">${v.headline}</p>`,v.status==='QUALIFIES'?'good':'warm')}
-    ${current && h`${basis(t('Value added','القيمة المضافة'),tag(current.method))}
+    ${importResult(v)}
+    ${generalRule(v.evidence)}
+    ${materialCheck(v.evidence)}
+    ${v.evidence?.legal_controls?.proof&&h`<h4>${t('Proof to confirm','إثبات المنشأ المطلوب')}</h4>
+      <p dir="auto">${v.evidence.legal_controls.proof}</p>
+      ${details(t('Production and routing conditions','شروط الإنتاج والنقل'),h`<ul>${v.evidence.legal_controls.conditions.map(x=>h`<li dir="auto">${x}</li>`)}</ul>`)}`}
+    ${current && h`${basis(t('Value added','القيمة المضافة'),tag(ruleText(current.method)))}
       <p dir="ltr">${current.explanation}</p>
       ${other && other.computed_pct !== current.computed_pct && h`<p dir="ltr">${t('Before','سابقاً')} · ${other.explanation}</p>`}
       ${kv([[t('Value required','النسبة المطلوبة'),pct(current.required_pct)],
         [t('Non-originating inputs','مدخلات غير مستوفية للمنشأ'),aed(v.non_originating_materials_aed)],
         [t('Unverified value included','قيمة غير مؤكدة مدرجة'),aed(v.unverified_materials_aed)],
         [t('Value gap','فجوة القيمة'),aed(v.rvc_shortfall_aed)]])}`}
-    ${v.ctc_required && !['NONE','UNSUPPORTED'].includes(v.ctc_required) && h`<h3>${t('Tariff shift','تغيير التصنيف الجمركي')} · ${v.ctc_required}</h3>
+    ${v.ctc_required && !['NONE','UNSUPPORTED','CHECK','PARTS','WO'].includes(v.ctc_required) && h`<h3>${t('Tariff shift','تغيير التصنيف الجمركي')} · ${v.ctc_required}</h3>
       <p>${v.ctc_required==='CTSH' && t('CTSH tests whether non-originating inputs change six-digit subheading, subject to the rule’s exceptions. ',
         'يفحص شرط CTSH تغير البند الفرعي من ست خانات للمدخلات غير المستوفية للمنشأ، مع مراعاة الاستثناءات. ')}
-        ${v.ctc_passed ? t('This check passes.','تم اجتياز الفحص.') : t('Check this requirement before proceeding.','راجع هذا الشرط قبل المتابعة.')}</p>
+        ${(v.effective_ctc_passed??v.ctc_passed) ? t('This check passes.','تم اجتياز الفحص.') : t('Check this requirement before proceeding.','راجع هذا الشرط قبل المتابعة.')}</p>
+      ${v.evidence?.weight_control?.hold&&note(t("Reconcile all component weights with the declared materials total. The weight calculation alone cannot clear the shipment.",
+        "طابق أوزان المكونات مع الوزن الإجمالي للمواد. لا يكفي حساب الوزن وحده لاجتياز الشحنة."),"warm")}
       ${v.ctc_failed_lines.length>0 && full(v.ctc_failed_lines)}`}
     ${v.rvc_checks.length>0 && h`<h3>${t('Value methods','طرق حساب القيمة')}</h3>
       <p>${t('Compare each result to its own threshold. Ex-works and FOB use different price bases.','قارن كل نتيجة بحدها المطلوب. يختلف حساب سعر المصنع عن سعر التسليم على ظهر السفينة.')}</p>
-      ${v.rvc_checks.map(x=>details(h`<bdi dir="ltr">${x.method} · ${threshold(x.computed_pct,x.required_pct)} / ${pct(x.required_pct)}</bdi>`,
+      ${v.rvc_checks.map(x=>details(h`<bdi>${ruleText(x.method)} · ${threshold(x.computed_pct,x.required_pct)} / ${pct(x.required_pct)}</bdi>`,
         h`<p dir="ltr">${x.explanation}</p><small>${x.citation}</small>`))}`}
     ${v.unresolved?.length>0 && h`<h3>${t('Open questions','أسئلة مفتوحة')}</h3>${full(v.unresolved)}`}
     <h3>${t('Treaty references','مراجع الاتفاقية')}</h3>
-    ${references(v.evidence.sources.filter(x=>['chapter','rule'].includes(x.kind)))}
+    ${references(v.evidence.sources.filter(x=>['chapter','rule','implementation'].includes(x.kind)))}
     ${ship.destination_corridor==="UAE-IN" && ship.bom_lines.some(x=>x.packaging_role==="retail") && h`<p class="micro">${t('Retail packages follow the product for this tariff shift. Their origin still counts for the value test. Confirm processing and packaging with the issuing authority.',
       'تتبع عبوات البيع بالتجزئة المنتج في فحص تغيير البند، وتُحتسب في فحص القيمة. تحقق من العملية والتغليف مع الجهة المصدرة.')}</p>`}
     ${raw(v)}`
@@ -43,21 +55,28 @@ function tariff(v) {
   const e = v.economics
   const ev=v.evidence, line=ev.schedule
   return h`<h3>${v.treaty_name} · HS ${v.product_hs_code}</h3>
-    <p>${t('Assessment date in schedule','التاريخ في الجدول')} · ${date(ev.as_of)}</p>
+    <p>${t('Import date used','تاريخ الاستيراد المستخدم')} · ${date(ev.as_of)}</p>
+    ${ev.entry_date_basis&&ev.entry_date_basis!=='import'&&h`<p class="micro">${t('The date is a planning assumption. Confirm customs entry in Edit shipment.','هذا تاريخ مفترض للتخطيط. أكّد تاريخ الدخول الجمركي في تعديل الشحنة.')}</p>`}
+    ${ev.national?.shipment_scope&&tag(shipmentScope(ev.national))}
+    ${e?.available&&tag(comparisonBasis(ev.national))}
     ${e?.available ? h`${kv([[t('Assumed customs value','القيمة الجمركية المفترضة'),aed(e.basis_aed)],
-      [e.comparison_label,pct(e.comparison_pct)],[t('Preferential rate','معدل التفضيل'),pct(e.preference_pct)],
+      [comparisonLabel(ev.national,e.comparison_label),pct(e.comparison_pct)],[t('Preferential rate','معدل التفضيل'),pct(e.preference_pct)],
       [t('Assumed surcharge on duty','رسم إضافي مفترض على الرسوم'),pct(e.assumed_surcharge_pct)],
-      [t('Reference amount','المبلغ المرجعي'),aed(e.comparison_aed)],[t('If eligible','إذا تم استيفاء الشروط'),aed(e.preference_aed)],
-      [t('Potential importer relief','وفر محتمل للمستورد'),aed(e.buyer_gross_aed)]])}
-      ${note(t('This comparison uses the agreement’s reference rate. Confirm the actual alternative rate, value, date, levies and exemptions with a broker. No relief has been obtained.',
-        'تستخدم المقارنة المعدل المرجعي في الاتفاقية. تحقق من القيمة والمعدل البديل والتاريخ والرسوم والإعفاءات مع وسيط. لم يتحقق وفر فعلي.'),'','info')}` :
+      [t('Reference amount','المبلغ المرجعي'),aed(e.comparison_aed)],[t('Published agreement amount','الرسم المنشور في الاتفاقية'),aed(e.preference_aed)],
+      [t('Potential duty reduction','التخفيض الجمركي المحتمل'),aed(e.buyer_gross_aed)]])}
+      ${e.lower_duty_aed!=null&&note(t(`Ordinary duty is lower by ${aed(-e.published_spread_aed)}. ${e.lower_duty_rule||''}`,
+        `الرسم العادي أقل بمقدار ${aed(-e.published_spread_aed)}. ${e.lower_duty_rule||''}`),'','info')}
+      ${note(t('Confirm the actual alternative rate, value, date, levies and exemptions with a broker. No relief has been obtained.',
+        'تحقق من القيمة والمعدل البديل والتاريخ والرسوم والإعفاءات مع وسيط. لم يتحقق وفر فعلي.'),'','info')}` :
       note(e?.reason || t('No supported duty comparison.','لا توجد مقارنة رسوم مدعومة.'),'warm','warn')}
-    ${line && h`<h3>${t('Agreement staging','مراحل الاتفاقية')}</h3>
-      <p dir="ltr">${line.code} · ${line.modality} · p. ${line.page} · ${line.serial}</p>
+    ${(!line||ev.legal_controls)&&nationalReading(ev.national)}
+    ${line && !ev.legal_controls && h`<h3>${t('Agreement staging','مراحل الاتفاقية')}</h3>
+      <p dir="ltr">${line.code} · ${line.modality} · ${line.page?'p. '+line.page+' · ':'row '}${line.serial}</p>
       <div class="picks">${line.rates_pct.map((r,i)=>tag(t('Year ','السنة ')+(i+1)+' · '+pct(r),i+1===line.year?'good':''))}</div>
       ${ev.notification && h`<p class="micro">${ev.notification.matches_stage ?
-        t('The year-five rate matches the unqualified Table I entry in 09/2026-Customs.','معدل السنة الخامسة مطابق لبند الجدول الأول في 09/2026.') :
+        t('The published stage matches Table I.','تتطابق المرحلة المنشورة مع الجدول الأول.') :
         t('Check the notification for this shipment date.','تحقق من الإخطار لتاريخ الشحنة.')}</p>`}`}
+    ${line&&!ev.legal_controls&&importFacts(ev.national)}
     <h3>${t('Official sources','مصادر رسمية')}</h3>${references(ev.sources)}
     <p class="micro" dir="ltr">v${ev.version} · ${ev.retrieved}</p>${raw(ev)}`
 }
@@ -104,6 +123,7 @@ function documents(r) {
     <p>${t('This shipment workflow checks four document types. Keep originals separately. These checks cannot establish authenticity or bank acceptance.',
       'يفحص هذا المسار أربعة أنواع من المستندات. احتفظ بالأصول منفصلة. لا يثبت الفحص صحة المستندات أو قبول البنك.')}</p>
     ${r.sample_fields_available&&button('complete-sample',t('Add sample documents','إضافة مستندات تجريبية'),'btn','docs')}
+    ${invoiceReview(r)}
     ${checklist(r)}
     ${d.discrepancies.map(x=>h`<section class="fieldline">
       ${basis(x.category,tag(x.doc_ids.join(' · '),'warn'))}
@@ -123,10 +143,11 @@ function documents(r) {
 
 function candidates(s,data) {
   const c=s.c
+  if(c?.negotiation&&(!c.selected_supplier||c.negotiation.selection_held))return talks(c)
   const p=c?.active_plan || s.run.verdict.swap_plans[0]
   const swap=p?.swaps?.[0]
   const rows=c?.candidate_suppliers || swap?.recommended_suppliers || []
-  return h`<h3>${t('Simulated options','خيارات تجريبية')}</h3>
+  return h`<h3>${rows.some(r=>!r.supplier_id?.startsWith('AE-SAMPLE-'))?t('Directory leads','جهات الدليل'):t('Simulated options','خيارات تجريبية')}</h3>
     <p dir="auto">${swap?.line_id} · ${swap?.description}</p>
     ${c && note(t('Each request uses the lowest extra cost among untried candidates with positive combined benefit and an estimate inside the remaining time. Actual replies supersede estimates.',
       'يختار النظام من بين الخيارات غير المجربة أقل تكلفة إضافية مع صافي منفعة موجب ووقت ضمن المهلة. الردود تحل محل التقديرات.'))}
@@ -152,6 +173,7 @@ function deliveryTerm(q) {
 }
 
 function quotes(c) {
+  if(c.negotiation&&(!c.selected_supplier||c.negotiation.selection_held))return talks(c)
   return h`${note(t('Only the generated examples include a simulated declaration page. Uploaded offers require your review. No independent issuer verification.',
      'تتضمن الأمثلة المولّدة فقط صفحة إقرار تجريبية. تتطلب العروض المرفوعة مراجعتك. لم نتحقق من الجهة المصدرة.'))}
     ${c.quotes.slice().reverse().map(q=>h`<section class="log-entry">
@@ -172,16 +194,29 @@ function quotes(c) {
 }
 
 function costs(c) {
+  if(c.review_basis==='current_materials'){
+    const deal=c.deal
+    return h`<h3>${t('Existing materials','المواد الحالية')}</h3>
+      ${kv([[t('Duty comparison','أساس مقارنة الرسوم'),comparisonBasis(c.verdict.evidence.national)],
+        [t('Potential duty difference','فرق الرسم المحتمل'),deal?aed(deal.buyer_gross_aed):t('Unpriced','دون تسعير')],
+        [t('Additional sourcing cost','تكلفة التوريد الإضافية'),aed(0)],
+        [t('Agreed buyer contribution','مساهمة المشتري المتفق عليها'),t('No terms established','لم تتحدّد شروط')]])}
+      ${note(t('The original inputs pass the modelled test. Actual relief requires the importer’s assessment.',
+        'اجتازت المدخلات الأصلية الفحص التقديري. يتطلب الوفر الفعلي تقييم الاستيراد.'))}
+      <a class="btn" href="/operations?tab=margin&lang=${t('en','ar')}&case=${c.case_id}">${t('Test buyer terms','اختبر شروط المشتري')}</a>`
+  }
+  if(!c.active_plan?.swaps?.length)return talks(c)
   const d=c.deal
   return h`<h3>${t('One shipment · conditional','شحنة واحدة · مشروط')}</h3>
     ${kv([[t('Original input','المكوّن الأصلي'),aed(c.active_plan.swaps[0].current_cost_aed)],
       [t('New quote','العرض الجديد'),aed(c.latest_quote.quoted_price_aed)],[t('Cost change','تغير التكلفة'),aed(d.switch_cost_aed)],
-      [t('Potential importer relief','وفر محتمل للمستورد'),aed(d.buyer_gross_aed)],
+      [t('Duty comparison','أساس مقارنة الرسوم'),comparisonBasis(c.verdict?.evidence?.national)],
+      [t('Potential duty difference','فرق الرسم المحتمل'),aed(d.buyer_gross_aed)],
       [t('Combined net before other costs','الصافي المشترك قبل المصاريف الأخرى'),aed(d.combined_net_aed)],
       [t('Contribution to cover extra cost','المساهمة لتغطية الزيادة'),aed(d.transfer_to_preserve_exporter_aed)],
-      [t('Share of importer relief','نسبة من الوفر'),pct(d.share_to_preserve_exporter_pct)],
+      [t('Share of duty difference','نسبة من فرق الرسم'),pct(d.share_to_preserve_exporter_pct)],
       ...(c.has_pack ? [[t('Assumed contribution','المساهمة المفترضة'),aed(d.assumed_transfer_aed)],
-        [t('Retained by importer','للمستورد'),aed(d.buyer_increment_aed)],[t('Exporter change','للمصدّر'),aed(d.exporter_increment_aed)]]:[])])}
+        [t('Buyer change','التغير للمشتري'),aed(d.buyer_increment_aed)],[t('Exporter change','للمصدّر'),aed(d.exporter_increment_aed)]]:[])])}
     ${note(t('The contribution is illustrative. Changing the transaction price can change valuation, tariffs and origin. Recheck all three before agreeing terms.',
       'المساهمة للتوضيح فقط. يُعاد فحص القيمة والرسوم والمنشأ عند تغيير السعر.'))}
     <h3>${t('Factory-gate headroom','هامش سعر المصنع')}</h3>
@@ -202,15 +237,16 @@ function activity(s) {
   const c=s.c
   const trace=s.run.trace
   const events=c?.events || trace.map(x=>({seq:x.step, actor:x.stage, summary:x.action, to_state:x.outcome,payload:x}))
-  return h`<p>${c?t('From initial screening to the latest recorded decision. Every supplier action is simulated.','من الفحص الأولي إلى آخر قرار مسجل. جميع إجراءات الموردين محاكاة.'):
+  return h`<p>${c?t('From initial screening to the latest decision. Only a delivery receipt confirms receipt by a handset.','من الفحص الأولي إلى آخر قرار مسجل. يؤكد إيصال التسليم وحده وصول الرسالة إلى الهاتف.'):
     t('Server analysis only. Human response, document intake and network time are excluded.','وقت التحليل على الخادم فقط، دون وقت الإدخال والاتصال والمراجعة البشرية.')}</p>
     ${!c && basis(t('Analysis time','زمن التحليل'),h`${s.run.telemetry.total_duration_ms} ms`)}
+    ${delivery(c)}
     ${events.map(e=>h`<section class="log-entry">
-      <div class="line-head"><b>${e.seq} · ${e.actor}</b>${e.created_at && h`<time>${date(e.created_at,true)}</time>`}</div>
-      <p dir="auto">${e.summary}</p><small dir="auto">${c?stateName(e.to_state):e.to_state}</small>
+      <div class="line-head"><b>${e.seq} · ${eventActor(e)}</b>${e.created_at && h`<time>${date(e.created_at,true)}</time>`}</div>
+      <p>${eventBody(e)}</p><small dir="auto">${c?stateName(e.to_state):e.to_state}</small>
       ${details(t('Tool record','تفاصيل الإجراء'),full(c?e:e.payload))}
     </section>`)}
-    ${c && details(t('Unsent conversation','المحادثة غير المرسلة'),h`${c.messages.map(m=>h`<div class="letter"><b>${m.sender_role}</b><p dir="auto">${t(m.body_en,m.body_ar)}</p></div>`)}`)}
+    ${c && details(t('Case notes and drafts','ملاحظات الحالة والمسودات'),h`${c.messages.map(m=>h`<div class="letter"><b>${m.sender_role}</b><p dir="auto">${t(m.body_en,m.body_ar)}</p></div>`)}`)}
     ${button('result',t('Download analysis JSON','تنزيل التحليل JSON'),'btn','download')}`
 }
 
@@ -225,11 +261,12 @@ export function panel(key,s,value,data) {
     case 'candidates': return [t('Supplier comparison','مقارنة الموردين'),candidates(s,data)]
     case 'quotes': return [t('Quote evidence','أدلة العروض'),quotes(c)]
     case 'costs': return [t('Commercial review','المراجعة التجارية'), costs(c)]
-    case 'rfq': return [t('Quotation request','طلب عرض سعر'), h`
-      ${basis(t('Unsent · simulation','محاكاة · لم يُرسل'),tag(vendor(c.selected_supplier),'good'))}
+    case 'rfq': if(!c?.rfq || !c.selected_supplier)return [t('Supplier talks','مفاوضات الموردين'),talks(c)]
+      return [t('Quotation request','طلب عرض سعر'), h`
+      ${basis(c.conversation?t('Request · check activity for receipts','طلب · راجع إيصالات النشاط'):t('Unsent draft','مسودة غير مرسلة'),tag(vendor(c.selected_supplier),'good'))}
       <div class="actions">${['en','ar'].map(l=>button('rfq',l==='en'?'English':'العربية','choice','',l,h`aria-pressed="${value===l?'true':'false'}" lang="${l}"`))}</div>
       ${rfq(c,value)}
-      ${c.state.includes('APPROVAL') && !c.state.includes('FINAL') && button('approve',go(t('Approve request to ','اعتمد الطلب إلى ')+vendor(c.selected_supplier)),'btn primary')}`]
+      ${c.conversation?h`<a class="btn primary" href="/whatsapp?lang=${t('en','ar')}&case=${c.case_id}">${t('Return to WhatsApp','عودة إلى واتساب')}</a>`:c.state.includes('APPROVAL') && !c.state.includes('FINAL') && button('approve',go(t('Approve request to ','اعتمد الطلب إلى ')+vendor(c.selected_supplier)),'btn primary')}`]
     case 'edit': case 'import': case 'reply': return inspectScreen(key,s)
     default: return support(key,s,value,data)
   }

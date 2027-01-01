@@ -24,4 +24,9 @@ node_modules/
 playwright-report/
 test-results/
 *.sqlite*
+*.dpapi
+*.pem
+*.key
+*.gguf
+*.traineddata
 !submission/assets/OriginBridge_Demo.mp4

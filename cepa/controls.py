@@ -2,7 +2,7 @@
 from decimal import Decimal
 
 from cepa.models import ShipmentInput
-from cepa.schedules import as_of_today, calendar_day, hs_digits
+from cepa.schedules import as_of_today, calendar_day
 
 INDIA_CERTIFICATE_SERVICE = (
     "https://www.moet.gov.ae/en/w/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%85%D9%86%D8%B4%D8%A3-%D9%84%D9%84%D9%87%D9%86%D8%AF"
@@ -27,6 +27,22 @@ OWNERS = {
     "commercial_invoice": "Exporter", "packing_list": "Warehouse",
     "bill_of_lading": "Carrier", "letter_of_credit": "Trade finance",
 }
+
+
+INVOICE_STEP = " · reconcile the declared trade term to FOB"
+
+
+def invoice_only_pending(audit: dict) -> bool:
+    """A sequencing hint for corrections. Release still requires every check."""
+    missing = audit.get("missing_fields") or ()
+    return (
+        audit.get("overall_status") == "INCOMPLETE"
+        and audit.get("planning_allowed") is True and audit.get("release_ready") is False
+        and (audit.get("invoice_basis") or {}).get("status") in {"needed", "stale"}
+        and audit.get("present") == audit.get("required") == len(DOCS)
+        and all(audit.get(k) == [] for k in ("absent_documents", "drafts", "discrepancies"))
+        and bool(missing) and all(isinstance(k, str) and k.endswith(INVOICE_STEP) for k in missing)
+    )
 
 
 def _missing(doc):
@@ -63,12 +79,27 @@ def _norm(text):
     return " ".join(text.casefold().split())
 
 
-def review_documents(shipment: ShipmentInput, contradictions) -> dict:
+def review_documents(shipment: ShipmentInput, contradictions, *, case=None) -> dict:
     """Compare declared fields only. No extraction of missing documents or bank certification."""
     docs = shipment.supporting_docs
+    invoice = None
+    if docs and shipment.incoterm.strip().upper() != "FOB":
+        from cepa import invoice_basis
+        invoice = invoice_basis.review(shipment, case)
     today = _parse(shipment.assessment_date) or as_of_today()
     needed = max(today, _parse(shipment.expected_shipment_date) or today)
-    ship_hs = hs_digits(shipment.product_hs_code)
+    from cepa.national import destination_key, document_key
+    corridor = shipment.destination_corridor
+    ship_hs, ship_control = destination_key(corridor, shipment.product_hs_code)
+    # Suggest a refinement only when every supplied classification agrees. Adopting
+    # it requires a new calculation with the actual, exporter-selected code.
+    codes = {d.doc_id: document_key(corridor, d.doc_hs_code, shipment.import_day())
+             for d in docs if d.doc_hs_code}
+    refinements = {code for code in codes.values() if len(code) > 6 and code.startswith(ship_hs)}
+    proposal = None
+    if len(ship_hs) == 6 and len(refinements) == 1 and set(codes.values()) <= refinements | {ship_hs}:
+        candidate = next(iter(refinements))
+        proposal = {"hs": candidate, "doc_ids": [doc for doc, code in codes.items() if code == candidate]}
     findings, comparisons, missing_fields = [], [], []
     seen = set()
     observations = {}
@@ -105,14 +136,23 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
                 check(key, "INVOICE_ORIGIN", doc.doc_origin_country == shipment.declared_origin_country,
                       "Declared origin", shipment.declared_origin_country, doc.doc_origin_country)
         if doc.doc_hs_code:
-            given = hs_digits(doc.doc_hs_code)
-            check(key, "HS_CODE_MISMATCH", len(given) in (6, 8) and ship_hs.startswith(given),
-                  "HS classification", ship_hs, doc.doc_hs_code)
+            checked = codes.get(key)
+            given, control = destination_key(corridor, checked)
+            matches = (len(given) == 6 and ship_hs.startswith(given)) or (
+                given == ship_hs and (not control or not ship_control or control == ship_control))
+            check(key, "HS_CODE_MISMATCH", bool(checked and matches),
+                  "HS classification", ship_hs + (ship_control or ""), doc.doc_hs_code)
         if doc.doc_value_aed is not None and kind in {"commercial_invoice", "letter_of_credit"}:
             supplied = Decimal(str(doc.doc_value_aed))
             expected = Decimal(str(shipment.fob_value_aed))
-            if shipment.incoterm.upper() != "FOB":
-                missing_fields.append(f"{key} · reconcile the declared trade term to FOB")
+            if shipment.incoterm.strip().upper() != "FOB":
+                if invoice and invoice["status"] == "confirmed":
+                    # The private worksheet checks the exact invoice-to-FOB
+                    # calculation and the bank ceiling against that invoice.
+                    label = "Credit ceiling" if kind == "letter_of_credit" else "Invoice to FOB"
+                    comparisons.append({"doc_id": key, "field": label, "passed": True})
+                else:
+                    missing_fields.append(key + INVOICE_STEP)
             else:
                 lc = kind == "letter_of_credit"
                 check(key, "LC_CEILING" if lc else "INVOICE_AMOUNT", supplied >= expected if lc else supplied == expected,
@@ -134,8 +174,10 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
                   "Consignee", baseline_consignee, doc.doc_consignee)
         if doc.doc_expiry_date:
             expires = _parse(doc.doc_expiry_date)
-            check(key, "VALIDITY_WINDOW", expires and expires >= needed,
-                  "Valid through shipment", needed, doc.doc_expiry_date)
+            proof = kind in {"origin_declaration_self_cert", "certificate_of_origin", "supplier_declaration"}
+            through = max(needed, shipment.import_day()) if proof else needed
+            check(key, "VALIDITY_WINDOW", expires and expires >= through,
+                  "Valid through entry" if through > needed else "Valid through shipment", through, doc.doc_expiry_date)
         if doc.doc_issue_date:
             issue = _parse(doc.doc_issue_date)
             check(key, "ISSUE_DATE", issue and issue <= today, "Issue date", f"On or before {today}", doc.doc_issue_date)
@@ -187,10 +229,13 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
     present = len(DOCS) - len(absent)
     status = ("HOLD_DISCREPANCIES_FOUND" if findings else "NO_DOCS_ATTACHED" if not docs
               else "INCOMPLETE" if absent or missing_fields or drafts else "FIELDS_CONSISTENT")
+    if invoice and findings:
+        invoice = {"status": "blocked"}
     passed = sum(c["passed"] for c in comparisons)
     count = (f"{passed}/{len(comparisons)} supplied-field checks agree." if comparisons
              else "No document fields compared yet.")
     return {
+        **({"invoice_basis": invoice} if invoice else {}),
         "certificate_service": ({
             "url": INDIA_CERTIFICATE_SERVICE,
             "status": "NOT_ASSESSED", "retrieved": "2026-12-28",
@@ -198,6 +243,7 @@ def review_documents(shipment: ShipmentInput, contradictions) -> dict:
                        "company, the applicable factory purchase certificate. Allow for production and review. "
                        "Certificate fees and processing time are outside the cost estimate.")
         } if shipment.destination_corridor == "UAE-IN" else None),
+        "hs_proposal": proposal,
         "planning_allowed": not findings, "release_ready": status == "FIELDS_CONSISTENT",
         "checklist": checklist, "drafts": drafts, "present": present, "required": len(DOCS),
         "overall_status": status, "docs_checked": len(docs), "checks_passed": passed,

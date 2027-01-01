@@ -1,0 +1,208 @@
+{
+  "sources": {
+    "TFRPSNAP-P1-EDMAIN-2612110156.txt": {
+      "bytes": 22645700,
+      "checked": "2026-12-29T11:51:26.434062+00:00",
+      "modified": "Thu, 10 Dec 2026 14:56:41 GMT",
+      "sha256": "2f5e799822d0bc40e31089330e113f52599bc00bc228ec3309bf1a9d1c27721d",
+      "url": "https://www.ccf.customs.gov.au/reference/production/main/TFRPSNAP-P1-EDMAIN-2612110156.txt"
+    },
+    "au-2024-acn17.pdf": {
+      "bytes": 6248065,
+      "checked": "2026-12-29T11:45:51.361768+00:00",
+      "modified": "Fri, 07 Jun 2024 03:13:25 GMT",
+      "sha256": "883fa7493063a1b09d8074bf61222d817bf435655370ec3023a38e643aee3568",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/CustomsNotices/2024-17.pdf"
+    },
+    "au-2024-act117.html": {
+      "bytes": 413863,
+      "checked": "2026-12-29T11:45:50.912886+00:00",
+      "modified": null,
+      "sha256": "ee9408ba1bc0535bbc4dda5ed9792199f9e99e1e26081477517c33588b974e89",
+      "url": "https://www.legislation.gov.au/C2024A00117/asmade/2024-07-01/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-2024-proposal.pdf": {
+      "bytes": 308155,
+      "checked": "2026-12-29T11:52:53.992037+00:00",
+      "modified": null,
+      "sha256": "54b0901ad807cd15e3dfa7695d272a41008be1f92ed335cd4d1d7056671eda0d",
+      "url": "https://www.legislation.gov.au/F2024L00659/asmade/2024-06-07/text/original/pdf"
+    },
+    "au-2025-27.pdf": {
+      "bytes": 1476910,
+      "checked": "2026-12-29T11:45:08.129858+00:00",
+      "modified": "Wed, 01 Oct 2025 22:45:44 GMT",
+      "sha256": "d32411f6d40f77fc9975e9cd08c4891a8d447ae019ce747e16baee0be9de16b4",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/CustomsNotices/2025-27.pdf"
+    },
+    "au-2025-36.pdf": {
+      "bytes": 107335,
+      "checked": "2026-12-29T11:45:08.237511+00:00",
+      "modified": "Fri, 19 Dec 2025 02:43:23 GMT",
+      "sha256": "f483bc672590ea7e8106340c4a4d92788ea19421a13e52c3e273d4d5c4e38fce",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/CustomsNotices/2025-36.pdf"
+    },
+    "au-2026-30.pdf": {
+      "bytes": 1155635,
+      "checked": "2026-12-29T11:52:54.556853+00:00",
+      "modified": "Thu, 30 Jul 2026 03:57:15 GMT",
+      "sha256": "7ddb3b39912561a4197997d4264ce991895579cafc888473b4e1db4b38f46371",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/CustomsNotices/2026-30.pdf"
+    },
+    "au-2026-act67.html": {
+      "bytes": 342217,
+      "checked": "2026-12-29T11:49:18.164128+00:00",
+      "modified": null,
+      "sha256": "2650a8f596b2b3095bc4dbbd8949f8fd82637936dbf06b8e21545f647c558f8f",
+      "url": "https://www.legislation.gov.au/C2026A00067/asmade/2025-10-25/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-2026-sep.html": {
+      "bytes": 16826,
+      "checked": "2026-12-29T11:52:54.676133+00:00",
+      "modified": null,
+      "sha256": "9a89d6f088d9033a3201888c804d3098967f1c023b24e4998ea41da9597ca0c7",
+      "url": "https://www.legislation.gov.au/C2026G00591/asmade/2026-09-07/text/original/epub/OEBPS/document_1/document_1.html"
+    },
+    "au-abf-ch37.html": {
+      "bytes": 1177720,
+      "checked": "2026-12-29T11:52:54.399392+00:00",
+      "modified": null,
+      "sha256": "0895b5ffcfc7980a569aaafb89a994127c3b7c55553fe1170a4a553360f8e6f5",
+      "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-vi/chapter-37"
+    },
+    "au-abf-ch90.html": {
+      "bytes": 1263622,
+      "checked": "2026-12-29T11:49:18.326148+00:00",
+      "modified": null,
+      "sha256": "33c60e843468e0893cc40ca81f8cb4c4dde6bdb99390aa3fdf49ef6e7334ae7b",
+      "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xviii/chapter-90"
+    },
+    "au-abf-schedule1.html": {
+      "bytes": 1169746,
+      "checked": "2026-12-29T11:54:20.499262+00:00",
+      "modified": null,
+      "sha256": "624a1de8f6f82f309bf690df40c2dd036ce10337b3da7ae6b509497e78f7567b",
+      "url": "https://www.abf.gov.au/tariff-classification-subsite/Pages/schedule-1.aspx"
+    },
+    "au-cta-1.docx": {
+      "bytes": 290666,
+      "checked": "2026-12-29T11:47:18.775019+00:00",
+      "modified": null,
+      "sha256": "99ae727a5b26791c5a9d8741edf4e80ade74a251493b9824fce45dbe4ec23425",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/1"
+    },
+    "au-cta-2.docx": {
+      "bytes": 408301,
+      "checked": "2026-12-29T11:47:19.404160+00:00",
+      "modified": null,
+      "sha256": "a00b0c1a716de9af8593ed4380536b78a3f2ae73f8397fb856452ba473b48121",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/2"
+    },
+    "au-cta-3.docx": {
+      "bytes": 347791,
+      "checked": "2026-12-29T11:47:19.928287+00:00",
+      "modified": null,
+      "sha256": "35dc13ed6504783cc9520f85bf799fa9d95c6fc18bee0eac334956df9d5f28e5",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/3"
+    },
+    "au-cta-4.docx": {
+      "bytes": 263971,
+      "checked": "2026-12-29T11:47:20.457698+00:00",
+      "modified": null,
+      "sha256": "7fdc18c7b81c24f836b428733ce4930ba4e9f5c39e68dd8e0397569da8fb418f",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/4"
+    },
+    "au-cta-5.docx": {
+      "bytes": 4374612,
+      "checked": "2026-12-29T11:47:21.100676+00:00",
+      "modified": null,
+      "sha256": "10e5c2ba79dd75fc990c3c94eba4099e00ae8782fab009de4290c0d9b4e1e43f",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/5"
+    },
+    "au-cta-6.docx": {
+      "bytes": 533608,
+      "checked": "2026-12-29T11:47:21.629545+00:00",
+      "modified": null,
+      "sha256": "d68feb8e77032385df1e4642368c5e709d65bbc680c957c36c91331e858159ea",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/6"
+    },
+    "au-cta-7.docx": {
+      "bytes": 649855,
+      "checked": "2026-12-29T11:47:22.155101+00:00",
+      "modified": null,
+      "sha256": "e221624dd75e09f076528bf3aa67da7afface09c0ab161f8de944a7f8193e454",
+      "url": "https://www.legislation.gov.au/C2004A04997/2026-07-04/2026-07-04/text/original/word/7"
+    },
+    "au-cta25-1.docx": {
+      "bytes": 290209,
+      "checked": "2026-12-29T11:56:29.818958+00:00",
+      "modified": null,
+      "sha256": "49b881c1a874810db260961ab9a8aac032d2e8fc03883db5acc9766e49a7da09",
+      "url": "https://www.legislation.gov.au/C2004A04997/2025-10-01/2025-10-01/text/1/word/1"
+    },
+    "au-cta25-2.docx": {
+      "bytes": 400132,
+      "checked": "2026-12-29T11:56:30.408813+00:00",
+      "modified": null,
+      "sha256": "ffef279396d1b8119bf579634f0e1cbcea890175a5cf1bcb2dcb93e9368d1ebc",
+      "url": "https://www.legislation.gov.au/C2004A04997/2025-10-01/2025-10-01/text/1/word/2"
+    },
+    "au-cta25-3.docx": {
+      "bytes": 339756,
+      "checked": "2026-12-29T11:56:31.052275+00:00",
+      "modified": null,
+      "sha256": "0d234dc2cd9ad92f6616580b44d807e8e9680fd9a0a72266f17e3cfa583eafcb",
+      "url": "https://www.legislation.gov.au/C2004A04997/2025-10-01/2025-10-01/text/1/word/3"
+    },
+    "au-cta25-4.docx": {
+      "bytes": 259647,
+      "checked": "2026-12-29T11:56:31.636338+00:00",
+      "modified": null,
+      "sha256": "d40e8dcfe0266e9a1d19d2fcb91f45cf31edd72fa8cef7b62e073e058058df68",
+      "url": "https://www.legislation.gov.au/C2004A04997/2025-10-01/2025-10-01/text/1/word/4"
+    },
+    "au-cta25-5.docx": {
+      "bytes": 4371782,
+      "checked": "2026-12-29T11:56:32.539222+00:00",
+      "modified": null,
+      "sha256": "1c07292038bc64a4d1912cd5513440dcc7156503b10a58bb8fb2be4f043f3542",
+      "url": "https://www.legislation.gov.au/C2004A04997/2025-10-01/2025-10-01/text/1/word/5"
+    },
+    "au-cta25-6.docx": {
+      "bytes": 531869,
+      "checked": "2026-12-29T11:56:33.179342+00:00",
+      "modified": null,
+      "sha256": "e8b63176031920f9da2350b918a412872fae0e506423dc18d8d15f703207ce27",
+      "url": "https://www.legislation.gov.au/C2004A04997/2025-10-01/2025-10-01/text/1/word/6"
+    },
+    "au-ctr2004.pdf": {
+      "bytes": 1174195,
+      "checked": "2026-12-29T11:54:20.034998+00:00",
+      "modified": null,
+      "sha256": "747e7c40a43f741cc21cd092e18d10e426c07acfd5791769904fd42978879c63",
+      "url": "https://www.legislation.gov.au/F2004B00318/2022-12-29/2022-12-29/text/original/pdf"
+    },
+    "au-period-definition.html": {
+      "bytes": 1152573,
+      "checked": "2026-12-29T11:52:55.212902+00:00",
+      "modified": null,
+      "sha256": "214f0379392e79a71b2af59882d07a03c5ac3caa454198e97dc5181795e713d8",
+      "url": "https://www.abf.gov.au/help-and-support/ics/integrated-cargo-system-(ics)/software-developers/reference-materials/reference-files/tariff-rate-period-snapshot"
+    },
+    "au-period-notes.html": {
+      "bytes": 1173373,
+      "checked": "2026-12-29T11:52:55.779117+00:00",
+      "modified": null,
+      "sha256": "0d68c351f3aaeb39e97cbaa5dd29f3514fd3e73c1c60b32f8766efcae8495f53",
+      "url": "https://www.abf.gov.au/sdg-subsite/Pages/Reference-Files.aspx"
+    },
+    "au-schedule16.html": {
+      "bytes": 1224870,
+      "checked": "2026-12-29T11:45:07.967633+00:00",
+      "modified": null,
+      "sha256": "51a6baa7153e89d141fddf13942c823b74105597388ac94b50c4e0cac5ae1b35",
+      "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-16"
+    }
+  },
+  "version": 1
+}

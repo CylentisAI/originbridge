@@ -1,0 +1,1682 @@
+{
+  "annex_sha256": "4127dd0e57db96527e4e1c136a1b2d11c2c98a1d8d5426cfb27accf3c0578932",
+  "direction": "AE-MU",
+  "hs": 2022,
+  "releases": {
+    "2025-04-01": "MU-import-list.pdf",
+    "2026-04-01": "MU-phase.pdf",
+    "2026-10-01": "MU.pdf"
+  },
+  "rules": {
+    "01": {
+      "column3": "All animals of Chapter 1 shall be wholly obtained",
+      "column4": "N/A",
+      "description": "Live animals",
+      "kind": "wholly_obtained_materials",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "Chapter 01",
+      "trace": [
+        "01"
+      ]
+    },
+    "02": {
+      "column3": "All the materials of Chapters 1 and 2 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Meat and edible meat offal",
+      "kind": "wholly_obtained_materials",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "Chapter 02",
+      "trace": [
+        "01",
+        "02"
+      ]
+    },
+    "03": {
+      "column3": "All the materials of Chapter 3 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Fish and crustaceans, molluscs and other aquatic invertebrates; except for:",
+      "kind": "wholly_obtained_materials",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "Ex Chapter 03",
+      "trace": [
+        "03"
+      ]
+    },
+    "0305": {
+      "column3": "CTH",
+      "column4": "N/A",
+      "ctc": "CTH",
+      "description": "Fish, dried, salted or in brine; smoked fish, whether or not cooked before or during the smoking process",
+      "kind": "shift",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "0305"
+    },
+    "04": {
+      "column3": "all the materials of Chapter 4 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Dairy produce; birds’ eggs; natural honey; edible products of animal origin, not elsewhere specified or included; except for:",
+      "kind": "wholly_obtained_materials",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "Ex Chapter 04",
+      "trace": [
+        "04"
+      ]
+    },
+    "040390": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "- Other (Dehydrated yogurt (labneh))",
+      "exw": 35,
+      "kind": "either",
+      "last": 48,
+      "page": 48,
+      "partial": true,
+      "selector": "ex040390"
+    },
+    "0406": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Cheese and Curd",
+      "exw": 35,
+      "kind": "either",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "0406"
+    },
+    "05": {
+      "column3": "all the materials of Chapter 5 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Products of animal origin, not elsewhere specified or included",
+      "kind": "wholly_obtained_materials",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "Chapter 05",
+      "trace": [
+        "05"
+      ]
+    },
+    "06": {
+      "column3": "all the materials of Chapter 6 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Live trees and other plants; bulbs, roots and the like; cut flowers and ornamental foliage",
+      "kind": "wholly_obtained_materials",
+      "last": 48,
+      "page": 48,
+      "partial": false,
+      "selector": "Chapter 06",
+      "trace": [
+        "06"
+      ]
+    },
+    "07": {
+      "column3": "all the materials of Chapter 7 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Edible vegetables and certain roots and tubers",
+      "kind": "wholly_obtained_materials",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "Chapter 07",
+      "trace": [
+        "07"
+      ]
+    },
+    "08": {
+      "column3": "all the materials of Chapter 8 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Edible fruit and nuts; peel of citrus fruits or melons",
+      "kind": "wholly_obtained_materials",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "Chapter 08",
+      "trace": [
+        "08"
+      ]
+    },
+    "09": {
+      "column3": "all the materials of Chapter 9 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Coffee, tea, maté and spices; except for:",
+      "kind": "wholly_obtained_materials",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "Ex Chapter 09",
+      "trace": [
+        "09"
+      ]
+    },
+    "0901": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Coffee, whether or not roasted or decaffeinated; coffee husks and skins; coffee substitutes containing coffee in any proportion.",
+      "exw": 35,
+      "kind": "either",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "0901"
+    },
+    "0902": {
+      "column3": "CTSH+ QVC 25%",
+      "column4": "N/A",
+      "combined": {
+        "EXW": 25
+      },
+      "ctc": "CTSH",
+      "description": "Tea, whether or not flavoured",
+      "kind": "combined",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "0902"
+    },
+    "0905": {
+      "column3": "CTSH",
+      "column4": "QVC 25%",
+      "ctc": "CTSH",
+      "description": "Vanilla",
+      "exw": 25,
+      "kind": "either",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "0905"
+    },
+    "0910": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Ginger, saffron, turmeric (curcuma), thyme, bay leaves, curry and other spices",
+      "exw": 35,
+      "kind": "either",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "0910"
+    },
+    "10": {
+      "column3": "all the materials of Chapter 10 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Cereals",
+      "kind": "wholly_obtained_materials",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "Chapter 10",
+      "trace": [
+        "10"
+      ]
+    },
+    "11": {
+      "column3": "CTH",
+      "column4": "N/A",
+      "ctc": "CTH",
+      "description": "Products of the milling industry; malt; starches; inulin; wheat gluten",
+      "kind": "shift",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "Chapter 11"
+    },
+    "12": {
+      "column3": "all the materials of Chapter 12 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit; industrial or medicinal plants; straw and fodder",
+      "kind": "wholly_obtained_materials",
+      "last": 49,
+      "page": 49,
+      "partial": false,
+      "selector": "Chapter 12",
+      "trace": [
+        "12"
+      ]
+    },
+    "13": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Lac; gums, resins and other vegetable saps and extracts",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Chapter 13"
+    },
+    "14": {
+      "column3": "all the materials of Chapter 14 used are wholly obtained",
+      "column4": "N/A",
+      "description": "Vegetable plaiting materials; vegetable products not elsewhere specified or included.",
+      "kind": "wholly_obtained_materials",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Chapter 14",
+      "trace": [
+        "14"
+      ]
+    },
+    "15": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Animal or vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Chapter 15"
+    },
+    "16": {
+      "column3": "CTH",
+      "column4": "QVC 25%",
+      "ctc": "CTH",
+      "description": "Preparations of meat, of fish, of crustaceans, molluscs or other aquatic invertebrates, or of insects",
+      "exw": 25,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Chapter 16"
+    },
+    "17": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Sugars and sugar confectionery; except for",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Ex Chapter 17"
+    },
+    "1701": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Cane or beet sugar and chemically pure sucrose, in solid form",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "1701"
+    },
+    "18": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Cocoa and cocoa preparations",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Chapter 18"
+    },
+    "19": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Preparations of cereals, flour, starch or milk; pastrycooks' products",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Chapter 19"
+    },
+    "20": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Preparations of vegetables, fruit, nuts or other parts of plants; except for",
+      "exw": 35,
+      "kind": "either",
+      "last": 50,
+      "page": 50,
+      "partial": false,
+      "selector": "Ex Chapter 20"
+    },
+    "2009": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Fruit or nut juices (including grape must and coconut water) and vegetable juices, unfermented and not containing added spirit, whether or not containing added sugar or other sweetening matter.",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "2009"
+    },
+    "21": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Miscellaneous edible preparations",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 21"
+    },
+    "22": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Beverages, spirits and vinegar",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 22"
+    },
+    "23": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Residues and waste from the food industries; prepared animal fodder",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 23"
+    },
+    "24": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Tobacco and manufactured tobacco substitutes; products, whether or not containing nicotine, intended for inhalation without combustion; other nicotine containing products intended for the intake of nicotine into the human body",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 24"
+    },
+    "25": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Salt; sulphur; earths and stone; plastering materials, lime and cement",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 25"
+    },
+    "26": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Ores, slag and ash",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 26"
+    },
+    "27": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+      "exw": 35,
+      "kind": "either",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 27"
+    },
+    "28": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Inorganic chemicals; organic or inorganic compounds of precious metals, of rare-earth metals, of radioactive elements or of isotopes",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 51,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 28"
+    },
+    "29": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Organic chemicals",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 51,
+      "partial": false,
+      "selector": "Chapter 29"
+    },
+    "30": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Pharmaceutical products",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 52,
+      "partial": false,
+      "selector": "Chapter 30"
+    },
+    "31": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Fertilisers",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 52,
+      "partial": false,
+      "selector": "Chapter 31"
+    },
+    "32": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints and varnishes; putty and other mastics; inks",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 52,
+      "partial": false,
+      "selector": "Chapter 32"
+    },
+    "33": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 52,
+      "partial": false,
+      "selector": "Chapter 33"
+    },
+    "34": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Soap, organic surface-active agents, washing preparations, lubricating preparations, artificial waxes, prepared waxes, polishing or scouring preparations, candles and similar articles, modelling pastes, \"dental waxes\" and dental preparations with a basis of plaster",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 52,
+      "partial": false,
+      "selector": "Chapter 34"
+    },
+    "35": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Albuminoidal substances; modified starches; glues; enzymes",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 52,
+      "page": 52,
+      "partial": false,
+      "selector": "Chapter 35"
+    },
+    "36": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 36"
+    },
+    "37": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Photographic or cinematographic goods",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 37"
+    },
+    "38": {
+      "column3": "CTH",
+      "column4": "QVC 35% or chemical processing rule as per Appendix 1 of Annex 3A",
+      "ctc": "CTH",
+      "description": "Miscellaneous chemical products",
+      "exw": 35,
+      "kind": "chemical",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 38"
+    },
+    "39": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Plastics and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 39"
+    },
+    "40": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Rubber and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 40"
+    },
+    "41": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Raw hides and skins (other than furskins) and leather",
+      "exw": 35,
+      "kind": "either",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 41"
+    },
+    "42": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silkworm gut)",
+      "exw": 35,
+      "kind": "either",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 42"
+    },
+    "43": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Furskins and artificial fur; manufactures thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 53,
+      "page": 53,
+      "partial": false,
+      "selector": "Chapter 43"
+    },
+    "44": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Wood and articles of wood; wood charcoal",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 44"
+    },
+    "45": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Cork and articles of cork",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 45"
+    },
+    "46": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Manufactures of straw, of esparto or of other plaiting materials; basketware and wickerwork",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 46"
+    },
+    "47": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Pulp of wood or of other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 47"
+    },
+    "48": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Paper and paperboard; articles of paper pulp, of paper or of paperboard",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 48"
+    },
+    "49": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 49"
+    },
+    "50": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Silk",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 50"
+    },
+    "51": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Wool, fine or coarse animal hair; horsehair yarn and woven fabric",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 51"
+    },
+    "52": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Cotton",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 52"
+    },
+    "53": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Other vegetable textile fibres; paper yarn and woven fabrics of paper yarn",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 53"
+    },
+    "54": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Man-made filaments; strip and the like of man-made textile materials",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 54"
+    },
+    "55": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Man-made staple fibres",
+      "exw": 35,
+      "kind": "either",
+      "last": 54,
+      "page": 54,
+      "partial": false,
+      "selector": "Chapter 55"
+    },
+    "56": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Wadding, felt and nonwovens; special yarns; twine, cordage, ropes and cables and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 56"
+    },
+    "57": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Carpets and other textile floor coverings",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 57"
+    },
+    "58": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Special woven fabrics; tufted textile fabrics; lace; tapestries; trimmings; embroidery",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 58"
+    },
+    "59": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Impregnated, coated, covered or laminated textile fabrics; textile articles of a kind suitable for industrial use",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 59"
+    },
+    "60": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Knitted or crocheted fabrics",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 60"
+    },
+    "61": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Articles of apparel and clothing accessories, knitted or crocheted",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 61"
+    },
+    "62": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Articles of apparel and clothing accessories, not knitted or crocheted",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 62"
+    },
+    "63": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Other made up textile articles; sets; worn clothing and worn textile articles; rags",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 63"
+    },
+    "64": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Footwear, gaiters and the like; parts of such articles",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 64"
+    },
+    "65": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Headgear and parts thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 65"
+    },
+    "66": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Umbrellas, sun umbrellas, walking sticks, seat-sticks, whips, riding-crops and parts thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 66"
+    },
+    "67": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Prepared feathers and down and articles made of feathers or of down; artificial flowers; articles of human hair",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 67"
+    },
+    "68": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Articles of stone, plaster, cement, asbestos, mica or similar materials",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 68"
+    },
+    "69": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Ceramic products",
+      "exw": 35,
+      "kind": "either",
+      "last": 55,
+      "page": 55,
+      "partial": false,
+      "selector": "Chapter 69"
+    },
+    "70": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Glass and glassware",
+      "exw": 35,
+      "kind": "either",
+      "last": 56,
+      "page": 56,
+      "partial": false,
+      "selector": "Chapter 70"
+    },
+    "71": {
+      "column3": "CTH",
+      "column4": "QVC 30%",
+      "ctc": "CTH",
+      "description": "Natural or cultured pearls, precious or semi-precious stones, precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin; except for:",
+      "exw": 30,
+      "kind": "either",
+      "last": 56,
+      "page": 56,
+      "partial": false,
+      "selector": "Ex Chapter 71"
+    },
+    "7102": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Worked precious or semi- precious stones (natural, synthetic or reconstructed)",
+      "exw": 30,
+      "kind": "either",
+      "last": 56,
+      "page": 56,
+      "partial": true,
+      "selector": "ex7102, ex7103 and ex7104"
+    },
+    "7103": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Worked precious or semi- precious stones (natural, synthetic or reconstructed)",
+      "exw": 30,
+      "kind": "either",
+      "last": 56,
+      "page": 56,
+      "partial": true,
+      "selector": "ex7102, ex7103 and ex7104"
+    },
+    "7104": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Worked precious or semi- precious stones (natural, synthetic or reconstructed)",
+      "exw": 30,
+      "kind": "either",
+      "last": 56,
+      "page": 56,
+      "partial": true,
+      "selector": "ex7102, ex7103 and ex7104"
+    },
+    "7106": {
+      "column3": "CTH",
+      "column4": "SO: electrolytic, thermal or chemical separation of precious metals of heading 7106, 7108 or 7110, or fusion and/or alloying of precious metals of heading 7106, 7108 or 7110 with each other or with base metals or purification SO: Manufacture from unwrought precious metals",
+      "ctc": "CTH",
+      "description": "Silver (including silver plated with gold or platinum), unwrought or in semi- manufactured forms, or in powder form - Unwrought - Semi-manufactured or in powder form",
+      "kind": "metal",
+      "last": 56,
+      "page": 56,
+      "partial": false,
+      "selector": "7106"
+    },
+    "7107": {
+      "column3": "Manufacture from metals clad with precious metals, unwrought",
+      "column4": "N/A",
+      "description": "Metals clad with precious metals, semi-manufactured",
+      "kind": "clad",
+      "last": 58,
+      "page": 57,
+      "partial": true,
+      "selector": "ex7107, ex7109 and ex7111"
+    },
+    "7108": {
+      "column3": "CTH",
+      "column4": "SO: electrolytic, thermal or chemical separation of precious metals of heading 7106, 7108 or 7110, or fusion and/or alloying of precious metals of heading 7106, 7108 or 7110 with each other or with base metals or purification SO: Manufacture from unwrought precious metals",
+      "ctc": "CTH",
+      "description": "Gold (including gold plated with platinum) unwrought or in semi- manufactured forms, or in powder form - Unwrought - Semi-manufactured or in powder form",
+      "kind": "metal",
+      "last": 57,
+      "page": 56,
+      "partial": false,
+      "selector": "7108"
+    },
+    "7109": {
+      "column3": "Manufacture from metals clad with precious metals, unwrought",
+      "column4": "N/A",
+      "description": "Metals clad with precious metals, semi-manufactured",
+      "kind": "clad",
+      "last": 58,
+      "page": 57,
+      "partial": true,
+      "selector": "ex7107, ex7109 and ex7111"
+    },
+    "7110": {
+      "column3": "CTH",
+      "column4": "SO: electrolytic, thermal or chemical separation of precious metals of heading 7106, 7108 or 7110, or fusion and/or alloying of precious metals of heading 7106, 7108 or 7110 with each other or with base metals or purification SO: Manufacture from unwrought precious metals",
+      "ctc": "CTH",
+      "description": "Platinum, unwrought or in semi- manufactured forms, or in powder form - Unwrought - Semi-manufactured or in powder form",
+      "kind": "metal",
+      "last": 57,
+      "page": 57,
+      "partial": false,
+      "selector": "7110"
+    },
+    "7111": {
+      "column3": "Manufacture from metals clad with precious metals, unwrought",
+      "column4": "N/A",
+      "description": "Metals clad with precious metals, semi-manufactured",
+      "kind": "clad",
+      "last": 58,
+      "page": 57,
+      "partial": true,
+      "selector": "ex7107, ex7109 and ex7111"
+    },
+    "7117": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Imitation jewellery",
+      "exw": 30,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "7117"
+    },
+    "72": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Iron and steel",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 72"
+    },
+    "73": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Articles of iron or steel",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 73"
+    },
+    "74": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Copper and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 74"
+    },
+    "75": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Nickel and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 75"
+    },
+    "76": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Aluminium and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 76"
+    },
+    "78": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Lead and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 78"
+    },
+    "79": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Zinc and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 79"
+    },
+    "80": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Tin and articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 80"
+    },
+    "81": {
+      "column3": "CTSH",
+      "column4": "QVC 35%",
+      "ctc": "CTSH",
+      "description": "Other base metals; cermets; articles thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 81"
+    },
+    "82": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Tools, implements, cutlery, spoons and forks, of base metal; parts thereof of base metal",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 82"
+    },
+    "83": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Miscellaneous articles of base metal",
+      "exw": 35,
+      "kind": "either",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 83"
+    },
+    "84": {
+      "column3": "CTH However, when “parts” are classified in the same heading, the rule for that heading will be CTSH+25%",
+      "column4": "QVC 35%",
+      "description": "Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",
+      "exw": 35,
+      "kind": "parts",
+      "last": 58,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 84"
+    },
+    "85": {
+      "column3": "CTH However, when “parts” are classified in the same heading, the rule for that heading will be CTSH+25%",
+      "column4": "QVC 35%",
+      "description": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers, television image and sound recorders and reproducers, and parts and accessories of such articles",
+      "exw": 35,
+      "kind": "parts",
+      "last": 59,
+      "page": 58,
+      "partial": false,
+      "selector": "Chapter 85"
+    },
+    "86": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Railway or tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro- mechanical) traffic signalling equipment of all kinds",
+      "exw": 35,
+      "kind": "either",
+      "last": 59,
+      "page": 59,
+      "partial": false,
+      "selector": "Chapter 86"
+    },
+    "87": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Vehicles other than railway or tramway rolling-stock, and parts and accessories thereof; except for:",
+      "exw": 35,
+      "kind": "either",
+      "last": 59,
+      "page": 59,
+      "partial": false,
+      "selector": "Ex Chapter 87"
+    },
+    "8709": {
+      "column3": "CTSH + QVC 25%",
+      "column4": "QVC 35%",
+      "combined": {
+        "EXW": 25
+      },
+      "ctc": "CTSH",
+      "description": "Works trucks, self-propelled, not fitted with lifting or handling equipment, of the type used in factories, warehouses, dock areas or airports for short distance transport of goods; tractors of the type used on railway station platforms; parts of the foregoing vehicles.",
+      "exw": 35,
+      "kind": "combined",
+      "last": 59,
+      "page": 59,
+      "partial": false,
+      "selector": "8709"
+    },
+    "8716": {
+      "column3": "CTSH + QVC 25%",
+      "column4": "QVC 35%",
+      "combined": {
+        "EXW": 25
+      },
+      "ctc": "CTSH",
+      "description": "Trailers and semi-trailers; other vehicles, not mechanically propelled; parts thereof",
+      "exw": 35,
+      "kind": "combined",
+      "last": 59,
+      "page": 59,
+      "partial": false,
+      "selector": "8716"
+    },
+    "88": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Aircraft, spacecraft and parts thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 59,
+      "page": 59,
+      "partial": false,
+      "selector": "Chapter 88"
+    },
+    "89": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Ships, boats and floating structures",
+      "exw": 35,
+      "kind": "either",
+      "last": 59,
+      "page": 59,
+      "partial": false,
+      "selector": "Chapter 89"
+    },
+    "90": {
+      "column3": "CTH However, when “parts” are classified in the same heading, the rule for that heading will be CTSH+25%",
+      "column4": "QVC 35%",
+      "description": "Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus; parts and accessories thereof",
+      "exw": 35,
+      "kind": "parts",
+      "last": 60,
+      "page": 59,
+      "partial": false,
+      "selector": "Chapter 90"
+    },
+    "91": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Clocks and watches and parts thereof; except for:",
+      "exw": 35,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "Ex Chapter 91"
+    },
+    "9111": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Watch cases and parts thereof",
+      "exw": 30,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "9111"
+    },
+    "9112": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Clock cases and cases of a similar type for other goods of this Chapter, and parts thereof.",
+      "exw": 30,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "9112"
+    },
+    "9113": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Watch straps, watch bands and watch bracelets, and parts thereof",
+      "exw": 30,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "9113"
+    },
+    "9114": {
+      "column3": "CTSH",
+      "column4": "QVC 30%",
+      "ctc": "CTSH",
+      "description": "Other clock or watch parts",
+      "exw": 30,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "9114"
+    },
+    "92": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Musical instruments; parts and accessories of such articles",
+      "exw": 35,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "Chapter 92"
+    },
+    "93": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Arms and ammunition; parts and accessories thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "Chapter 93"
+    },
+    "94": {
+      "column3": "CTSH + QVC 35%",
+      "column4": "N/A",
+      "combined": {
+        "EXW": 35
+      },
+      "ctc": "CTSH",
+      "description": "Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; luminaires and lighting fittings, not elsewhere specified or included; illuminated signs, illuminated name-plates and the like; prefabricated buildings",
+      "kind": "combined",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "Chapter 94"
+    },
+    "95": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Toys, games and sports requisites; parts and accessories thereof",
+      "exw": 35,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "Chapter 95"
+    },
+    "96": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Miscellaneous manufactured articles except for:",
+      "exw": 35,
+      "kind": "either",
+      "last": 60,
+      "page": 60,
+      "partial": false,
+      "selector": "Ex Chapter 96"
+    },
+    "9603": {
+      "column3": "CTSH + QVC 25%",
+      "column4": "N/A",
+      "combined": {
+        "EXW": 25
+      },
+      "ctc": "CTSH",
+      "description": "Brooms, brushes (including brushes constituting parts of machines, appliances or vehicles), hand-operated mechanical floor sweepers, not motorised, mops and feather dusters; prepared knots and tufts for broom or brush making; paint pads and rollers; squeegees (other than roller squeegees).",
+      "kind": "combined",
+      "last": 61,
+      "page": 60,
+      "partial": false,
+      "selector": "9603"
+    },
+    "97": {
+      "column3": "CTH",
+      "column4": "QVC 35%",
+      "ctc": "CTH",
+      "description": "Works of art, collectors' pieces and antiques",
+      "exw": 35,
+      "kind": "either",
+      "last": 61,
+      "page": 61,
+      "partial": false,
+      "selector": "Chapter 97"
+    }
+  },
+  "schema": 1,
+  "sources": {
+    "MU-2026-notice.pdf": {
+      "pages": 1,
+      "sha256": "a77dd78cdc492c8fb16e4d17bff7673474accc0d20ff74ea5c61ff87569aa8ea",
+      "title": "MRA · UAE phase-down on 1 April 2026 · notice of 31 March 2026",
+      "url": "https://www.mra.mu/download/Notice-CECPA310326.pdf"
+    },
+    "MU-Ann1Budget26.pdf": {
+      "pages": 1,
+      "sha256": "a71fbff399c015743c4e3f3d3b8b0a69f488ba97cf0bf6fd09dd2475ff644713",
+      "title": "MRA · Annex I · 6810.99.20 · 20 June 2026",
+      "url": "https://www.mra.mu/download/Ann1Budget26.pdf"
+    },
+    "MU-Ann1CusLaws.pdf": {
+      "pages": 2,
+      "sha256": "613a430450defb52dd84bdabd2cfe210d23b39404f4d366d349c981dff8a3f7e",
+      "title": "MRA · Annex I · tariff changes · 13 June 2026",
+      "url": "https://www.mra.mu/download/Ann1CusLaws.pdf"
+    },
+    "MU-Annex2-290925.pdf": {
+      "pages": 2,
+      "sha256": "c4bdfec625cb0c99708c2a5ca6df754cfc475df72c5418a7ff103745d70066b0",
+      "title": "MRA · Annex II · sugar excise · 1 October 2025",
+      "url": "https://www.mra.mu/download/Annex2-290925.pdf"
+    },
+    "MU-Annx1Energy.pdf": {
+      "pages": 2,
+      "sha256": "caaf3794f541045c60a4b65a20d9f716c80ff75628bb2138325d0fe505819ab6",
+      "title": "MRA · Annex I · refrigerating appliances · 1 October 2026",
+      "url": "https://www.mra.mu/download/Annx1Energy.pdf"
+    },
+    "MU-Anx1PlasticBottles.pdf": {
+      "pages": 1,
+      "sha256": "4818bb2da01f5a0518c07d0acbdfbdfe1535bbeb7924af5a22b19b17145c042e",
+      "title": "MRA · Annex I · plastic bottles · 1 October 2026",
+      "url": "https://www.mra.mu/download/Anx1PlasticBottles.pdf"
+    },
+    "MU-Anx2PlasticBottles.pdf": {
+      "pages": 2,
+      "sha256": "e8b1f7d91319ae72ff641ab7588725d2ecb01b741cb4d211e2ff5bd77c6b41d2",
+      "title": "MRA · Annex II · prepared foods · 1 October 2026",
+      "url": "https://www.mra.mu/download/Anx2PlasticBottles.pdf"
+    },
+    "MU-CTA.pdf": {
+      "pages": 15,
+      "sha256": "60f563b28151c64955a194b1434ad1a4b708dc18a696e6dd7522c4ebce7d09d7",
+      "title": "MRA · Customs Tariff Act · 1 September 2026 · informational",
+      "url": "https://www.mra.mu/download/CustomsTariffAct.pdf"
+    },
+    "MU-MRAsigned.pdf": {
+      "pages": 270,
+      "sha256": "e7fd24cf6c439645cbb1b811cb215f4ad5a4de18e9c5b33a50e81369fe2f633d",
+      "title": "MRA · Mauritius–UAE CEPA · independent publication of the agreement",
+      "url": "https://mra.mu/download/UAEMRUCEPA1.pdf"
+    },
+    "MU-NotBudget26.pdf": {
+      "pages": 1,
+      "sha256": "d12649e765ec56df8d379522ab33c254d5a9f37eb8c60ecb57e7f997a704c5a0",
+      "title": "MRA · tariff amendment for quartz slabs · 20 June 2026",
+      "url": "https://www.mra.mu/download/NotBudget26.pdf"
+    },
+    "MU-NotPlasticBottles.pdf": {
+      "pages": 2,
+      "sha256": "f3f91035385eae96ea42c1d26aa0efc33f7e15427de3930e00a4e3fc0ff92844",
+      "title": "MRA · plastic bottles containing goods and other measures · 1 October 2026",
+      "url": "https://www.mra.mu/download/NotPlasticBottles.pdf"
+    },
+    "MU-Notice171126.pdf": {
+      "pages": 1,
+      "sha256": "fc1648fadf5f9b3ea901b0ae5bdf4455e3c21d48ca71243fdaf4584e57000edd",
+      "title": "MRA · processing against electronic payment instructions · 17 November 2026",
+      "url": "https://www.mra.mu/download/Notice171126.pdf"
+    },
+    "MU-Notice290925.pdf": {
+      "pages": 1,
+      "sha256": "74d226bd470cc450718367bad1c169e99f4cc875033b20ac02173df5f1621c9f",
+      "title": "MRA · cameras, sugar excise and other changes · 1 October 2025",
+      "url": "https://www.mra.mu/download/Notice290925.pdf"
+    },
+    "MU-Notice301026.pdf": {
+      "pages": 1,
+      "sha256": "bc9ee575289e248a6b0cd99d1ca9c2998df347dd7a84253df83256ed41cd883b",
+      "title": "MRA · Food Regulations clearance fee and tax code · 1 November 2026",
+      "url": "https://www.mra.mu/download/Notice301026.pdf"
+    },
+    "MU-NoticeCusLaws.pdf": {
+      "pages": 1,
+      "sha256": "565382c3ba24c7e087fb7db1522833c3b6d6620b5cd0b95aab92f3e0b8bf832d",
+      "title": "MRA · amendments deemed effective on 13 June 2026",
+      "url": "https://www.mra.mu/download/NoticeCusLaws.pdf"
+    },
+    "MU-NoticeEnergy.pdf": {
+      "pages": 1,
+      "sha256": "c25278e29cd925c4aa856b0d792fb48de94de452dc907efc5d3095e4b782c38c",
+      "title": "MRA · refrigerating appliances · 1 October 2026",
+      "url": "https://www.mra.mu/download/NoticeEnergy.pdf"
+    },
+    "MU-Plastic-1.pdf": {
+      "pages": 24,
+      "sha256": "d243e592c02e7e31696f5dd14281faff90a0eac8c09f5662cc9f7347fc7207ae",
+      "title": "Environment Ministry · GN 197/2020 · plastic bags",
+      "url": "https://environment.govmu.org/Documents/Legislations/B.%20Regulations/21.%20GN%20197%20of%202020%20-%20Environment%20Protection%20(Banning%20of%20Plastic%20Bags)%20Regulations%202020.pdf"
+    },
+    "MU-Plastic-3.pdf": {
+      "pages": 15,
+      "sha256": "85ad363e7db2f268b317788cfc7c0963344b07bbebefd254d04b4a58c00658f9",
+      "title": "Environment Ministry · GN 156/2020 · single-use products",
+      "url": "https://environment.govmu.org/Documents/Legislations/B.%20Regulations/22(i).%20GN%20156%20of%202020%20-%20%20Environment%20Protection%20(Control%20of%20single%20use%20plastic%20products)%20Regulations%202020.pdf"
+    },
+    "MU-Plastic-4.pdf": {
+      "pages": 2,
+      "sha256": "23748cb1f878f1f7e72f7e3e3a1f8d4ddd8e5d4a720dadeefe69f81768734232",
+      "title": "Environment Ministry · GN 309/2021 · packaging schedule amendment",
+      "url": "https://environment.govmu.org/Documents/Legislations/B.%20Regulations/22(ii)_The%20Environment%20Protection%20(Control%20of%20Single%20Use%20Plastic%20Prod.)%20(Amend)%20Reg%2021%20(2).pdf"
+    },
+    "MU-Plastic-5.pdf": {
+      "pages": 1,
+      "sha256": "6efbf0bdbbe968ae8a2b1a24ef4ae7273d70ee91422f3d2a6b163a55320d0fee",
+      "title": "Environment Ministry · GN 64/2023 · packaging amendment",
+      "url": "https://environment.govmu.org/Documents/Legislations/B.%20Regulations/64_The%20Environment%20PC%20of%20Single%20Use%20Plastic%20Products_Amd_Regulations%202023.pdf"
+    },
+    "MU-Plastic-6.pdf": {
+      "pages": 1,
+      "sha256": "8b6366d9c22ecdc3a98b70c90c71fa106e0e1e19100ab61834d0d0fa56ba0981",
+      "title": "Environment Ministry · GN 53/2025 · packaging amendment",
+      "url": "https://environment.govmu.org/Documents/Legislations/B.%20Regulations/53_The%20Environment%20Protection%20(Control%20of%20Single%20Use%20Plastic%20Products)%20(Amd)%20Regulations%202025.pdf"
+    },
+    "MU-Plastic-7.pdf": {
+      "pages": 2,
+      "sha256": "00b12fb4f6792ba6e41a46da7bc23963a17273a743815136dafe646667bcf252",
+      "title": "Environment Ministry · GN 97/2025 · polymer definition",
+      "url": "https://environment.govmu.org/Documents/Legislations/2025/Environment%20(Control%20of%20Single%20Use%20of%20Plastic%20Products)%20(Amendment%20No.%202)%20Regulations%202025.pdf"
+    },
+    "MU-Plastic-Amendment-2025.pdf": {
+      "pages": 3,
+      "sha256": "57eb2312347ca81b9542bedfcfae4c433efd5eab7e00060145a82a13d79292c1",
+      "title": "Environment Ministry · GN 96/2025 · plastic bags · polymer and standard amendments",
+      "url": "https://environment.govmu.org/Documents/Legislations/2025/Environment%20Protection%20%28Banning%20of%20Plastic%20Bags%29%20%28Amendment%29%20Regulations%202025.pdf"
+    },
+    "MU-Plastic-Exemption.pdf": {
+      "pages": 2,
+      "sha256": "464d729b12f99793b8aba5c47d5709e0f0ee18dfcb535e2f91ddb4078db96cb5",
+      "title": "Environment Ministry · 18 December 2025 · conditional packaging relief through 14 January 2027",
+      "url": "https://publicnotice.govmu.org/publicnotice/wp-content/uploads/2025/12/Communique-on-exemption-to-use-single-use-plastic-products-up-to-14-January-2027.pdf"
+    },
+    "MU-a.pdf": {
+      "pages": 349,
+      "sha256": "ab1a53d643995246e4157db8c464baefd9052c225d0b7b9852b510e236c00a72",
+      "title": "Mauritius Annex 2A · UAE goods into Mauritius · HS 2022",
+      "url": "https://www.mauritiustrade.mu/ressources/pdf/Mauritius-schedule-to-UAE-2A.pdf"
+    },
+    "MU-import-list.pdf": {
+      "pages": 24,
+      "sha256": "e09d9a1040ca7812e4be1da68c092ab04c5895c252e3fc40be15592e5e4d5050",
+      "title": "MRA · Annex I · UAE imports · 1 April 2025",
+      "url": "https://www.mra.mu/download/Annex1UAE.pdf"
+    },
+    "MU-n.pdf": {
+      "pages": 1,
+      "sha256": "173f0eee63f96aad42ce029eeba5be80e7eeddb36253dfd66df76889c4214976",
+      "title": "Mauritius Annex 2A · Notes 1 and 2",
+      "url": "https://www.mauritiustrade.mu/ressources/pdf/Notes-to-Schedule-of-the-Republic-of-Mauritius-to-UAE.pdf"
+    },
+    "MU-note": {
+      "pages": 3,
+      "sha256": "8d0df6c037420be4418bd8c42129bc4e34e5fe3163cef07117a97d77948950b9",
+      "title": "MRA · CEPA implementation on 1 April 2025 · notice of 30 March 2025",
+      "url": "https://www.mra.mu/download/NoticeCEPA300325.pdf"
+    },
+    "MU-phase.pdf": {
+      "pages": 10,
+      "sha256": "3f1f0ed35effe203cf9dac1bd3f7bfb266e0083df273c20abd2e7f50e14d6507",
+      "title": "MRA · Annex I · India and UAE columns · 1 April 2026",
+      "url": "https://www.mra.mu/download/AnnexI-CECPA310326.pdf"
+    },
+    "MU-portal-signed.pdf": {
+      "pages": 270,
+      "sha256": "4382da3258bf437ee44393eb21207a7e7b1d1e7b5f50c5d5276ecabb7bf6b217",
+      "title": "Mauritius–UAE CEPA · signed text and Annex 3A",
+      "url": "https://www.mauritiustrade.mu/ressources/pdf/UAE-MRU-CEPA-Signed.pdf"
+    },
+    "MU-reg.pdf": {
+      "pages": 6,
+      "sha256": "1a2422e667fe813ec610746fc4bb4627f3be152fd8aa2be5bd3ab1ec714abbb1",
+      "title": "Mauritius · GN 48 of 2025 · amendment effective 6 June 2025",
+      "url": "https://www.mra.mu/download/CustomsTariffReg2025.pdf"
+    },
+    "MU.pdf": {
+      "pages": 810,
+      "sha256": "c631ca50bfe4d5e8117983c35822af2dca858aa19285f5ce7d25de23141b035a",
+      "title": "MRA · HS 2022 Integrated Tariff · 1 October 2026 · informational",
+      "url": "https://www.mra.mu/download/TariffInf011026.pdf"
+    }
+  }
+}

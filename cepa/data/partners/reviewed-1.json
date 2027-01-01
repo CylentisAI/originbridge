@@ -1,0 +1,4143 @@
+{
+  "KR": {
+    "entry": "2026-05-01",
+    "entry_source": "https://www.customs.go.kr/ftaportalkor/na/ntt/selectNttInfo.do?bbsId=1483&mi=3556&nttSn=10161043&nttSnUrl=68282c5c6a7e2261e47e322e12c75c65",
+    "nomenclature": "HSK 2022 · 10 digits. HS 2022 for origin.",
+    "staging": "Korean Annex 2-A-1. The entry year is year one. Later cuts apply on 1 January. A is immediate, B and C take five and ten equal cuts, TR halves the base over five cuts and X retains it. Round interim rates down at least to 0.1 percentage point or one won.",
+    "limitations": "Art. 2.4 preserves a lower applied MFN while lower. Check the import-date HSK, alternative rates, quantities, remedies and Ch.7 safeguards. A 2026 portal comparison cannot establish future rates or origin. Apply the other Ch.3 conditions, including minimal operations, transit and proof.",
+    "references": [
+      {
+        "title": "Korean Ministry of Trade · schedule for imports into Korea",
+        "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/eng/2.1.%20KOREA%20SCHEDULE%20OF%20TARIFF%20COMMITMENTS_Eng.pdf",
+        "where": "HSK 2022, pp.39, 84, 98, 116, 163, 192. Serial numbers in each line."
+      },
+      {
+        "title": "Korea–UAE CEPA · duties and origin",
+        "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/full_agreement_Eng.pdf",
+        "where": "Art. 2.4 pp.8–9, Annex 2-A-1 pp.17–18, Art. 3.4 pp.550–551, Annex 3-A pp.570–578."
+      },
+      {
+        "title": "Korea–UAE CEPA · conditions and remedies",
+        "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/full_agreement_Eng.pdf",
+        "where": "Arts. 3.6–3.8, 3.11, 3.17–3.23, 3.26 pp.551–565 and Ch.7 pp.601–605."
+      },
+      {
+        "title": "Korea Customs · implementation guidance",
+        "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=fa48bd2f482e8eefc189f7b1104332d5",
+        "where": "Korean schedule totals and HSK edition p.4, processing criteria p.12."
+      },
+      {
+        "title": "Korea · FTA customs enforcement decree",
+        "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282485",
+        "where": "Art. 2(24), Annex 17-9, imports originating in the UAE."
+      },
+      {
+        "title": "Korea Customs · UNI-PASS",
+        "url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=3304991000",
+        "where": "2026, FAE1, 3304991000. Each reviewed line has its own portal URL."
+      }
+    ],
+    "checks": [
+      {
+        "code": "1806901000",
+        "locator": 39,
+        "label": "Chocolate or chocolate confectionery",
+        "base": "8",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1698. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 6.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806901000"
+      },
+      {
+        "code": "1806902111",
+        "locator": 39,
+        "label": "Cocoa preparation with powdered milk",
+        "base": "36",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1699. C has ten equal annual cuts from 1 May 2026, reaching zero on 1 January 2035. 2026 UNI-PASS FAE1 check 32.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902111"
+      },
+      {
+        "code": "1806902119",
+        "locator": 39,
+        "label": "Other cocoa preparations within 1806.90.211",
+        "base": "40",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1700. C has ten equal annual cuts from 1 May 2026, reaching zero on 1 January 2035. 2026 UNI-PASS FAE1 check 36%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902119"
+      },
+      {
+        "code": "1806902191",
+        "locator": 39,
+        "label": "Oatmeal preparations within 1806.90.219",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1701. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902191"
+      },
+      {
+        "code": "1806902199",
+        "locator": 39,
+        "label": "Residual preparations within 1806.90.219",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1702. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902199"
+      },
+      {
+        "code": "1806902210",
+        "locator": 39,
+        "label": "Barley flour preparations within 1806.90.22",
+        "base": "8",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1703. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 6.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902210"
+      },
+      {
+        "code": "1806902290",
+        "locator": 39,
+        "label": "Other preparations within 1806.90.22",
+        "base": "513",
+        "category": "X",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1704. X retains the base rate. No staged reduction. 2026 UNI-PASS FAE1 check 513%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902290"
+      },
+      {
+        "code": "1806902910",
+        "locator": 39,
+        "label": "Malt extract preparations within 1806.90.29",
+        "base": "30",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1705. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 24%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902910"
+      },
+      {
+        "code": "1806902920",
+        "locator": 39,
+        "label": "Preparations with products of 0401–0404 within 1806.90.29",
+        "base": "36",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1706. C has ten equal annual cuts from 1 May 2026, reaching zero on 1 January 2035. 2026 UNI-PASS FAE1 check 32.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902920"
+      },
+      {
+        "code": "1806902991",
+        "locator": 39,
+        "label": "Oatmeal preparations within 1806.90.299",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1707. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902991"
+      },
+      {
+        "code": "1806902992",
+        "locator": 39,
+        "label": "Barley flour preparations within 1806.90.299",
+        "base": "8",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1708. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 6.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902992"
+      },
+      {
+        "code": "1806902999",
+        "locator": 39,
+        "label": "Residual preparations within 1806.90.299",
+        "base": "513",
+        "category": "X",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1709. X retains the base rate. No staged reduction. 2026 UNI-PASS FAE1 check 513%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806902999"
+      },
+      {
+        "code": "1806903010",
+        "locator": 39,
+        "label": "Foods made by swelling or roasting cereals or cereal products",
+        "base": "5.4",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1710. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 4.3%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806903010"
+      },
+      {
+        "code": "1806903091",
+        "locator": 39,
+        "label": "Cocoa preparation with rice in grain form",
+        "base": "8",
+        "category": "X",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1711. X retains the base rate. No staged reduction. 2026 UNI-PASS FAE1 check 8%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806903091"
+      },
+      {
+        "code": "1806903099",
+        "locator": 39,
+        "label": "Remaining preparations within 1806.90.309",
+        "base": "8",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1712. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 6.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806903099"
+      },
+      {
+        "code": "1806909010",
+        "locator": 39,
+        "label": "Cocoa preparation containing at least 50% milk powder by weight",
+        "base": "8",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1713. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 6.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806909010"
+      },
+      {
+        "code": "1806909090",
+        "locator": 39,
+        "label": "Residual cocoa preparations under 1806.90.90",
+        "base": "8",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 1714. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 6.4%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no chapter 18 exception, p.574).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=1806909090"
+      },
+      {
+        "code": "3304991000",
+        "locator": 84,
+        "label": "Cosmetics for skin care",
+        "base": "6.5",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 3900. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 5.2%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 33, p.576. CTSH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=3304991000"
+      },
+      {
+        "code": "3304992000",
+        "locator": 84,
+        "label": "Cosmetics for make-up",
+        "base": "6.5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 3901. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 33, p.576. CTSH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=3304992000"
+      },
+      {
+        "code": "3304993000",
+        "locator": 84,
+        "label": "Cosmetics for babies",
+        "base": "6.5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 3902. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 33, p.576. CTSH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=3304993000"
+      },
+      {
+        "code": "3304999000",
+        "locator": 84,
+        "label": "Remaining products within 3304.99",
+        "base": "6.5",
+        "category": "B",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 3903. B has five equal annual cuts from 1 May 2026, reaching zero on 1 January 2030. 2026 UNI-PASS FAE1 check 5.2%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 33, p.576. CTSH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=3304999000"
+      },
+      {
+        "code": "3923300000",
+        "locator": 98,
+        "label": "Plastic bottles, flasks, carboys and similar containers",
+        "base": "6.5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 4559. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no 3923 exception, p.576).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=3923300000"
+      },
+      {
+        "code": "4819200000",
+        "locator": 116,
+        "label": "Folding boxes and cartons of non-corrugated paper or paperboard",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 5437. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no 4819 exception, p.576).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=4819200000"
+      },
+      {
+        "code": "7610100000",
+        "locator": 163,
+        "label": "Aluminium windows, doors, associated frames and door thresholds",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 7790. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works (no 7610 exception, p.577).",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=7610100000"
+      },
+      {
+        "code": "8481801010",
+        "locator": 192,
+        "label": "Electrically operated valves",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 9186. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 84, p.577. If the good and its parts or accessories share a heading, CTSH or QVC ≥40% FOB / ≥35% ex works. Otherwise CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=8481801010"
+      },
+      {
+        "code": "8481801020",
+        "locator": 192,
+        "label": "Valves operated by hydraulic pressure",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 9187. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 84, p.577. If the good and its parts or accessories share a heading, CTSH or QVC ≥40% FOB / ≥35% ex works. Otherwise CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=8481801020"
+      },
+      {
+        "code": "8481801030",
+        "locator": 192,
+        "label": "Other automatic valves",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 9188. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 84, p.577. If the good and its parts or accessories share a heading, CTSH or QVC ≥40% FOB / ≥35% ex works. Otherwise CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=8481801030"
+      },
+      {
+        "code": "8481801090",
+        "locator": 192,
+        "label": "Residual valves under 8481.80.10",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 9189. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 84, p.577. If the good and its parts or accessories share a heading, CTSH or QVC ≥40% FOB / ≥35% ex works. Otherwise CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=8481801090"
+      },
+      {
+        "code": "8481809000",
+        "locator": 192,
+        "label": "Residual appliances within 8481.80",
+        "base": "8",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2-A-1 ¶¶1–5, schedule no. 9191. A eliminates duty at entry on 1 May 2026 for qualifying goods. 2026 UNI-PASS FAE1 check 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022, Art. 3.4 and Annex 3-A, pp.550–551, 570–571. Chapter 84, p.577. If the good and its parts or accessories share a heading, CTSH or QVC ≥40% FOB / ≥35% ex works. Otherwise CTH for all non-originating materials or QVC ≥40% FOB / ≥35% ex works.",
+        "corroboration_url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201007Q.do?cntyCd=KR&searchVal=8481809000"
+      }
+    ]
+  },
+  "MY": {
+    "entry": "2025-10-01",
+    "entry_source": "https://www.miti.gov.my/miti/resources/Preferential%20Certificate%20of%20Origin/Announcement/Notice_MY_UAE_CEPA_2025.pdf",
+    "nomenclature": "P.U. (A) 238/2025 · 10 digits. Annex A uses HS January 2022.",
+    "staging": "Malaysia Second Schedule column 5 has calendar-year cells from 2025 to 2031 and 2032 onwards. P.U. (A) 321/2025 moved commencement to 1 October 2025. N.O. refers to the full duty under para.3(4).",
+    "limitations": "Use P.U. (A) 430/2025 from 16 December 2025 for full-duty, valuation and classification references. Check lower applied MFN, Ch.3 remedies, exemptions, non-commercial baggage, quota and special rates. Check transit, proof, insufficient processing and amendments separately.",
+    "references": [
+      {
+        "title": "Royal Malaysian Customs · P.U. (A) 238/2025",
+        "url": "https://www.customs.gov.my/images/06-prosedur/perintah-kastam/perjanjian/PUA238_2025_perintah_duti_kastam_barang_di_bawah_perjanjian_perkongsian_ekonomi_komprehensifmalaysia_emiriah_arab_bersatu.pdf",
+        "where": "Paras.3–5 pp.4–5, First Schedule pp.6–23, Annex A pp.24, 37, 57, 63–64, 74–75, 86, 95. Second Schedule col.5."
+      },
+      {
+        "title": "Federal Gazette · P.U. (A) 321/2025",
+        "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3052128/P.U.%20%28A%29%20321_2025.pdf",
+        "where": "Para.2 p.3 amends commencement of P.U. (A) 238."
+      },
+      {
+        "title": "Federal Gazette · P.U. (A) 430/2025",
+        "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3254036/PUA%20430_2025.pdf",
+        "where": "Paras.1–4 pp.4–5, amendment No.2, replacements in paras.3–5."
+      },
+      {
+        "title": "Malaysia–UAE CEPA · treaty text",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae_malaysia_cepa_eng",
+        "where": "Art. 2.4 p.6, Ch.3 pp.14–20, Art. 7.4 p.43 and Annex 7A pp.59–60, 76, 101."
+      }
+    ],
+    "checks": [
+      {
+        "code": "0102901000",
+        "locator": 102,
+        "label": "Pure-bred breeding bovines under 0102.90",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. Heading 0102, wholly obtained per Art.3 (p.24)."
+      },
+      {
+        "code": "0103910000",
+        "locator": 103,
+        "label": "Live pigs below 50 kg",
+        "base": "",
+        "category": "",
+        "periods": [
+          "N.O.",
+          "N.O.",
+          "N.O.",
+          "N.O.",
+          "N.O.",
+          "N.O.",
+          "N.O.",
+          "N.O."
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. No offer. Para.3(4), amended by 430/2025, refers to the full duty. No numeric concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. Heading 0103, wholly obtained per Art. 3 (p.24). No tariff offer on this line."
+      },
+      {
+        "code": "1806901000",
+        "locator": 273,
+        "label": "Chocolate confectionery in pastilles or tablets",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 1806.90, p.37. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "1806903000",
+        "locator": 273,
+        "label": "Flour, meal, starch or malt preparation with 40–50% defatted cocoa by weight",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 1806.90, p.37. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "1806904000",
+        "locator": 273,
+        "label": "0401–0404 preparation with 5–10% defatted cocoa by weight, continued p.274",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 1806.90, p.37. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "1806909000",
+        "locator": 274,
+        "label": "Remaining preparations in 1806.90",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 1806.90, p.37. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "3304992000",
+        "locator": 456,
+        "label": "Preparations for treating acne under 3304.99",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 3304.99, p.57. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "3304993000",
+        "locator": 457,
+        "label": "Other facial or skin lotions and creams",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 3304.99, p.57. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "3304999000",
+        "locator": 457,
+        "label": "Residual products in 3304.99",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. 3304.99, p.57. CTSH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "3923302000",
+        "locator": 537,
+        "label": "Multi-layer containers reinforced with fibreglass for compressed or liquefied gas",
+        "base": "",
+        "category": "",
+        "periods": [
+          "17.5",
+          "15",
+          "12.5",
+          "10",
+          "7.5",
+          "5",
+          "5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 5%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.63). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "3923309000",
+        "locator": 538,
+        "label": "Residual bottles and similar plastic containers",
+        "base": "",
+        "category": "",
+        "periods": [
+          "17.5",
+          "15",
+          "12.5",
+          "10",
+          "7.5",
+          "5",
+          "5",
+          "5"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 5%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.63). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "4819200000",
+        "locator": 642,
+        "label": "Non-corrugated paper or paperboard folding cartons and boxes",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.64). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "7217901000",
+        "locator": 861,
+        "label": "Other iron or non-alloy steel wire with carbon below 0.25% by weight",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4.2",
+          "3.3",
+          "2.5",
+          "1.7",
+          "0.8",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. Heading 7217, p.74. CTH for all non-originating materials."
+      },
+      {
+        "code": "7610101000",
+        "locator": 916,
+        "label": "Aluminium doors with their frames and thresholds",
+        "base": "",
+        "category": "",
+        "periods": [
+          "25",
+          "25",
+          "25",
+          "25",
+          "25",
+          "25",
+          "25",
+          "25"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 25%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.75). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "7610109000",
+        "locator": 916,
+        "label": "Other articles under 7610.10, including aluminium windows and frames",
+        "base": "",
+        "category": "",
+        "periods": [
+          "25",
+          "25",
+          "25",
+          "25",
+          "25",
+          "25",
+          "25",
+          "25"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 25%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.75). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481801100",
+        "locator": 1079,
+        "label": "Inner-tube valve of copper or copper alloy",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481801200",
+        "locator": 1079,
+        "label": "Other inner-tube valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481801300",
+        "locator": 1079,
+        "label": "Tubeless tyre valve of copper or copper alloy",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481801400",
+        "locator": 1079,
+        "label": "Other tubeless tyre valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481802100",
+        "locator": 1079,
+        "label": "Copper or copper alloy LPG cylinder valve, inlet or outlet ID ≤2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481802200",
+        "locator": 1079,
+        "label": "Copper or copper alloy LPG cylinder valve, inlet or outlet ID >2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481803000",
+        "locator": 1079,
+        "label": "Gas stove or range cock or valve, including with piezoelectric ignition",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481804100",
+        "locator": 1080,
+        "label": "Carbonated drink bottle or gas-driven beer dispenser valve, plastic ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481804900",
+        "locator": 1080,
+        "label": "Other carbonated drink bottle or gas-driven beer dispenser valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481805100",
+        "locator": 1080,
+        "label": "Plastic mixing tap or valve, ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481805900",
+        "locator": 1080,
+        "label": "Other mixing tap or valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806100",
+        "locator": 1080,
+        "label": "Manual cast-iron water pipeline gate valve, ID >5 to 40 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "16.7",
+          "13.3",
+          "10",
+          "6.7",
+          "3.3",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806200",
+        "locator": 1080,
+        "label": "Other cast-iron water pipeline gate (ID ≥4 cm) or butterfly (ID ≥8 cm) valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806300",
+        "locator": 1080,
+        "label": "Other water pipeline valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806400",
+        "locator": 1081,
+        "label": "Plastic hog nipple waterer, ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806500",
+        "locator": 1081,
+        "label": "Other hog nipple waterer",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806600",
+        "locator": 1081,
+        "label": "Plastic nipple joint valve, ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481806700",
+        "locator": 1081,
+        "label": "Other nipple joint valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807100",
+        "locator": 1081,
+        "label": "Plastic ball valve, ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807200",
+        "locator": 1081,
+        "label": "Other ball valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807300",
+        "locator": 1081,
+        "label": "Manual iron or steel gate valve, inlet and outlet ID >5 to 40 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "16.7",
+          "13.3",
+          "10",
+          "6.7",
+          "3.3",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807400",
+        "locator": 1081,
+        "label": "Manual iron or steel gate valve, inlet and outlet ID >40 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807700",
+        "locator": 1082,
+        "label": "Manual iron or steel gate valve, inlet and outlet ID ≤5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807800",
+        "locator": 1082,
+        "label": "Plastic manifold valve, ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481807900",
+        "locator": 1082,
+        "label": "Other manifold valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481808100",
+        "locator": 1082,
+        "label": "Plastic pneumatic control valve, ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481808200",
+        "locator": 1082,
+        "label": "Other pneumatic control valve",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481808300",
+        "locator": 1082,
+        "label": "Plastic fuel shut-off valve for vehicles 8702–8704, inlet ID <1 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481808400",
+        "locator": 1082,
+        "label": "Plastic fuel shut-off valve for vehicles 8702–8704, inlet ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809300",
+        "locator": 1082,
+        "label": "Other material for fuel shut-off valve for vehicles 8702–8704",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809400",
+        "locator": 1083,
+        "label": "Remaining plastic valves, inlet ID <1 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809500",
+        "locator": 1083,
+        "label": "Remaining plastic valves, inlet ID 1–2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809600",
+        "locator": 1083,
+        "label": "Remaining plastic valves, inlet ID >2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809700",
+        "locator": 1083,
+        "label": "Other manual appliances <3 kg, surface-treated or stainless steel or nickel",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809800",
+        "locator": 1083,
+        "label": "Copper or copper alloy water taps with ID ≤2.5 cm",
+        "base": "",
+        "category": "",
+        "periods": [
+          "20.8",
+          "16.7",
+          "12.5",
+          "8.3",
+          "4.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. Use the cell for the year. The 2032+ cell is 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "8481809900",
+        "locator": 1083,
+        "label": "Residual appliances under 8481.80",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.86). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      },
+      {
+        "code": "9024900000",
+        "locator": 1337,
+        "label": "Parts and accessories of material-testing machines in heading 9024",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "P.U. (A) 238/2025, Second Schedule col.5, 2025 from 1 October (amendment 321), then calendar years to 2032 onwards. All eight cells print 0%. Printed 9024.90 00 00 (space before the first 00).",
+        "rule_verified": true,
+        "rule_note": "HS 2022. First Schedule Art.4, Annex A headnotes pp.22–23. No specific entry (p.95). Headnote 11 applies CTH for all non-originating materials or QVC ≥35% ex works."
+      }
+    ]
+  },
+  "TR": {
+    "entry": "2023-09-01",
+    "entry_source": "https://www.ticaret.gov.tr/dis-iliskiler/serbest-ticaret-anlasmalari/yururlukte-bulunan-stalar/birlesik-arap-emirlikleri",
+    "nomenclature": "GTİP 2026 · 12 digits, amended 11 July. Annex 2-1A uses the Turkish HS 2022 schedule. Origin regulation effective 1 September 2023.",
+    "staging": "2026 edition only. Read the actual UAE main-duty cell of List II (chapters 25–97, column 3) or List III (BAE). Under Annex 2-1A, 0 is immediate, 3/5/7/10 denote years of equal cuts, E excludes, and quotas and partial cuts have their own terms. No interpolation.",
+    "limitations": "A main-duty cell excludes separate İGV, agricultural levies and exemptions. Check Arts.2 and 4 of Decision 3351, Lists V–VII, end use, actual quota, lower MFN, remedies and proof. For Art.7.5 apply the list to non-originating materials. Do not assign 2022 concessions to changed GTİPs.",
+    "references": [
+      {
+        "title": "Türkiye · 2026 main import schedule",
+        "url": "https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip",
+        "where": "Contents and abbreviations, List II column 3, chapters 33, 39, 48, 76 and 84. List III columns J and V, rows 59–66. List V rows 1825–1835."
+      },
+      {
+        "title": "Import regime Decision 3350",
+        "url": "https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/1-ithalat-rejimi-kararikarar-sayisi3350karar-metni-ve-tablolar-konsolide-edilmis-olup-gunceldir",
+        "where": "Art.9, Lists I–VII, lower rates, suspensions and end use."
+      },
+      {
+        "title": "Türkiye · 2026 supplementary duties",
+        "url": "https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip",
+        "where": "İGV EK-1 column 3 and Nihai İGV Ek 3 column BAE."
+      },
+      {
+        "title": "Additional duties Decision 3351",
+        "url": "https://www.ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/2-ithalatta-ilave-gumruk-vergisi-uygulanmasina-iliskin-karar-karar-sayisi-3351-karar-metni-ve-tablolar-konsolide-edilmis-olup-gunceldir",
+        "where": "Arts.2(1)–(7) and 4 including the amendment by Decision 11508."
+      },
+      {
+        "title": "2026 tariff nomenclature, Decision 10781",
+        "url": "https://ggm.ticaret.gov.tr/data/6954cea313b8762ee854542c/2026%20TGTC.zip",
+        "where": "TGTC chapters 18, 33, 39, 48, 76 and 84, first sheets."
+      },
+      {
+        "title": "Decision 11507 · amended GTİP",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-8.pdf",
+        "where": "11 July 2026, art.1 pp.10–11 for 8481.80, effective per art.2 p.16."
+      },
+      {
+        "title": "Decision 11506 · changes to import regime",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-7.pdf",
+        "where": "11 July 2026, pp.2–7, particularly p.5 additions, p.7 removals and p.4 transition."
+      },
+      {
+        "title": "Decision 11508 · changes to İGV",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-9.pdf",
+        "where": "11 July 2026, pp.1–5, exemption and code changes."
+      },
+      {
+        "title": "Decision 11644 · latest main archive date",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260827-2.pdf",
+        "where": "27 August 2026, Arts.1–2 concern chapters 7 and 12."
+      },
+      {
+        "title": "Türkiye · official agreement and annexes",
+        "url": "https://ticaret.gov.tr/data/69ca7059269de199b4c48056/%C4%B0ngilizce%20Metin%20ve%20Ekleri.zip",
+        "where": "File 2-1A, row 1 internal title, row 3 HS 2022, concessions in E. The visible tab is confusingly named 2-1B. Use the file and heading."
+      },
+      {
+        "title": "Türkiye · tariff modalities",
+        "url": "https://ticaret.gov.tr/data/69ca7059269de199b4c48056/Modaliteler%20Bilgi%20Notu.docx",
+        "where": "First part, Turkish schedule Annex 2-1A, before UAE 2-1B."
+      },
+      {
+        "title": "Türkiye–UAE CEPA",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae_turkey_cepa_eng",
+        "where": "Arts.2.3–2.4 pp.11–12, Ch.3 pp.16–20, Arts.7.5–7.7, 7.17, 7.21–7.39 pp.47–64, Annexes 7-1 and 7-2 pp.136–201, 7-2(a) pp.214, 230–231."
+      },
+      {
+        "title": "Approved changes · parliamentary evidence",
+        "url": "https://cdn.tbmm.gov.tr/KKBSPublicFile/D27/Y6/T2/WebOnergeMetni/ab57ecb6-17e6-4236-b440-5a7802eef733.pdf",
+        "where": "Exchange of notes, pp.7, 13–15 and 21, proof exemptions and Turkish annex references."
+      },
+      {
+        "title": "Turkish origin regulation",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/07/20230723-1.htm",
+        "where": "23 July 2023. Arts.5–10 and 52, effective 1 September 2023."
+      },
+      {
+        "title": "Turkish origin regulation · annexes",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/07/20230723-1%20-1.pdf",
+        "where": "EK-I, EK-II pp.11, 20, 24, 28–29, 57, 66 and EK-II(a) pp.97–99."
+      },
+      {
+        "title": "Decision 7545 · UAE agricultural quotas",
+        "url": "https://ticaret.gov.tr/data/5ba234df13b87610d0a0331d/Birle%C5%9Fik%20Arap%20Emirlikleri%20Karar.docx",
+        "where": "Arts.2–4 and annex row 18.06."
+      },
+      {
+        "title": "Türkiye · UAE allocation notice",
+        "url": "https://ticaret.gov.tr/data/5ba234df13b87610d0a0331d/24-Birle%C5%9Fik%20Arap%20Emirlikleri.doc",
+        "where": "Arts.3–4, 7, Annex 1 BAET016, declaration order, 1 January–31 December."
+      }
+    ],
+    "checks": [
+      {
+        "code": "180690110000",
+        "locator": "III · III SAYILI LISTE · 59",
+        "label": "Chocolate or pralines containing alcohol",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J59 is 8.3% with agricultural component T1 in V59 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690190000",
+        "locator": "III · III SAYILI LISTE · 60",
+        "label": "Other chocolate or pralines in 1806.90.1",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J60 is 8.3% with agricultural component T1 in V60 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690310000",
+        "locator": "III · III SAYILI LISTE · 61",
+        "label": "Other filled chocolate products",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J61 is 8.3% with agricultural component T1 in V61 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690390000",
+        "locator": "III · III SAYILI LISTE · 62",
+        "label": "Other unfilled chocolate products",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J62 is 8.3% with agricultural component T1 in V62 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. İGV Annex 3 row 6 also prints 20% for BAE before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690500000",
+        "locator": "III · III SAYILI LISTE · 63",
+        "label": "Sugar confectionery and substitutes containing cocoa",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J63 is 8.3% with agricultural component T1 in V63 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690600000",
+        "locator": "III · III SAYILI LISTE · 64",
+        "label": "Spreads containing cocoa",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J64 is 8.3% with agricultural component T1 in V64 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690700000",
+        "locator": "III · III SAYILI LISTE · 65",
+        "label": "Cocoa preparations for making beverages",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J65 is 8.3% with agricultural component T1 in V65 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "180690900000",
+        "locator": "III · III SAYILI LISTE · 66",
+        "label": "Residual food preparations in 1806.90",
+        "base": "",
+        "category": "",
+        "periods": [
+          "8.3"
+        ],
+        "staging_verified": false,
+        "stage_note": "Hold. List III J66 is 8.3% with agricultural component T1 in V66 (EUR/100 kg net). HS 1806 has a separate annual 500 t origin and tariff quota. Check BAET016 allocation and proof before applying Decision 7545. Check other charges and exemptions separately.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.18, treaty p.147, EK-II p.11. CTH plus Ch.17 input cap of 30% ex works. The alternative CTH under Annex 7-2(a), pp.214, 230–231 and EK-II(a) pp.97–99, requires the quota and special proof wording."
+      },
+      {
+        "code": "330499001000",
+        "locator": "II · 33 · 54",
+        "label": "Blushers",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E54, main duty only. 2022 Annex 2-1A row 6215, category 10. Separate İGV Annex 1 row 73, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.33, treaty p.156, EK-II p.20. CTH with same-heading inputs up to 20% ex works, or materials capped at 50% ex works."
+      },
+      {
+        "code": "330499009000",
+        "locator": "II · 33 · 55",
+        "label": "Other products under 3304.99",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E55, main duty only. 2022 Annex 2-1A row 6216, category 10. Separate İGV Annex 1 row 74, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.33, treaty p.156, EK-II p.20. CTH with same-heading inputs up to 20% ex works, or materials capped at 50% ex works."
+      },
+      {
+        "code": "392330100011",
+        "locator": "II · 39 · 271",
+        "label": "Containers up to 2 L for solid medicines",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E271, main duty only. 2022 Annex 2-1A row 6956, category 10. Separate İGV Annex 1 row 271, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. 3922–3926, treaty p.160, EK-II p.24. Materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "392330100012",
+        "locator": "II · 39 · 272",
+        "label": "Containers up to 2 L for semisolid medicines",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E272, main duty only. 2022 Annex 2-1A row 6957, category 10. Separate İGV Annex 1 row 272, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. 3922–3926, treaty p.160, EK-II p.24. Materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "392330100019",
+        "locator": "II · 39 · 273",
+        "label": "Other bottles or similar plastic containers up to 2 L",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E273, main duty only. 2022 Annex 2-1A row 6958, category 10. Separate İGV Annex 1 row 273, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. 3922–3926, treaty p.160, EK-II p.24. Materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "392330900000",
+        "locator": "II · 39 · 274",
+        "label": "Bottles and similar plastic containers over 2 L",
+        "base": "",
+        "category": "",
+        "periods": [
+          "4.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E274, main duty only. 2022 Annex 2-1A row 6959, category 10. Separate İGV Annex 1 row 274, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. 3922–3926, treaty p.160, EK-II p.24. Materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "481920000011",
+        "locator": "II · 48 · 230",
+        "label": "Non-corrugated folding cartons with paper or board below 600 g/m²",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E230, main duty only. 2022 Annex 2-1A row 7969, category 10. Separate İGV Annex 1 row 593, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.48, treaty p.164, EK-II pp.28–29. CTH or materials capped at 50% ex works."
+      },
+      {
+        "code": "481920000019",
+        "locator": "II · 48 · 231",
+        "label": "Non-corrugated folding cartons with paper or board of at least 600 g/m²",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E231, main duty only. 2022 Annex 2-1A row 7970, category 10. Separate İGV Annex 1 row 594, column 3 prints 15.9% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ch.48, treaty p.164, EK-II pp.28–29. CTH or materials capped at 50% ex works."
+      },
+      {
+        "code": "761010000011",
+        "locator": "II · 76 · 59",
+        "label": "Aluminium doors, windows and related articles for cold storage",
+        "base": "",
+        "category": "",
+        "periods": [
+          "6"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E59, main duty only. 2022 Annex 2-1A row 11896, category E (excluded). Separate İGV Annex 1 row 3007, column 3 prints 10% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ex Ch.76, treaty p.192, EK-II p.57. CTH and materials capped at 50% ex works. The schedule excludes this line."
+      },
+      {
+        "code": "761010000019",
+        "locator": "II · 76 · 60",
+        "label": "Other aluminium doors, windows and related articles",
+        "base": "",
+        "category": "",
+        "periods": [
+          "6"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E60, main duty only. 2022 Annex 2-1A row 11897, category E (excluded). Separate İGV Annex 1 row 3008, column 3 prints 10% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Ex Ch.76, treaty p.192, EK-II p.57. CTH and materials capped at 50% ex works. The schedule excludes this line."
+      },
+      {
+        "code": "848180110000",
+        "locator": "II · 84 · 1256",
+        "label": "Mixing valves for sanitary fittings",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1256, main duty only. 2022 Annex 2-1A row 13655, category 0. Separate İGV Annex 1 row 3887, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180190001",
+        "locator": "II · 84 · 1257",
+        "label": "Sensor-operated sanitary taps",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1257, main duty only. 2022 Annex 2-1A row 13656, category 0. Separate İGV Annex 1 row 3888, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180190009",
+        "locator": "II · 84 · 1258",
+        "label": "Other sanitary taps",
+        "base": "",
+        "category": "",
+        "periods": [
+          "1.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1258, main duty only. 2022 Annex 2-1A row 13657, category 7. Separate İGV Annex 1 row 3889, column 3 prints 10% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180190012",
+        "locator": "II · 84 · 1259",
+        "label": "Other sanitary valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "1.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1259, main duty only. 2022 Annex 2-1A row 13658, category 7. Separate İGV Annex 1 row 3890, column 3 prints 10% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180310000",
+        "locator": "II · 84 · 1260",
+        "label": "Thermostatic central-heating radiator valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1260, main duty only. 2022 Annex 2-1A row 13659, category 0. Separate İGV Annex 1 row 3891, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180390000",
+        "locator": "II · 84 · 1261",
+        "label": "Other central-heating radiator valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1261, main duty only. 2022 Annex 2-1A row 13660, category 0. Separate İGV Annex 1 row 3892, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180400000",
+        "locator": "II · 84 · 1262",
+        "label": "Valves for pneumatic tyres and inner tubes",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1262, main duty only. 2022 Annex 2-1A row 13661, category 0. No matching İGV Annex 1 row found. Confirm all additional duties.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180510000",
+        "locator": "II · 84 · 1263",
+        "label": "Temperature-regulating process valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1263, main duty only. 2022 Annex 2-1A row 13662, category 0. Separate İGV Annex 1 row 3893, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180590011",
+        "locator": "II · 84 · 1264",
+        "label": "Drip control sets under process control valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1264, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3894, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180590019",
+        "locator": "II · 84 · 1265",
+        "label": "Other process control valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1265, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3895, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180610000",
+        "locator": "II · 84 · 1266",
+        "label": "Cast-iron gate valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1266, main duty only. 2022 Annex 2-1A row 13664, category 0. Separate İGV Annex 1 row 3896, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180630000",
+        "locator": "II · 84 · 1267",
+        "label": "Steel gate valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1267, main duty only. 2022 Annex 2-1A row 13665, category 0. Separate İGV Annex 1 row 3897, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180690000",
+        "locator": "II · 84 · 1268",
+        "label": "Other gate valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1268, main duty only. 2022 Annex 2-1A row 13666, category 0. Separate İGV Annex 1 row 3898, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180710000",
+        "locator": "II · 84 · 1269",
+        "label": "Cast-iron globe valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1269, main duty only. 2022 Annex 2-1A row 13667, category 0. Separate İGV Annex 1 row 3899, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180730000",
+        "locator": "II · 84 · 1270",
+        "label": "Steel globe valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1270, main duty only. 2022 Annex 2-1A row 13668, category 0. Separate İGV Annex 1 row 3900, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180790000",
+        "locator": "II · 84 · 1271",
+        "label": "Other globe valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1271, main duty only. 2022 Annex 2-1A row 13669, category 0. Separate İGV Annex 1 row 3901, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180810011",
+        "locator": "II · 84 · 1272",
+        "label": "Aluminium ball or plug valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "1.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1272, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3902, column 3 prints 10% before exemptions. Decision 11507 p.11 split this code family on 11 July 2026.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price. Decision 11507 p.11 retains heading 8481."
+      },
+      {
+        "code": "848180810012",
+        "locator": "II · 84 · 1273",
+        "label": "Copper ball or plug valves, including brass",
+        "base": "",
+        "category": "",
+        "periods": [
+          "1.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1273, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3903, column 3 prints 10% before exemptions. Decision 11507 p.11 split this code family on 11 July 2026.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price. Decision 11507 p.11 retains heading 8481."
+      },
+      {
+        "code": "848180810019",
+        "locator": "II · 84 · 1274",
+        "label": "Other ball or plug valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "1.1"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1274, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3904, column 3 prints 10% before exemptions. Decision 11507 p.11 split this code family on 11 July 2026.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price. Decision 11507 p.11 retains heading 8481."
+      },
+      {
+        "code": "848180850011",
+        "locator": "II · 84 · 1275",
+        "label": "Fire dampers under butterfly valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1275, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3905, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180850019",
+        "locator": "II · 84 · 1276",
+        "label": "Other butterfly valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1276, main duty only. National split since the 2022 offer. Do not copy the earlier code. Separate İGV Annex 1 row 3906, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180870000",
+        "locator": "II · 84 · 1277",
+        "label": "Diaphragm valves",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1277, main duty only. 2022 Annex 2-1A row 13672, category 0. Separate İGV Annex 1 row 3907, column 3 prints 0% before exemptions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180990011",
+        "locator": "II · 84 · 1278",
+        "label": "Fire hydrants",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1278, main duty only. 2022 Annex 2-1A row 13673, category 0. Separate İGV Annex 1 row 3908, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180990012",
+        "locator": "II · 84 · 1279",
+        "label": "Irrigation hydrants",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1279, main duty only. 2022 Annex 2-1A row 13674, category 0. Separate İGV Annex 1 row 3909, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180990013",
+        "locator": "II · 84 · 1280",
+        "label": "Steam traps",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1280, main duty only. 2022 Annex 2-1A row 13675, category 0. Separate İGV Annex 1 row 3910, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180990021",
+        "locator": "II · 84 · 1281",
+        "label": "Remaining appliances of cast metal",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1281, main duty only. 2022 Annex 2-1A row 13676, category 0. Separate İGV Annex 1 row 3911, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      },
+      {
+        "code": "848180990029",
+        "locator": "II · 84 · 1282",
+        "label": "Other residual appliances of 8481.80.99",
+        "base": "",
+        "category": "",
+        "periods": [
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "27 August 2026 List II, column 3, E1282, main duty only. 2022 Annex 2-1A row 13677, category 0. Separate İGV Annex 1 row 3912, column 3 prints 0% before exemptions. Check List V rows 1825–1835 for narrower uses and suspensions.",
+        "rule_verified": true,
+        "rule_note": "2023 origin regulation Art.8, Art.7.5 of CEPA and Annex 7-1 note 2(6). Non-originating inputs. Heading 8481, treaty p.201, EK-II p.66. CTSH or materials capped at 50% of ex-works price."
+      }
+    ]
+  },
+  "UA": {
+    "entry": "2026-07-01",
+    "entry_source": "https://customs.gov.ua/news/zagalne-20/post/ukrayina-ta-oae-zapuskaiut-zonu-vilnoyi-torgivli-ugoda-nabiraie-chinnosti-z-1-lipnia-2893",
+    "nomenclature": "HS 2022 · Ukrainian 10-digit Annex 2A, sheet Аркуш1.",
+    "staging": "Annex 2A rows 4–9. E(0) is immediate. E(3) and E(5) show three- and five-year elimination from entry. Use the printed year 1–5 cells. Exclusion is outside the offer. Art.2.13 rounds percentage duties to one decimal and specific duties to two.",
+    "limitations": "Art.2.13 uses a 1 January 2023 base and addresses subsequent lower MFN. Confirm the year boundary with Customs. Check denials under the goods understanding, Ch.7 safeguards, operations, transit, proof and amendments. For UAE paper proof check Annex 3B. The Ukrainian EUR.1 form is the reverse direction.",
+    "references": [
+      {
+        "title": "Ministry of Economy · Ukrainian agreement archive",
+        "url": "https://me.gov.ua/view/617350b4-ab5b-4265-8f7b-1022579964af",
+        "where": "2A_Додаток Тарифний графік України 27.11.2024.xlsx, Аркуш1 A–I. See also 2_, 3_, 3A_, 7_, the goods understanding and side letter on origin."
+      },
+      {
+        "title": "UAE Ministry of Foreign Trade · entry confirmation",
+        "url": "https://www.trade.gov.ae/uae-ukraine-cepa",
+        "where": "1 July 2026, signed on 17 February 2025."
+      },
+      {
+        "title": "Ukraine Cabinet · ratification",
+        "url": "https://www.kmu.gov.ua/en/news/verkhovna-rada-ukrainy-ratyfikuvala-uhodu-pro-vseosiazhne-ekonomichne-partnerstvo-mizh-ukrainoiu-ta-oae",
+        "where": "26 February 2026. Entry independently confirmed by Ukrainian Customs."
+      },
+      {
+        "title": "Signed CEPA · tariff schedule",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-ukraine-cepa_eng_fully-executed-1",
+        "where": "Art.2.13 p.23, Annex 2A pp.26, 30, 41, 139, 169, 273, 315, 357, 490, 559–560. Reverse Annex 2B starts p.681."
+      },
+      {
+        "title": "Signed CEPA · origin and proof",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-ukraine-cepa_eng_fully-executed-1",
+        "where": "Arts.3.3–3.8 pp.1244–1246, Arts.3.12–3.35 pp.1248–1258, Annex 3A pp.1259–1269 and Annex 3B p.1270."
+      },
+      {
+        "title": "Signed CEPA · safeguards and authentic language",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-ukraine-cepa_eng_fully-executed-1",
+        "where": "Ch.7 Arts.7.2–7.6 pp.1300–1303. Arts.18.1–18.5 p.1482 and signature clause p.1483."
+      }
+    ],
+    "checks": [
+      {
+        "code": "0102294900",
+        "locator": 23,
+        "label": "Other bovines within 0102.29.4",
+        "base": "15",
+        "category": "E(5)",
+        "periods": [
+          "12",
+          "9",
+          "6",
+          "3",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(5) reaches zero in year 5. Follow the five agreement-year cells, starting from entry on 1 July 2026. Confirm rollovers with Ukrainian Customs. Signed Annex 2A p.26.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A p.1265, 0101–0106. All chapter 1 animals must be wholly obtained. See Art.3.3."
+      },
+      {
+        "code": "0203211000",
+        "locator": 112,
+        "label": "Frozen carcasses or half-carcasses of domestic swine",
+        "base": "10",
+        "category": "Виключення",
+        "periods": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "staging_verified": true,
+        "stage_note": "Excluded from the agreement. The five repeated year cells do not offer a tariff preference. Signed Annex 2A pp.26 and 30.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A p.1265, 0201–0210. All materials of chapters 1 and 2 used must be wholly obtained. No concession for this excluded line."
+      },
+      {
+        "code": "0203219000",
+        "locator": 113,
+        "label": "Other frozen swine carcasses or half-carcasses",
+        "base": "10",
+        "category": "Виключення",
+        "periods": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ],
+        "staging_verified": true,
+        "stage_note": "Excluded from the agreement. The five repeated year cells do not offer a tariff preference. Signed Annex 2A pp.26 and 30.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A p.1265, 0201–0210. All materials of chapters 1 and 2 used must be wholly obtained. No concession for this excluded line."
+      },
+      {
+        "code": "0209101100",
+        "locator": 293,
+        "label": "Pig fat, fresh, chilled, frozen, salted or in brine under 0209.10.11",
+        "base": "15",
+        "category": "Виключення",
+        "periods": [
+          "15",
+          "15",
+          "15",
+          "15",
+          "15"
+        ],
+        "staging_verified": true,
+        "stage_note": "Excluded from the agreement. The five repeated year cells do not offer a tariff preference. Signed Annex 2A pp.26 and 41.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A p.1265, 0201–0210. All materials of chapters 1 and 2 used must be wholly obtained. No concession for this excluded line."
+      },
+      {
+        "code": "1806901100",
+        "locator": 1977,
+        "label": "Chocolate or pralines containing alcohol",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806901900",
+        "locator": 1978,
+        "label": "Other chocolate or pralines",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806903100",
+        "locator": 1979,
+        "label": "Other chocolate products with filling",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806903910",
+        "locator": 1980,
+        "label": "Unfilled chocolate products with inedible toys or souvenirs",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806903990",
+        "locator": 1981,
+        "label": "Other unfilled chocolate products",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806905000",
+        "locator": 1982,
+        "label": "Sugar confectionery or substitutes containing cocoa",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806906000",
+        "locator": 1983,
+        "label": "Spreads containing cocoa",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806907000",
+        "locator": 1984,
+        "label": "Cocoa preparations for making drinks",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "1806909000",
+        "locator": 1985,
+        "label": "Other preparations under 1806.90",
+        "base": "10",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 139.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 1806 entry between ex 1701 and 2401 on p.1267."
+      },
+      {
+        "code": "2203000100",
+        "locator": 2437,
+        "label": "Beer made from malt in bottles within 2203.00.0",
+        "base": "0,05 євро за 1 л",
+        "category": "E(5)",
+        "periods": [
+          "0,04 євро за 1 л",
+          "0,03 євро за 1 л",
+          "0,02 євро за 1 л",
+          "0,01 євро за 1 л",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(5) is a specific duty in EUR per litre. Use the printed agreement years from entry, confirm the rollover date, quantity and unit with Customs. Never apply these amounts as percentages. Signed Annex 2A pp.26 and 169.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 2203 entry between ex 1701 and 2401 on p.1267. Check excise separately."
+      },
+      {
+        "code": "2203000900",
+        "locator": 2438,
+        "label": "Other beer made from malt within 2203.00.0",
+        "base": "0,05 євро за 1 л",
+        "category": "E(5)",
+        "periods": [
+          "0,04 євро за 1 л",
+          "0,03 євро за 1 л",
+          "0,02 євро за 1 л",
+          "0,01 євро за 1 л",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(5) is a specific duty in EUR per litre. Use the printed agreement years from entry, confirm the rollover date, quantity and unit with Customs. Never apply these amounts as percentages. Signed Annex 2A pp.26 and 169.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 2203 entry between ex 1701 and 2401 on p.1267. Check excise separately."
+      },
+      {
+        "code": "2203001000",
+        "locator": 2439,
+        "label": "Beer made from malt in containers over 10 L",
+        "base": "0,05 євро за 1 л",
+        "category": "E(5)",
+        "periods": [
+          "0,04 євро за 1 л",
+          "0,03 євро за 1 л",
+          "0,02 євро за 1 л",
+          "0,01 євро за 1 л",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(5) is a specific duty in EUR per litre. Use the printed agreement years from entry, confirm the rollover date, quantity and unit with Customs. Never apply these amounts as percentages. Signed Annex 2A pp.26 and 169.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No 2203 entry between ex 1701 and 2401 on p.1267. Check excise separately."
+      },
+      {
+        "code": "3304990000",
+        "locator": 4072,
+        "label": "Residual preparations under 3304.99",
+        "base": "6.5",
+        "category": "E(3)",
+        "periods": [
+          "4.3",
+          "2.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(3) reaches zero in year 3. Follow the five agreement-year cells, starting from entry on 1 July 2026. Confirm rollovers with Ukrainian Customs. Signed Annex 2A pp.26 and 273.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. Also see Annex 3A note 8, pp.1260–1262, including qualifying controlled blends and a 20% same-heading cap. Verify the specific process and Art.3.8."
+      },
+      {
+        "code": "3923301000",
+        "locator": 4663,
+        "label": "Plastic bottles and similar containers up to two litres",
+        "base": "6.5",
+        "category": "E(3)",
+        "periods": [
+          "4.3",
+          "2.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(3) reaches zero in year 3. Follow the five agreement-year cells, starting from entry on 1 July 2026. Confirm rollovers with Ukrainian Customs. Signed Annex 2A pp.26 and 315.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. Annex 3A p.1267 skips 3923. The alternative operations in note 8 are expressly for chapters 28–38."
+      },
+      {
+        "code": "3923309000",
+        "locator": 4664,
+        "label": "Plastic bottles and similar containers over two litres",
+        "base": "6.5",
+        "category": "E(3)",
+        "periods": [
+          "4.3",
+          "2.2",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(3) reaches zero in year 3. Follow the five agreement-year cells, starting from entry on 1 July 2026. Confirm rollovers with Ukrainian Customs. Signed Annex 2A pp.26 and 315.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. Annex 3A p.1267 skips 3923. The alternative operations in note 8 are expressly for chapters 28–38."
+      },
+      {
+        "code": "4819200000",
+        "locator": 5348,
+        "label": "Folding boxes and cartons of non-corrugated paper or board",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 357.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No entry for 4819 between chapters 27 and 61 on p.1267."
+      },
+      {
+        "code": "7610100000",
+        "locator": 7844,
+        "label": "Aluminium doors, windows, frames and door thresholds",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 490.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Art.3.4 p.1245. CTH for all non-originating materials or Max-NOM ≤65% ex works. No entry for 7610 between chapters 71 and 81 on p.1268."
+      },
+      {
+        "code": "8481801100",
+        "locator": 9077,
+        "label": "Mixing valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481801900",
+        "locator": 9078,
+        "label": "Other plumbing taps or valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481803100",
+        "locator": 9079,
+        "label": "Thermostatic radiator valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481803900",
+        "locator": 9080,
+        "label": "Other central-heating radiator valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481804000",
+        "locator": 9081,
+        "label": "Tyre and inner-tube valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481805100",
+        "locator": 9082,
+        "label": "Process valves for temperature regulation",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481805900",
+        "locator": 9083,
+        "label": "Other process control valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481806100",
+        "locator": 9084,
+        "label": "Cast-iron gate valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481806300",
+        "locator": 9085,
+        "label": "Steel gate valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 559.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481806900",
+        "locator": 9086,
+        "label": "Other gate valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481807100",
+        "locator": 9087,
+        "label": "Cast-iron globe valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481807300",
+        "locator": 9088,
+        "label": "Steel globe valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481807900",
+        "locator": 9089,
+        "label": "Other globe valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481808100",
+        "locator": 9090,
+        "label": "Ball or plug valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481808500",
+        "locator": 9091,
+        "label": "Butterfly valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481808700",
+        "locator": 9092,
+        "label": "Diaphragm valves",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      },
+      {
+        "code": "8481809900",
+        "locator": 9093,
+        "label": "Other appliances under 8481.80",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "staging_verified": true,
+        "stage_note": "E(0) eliminates the scheduled duty at entry on 1 July 2026. Signed Annex 2A pp.26 and 560.",
+        "rule_verified": true,
+        "rule_note": "HS 2022. Annex 3A pp.1259, 1268, headings 8401–8487. CTSH plus Max-NOM ≤60% ex works OR Max-NOM ≤50% ex works. Signed English prevails under p.1483. The domestic RTF omits the first percentage."
+      }
+    ]
+  },
+  "GE": {
+    "entry": "2024-06-27",
+    "entry_source": "https://www.economy.ge/?lang=en&nw=2548&page=news",
+    "nomenclature": "Georgian 11-digit Annex 2A signed in 2023. Annex 3A headnote 1 expressly uses HS 2022.",
+    "staging": "Art.2.4 and Annex 2A. A removes duty at entry for qualifying goods. C excludes. The UAE schedule in Annex 2B is the reverse direction.",
+    "limitations": "Check lower applied MFN, current national code, remedies including global safeguards, proof, transit and operations. Hold 39233010100 and 39233010900 for wording conflict at the two-litre threshold. Art.18.6 gives English precedence in case of divergence.",
+    "references": [
+      {
+        "title": "Georgia Ministry of Economy · original Georgian text",
+        "url": "https://www.economy.ge/uploads/files/sagareo_vachroba/2024/geo_uae_cepa_geo_1_.pdf",
+        "where": "Arts.2.4–2.6 pp.11–13. Annex 2A pp.296–829. Opposite Annex 2B begins p.830."
+      },
+      {
+        "title": "Georgia Ministry of Economy · Georgian origin annex",
+        "url": "https://www.economy.ge/uploads/files/sagareo_vachroba/2024/geo_uae_cepa_geo_1_.pdf",
+        "where": "Art.3.4 pp.27–28, Annex 3A pp.49–57, Art.18.6 p.293."
+      },
+      {
+        "title": "Georgia Ministry of Economy · English agreement",
+        "url": "https://www.economy.ge/uploads/files/sagareo_vachroba/2024/geo_uae_cepa_eng.pdf",
+        "where": "Arts.2.4–2.6 pp.9–10, Art.3.4 p.20, Annex 3A pp.36–42, Art.18.6 p.243."
+      },
+      {
+        "title": "English agreement · parallel schedule",
+        "url": "https://www.economy.ge/uploads/files/sagareo_vachroba/2024/geo_uae_cepa_eng.pdf",
+        "where": "Annex 2A pp.246–738. Bottle description conflict at pp.454–455. Reverse schedule begins p.739."
+      },
+      {
+        "title": "English agreement · conditions and remedies",
+        "url": "https://www.economy.ge/uploads/files/sagareo_vachroba/2024/geo_uae_cepa_eng.pdf",
+        "where": "Arts.3.6–3.8 pp.21–22, transit and proof pp.25–27, Arts.3.34–3.39 pp.31–35, Ch.7 pp.64–67."
+      },
+      {
+        "title": "Parliament of Georgia · ratification",
+        "url": "https://new.matsne.gov.ge/ka/document/download/6165534/0/ge/pdf",
+        "where": "Resolution 4177, 15 May 2024."
+      },
+      {
+        "title": "UAE Ministry of Foreign Trade · entry",
+        "url": "https://www.trade.gov.ae/uae-georgia-cepa",
+        "where": "Agreement overview, 27 June 2024."
+      },
+      {
+        "title": "Georgia Revenue Service · confirmation at import",
+        "url": "https://www.rs.ge/CommodityCodes-en",
+        "where": "Review current import tax, other charges, exemptions and origin requirements for the final code."
+      }
+    ],
+    "checks": [
+      {
+        "code": "02071110000",
+        "locator": 303,
+        "label": "Fresh or chilled whole chicken, 83% presentation",
+        "base": "12",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.252. C excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0201–0210. All chapter 1 and 2 inputs must be wholly obtained. Annex 3A pp.54 / 40 (Georgian / English). Excluded line."
+      },
+      {
+        "code": "02071130000",
+        "locator": 303,
+        "label": "Fresh or chilled whole chicken, 70% presentation",
+        "base": "12",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.252. C excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0201–0210. All chapter 1 and 2 inputs must be wholly obtained. Annex 3A pp.54 / 40 (Georgian / English). Excluded line."
+      },
+      {
+        "code": "02071190000",
+        "locator": 303,
+        "label": "Fresh or chilled whole chicken, 65% or other presentation",
+        "base": "12",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.252. C excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0201–0210. All chapter 1 and 2 inputs must be wholly obtained. Annex 3A pp.54 / 40 (Georgian / English). Excluded line."
+      },
+      {
+        "code": "02071210000",
+        "locator": 303,
+        "label": "Frozen whole chicken, 70% presentation",
+        "base": "12",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.253. C excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0201–0210. All chapter 1 and 2 inputs must be wholly obtained. Annex 3A pp.54 / 40 (Georgian / English). Excluded line."
+      },
+      {
+        "code": "02071290000",
+        "locator": 303,
+        "label": "Frozen whole chicken, 65% or other presentation",
+        "base": "12",
+        "category": "C",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.253. C excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0201–0210. All chapter 1 and 2 inputs must be wholly obtained. Annex 3A pp.54 / 40 (Georgian / English). Excluded line."
+      },
+      {
+        "code": "09011100000",
+        "locator": 356,
+        "label": "Unroasted coffee, with caffeine",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.302. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09011200000",
+        "locator": 356,
+        "label": "Unroasted coffee, decaffeinated",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.302. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09012100000",
+        "locator": 356,
+        "label": "Roasted coffee, with caffeine",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.302. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09012200000",
+        "locator": 356,
+        "label": "Roasted coffee, decaffeinated",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09019010000",
+        "locator": 356,
+        "label": "Coffee skins and husks",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09019090000",
+        "locator": 356,
+        "label": "Coffee substitutes containing coffee",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09021000000",
+        "locator": 356,
+        "label": "Green tea in immediate packs up to 3 kg",
+        "base": "12",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09022000000",
+        "locator": 356,
+        "label": "Other green tea",
+        "base": "12",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09023000000",
+        "locator": 356,
+        "label": "Black or partly fermented tea in immediate packs up to 3 kg",
+        "base": "12",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "09024000000",
+        "locator": 356,
+        "label": "Other black or partly fermented tea",
+        "base": "12",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.303. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0901 or 0902. CTSH for all non-originating materials or QVC ≥35% ex works. Annex 3A pp.55 / 40 (Georgian / English)."
+      },
+      {
+        "code": "18069011000",
+        "locator": 385,
+        "label": "Chocolate or pralines containing alcohol",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069019000",
+        "locator": 385,
+        "label": "Other chocolate or pralines",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069031000",
+        "locator": 385,
+        "label": "Other filled chocolate products",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069039000",
+        "locator": 385,
+        "label": "Other unfilled chocolate products",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069050000",
+        "locator": 385,
+        "label": "Sugar confectionery or substitutes containing cocoa",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069060000",
+        "locator": 385,
+        "label": "Cocoa spreads",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069070000",
+        "locator": 385,
+        "label": "Cocoa preparations for making drinks",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "18069090000",
+        "locator": 385,
+        "label": "Residual food preparations within 1806.90",
+        "base": "5",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.330. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No listing between 1701 and 2401 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "33049900000",
+        "locator": 488,
+        "label": "Residual products under 3304.99",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.427. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. Also check Annex 3A note 9 for chapters 28–38, including controlled blends subject to specified changes. English pp.37–39. Check Art.3.8."
+      },
+      {
+        "code": "39233090100",
+        "locator": 518,
+        "label": "Preforms under the over-two-litre branch of 3923.30",
+        "base": "12",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.455. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No 3923 listing in Annex 3A p.56 / English p.41. Note 9 expressly limits alternative operations to chapters 28–38."
+      },
+      {
+        "code": "39233090900",
+        "locator": 518,
+        "label": "Other bottles or similar plastic containers over two litres",
+        "base": "12",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.455. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No 3923 listing in Annex 3A p.56 / English p.41. Note 9 expressly limits alternative operations to chapters 28–38."
+      },
+      {
+        "code": "48192000000",
+        "locator": 556,
+        "label": "Folding boxes and cartons of non-corrugated paper or board",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.488. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No 4819 listing between 2530 and 6101 in Annex 3A p.56 / English p.41."
+      },
+      {
+        "code": "76101000000",
+        "locator": 676,
+        "label": "Aluminium doors, windows, frames and door thresholds",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.600. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, Georgian pp.27–28 and English p.20. CTH for all non-originating materials or QVC ≥35% ex works. No 7610 listing between chapters 71 and 81 in Annex 3A pp.56–57 / English p.42."
+      },
+      {
+        "code": "84818011000",
+        "locator": 737,
+        "label": "Mixing valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818019000",
+        "locator": 737,
+        "label": "Other plumbing taps or valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818031000",
+        "locator": 737,
+        "label": "Thermostatic radiator valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818039000",
+        "locator": 737,
+        "label": "Other central-heating radiator valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818040000",
+        "locator": 737,
+        "label": "Tyre and inner-tube valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818051000",
+        "locator": 737,
+        "label": "Process valves for temperature regulation",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818059000",
+        "locator": 737,
+        "label": "Other process control valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.655. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818061000",
+        "locator": 737,
+        "label": "Cast-iron gate valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818063000",
+        "locator": 737,
+        "label": "Steel gate valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818069000",
+        "locator": 737,
+        "label": "Other gate valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818071000",
+        "locator": 737,
+        "label": "Cast-iron globe valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818073000",
+        "locator": 737,
+        "label": "Steel globe valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818079000",
+        "locator": 737,
+        "label": "Other globe valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818081000",
+        "locator": 737,
+        "label": "Ball or plug valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818085000",
+        "locator": 737,
+        "label": "Butterfly valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818087000",
+        "locator": 737,
+        "label": "Diaphragm valves",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      },
+      {
+        "code": "84818099000",
+        "locator": 737,
+        "label": "Other appliances under 8481.80",
+        "base": "0",
+        "category": "A",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A key, Georgian p.296, English p.246. Same line in English p.656. A eliminates duty for qualifying goods from 27 June 2024.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. Either CTSH and QVC ≥25% ex works together, or QVC ≥35% ex works. Annex 3A pp.49–51, 57 / English pp.36–37, 42."
+      }
+    ]
+  },
+  "AZ": {
+    "entry": "2026-04-15",
+    "entry_source": "https://www.trade.gov.ae/de/web/guest/uae-azerbaijan-cepa",
+    "nomenclature": "Azerbaijan 2024 XİFMN, ten digits. Annex 2A C.2 and Annex 3A note 1 specify HS 2022.",
+    "staging": "Art.2.4 and Annex 2A A and C. Annex 2A-b covers UAE goods entering Azerbaijan. E(0) eliminates duty at entry. EX excludes. The 1 January 2024 base is historical.",
+    "limitations": "Check current code and chapter notes, lower applied MFN, temporary rates, safeguards, product specifications, origin proof and transit. 4819200000 is EX and has a temporary base annotation. Descriptions truncated on pp.565 and 767. No estimate.",
+    "references": [
+      {
+        "title": "Azerbaijan Ministry of Economy · schedule",
+        "url": "https://economy.gov.az/storage/pdf/TarifCedvelleri.pdf",
+        "where": "Annex 2A sections A and C pp.1–3. Annex 2A-b pp.429–1269. Combinations and temporary rates pp.637, 827, 1101–1102."
+      },
+      {
+        "title": "Azerbaijan Ministry of Economy · treaty register",
+        "url": "https://economy.gov.az/en/page/iqtisadi-sazisler/herterefli-ticaret-sazisleri",
+        "where": "UAE agreement link and tariff attachment."
+      },
+      {
+        "title": "Azerbaijan · approval law",
+        "url": "https://president.az/az/articles/view/70472",
+        "where": "17 October 2025 approval of the agreement signed on 9 July 2025."
+      },
+      {
+        "title": "Azerbaijan Ministry of Economy · implementation",
+        "url": "https://economy.gov.az/az/post/3414/birlesmis-ereb-emirlikleri-ile-imzalanmis-herterefli-iqtisadi-terefdasliq-sazisi-quvveye-minib",
+        "where": "26 May 2026 announcement after entry."
+      },
+      {
+        "title": "Signed agreement · application and remedies",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae_azerbaijan_cepa",
+        "where": "Arts.2.4–2.6 pp.9–10, Art.5.3 p.51, Arts.18.1–18.5 pp.221–222. English prevails on divergence."
+      },
+      {
+        "title": "Signed agreement · origin criteria",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae_azerbaijan_cepa",
+        "where": "Art.3.4 pp.18–19 and Annex 3A pp.35–39, especially notes 1, 3, 5–7 and the exceptions for parts."
+      },
+      {
+        "title": "Signed agreement · conditions and proof",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae_azerbaijan_cepa",
+        "where": "Arts.3.6–3.8 pp.20–21, 3.10–3.18 pp.22–26, 3.19–3.29 pp.26–32."
+      },
+      {
+        "title": "Cabinet decision 39/2026 · national amendments",
+        "url": "https://nk.gov.az/uploads/doc/docs/6985daf177ee1.pdf",
+        "where": "6 February 2026. §§1.9–1.12 p.3, §2 p.16. Check chapters 15, 17 and 18."
+      },
+      {
+        "title": "Cabinet decision 311/2026 · national amendment",
+        "url": "https://nk.gov.az/uploads/doc/docs/6ab3757eba279.pdf",
+        "where": "22 September 2026. §§1–2, item 7415330000."
+      },
+      {
+        "title": "Cabinet decision 381/2026 · national amendments",
+        "url": "https://www.nk.gov.az/uploads/doc/docs/6af715f0a7ac9.pdf",
+        "where": "13 November 2026. §§1–2, chapters 16, 24 and 59. Different commencement periods."
+      },
+      {
+        "title": "Cabinet decision 413/2026 · national amendments",
+        "url": "https://nk.gov.az/uploads/doc/docs/6b214a5b1c014.pdf",
+        "where": "15 December 2026. 2710 items."
+      }
+    ],
+    "checks": [
+      {
+        "code": "0409000000",
+        "locator": 499,
+        "label": "Natural honey",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 0401–0410. All chapter 4 materials must be wholly obtained. Annex 3A p.37."
+      },
+      {
+        "code": "0902300000",
+        "locator": 522,
+        "label": "Black or partly fermented tea in immediate packs up to 3 kg",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 090230. Blending AND QVC ≥35% FOB (≥30% ex works). Annex 3A pp.35–37. Check Art.3.8 insufficient operations, including simple mixing."
+      },
+      {
+        "code": "0910910500",
+        "locator": 524,
+        "label": "Curry under Note 1(b) to chapter 9",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 091091. CTSH for all non-originating inputs or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–37."
+      },
+      {
+        "code": "0910911000",
+        "locator": 524,
+        "label": "Other spice mixtures under Note 1(b), neither crushed nor ground",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 091091. CTSH for all non-originating inputs or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–37."
+      },
+      {
+        "code": "0910919000",
+        "locator": 524,
+        "label": "Other spice mixtures under Note 1(b), crushed or ground",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 091091. CTSH for all non-originating inputs or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–37."
+      },
+      {
+        "code": "1512191000",
+        "locator": 545,
+        "label": "Non-crude sunflower or safflower oil for specified non-food technical or industrial use",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 151219 and 151529. Manufacture by refining crude oil or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 38."
+      },
+      {
+        "code": "1512199000",
+        "locator": 545,
+        "label": "Other non-crude sunflower or safflower oil or fractions",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 151219 and 151529. Manufacture by refining crude oil or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 38."
+      },
+      {
+        "code": "1515291000",
+        "locator": 548,
+        "label": "Non-crude maize oil for specified non-food technical or industrial use",
+        "base": "0",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 151219 and 151529. Manufacture by refining crude oil or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 38."
+      },
+      {
+        "code": "1515299000",
+        "locator": 548,
+        "label": "Other non-crude maize oil or fractions",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 151219 and 151529. Manufacture by refining crude oil or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 38."
+      },
+      {
+        "code": "1701991000",
+        "locator": 560,
+        "label": "White sugar",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 170199. Manufacture by refining raw sugar or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 38. Check amended chapter notes in decision 39/2026 p.3."
+      },
+      {
+        "code": "1701999000",
+        "locator": 560,
+        "label": "Other sugar under 1701.99",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 170199. Manufacture by refining raw sugar or QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 38. Check amended chapter notes in decision 39/2026 p.3."
+      },
+      {
+        "code": "1806901100",
+        "locator": 564,
+        "label": "Chocolate confectionery containing alcohol",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 1806 listing between 170199 and 2401, Annex 3A p.38. Recheck chapter 18 note 1(b), decision 39/2026 §1.12."
+      },
+      {
+        "code": "1806901900",
+        "locator": 564,
+        "label": "Other chocolate confectionery under 1806.90.1",
+        "base": "15",
+        "category": "EX",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. EX excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 1806 listing between 170199 and 2401, Annex 3A p.38. Recheck chapter 18 note 1(b), decision 39/2026 §1.12."
+      },
+      {
+        "code": "1806903100",
+        "locator": 564,
+        "label": "Other filled chocolate products",
+        "base": "15",
+        "category": "EX",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. EX excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 1806 listing between 170199 and 2401, Annex 3A p.38. Recheck chapter 18 note 1(b), decision 39/2026 §1.12."
+      },
+      {
+        "code": "1806903900",
+        "locator": 564,
+        "label": "Other unfilled chocolate products",
+        "base": "15",
+        "category": "EX",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. EX excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 1806 listing between 170199 and 2401, Annex 3A p.38. Recheck chapter 18 note 1(b), decision 39/2026 §1.12."
+      },
+      {
+        "code": "1806905000",
+        "locator": 565,
+        "label": "Cocoa-containing confectionery under 1806.90.50",
+        "base": "15",
+        "category": "EX",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. EX excludes this line. No concession.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 1806 listing between 170199 and 2401, Annex 3A p.38. Recheck chapter 18 note 1(b), decision 39/2026 §1.12."
+      },
+      {
+        "code": "1806906000",
+        "locator": 565,
+        "label": "Cocoa-containing pastes",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 1806 listing between 170199 and 2401, Annex 3A p.38. Recheck chapter 18 note 1(b), decision 39/2026 §1.12."
+      },
+      {
+        "code": "3304990000",
+        "locator": 722,
+        "label": "Other cosmetic or skin preparations under 3304.99",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 3304 listing between 2401 and 6101, Annex 3A p.38. Check simple mixing, bottling and dilution in Art.3.8."
+      },
+      {
+        "code": "3923301010",
+        "locator": 767,
+        "label": "Preforms for bottles or similar plastic containers up to two litres",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 3923 listing between 2401 and 6101, Annex 3A p.38."
+      },
+      {
+        "code": "3923301090",
+        "locator": 767,
+        "label": "Other bottles or similar plastic containers up to two litres",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 3923 listing between 2401 and 6101, Annex 3A p.38."
+      },
+      {
+        "code": "7610100000",
+        "locator": 1007,
+        "label": "Aluminium doors, windows, frames and door thresholds",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. Art.3.4, pp.18–19. CTH for all non-originating materials or QVC ≥40% FOB or ≥35% ex works. No 7610 listing between chapters 71 and 81, Annex 3A pp.38–39."
+      },
+      {
+        "code": "8481801100",
+        "locator": 1100,
+        "label": "Mixing taps or valves for sanitary fixtures",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481801900",
+        "locator": 1100,
+        "label": "Other plumbing taps or valves",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481803100",
+        "locator": 1100,
+        "label": "Thermostatic radiator valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481803900",
+        "locator": 1100,
+        "label": "Other central-heating radiator valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481804000",
+        "locator": 1100,
+        "label": "Tyre or inner-tube valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481805100",
+        "locator": 1100,
+        "label": "Temperature control valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481805910",
+        "locator": 1100,
+        "label": "Pressure regulators",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481805990",
+        "locator": 1100,
+        "label": "Other regulating valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481806100",
+        "locator": 1100,
+        "label": "Cast-iron gate valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481806310",
+        "locator": 1101,
+        "label": "Steel gate valves for specified cold, pressure and hydrogen sulphide service",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481806320",
+        "locator": 1101,
+        "label": "Steel gate valves for the second specified cold and pressure service",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481806390",
+        "locator": 1101,
+        "label": "Other steel gate valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481806900",
+        "locator": 1101,
+        "label": "Other gate valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481807310",
+        "locator": 1101,
+        "label": "Steel shut-off valves for specified cold, pressure and hydrogen sulphide service",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481807320",
+        "locator": 1101,
+        "label": "Steel shut-off valves for the second specified cold and pressure service",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481807900",
+        "locator": 1101,
+        "label": "Other shut-off valves under 8481.80.79",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481808110",
+        "locator": 1101,
+        "label": "Cocks for specified cold, pressure and hydrogen sulphide service",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481808120",
+        "locator": 1102,
+        "label": "Cocks for the second specified cold and pressure service",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481808190",
+        "locator": 1102,
+        "label": "Other cocks under 8481.80.81",
+        "base": "15",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      },
+      {
+        "code": "8481808700",
+        "locator": 1102,
+        "label": "Diaphragm valves",
+        "base": "5",
+        "category": "E(0)",
+        "periods": [],
+        "staging_verified": true,
+        "stage_note": "Annex 2A C.3 p.3. E(0) removes duty at entry on 15 April 2026 for qualifying goods. Check all technical specifications before classification.",
+        "rule_verified": true,
+        "rule_note": "HS 2022 origin. 8401–8487. CTH, replaced by CTSH plus QVC ≥30% FOB (≥25% ex works) if parts or accessories share the heading. Alternative QVC ≥40% FOB or ≥35% ex works. Annex 3A pp.35–36, 39."
+      }
+    ]
+  }
+}

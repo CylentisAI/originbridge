@@ -1,0 +1,175 @@
+{
+ "records": [
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-06-24",
+   "lei_status": "ISSUED",
+   "locator": "LEI 894500YFBR2PAGJH4J35",
+   "name": "COOL CAPS INDUSTRIES LIMITED",
+   "products": [],
+   "reference": "894500YFBR2PAGJH4J35",
+   "registration": "RA000394 / L27101WB2015PLC208523",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:894500YFBR2PAGJH4J35",
+   "status": "listed"
+  },
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-05-11",
+   "lei_status": "ISSUED",
+   "locator": "LEI 984500B69F4EH8108520",
+   "name": "PLENCO PLAST INDIA PRIVATE LIMITED",
+   "products": [],
+   "reference": "984500B69F4EH8108520",
+   "registration": "RA000394 / U29195MH2003PTC141823",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:984500B69F4EH8108520",
+   "status": "listed"
+  },
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-08-12",
+   "lei_status": "ISSUED",
+   "locator": "LEI 254900TE0WPP5PLA4B08",
+   "name": "KHAITAN WINDING WIRE PVT LTD",
+   "products": [],
+   "reference": "254900TE0WPP5PLA4B08",
+   "registration": "RA000394 / U31300WB1989PTC046314",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:254900TE0WPP5PLA4B08",
+   "status": "listed"
+  },
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-12-10",
+   "lei_status": "ISSUED",
+   "locator": "LEI 335800JFO7OCAQZG3425",
+   "name": "ANUGRAHA VALVE CASTINGS LIMITED",
+   "products": [],
+   "reference": "335800JFO7OCAQZG3425",
+   "registration": "RA000394 / U27109TZ1992PLC003873",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:335800JFO7OCAQZG3425",
+   "status": "listed"
+  },
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-08-28",
+   "lei_status": "ISSUED",
+   "locator": "LEI 335800SHKQVLNEGB2W80",
+   "name": "EPL LIMITED",
+   "products": [],
+   "reference": "335800SHKQVLNEGB2W80",
+   "registration": "RA000394 / L74950MH1982PLC028947",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:335800SHKQVLNEGB2W80",
+   "status": "listed"
+  },
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-11-18",
+   "lei_status": "ISSUED",
+   "locator": "LEI 335800QH5AJQJYX4NU76",
+   "name": "L&T VALVES LIMITED",
+   "products": [],
+   "reference": "335800QH5AJQJYX4NU76",
+   "registration": "RA000394 / U74999MH1961PLC012188",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:335800QH5AJQJYX4NU76",
+   "status": "listed"
+  },
+  {
+   "country": "IN",
+   "entity_status": "ACTIVE",
+   "expires": "2027-04-11",
+   "lei_status": "ISSUED",
+   "locator": "LEI 335800ARUS3DNRES4594",
+   "name": "UFLEX LIMITED",
+   "products": [],
+   "reference": "335800ARUS3DNRES4594",
+   "registration": "RA000394 / L74899DL1988PLC032166",
+   "role": "unknown",
+   "scope": "identity",
+   "source": "lei:335800ARUS3DNRES4594",
+   "status": "listed"
+  }
+ ],
+ "sources": [
+  {
+   "checked": "2026-12-30",
+   "id": "lei:894500YFBR2PAGJH4J35",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "7d5ae611a5536dac3559446a8078b015a9aaf2602d840eb24da0d252153f74b5",
+   "title": "Global LEI Index · 894500YFBR2PAGJH4J35",
+   "url": "https://api.gleif.org/api/v1/lei-records/894500YFBR2PAGJH4J35"
+  },
+  {
+   "checked": "2026-12-30",
+   "id": "lei:984500B69F4EH8108520",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "cf897e6a10c87814bad580dffb6a5e6fcb2eb886d5160fee9d395fd0fd9972dd",
+   "title": "Global LEI Index · 984500B69F4EH8108520",
+   "url": "https://api.gleif.org/api/v1/lei-records/984500B69F4EH8108520"
+  },
+  {
+   "checked": "2026-12-30",
+   "id": "lei:254900TE0WPP5PLA4B08",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "82959d211ad3270a29c53e7c5a4feeed08a63577b08c291dc12947da1f9dd3ca",
+   "title": "Global LEI Index · 254900TE0WPP5PLA4B08",
+   "url": "https://api.gleif.org/api/v1/lei-records/254900TE0WPP5PLA4B08"
+  },
+  {
+   "checked": "2026-12-30",
+   "id": "lei:335800JFO7OCAQZG3425",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "8365ee76ac72d447660c7d006388f132acc5d42e871a2ffef0bf9499dad1b3cc",
+   "title": "Global LEI Index · 335800JFO7OCAQZG3425",
+   "url": "https://api.gleif.org/api/v1/lei-records/335800JFO7OCAQZG3425"
+  },
+  {
+   "checked": "2026-12-30",
+   "id": "lei:335800SHKQVLNEGB2W80",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "367d7114b38af1e0aaafa0fa0834b73270864b463e44ed7146d647b1f816d6fb",
+   "title": "Global LEI Index · 335800SHKQVLNEGB2W80",
+   "url": "https://api.gleif.org/api/v1/lei-records/335800SHKQVLNEGB2W80"
+  },
+  {
+   "checked": "2026-12-30",
+   "id": "lei:335800QH5AJQJYX4NU76",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "d1c73a55bba38e80bc21e3c9b7bd1fc0e9b03b7c55a3f0d1296dc84beb217904",
+   "title": "Global LEI Index · 335800QH5AJQJYX4NU76",
+   "url": "https://api.gleif.org/api/v1/lei-records/335800QH5AJQJYX4NU76"
+  },
+  {
+   "checked": "2026-12-30",
+   "id": "lei:335800ARUS3DNRES4594",
+   "kind": "lei",
+   "publisher": "GLEIF",
+   "sha256": "bfea5398af06a4847a063eaee9b70a46091ba101f58c77b725cf8fab46011735",
+   "title": "Global LEI Index · 335800ARUS3DNRES4594",
+   "url": "https://api.gleif.org/api/v1/lei-records/335800ARUS3DNRES4594"
+  }
+ ],
+ "version": 1
+}

@@ -4,6 +4,7 @@
 ;(() => {
   const root = document.querySelector('#review')
   const embedded = JSON.parse(document.querySelector('#evidence').textContent)
+  let textReturn = false
   const trustedKey = document.body.dataset.key
   const state = {ar:new URLSearchParams(location.search).get('lang')==='ar', data:null,
     proof:null, note:'', selected:new Set(), error:null, fingerprint:'', application:{}, differences:new Set()}
@@ -81,12 +82,28 @@
             'لا يمكن لهذا المتصفح التحقق من التوقيع. افتح الملف في متصفح حديث يدعم Ed25519.')
         : t('Could not verify this copy. Ask the exporter for the intact reviewer JSON file.',
             'تعذر التحقق من النسخة. اطلب ملف المراجعة الأصلي بصيغة JSON من المصدّر.')}</p>`}
-      <p>${t('Choose the chamber or origin JSON from the exporter. The file stays on this device.',
-        'اختر ملف JSON للمراجعة من المصدّر. يبقى الملف على هذا الجهاز.')}</p>
+      <p>${t('Choose the chamber or origin file (.json or .txt) from the exporter. It stays on this device.',
+        'اختر ملف المراجعة بصيغة JSON أو TXT من المصدّر. يبقى الملف على هذا الجهاز.')}</p>
       <label for="open">${t('Reviewer JSON','ملف المراجعة JSON')}</label>
-      <input id="open" type="file" accept="application/json,.json">
+      <input id="open" type="file" accept="application/json,.json,.txt,.text,text/plain">
       <p class="hint">${t('Keep the full commercial ZIP and private dossier with the exporter.','تبقى حزمة التكاليف والسجل الخاص مع المصدّر.')}</p>
     </main>`
+  }
+  function currentMaterials(rows) {
+    return h`<section class="change" id="materials">
+      <p class="label">${t('Exporter check','فحص المصدّر')}</p>
+      <h2>${t('Existing bill of materials','قائمة المواد الحالية')}</h2>
+      <p class="hint">${t('The exporter reports checking the original evidence. Check each input independently. This copy contains no supplier change, prices or separate supplier declarations.',
+        'أفاد المصدّر بمراجعة الأدلة الأصلية. تحقّق من كل مدخل بشكل مستقل. لا تتضمن هذه النسخة تغيير مورّد أو أسعاراً أو إقرارات منفصلة من المورّدين.')}</p>
+      ${rows.map(row=>h`<article class="doc">
+        <div class="spread"><b><bdi>${row.line}</bdi> · <bdi>${row.input}</bdi></b>
+          <span>${t('Reported origin','المنشأ المُبلّغ عنه')} · <bdi>${row.country||'—'}</bdi></span></div>
+        <p>${row.verified?t('Origin check reported','أُفيد بفحص المنشأ'):
+          t('No origin confirmation recorded','لم يُسجّل تأكيد المنشأ')}
+          · ${t('Reported expiry','انتهاء الصلاحية المُبلّغ عنه')} <bdi dir="ltr">${row.expiry||'—'}</bdi></p>
+      </article>`)}
+      <p><a href="#check-materials">${t('Review the materials check','راجع فحص المواد')}</a></p>
+    </section>`
   }
   function change(c) {
     const offers=c.offers
@@ -111,7 +128,12 @@
             missing:t('Declaration missing','الإقرار مفقود'),superseded:t('Superseded','استُبدل')
           })[o.status]}</span></div>
         ${o.same_terms && h`<p>${t('Same price and lead time as the selected reply.','السعر والمهلة مطابقان للرد المختار.')}</p>`}
-        ${o.citation ? h`<details><summary>${t('Read sample excerpt','عرض مقتطف المحاكاة')} · ${cite('quote-'+o.number+'.pdf',o.citation.page)}</summary>
+        ${o.replacement ? h`<p>${t('The exporter checked a replacement for this quote. Inspect each original separately.','راجع المصدّر إقراراً بديلاً لهذا العرض. افحص كل أصل بشكل مستقل.')}</p>
+          ${o.replacement.map(r=>h`<details><summary>${cite(r.reference,r.page)} · <bdi>${r.valid_until}</bdi></summary>
+          <p>${r.page_basis==='reported'?t('Page reported by supplier','الصفحة بحسب إفادة المورد'):t('Page located in supplied PDF','صفحة محددة في ملف مرفق')}</p>
+          <code>SHA-256 · ${r.sha256}</code></details>`)}
+          <details><summary>${t('Original quote fingerprint','بصمة العرض الأصلي')}</summary><code>SHA-256 · ${o.sha256}</code></details>`
+          : o.citation ? h`<details><summary>${t('Read sample excerpt','عرض مقتطف المحاكاة')} · ${cite('quote-'+o.number+'.pdf',o.citation.page)}</summary>
             <blockquote lang="en" dir="ltr">${o.citation.excerpt}</blockquote>
             <p>${t('Extract from a simulated declaration. The commercial page is withheld.','مقتطف من إقرار محاكاة. الصفحة التجارية محجوبة.')}</p>
             <code>SHA-256 · ${o.sha256}</code></details>`
@@ -233,6 +255,7 @@
         <div class="indexlinks">${r.checks.filter(x=>x.source===d.id).map(x=>
           h`<a href="#check-${x.id}">${t(...x.title)}${x.page&&h` · ${t('p.','ص.')} ${x.page}`}</a>`)}</div></article>`)}
       ${r.change && h`<p><a href="#change">${t('Supplier declaration history','سجل إقرارات المورد')}</a></p>`}
+      ${r.materials && h`<p><a href="#materials">${t('Existing bill of materials','قائمة المواد الحالية')}</a></p>`}
       ${links.length>0 && h`<h3>${t('Official guidance','إرشادات رسمية')}</h3>
         ${links.map(([en,ar,url])=>h`<p><a href="${url}" rel="noopener noreferrer" target="_blank">${t(en,ar)} ↗</a></p>`)}`}
     </section>`
@@ -258,7 +281,7 @@
       <section id="request" tabindex="-1">
         <p class="label">${t('Return to exporter','إعادة إلى المصدّر')}</p>
         <h2>${t('Request clarification','طلب توضيح')}</h2>
-        <p class="hint">${t('Choose fields or sources, then give the saved JSON file to the exporter through an agreed channel.',
+        <p class="hint">${t('Choose fields or sources, then give the saved request to the exporter through an agreed channel.',
           'اختر الحقول أو المصادر ثم سلّم ملف JSON المحفوظ إلى المصدّر عبر قناة متفق عليها.')}</p>
         <div id="selection" aria-live="polite"></div>
         <label for="note">${t('Note for exporter','ملاحظة للمصدّر')} <small>${t('Optional','اختياري')}</small></label>
@@ -308,6 +331,7 @@
         </div>`}
         ${chamber&&compareView()}
         ${r.change&&change(r.change)}
+        ${r.materials&&currentMaterials(r.materials)}
         ${checks()}${sourceList()}${integrity()}
       </div>${requestPanel()}</div>
       <footer>${t('Private simulation · No filing, certification or agency endorsement.','محاكاة خاصة · دون تقديم أو إصدار شهادات أو اعتماد رسمي.')}
@@ -346,14 +370,14 @@
       copy_sha256:state.proof.payload_sha256,items:[...state.selected],note:state.note.trim(),
       differences:[...state.differences].filter(id=>state.selected.has(id))}
     const link=document.createElement('a')
-    const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}))
+    const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:textReturn?'text/plain':'application/json'}))
     link.href=url
-    link.download=r.case_id+'-v'+r.version+'-'+r.scope+'-request.json'
+    link.download=r.case_id+'-v'+r.version+'-'+r.scope+'-request.'+(textReturn?'txt':'json')
     document.body.append(link)
     link.click()
     link.remove()
     setTimeout(()=>URL.revokeObjectURL(url),5000)
-    $('status').textContent=t('Request prepared. Return the JSON to the exporter.','تم إعداد الطلب. أعد الملف إلى المصدّر.')
+    $('status').textContent=t('Request prepared. Return the file to the exporter.','تم إعداد الطلب. أعد الملف إلى المصدّر.')
   }
   function draw() {
     document.documentElement.lang=t('en','ar')
@@ -370,6 +394,7 @@
         if(!file) return
         let copy=null
         if(file.size<=2000000) try { copy=JSON.parse(await file.text()) } catch {}
+        textReturn=/\.(txt|text)$/i.test(file.name)
         await load(copy)
       }
       return

@@ -4,10 +4,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 
+from cepa.duration_text import days_en
 from cepa.economics import money
 from cepa.models import ShipmentInput
 from cepa.quotes import quote_date_issues, review_matches
 from cepa.schedules import calendar_day
+from cepa.suppliers import DIRECTORY_BY_ID, is_sample
 
 
 @dataclass(frozen=True)
@@ -31,7 +33,7 @@ class SupplyWindow:
 
 
 def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
-    if type(requested_days) is not int or not 1 <= requested_days <= 180:
+    if isinstance(requested_days, bool) or not isinstance(requested_days, int) or not 1 <= requested_days <= 180:
         raise ValueError("Use a lead-time budget of 1 to 180 days.")
     dates = [today + timedelta(days=requested_days)]
     if shipment.expected_shipment_date:
@@ -48,7 +50,8 @@ def dated_shipment(shipment: ShipmentInput, today: date, requested_days: int):
                                        "expected_shipment_date": deadline.isoformat()}), window
 
 
-def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None, through=None):
+def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None, through=None,
+                    excluded=(), limit=None):
     """Real case planning skips attempted recipients. Explorations can reuse observed quotes.
 
     A known but unusable quote must not fall back to a favourable catalogue estimate.
@@ -63,8 +66,12 @@ def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None,
         why = []
         if s.supplier_id in attempted:
             why.append("Already considered")
-        if not s.supplier_id.startswith("AE-SAMPLE-"):
-            why.append("Outside the UAE simulation catalogue")
+        if s.supplier_id in excluded:
+            why.append("Declined by exporter")
+        if s.country != "AE":
+            why.append("Partner origin needs a separate evidence review")
+        elif s.supplier_id not in DIRECTORY_BY_ID and not is_sample(s.supplier_id):
+            why.append("Cost assumption only. Identify a supplier first.")
         if quoted:
             days = quoted["lead_time_days"]
             price = quoted["quoted_price_aed"]
@@ -74,8 +81,10 @@ def rank_candidates(swap, gross, available, *, attempted=(), quotes=(), on=None,
                     or quote_date_issues(quoted, through, on)):
                 why.append("Review quote evidence")
         if not days or not 1 <= days <= available:
-            why.append(f"Outside {available} days" if days else "Missing lead time")
+            why.append(f"Outside {days_en(available)}" if days else "Missing lead time")
         joint = money(gross - extra) if extra is not None else None
+        if limit is not None and extra is not None and extra > limit:
+            why.append("Above exporter cost limit")
         if joint is None or joint <= 0:
             why.append("No combined benefit" if joint is not None else "Missing price")
         rows.append({**s.model_dump(), "estimated_extra_aed": extra, "estimated_joint_aed": joint,

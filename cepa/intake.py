@@ -28,6 +28,7 @@ import io
 import json
 import os
 import re
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -39,6 +40,7 @@ from cepa.workbook_input import read_template
 from cepa.origins import normalize_country
 from cepa.material_columns import find_columns, may_replace
 from cepa.material_values import (
+    CURRENCY_SYMBOL_MAP,
     header_currency,
     inline_money as _extract_inline_money,
     money_cell as _parse_money_cell,
@@ -50,32 +52,32 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # Routing hints only. Treaty and tariff availability are evaluated separately.
 CORRIDOR_DEST_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
-    ("UAE-AU", ("australia", "sydney", "melbourne", "brisbane", "port botany", "أستراليا", "استراليا")),
-    ("UAE-TR", ("türkiye", "turkiye", "turkey", "istanbul", "ambarli", "تركيا")),
-    ("UAE-ID", ("indonesia", "jakarta", "tanjung priok", "إندونيسيا")),
-    ("UAE-MY", ("malaysia", "port klang", "kuala lumpur", "ماليزيا")),
-    ("UAE-VN", ("vietnam", "viet nam", "ho chi minh", "hanoi", "cat lai", "فيتنام")),
-    ("UAE-CL", ("chile", "valparaiso", "valparaíso", "santiago", "تشيلي")),
-    ("UAE-KR", ("south korea", "korea", "busan", "incheon", "seoul", "كوريا")),
-    ("UAE-NZ", ("new zealand", "auckland", "نيوزيلندا")),
-    ("UAE-JO", ("jordan", "aqaba", "amman", "الأردن", "الاردن")),
-    ("UAE-RS", ("serbia", "belgrade", "صربيا")),
-    ("UAE-MU", ("mauritius", "port louis")),
-    ("UAE-CR", ("costa rica", "puerto limon", "puerto limón")),
-    ("UAE-GE", ("georgia", "tbilisi", "poti")),
-    ("UAE-KH", ("cambodia", "sihanoukville", "phnom penh")),
-    ("UAE-AZ", ("azerbaijan", "baku")),
-    ("UAE-UA", ("ukraine", "odesa", "kyiv")),
-    ("UAE-IL", ("israel", "haifa", "ashdod", "tel aviv")),
-    ("UAE-EAEU", ("eaeu", "eurasian", "kazakhstan", "almaty", "armenia", "yerevan", "belarus", "minsk", "kyrgyzstan", "russia")),
-    ("UAE-CD", ("dr congo", "democratic republic of the congo", "kinshasa", "matadi")),
-    ("UAE-KE", ("kenya", "mombasa", "nairobi")),
-    ("UAE-PH", ("philippines", "manila")),
-    ("UAE-NG", ("nigeria", "lagos", "apapa")),
-    ("UAE-GA", ("gabon", "libreville")),
-    ("UAE-SL", ("sierra leone", "freetown")),
-    ("UAE-CF", ("central african republic", "bangui")),
-    ("UAE-IN", ("india", "mumbai", "nhava sheva", "chennai", "delhi", "gujarat", "الهند", "مومباي")),
+    ("UAE-AU", ("australia", "sydney", "melbourne", "brisbane", "port botany", "أستراليا", "استراليا", "سيدني", "ملبورن")),
+    ("UAE-TR", ("türkiye", "turkiye", "turkey", "istanbul", "ambarli", "تركيا", "إسطنبول", "اسطنبول")),
+    ("UAE-ID", ("indonesia", "jakarta", "tanjung priok", "إندونيسيا", "اندونيسيا", "جاكرتا")),
+    ("UAE-MY", ("malaysia", "port klang", "kuala lumpur", "ماليزيا", "كلانغ", "كوالالمبور")),
+    ("UAE-VN", ("vietnam", "viet nam", "ho chi minh", "hanoi", "cat lai", "فيتنام", "هو تشي منه", "هانوي")),
+    ("UAE-CL", ("chile", "valparaiso", "valparaíso", "santiago", "تشيلي", "فالبارايسو", "سانتياغو")),
+    ("UAE-KR", ("south korea", "korea", "busan", "incheon", "seoul", "كوريا", "بوسان", "إنتشون", "سيول")),
+    ("UAE-NZ", ("new zealand", "auckland", "نيوزيلندا", "أوكلاند")),
+    ("UAE-JO", ("jordan", "aqaba", "amman", "الأردن", "الاردن", "العقبة", "عمّان")),
+    ("UAE-RS", ("serbia", "belgrade", "صربيا", "بلغراد")),
+    ("UAE-MU", ("mauritius", "port louis", "موريشيوس", "بورت لويس")),
+    ("UAE-CR", ("costa rica", "puerto limon", "puerto limón", "كوستاريكا", "كوستا ريكا", "بويرتو ليمون")),
+    ("UAE-GE", ("georgia", "tbilisi", "poti", "جورجيا", "تبليسي", "بوتي")),
+    ("UAE-KH", ("cambodia", "sihanoukville", "phnom penh", "كمبوديا", "سيهانوكفيل", "بنوم بنه")),
+    ("UAE-AZ", ("azerbaijan", "baku", "أذربيجان", "باكو")),
+    ("UAE-UA", ("ukraine", "odesa", "kyiv", "أوكرانيا", "أوديسا", "كييف")),
+    ("UAE-IL", ("israel", "haifa", "ashdod", "tel aviv", "إسرائيل", "حيفا", "أسدود", "تل أبيب")),
+    ("UAE-EAEU", ("eaeu", "eurasian", "kazakhstan", "almaty", "armenia", "yerevan", "belarus", "minsk", "kyrgyzstan", "russia", "الاتحاد الاقتصادي الأوراسي", "كازاخستان", "ألماتي", "أرمينيا", "يريفان", "بيلاروسيا", "مينسك", "قيرغيزستان", "روسيا")),
+    ("UAE-CD", ("dr congo", "democratic republic of the congo", "kinshasa", "matadi", "جمهورية الكونغو الديمقراطية", "الكونغو الديمقراطية", "كينشاسا", "ماتادي")),
+    ("UAE-KE", ("kenya", "mombasa", "nairobi", "كينيا", "مومباسا", "نيروبي")),
+    ("UAE-PH", ("philippines", "manila", "الفلبين", "مانيلا")),
+    ("UAE-NG", ("nigeria", "lagos", "apapa", "نيجيريا", "لاغوس")),
+    ("UAE-GA", ("gabon", "libreville", "الغابون", "الجابون", "ليبرفيل")),
+    ("UAE-SL", ("sierra leone", "freetown", "سيراليون", "فريتاون")),
+    ("UAE-CF", ("central african republic", "bangui", "جمهورية أفريقيا الوسطى", "جمهورية إفريقيا الوسطى", "بانغي")),
+    ("UAE-IN", ("india", "mumbai", "nhava sheva", "chennai", "delhi", "gujarat", "الهند", "مومباي", "نهافا شيفا", "تشيناي", "دلهي")),
 ]
 
 SUMMARY_ROW_RE = re.compile(
@@ -84,25 +86,35 @@ SUMMARY_ROW_RE = re.compile(
 )
 
 
+_DESTINATIONS = {
+    cid: re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)", re.I)
+    for cid, names in CORRIDOR_DEST_KEYWORDS
+}
+_DESTINATION = re.compile(
+    r"(?<!\w)(?:to|destination|corridor|إلى|الى|(?:ال)?وجهة(?: الشحنة)?|بلد المقصد)"
+    r"(?!\w)\s*[:\-]?\s*([^\n.;,،؛]{2,60})",
+    re.I,
+)
+
+
 def detect_corridor(text: str, default: str = "UAE-UNSET") -> str:
-    low = text.lower()
-    # Prefer explicit "to <country>" / "destination: <country>" / "ship to <country>" phrasing
-    dest_match = re.search(
-        r"(?:to|destination|export(?:ing)?\s+to|ship(?:ping)?\s+to|corridor|إلى|الى)\s*[:\-]?\s*([^\n.;,]{2,45})",
-        low,
-    )
-    if dest_match:
-        snippet = dest_match.group(1)
-        for cid, kws in CORRIDOR_DEST_KEYWORDS:
-            if any(re.search(rf"(?<!\w){re.escape(k)}(?!\w)", snippet) for k in kws):
-                return cid
-    # Do not treat a supplier's country of manufacture as the buyer destination.
-    first = low.splitlines()[0] if low else ""
-    if re.search(r"(?:export|shipment|destination|corridor|شحنة)", first):
-        for cid, kws in CORRIDOR_DEST_KEYWORDS:
-            if any(re.search(rf"(?<!\w){re.escape(k)}(?!\w)", first) for k in kws):
-                return cid
-    return default
+    """Read a single buyer destination. Never fall back to a supplier in the same message."""
+    snippets = _DESTINATION.findall(text)
+    if not snippets:
+        first = text.splitlines()[0] if text else ""
+        if not re.search(r"export|shipment|destination|corridor|شحنة|تصدير", first, re.I):
+            return default
+        if re.search(r"\b(?:from|origin|من|منشأ|المنشأ)\b", first, re.I):
+            return default
+        snippets = [first]
+
+    matches = set()
+    for phrase in snippets:
+        destination = re.split(r"\b(?:from|origin|من|منشأ|المنشأ)\b", phrase, 1, re.I)[0]
+        if re.search(r"\b(?:north korea|كوريا الشمالية|unknown|tbd|غير محدد[ة]?)\b", destination, re.I):
+            return default
+        matches.update(cid for cid, pattern in _DESTINATIONS.items() if pattern.search(destination))
+    return next(iter(matches)) if len(matches) == 1 else default
 
 
 def infer_category(description: str, hs_code: str) -> str:
@@ -320,74 +332,187 @@ def _parse_spreadsheet_with_meta(file_bytes: bytes, filename: str) -> tuple[list
 
 def _strip_whatsapp_prefix(line: str) -> str:
     """Strip common WhatsApp chat export prefixes like '[26/12/2026, 14:22] Ahmed: '."""
-    s = re.sub(r"^\[?\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[APap][Mm])?\]?\s*[-–]?\s*", "", line)
+    s = re.sub(r"^\[?\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:[APap][Mm]|[صم]))?\]?\s*[-–]?\s*", "", line)
     # Preserve field names and prices. Only strip a sender on a timestamped chat line.
-    if s != line:
+    if s != line and not any(marker.match(s) for marker in (_NOTE_FIELDS, _NOTE_FOB, _NOTE_EXW, _NOTE_SUMMARY, _DESTINATION)):
         s = re.sub(r"^[A-Za-z\u0600-\u06FF\s]{2,28}:\s+", "", s)
     return s.strip()
 
 
+# Recognise fields first, then pass amounts to the common currency parser.
+# A product heading, shipment price or materials subtotal cannot be a cost line.
+_NOTE_NUMBER = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٬٫؛،", "01234567890123456789,.;,")
+_NOTE_FIELDS = re.compile(
+    r"(?<!\w)(?:hs(?:\s*code)?|code|(?:ال)?(?:رمز|كود)\s+"
+    r"(?:المنتج(?: النهائي)?|النظام المنسق|(?:البند|التعرفة|التعريفة)(?: الجمركية?)?|الجمركي)"
+    r"(?: للمنتج(?: النهائي)?)?|(?:ال)?بند الجمركي)"
+    r"\s*(?:هو|is)?\s*[:=#\-]?\s*"
+    r"(?P<hs>\d{4}(?:\.\d{2}){1,3}(?:\.\d{1,2})?|\d{6,12})"
+    r"(?P<control>[A-Za-z]|/\d)?(?!\w|[.,/]\d)",
+    re.I,
+)
+_PRODUCT_PREFIX = re.compile(
+    r"(?<!\w)(?:export(?:ing)?|product|finished|shipment|shipping|(?:ال)?شحنة|(?:ال)?منتج"
+    r"|تصدير|نصدّر|نصدر|نقوم بتصدير|للتصدير)\b[^\n\d.,;|]{0,75},?\s*$",
+    re.I,
+)
+_NOTE_FOB = re.compile(
+    r"(?<!\w)(?:fob|export value|total export|invoice value|selling price|total shipment"
+    r"|total invoice|shipment value|(?:invoice|shipment|export) total|و?(?:فوب|قيمة (?:التصدير|الشحنة|الفاتورة|فوب)"
+    r"|[إا]جمالي (?:التصدير|الشحنة|الفاتورة)|سعر (?:التصدير|البيع)))(?!\w)"
+    r"|(?:ال)?شحنة\b[^,.;|\n]{0,100}(?:,\s*)?\b(?:و?قيمتها|بقيمة|بمبلغ)\b",
+    re.I,
+)
+_NOTE_EXW = re.compile(r"(?<!\w)(?:ex[\s-]?works|exw|و?(?:سعر|قيمة) (?:باب )?المصنع)(?!\w)", re.I)
+_NOTE_SUMMARY = re.compile(
+    r"^(?:و?(?:ال)?(?:[إا]جمالي(?:ة)?|مجموع|ضريبة|شحن|تأمين|نقل|توصيل|ربح|هامش|قيمة الجمركية)"
+    r"|(?:ال)?(?:قيمة|تكلفة|تكاليف|مصاريف|رسوم|نفقات|أجور)(?: ال[إا]جمالية)? "
+    r"(?:ال|لل)(?:مواد|مكونات|مدخلات|شحن|تأمين|نقل|توصيل|تخليص|جمارك|قطع)"
+    r"|customs value|transport charges|(?:materials?|parts|bom)\s+(?:sub[\s-]?)?total)\b",
+    re.I,
+)
+_NOTE_CURRENCY = re.compile(
+    r"(?<![A-Za-z])(?:" + "|".join(map(re.escape, CURRENCY_SYMBOL_MAP)) + r")(?![A-Za-z])", re.I
+)
+
+
+def _note_text(raw: str) -> str:
+    text = unicodedata.normalize("NFKC", raw).translate(_NOTE_NUMBER)
+    text = re.sub(r"[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", text)
+    text = re.sub(r"(?<!\w)د\s*\.\s*[إا]\.?(?![ء-ي])", "درهم", text)
+    text = re.sub(r"درهم[ًا]*\b(?:\s+إماراتي[ًا]*\b)?", "درهم", text)
+    text = re.sub(r"(?<=\d)[ \t]+[أا]لف\b", "k", text)
+    return re.sub(r"(?<=\d)[ \t]+مليون\b", "m", text)
+
+
+def _note_statements(text: str):
+    """One currency amount per statement. Preserve decimal and grouping punctuation."""
+    for raw in text.splitlines():
+        for statement in _strip_whatsapp_prefix(raw.strip()).split(";"):
+            # Split a comma-separated list only after a complete item. Keep
+            # “Dubai, UAE” and the description before its price on the same line.
+            start = 0
+            for left, right in pairwise(_NOTE_CURRENCY.finditer(statement)):
+                between = statement[left.end():right.start()]
+                boundary = re.search(r"[,.](?=\s*[A-Za-zء-ي])", between)
+                if boundary:
+                    end = left.end() + boundary.start()
+                    yield statement[start:end].strip()
+                    start = end + 1
+            if item := statement[start:].strip():
+                yield item
+
+
+def _shipment_price(line: str) -> str | None:
+    """Bind a price to its own label, never to a neighbouring component's amount."""
+    fob, exw = _NOTE_FOB.search(line), _NOTE_EXW.search(line)
+    if fob and exw:
+        raise ValueError("Separate FOB and ex-works on different lines, with one amount each.")
+    label = fob or exw
+    if not label:
+        return None
+    currency = _NOTE_CURRENCY.search(line)
+    if currency:
+        if currency.start() < label.start():
+            # A trailing label is fine (“AED 500 FOB”). Two clauses are not.
+            ambiguous = re.search(r"\d", line[label.end():]) or re.search(r"[,;]\s*[A-Za-zء-ي]", line[currency.end():label.start() + 1])
+        else:
+            before = line[label.end():currency.start()]
+            # Both “FOB AED 500” and “FOB 500 AED” are unambiguous. A
+            # missing currency on the header cannot borrow one from a part.
+            amounts = re.findall(r"\d[\d.,]*", before)
+            ambiguous = len(amounts) > 1 or (amounts and re.match(r"\s*\d", line[currency.end():]))
+            ambiguous = ambiguous or re.search(r"(?:[,.]\s*|[|]\s*)[A-Za-zء-ي]", before)
+        if ambiguous:
+            raise ValueError("Specify one FOB or EXW value with currency, on its own line.")
+    return "fob" if fob else "exw"
+
+
+def _note_hs(item: str) -> tuple[str, bool]:
+    fields = _NOTE_FIELDS.finditer(item)
+    match = next(fields, None)
+    if not match:
+        return "", False
+    if next(fields, None):
+        raise ValueError("Separate the finished product and each material. Use one HS code per item.")
+    product = "منتج" in match[0] or bool(_PRODUCT_PREFIX.search(item[:match.start()]))
+    control = match["control"]
+    if control and (not product or len(match["hs"].replace(".", "")) != 10):
+        raise ValueError("Check the destination code and keep the printed control with the finished product.")
+    return match["hs"] + (control or "").upper(), product
+
+
+def _material_hs(item: str, code: str) -> str:
+    if not code:
+        # Legacy unlabelled dotted HS notation. Exclude prices such as AED 1234.56.
+        for dotted in re.finditer(r"(?<![\w.,])\d{4}\.\d{2}(?:\.\d{2})?(?!\w|[.,]\d)", item):
+            left, right = item[:dotted.start()].rstrip(), item[dotted.end():].lstrip()
+            if any(mark.end() == len(left) for mark in _NOTE_CURRENCY.finditer(left)):
+                continue
+            if not _NOTE_CURRENCY.match(right) or re.match(r"\D+\d", right):
+                return dotted[0]
+        return ""
+    digits = code.replace(".", "")
+    return ".".join([digits[:4], *(digits[i:i + 2] for i in range(4, len(digits), 2))])
+
+
 def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
     """Deterministic parser for WhatsApp chats, forwarded emails, PDFs & mixed-currency notes."""
-    raw_text = unicodedata.normalize("NFKC", raw_text).translate(str.maketrans(
-        "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٬٫؛", "01234567890123456789,.;"))
-    raw_text = re.sub(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069]", "", raw_text)
-    raw_text = re.sub(r"رمز\s*المنتج|الرمز الجمركي للمنتج", "Product HS", raw_text)
-    raw_text = re.sub(r"الرمز الجمركي|رمز البند", "HS", raw_text)
-    raw_text = re.sub(r"سعر المصنع", "EXW", raw_text)
-    raw_text = re.sub(r"قيمة التصدير|قيمة الشحنة", "Export value", raw_text)
+    raw_text = _note_text(raw_text)
     lines: list[dict[str, Any]] = []
-    # Split lines AND also split semicolon-separated WhatsApp sentences when there's only 1-2 lines
-    raw_chunks: list[str] = []
-    for raw_line in raw_text.splitlines():
-        cleaned = _strip_whatsapp_prefix(raw_line.strip())
-        if not cleaned:
-            continue
-        if ";" in cleaned:
-            raw_chunks.extend(part.strip() for part in cleaned.split(";") if part.strip())
-        elif cleaned.count(",") >= 2 and len(re.findall(r"(?:AED|USD|EUR|CNY|GBP|INR|[\$€£¥₹])", cleaned, re.IGNORECASE)) >= 2:
-            # Handle inline comma-separated WhatsApp note like "bottles $32k from Ningbo, fragrance AED 54k from DIP, actives €42k from France"
-            raw_chunks.extend(part.strip() for part in re.split(r",\s*(?=[A-Za-z\u0600-\u06FF])", cleaned) if part.strip())
-        else:
-            raw_chunks.append(cleaned)
+    fob_val = exw_val = None
+    prod_hs = ""
+    incomplete_material = False
 
-    item_idx = 0
-    fob_val: float | None = None
-    exw_val = None
-
-    for s in raw_chunks:
-        if len(s) < 5:
+    for item in _note_statements(raw_text):
+        clean_desc = re.sub(r"^(?:[-*•]\s*|\d+[.)]\s+)", "", item).strip()
+        hs, product = _note_hs(item)
+        priced = _NOTE_FIELDS.sub(" HS ", item)
+        role = _shipment_price(priced)
+        if product:
+            if prod_hs and hs.replace(".", "") != prod_hs.replace(".", ""):
+                raise ValueError("Multiple finished product HS codes. Confirm one product code.")
+            prod_hs = hs
+        if not role and (SUMMARY_ROW_RE.match(clean_desc) or _NOTE_SUMMARY.match(clean_desc)):
             continue
-        low = s.lower()
-        money = _extract_inline_money(s)
+
+        # Never read a tariff code as the price preceding a currency sign.
+        money = _extract_inline_money(priced)
         if not money:
+            if not product and (hs or re.search(r"\d", priced)) and _NOTE_CURRENCY.search(priced):
+                raise ValueError("Give one explicit cost and currency for every material.")
+            incomplete_material |= bool(hs and not product and not role)
             continue
+        if re.search(
+            r"(?:\d\s*(?:إلى|الى|حتى|أو)\s*\d|(?:حوالي|قرابة|تقريب[ًا]*|بين)\s*"
+            r"(?:[A-Za-z]{3}|درهم)?\s*\d|تقريب[ًا]*|(?:للقطعة|للوحدة|لكل\s+(?:قطعة|وحدة|كيلو))\b)",
+            priced,
+        ):
+            raise ValueError("Confirm a single total amount, including currency, for each item.")
+        # Currency conversion has already rounded to the nearest fils.
         cost_aed, ccy, cost_foreign = money
-
-        # Capture export / FOB / invoice total without adding it as a fake BOM component
-        if any(k in low for k in ("ex-works", "exw")) and "fob" not in low:
-            if exw_val is not None and abs(exw_val - cost_aed) > 0.01:
+        if hs and not product and role:
+            raise ValueError("Separate shipment values from material costs and their HS codes.")
+        if role == "exw":
+            if exw_val is not None and exw_val != cost_aed:
                 raise ValueError("Multiple ex-works values. Confirm one amount.")
             exw_val = cost_aed
             continue
-        if any(k in low for k in ("fob", "export value", "total export", "invoice value", "selling price", "ex-works", "exw", "total shipment", "total invoice", "shipment value")):
-            if fob_val is not None and abs(fob_val - cost_aed) > 0.01:
+        if role == "fob":
+            if fob_val is not None and fob_val != cost_aed:
                 raise ValueError("Multiple FOB values. Confirm a single export value.")
             fob_val = cost_aed
             continue
-        if SUMMARY_ROW_RE.match(s):
-            continue
+        shipment = re.search(r"(?<!\w)(?:shipment|(?:ال)?شحنة)(?!\w)", item, re.I)
+        name = re.sub(r"(?<=\d)\s*[km]\b", "", _NOTE_CURRENCY.sub("", priced), flags=re.I)
+        if product or shipment or not re.search(r"[A-Za-zء-ي]", name):
+            raise ValueError("Label shipment values as FOB or EXW and name each material separately.")
 
-        item_idx += 1
-        hs_match = re.search(r"(?:(?:HS|code)\s*[:=]?\s*(\d{6}(?:\d{2})?)\b|\b(\d{4}\.\d{2}(?:\.\d{2})?)\b)", s, re.I)
-        hs = (hs_match[1] or hs_match[2]) if hs_match else ""
-        if len(hs) >= 6 and "." not in hs:
-            hs = f"{hs[:4]}.{hs[4:6]}" + (f".{hs[6:8]}" if len(hs) >= 8 else "")
-        cc = normalize_country(s, free_text=True)
-        if re.search(r"(?:origin (?:is )?unknown|unknown origin|not sure|tbd|غير مؤكد|غير محدد|غير معروف)", low):
+        hs = _material_hs(item, hs)
+        cc = normalize_country(item, free_text=True)
+        if re.search(r"(?:origin (?:is )?unknown|unknown origin|not sure|tbd|غير مؤكد|غير محدد|غير معروف)", item, re.I):
             cc = None
-        # Clean description by removing leading bullets/dashes
-        clean_desc = re.sub(r"^[\-\*•\d.)\s]+", "", s).strip()
+        item_idx = len(lines) + 1
         lines.append(
             {
                 "line_id": f"BOM-{item_idx:02d}",
@@ -405,18 +530,25 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
             }
         )
 
-    # A bare number after "FOB" may use any currency. Only an explicit
-    # amount can supply the shipment price. An omitted price remains missing.
+    if lines and incomplete_material:
+        raise ValueError("A material HS code has no cost. Confirm every item with an amount and currency.")
     corridor = detect_corridor(raw_text)
-    prod_hs_match = re.search(r"(?:export(?:ing)?|product|finished|shipment)[^\n\d]{0,26}(?:hs\s*(?:code)?|code)\s*[:=]?\s*(\d{4}\.\d{2}(?:\.\d{2})?|\d{8}|\d{6})\b", raw_text, re.IGNORECASE)
-    prod_hs = prod_hs_match.group(1) if prod_hs_match else ""
-
+    entry_dates = set(re.findall(
+        r"(?:expected (?:import|entry)|import|customs entry|تاريخ (?:الاستيراد|التخليص))"
+        r"(?: date)?\s*[:：]?\s*(\d{4}-\d{2}-\d{2})(?!\d)", raw_text, re.I))
+    if len(entry_dates) > 1:
+        raise ValueError("Confirm one import date for the shipment.")
+    if prod_hs and ("/" in prod_hs or prod_hs[-1].isalpha()) and corridor != "UAE-UNSET":
+        from cepa.national import destination_key
+        if not destination_key(corridor, prod_hs)[1]:
+            raise ValueError("Check the printed suffix for the selected market.")
     return {
         "exporter_name": "Dubai Exporter (Imported Note)",
         "exporter_zone": "Unconfirmed",
         "destination_corridor": corridor,
         "product_name": "Imported Export Shipment",
         "product_hs_code": prod_hs,
+        "expected_import_date": next(iter(entry_dates), None),
         "fob_value_aed": round(fob_val, 2) if fob_val else None,
         "ex_works_value_aed": exw_val,
         "direct_labor_aed": 0.0,
@@ -433,13 +565,14 @@ def _offline_parse_messy_text(raw_text: str) -> dict[str, Any]:
 def _parse_pdf_bytes(file_bytes: bytes, filename: str) -> tuple[list[BomLine], dict[str, Any]]:
     """Extract parts/costing lines from a text-based PDF invoice or costing sheet."""
     from pypdf import PdfReader
+    from cepa.pdf_script import page_text
 
     reader = PdfReader(io.BytesIO(file_bytes))
     if reader.is_encrypted or len(reader.pages) > 20:
         raise ValueError("Upload up to 20 searchable, unencrypted PDF pages.")
     page_texts: list[str] = []
     for page in reader.pages:
-        txt = page.extract_text() or ""
+        txt = page_text(page)
         if not txt.strip():
             raise ValueError("A scanned image or blank PDF page cannot be verified. Supply searchable pages.")
         if len(txt) > 32000:
@@ -539,6 +672,12 @@ def _parse_json_bytes(file_bytes: bytes, filename: str) -> tuple[ShipmentInput |
     if isinstance(data, dict) and "shipment" in data and isinstance(data["shipment"], dict):
         data = data["shipment"]
     if isinstance(data, dict) and "bom_lines" in data and "fob_value_aed" in data:
+        # A supplier or forwarded export may carry the digest and page of
+        # an earlier check. A file cannot speak for this shipment's owner.
+        if "process_record" in data:
+            data = dict(data)
+            data.pop("process_record")
+            meta["production_review_required"] = True
         ship = ShipmentInput(**data)
         return ship, ship.bom_lines, meta
     raw_items = data.get("bom_lines") if isinstance(data, dict) else (data if isinstance(data, list) else [])
@@ -694,6 +833,15 @@ def parse_uploaded_file(
             return structured
 
     if lower.endswith((".jpg", ".jpeg", ".png", ".webp")):
+        from cepa.evidence_reader import extract, photo_enabled
+        if photo_enabled() and not use_live_llm:
+            pages = extract(file_bytes, filename)
+            ship, meta = parse_messy_text_to_shipment("\n".join(pages), use_live_llm=False)
+            lines = [item.model_copy(update={"origin_verified": False}) for item in ship.bom_lines]
+            return ship.model_copy(update={"bom_lines":lines}), {
+                **meta, "detected_format":"invoice_photo_local", "filename":filename,
+                "sha256":hashlib.sha256(file_bytes).hexdigest(), "transcript":pages[0],
+                "warning":"Local OCR. Check every quantity, value and country against the photograph before use."}
         ship, meta = _parse_invoice_photo_bytes(file_bytes, filename, use_live_llm=use_live_llm)
         if ship is None:
             raise ValueError(meta.get("warning") or "Could not extract data from image.")

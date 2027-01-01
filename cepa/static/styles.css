@@ -553,3 +553,21 @@ td bdi{white-space:nowrap}
   .doc-count{gap:4px 10px}
   .phase{padding:12px}
 }
+
+.wa-return,.wa-mini{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:#086956;text-decoration:none}
+.wa-return{margin:0 0 10px;padding:10px 14px;background:#e4f4ed;border-radius:10px;font-size:14px}
+.wa-mini{display:none;padding:5px}
+.wa-return:hover,.wa-mini:hover{color:#06473d;text-decoration:underline}
+@media(max-width:1000px){.wa-mini{display:flex}}
+
+/* One attestation on an existing, unchanged bill. */
+.existing-approval{margin-top:24px;padding-block:4px}
+.existing-approval summary{justify-content:flex-start}
+.existing-approval summary::after{content:"+";margin-inline-start:auto;font-size:1.25em}
+.existing-approval[open] summary::after{content:"−"}
+.existing-approval .evidence-form{display:grid;min-width:0;gap:14px;padding-block-end:12px}
+.existing-approval .evidence-form p{margin:0}
+.existing-approval .form-pair{grid-template-columns:minmax(0,1fr) minmax(74px,.28fr)}
+.existing-approval label,.existing-approval input{min-width:0}
+.existing-approval .btn{justify-self:start}
+@media(max-width:430px){.existing-approval .form-pair{grid-template-columns:minmax(0,1fr)}}

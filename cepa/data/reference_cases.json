@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28.1",
+  "version": "2026-12-30.1",
   "scope": "Hand-authored engineering expectations. No broker validation, customer validation, blind contest, or model comparison.",
   "checks": [
     {
@@ -663,13 +663,13 @@
     {
       "id": "D10",
       "topic": "decision",
-      "reason": "A research-only corridor has no machine decision.",
+      "reason": "Malaysia requires a ten-digit tariff item. The Indian eight-digit suffix cannot transfer.",
       "input": {
         "nom": 100000,
         "corridor": "UAE-MY"
       },
       "expected": {
-        "status": "HOLD_SCOPE",
+        "status": "HOLD_CLASSIFICATION",
         "duty": null
       }
     }

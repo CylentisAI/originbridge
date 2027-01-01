@@ -53,8 +53,8 @@ export function downloads(c,scope) {
     ${a(path(c,scope)+'&download=json',t('Save signed JSON','حفظ JSON الموقع'),'btn','download',true)}
     <p>${t('For recipients who prefer to open the data in the local reader.','للجهات التي تفضل فتح البيانات في القارئ المحلي.')}</p>
     ${a('/reviewer',t('Open reader','فتح القارئ'),'inline','external')}
-    ${note(t('Return files must be imported into this case within the active session, up to 24 hours. Nothing is sent automatically.',
-      'يجب استيراد طلب التصحيح في هذا الملف خلال الجلسة الحالية لمدة لا تتجاوز 24 ساعة. لا يرسل أي شيء تلقائياً.'))}`]
+    ${note(t('Return files must be imported into this case before this workspace expires. Nothing is sent automatically.',
+      'يجب استيراد طلب التصحيح في هذا الملف قبل انتهاء صلاحية مساحة العمل. لا يرسل أي شيء تلقائياً.'))}`]
 }
 export function loadReturn(c) {
   return [t('Import a correction request','استيراد طلب تصحيح'),h`
@@ -85,6 +85,17 @@ export function previewReturn(q) {
 }
 export function returnDesk(c) {
   const q=c.correction, docs=c.shipment.supporting_docs
+  if(q.review_request&&q.pending.includes('declaration')){
+    const target='/operations?tab=review&case='+encodeURIComponent(c.case_id)+'&lang='+t('en','ar')
+    return h`<div class="intro">
+      <h2 id="decision" tabindex="-1">${t('Reconcile the supplier declaration','تسوية إقرار المورّد')}</h2>
+      <div class="subline">${tag('v'+c.version)}<strong>${role(q.scope)}</strong></div>
+      ${issues(q)}
+      <p>${t('Open Review to inspect each supplier’s latest declaration and resolve any conflicts. A page reference alone cannot clear this request. Signing comes after the new assessment.',
+        'افتح المراجعة لفحص أحدث إقرار من كل مورّد ومعالجة أي تعارض. لا يكفي ذكر رقم الصفحة وحده لإغلاق هذا الطلب. يأتي التوقيع بعد إعادة التقييم.')}</p>
+      <div class="actions"><a class="btn primary" href="${target}">${ic('file')}${t('Open Review','فتح المراجعة')}</a></div>
+    </div>`
+  }
   const groups=[...new Set(q.issues.map(x=>x.source).filter(x=>x!==null))]
   const page=(source,k)=>source.field_pages?.[k]||source.source_page
   const missing=q.issues.some(x=>x.source!=null&&(!docs[x.source][x.field]||!page(docs[x.source],x.field)))

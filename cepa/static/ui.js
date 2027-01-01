@@ -1,3 +1,7 @@
+import './numbers.js'
+
+if(typeof document!=='undefined')globalThis.OriginBridgeNumbers.install()
+
 // Dynamic values always render as text. Only a tagged template can create markup.
 class HTML {
   constructor(value) { this.value = value }
@@ -11,6 +15,14 @@ function esc(v) {
   return String(v).replace(/[&<>"']/g, c => entities[c])
 }
 export const h = (parts, ...values) => new HTML(parts.reduce((s, p, i) => s + esc(values[i - 1]) + p))
+// Direction is a rendering concern. Keep every character of the source for
+// copying and comparison. In RTL paragraphs, hyphens and minus signs alone
+// cannot reliably establish the direction of an ISO date or an AED figure.
+const reference = /((?<!\p{N})(?:\p{Nd}{4}-\p{Nd}{2}-\p{Nd}{2}|\b(?:HS|BOM)[ -]\d{2,12}|\bAED[ \u00a0]{1,2}[+−-]?(?:\p{Nd}{1,3}(?:[,٬]\p{Nd}{3}){1,4}|\p{Nd}{1,15})(?:[.٫]\p{Nd}{1,2})?)(?!\p{N}|[.,٬٫]\p{Nd}))/iu
+export function messageText(value) {
+  return h`${String(value??'').split(reference).map((part,i)=>
+    i%2?h`<bdi dir="ltr" class="${part.length<=19?'ob-ref':''}">${part}</bdi>`:part)}`
+}
 export const $ = (s, parent = document) => parent.querySelector(s)
 export const rtl = () => document.documentElement.lang === 'ar'
 export const t = (en, ar) => rtl() ? ar : en
@@ -88,6 +100,7 @@ export const stateName = state => ({
   AWAITING_EVIDENCE: t('Evidence needed','دليل مطلوب'),
   AWAITING_FINAL_APPROVAL: t('Review terms','مراجعة الشروط'),
   PACK_GENERATED: t('Record sealed','تم ختم السجل'),
+  SCREEN_COMPLETE: t('Origin screen passed','اجتاز فحص المنشأ'),
   ESCALATED: t('Human review','مراجعة بشرية')
 })[state] || state
 export const vendor = s => (s?.name || s || '').toString().replace(/^Supplier /, t('Supplier ', 'المورد '))
@@ -112,3 +125,30 @@ export const originName = status => ({
   EXCLUDED_FROM_CEPA: t('Excluded in the schedule','مستثنى في الجدول'),
   HOLD_SCOPE: t('Outside verified scope','خارج النطاق المتحقق منه')
 })[status] || t('Needs review','يلزم التحقق')
+
+/** One explanation on the exporter desk and the dated product record. */
+export function originExplanation(v,shipment){
+  if(!rtl())return v.plain_english_summary
+  const record=v.evidence?.national?.process_check
+  if(record?.required&&v.status==='HOLD_EVIDENCE')return record.note[1]+' '+record.place[1]
+  const question=v.blocking_questions?.find(q=>q.question_ar)
+  if(question&&v.status!=='QUALIFIES')return question.question_ar
+  return ({
+    QUALIFIES:'تجتاز المدخلات المحفوظة فحص المنشأ المبدئي وفق القاعدة الموضحة. راجع المستندات والتعرفة الحالية مع مختص قبل الاعتماد.',
+    DOES_NOT_QUALIFY:shipment?.bom_lines?.some(row=>row.swappable)?
+      'لا تجتاز قائمة المواد قاعدة المنشأ. قارن مصادر بديلة وتحقق من الأدلة والتكلفة قبل أي التزام.':
+      'لا تجتاز قائمة المواد قاعدة المنشأ. لا يوجد إذن بالاستبدال. راجع المشتري قبل السماح بالبحث عن بديل.',
+    BLOCKED_INSUFFICIENT_OPERATION:'لا تكفي العملية الموصوفة لإثبات المنشأ. راجع خطوات التصنيع الفعلية مع مختص.',
+    BLOCKED_DIRECT_CONSIGNMENT:'يلزم توثيق مسار العبور والرقابة الجمركية وعدم التلاعب بالشحنة.',
+    HOLD_CLASSIFICATION:'أكّد الرمز الوطني الكامل للمنتج وفق تصنيف بلد الوجهة.',
+    HOLD_SCOPE:'لا يتوفر فحص تلقائي للقاعدة أو التعرفة في هذه الحالة. راجعها مع مختص.',
+    HOLD_EVIDENCE:!shipment?.confirmed_final_manufacture_uae||shipment?.manufacturing_operation==='unconfirmed'?
+      'أكّد التصنيع النهائي في الإمارات وحدّد عملية الإنتاج الفعلية وراجع بقية المستندات المطلوبة.':
+      'راجع المستندات المطلوبة وقيمة الشحنة والتصنيع قبل استكمال الفحص.',
+    BLOCKED_ORIGIN_CONTRADICTION:'تتناقض أدلة بلد التصنيع. طابق المستندات مع الفواتير الأصلية قبل المتابعة.',
+    HOLD_MISSING_ORIGIN_FACTS:'حدّد منشأ كل مادة مع الدليل المؤيد. تظل النتيجة معلّقة حتى اكتمال الحقائق.',
+    EXCLUDED_FROM_CEPA:'هذا البند مستثنى من المعاملة التفضيلية وفق الجدول المطبّق.',
+    HOLD_TRQ_AUTH_REQUIRED:'تحقّق من استحقاق الحصة وأن التفويض ساري لهذه الشحنة قبل افتراض الرسم التفضيلي.',
+    HOLD_TREATY_NOT_IN_FORCE:'تحقّق من نفاذ الاتفاقية في التاريخ المعني قبل احتساب أي وفر.'
+  })[v.status]||originName(v.status)
+}

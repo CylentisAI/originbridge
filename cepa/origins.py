@@ -181,10 +181,28 @@ _COUNTRY_IN_TEXT = re.compile(
     + r")(?!\w)",
     re.I,
 )
+# A delivery address, dispatch location and candidate origin are different
+# facts. Recognise common Arabic as well as English logistics qualifiers.
 _AMBIGUITY = re.compile(
-    r"\b(?:or|either|unknown|tbc|pending|unverified|not|neither|uncertain|غير|لا|ليس|أو)\b"
-    r"|\b(?:office|warehouse|distributor|stockist|ships? from|shipped from|dispatch(?:ed)? from)\b",
+    r"[?؟]"
+    r"|\b(?:or|either|unknown|tbc|tbd|pending|unverified|not|neither|uncertain|possibly|maybe)\b"
+    r"|\b(?:office|warehouse|depot|distributor|stockist|dispatch (?:point|country)|country of dispatch)\b"
+    r"|\b(?:ship(?:s|ped|ping)?|dispatch(?:es|ed|ing)?|deliver(?:s|ed|ing)?|consigned)[ -]+(?:from|via)\b"
+    r"|\b(?:supplier|vendor)(?:'s)?(?:\s*[:=]|\s+(?:office|address|location|in|from|country|based)\b)"
+    r"|\b(?:packed|repacked|labelled|labeled)\s+in\b"
+    r"|\bو?(?:غير|لا|لم|لن|ليس(?:ت|وا)?|[أا]و|[إا]ما|مجهول[ة]?|محتمل[ة]?|ربما|بانتظار|قيد التحقق|قيد التأكيد)\b"
+    r"|\bو?(?:ب?ال|لل|ب)?(?:مكتب|مكاتب|مخزن|مخازن|مستودع|مستودعات|مخزون|مقر|عنوان|موزع(?:ون|ين)?|وكيل|وكلاء)(?:نا|هم|ها|ه)?\b"
+    r"|\b(?:بلد|دولة|عنوان|مقر|موقع|ميناء|مكان|نقطة)\s+(?:الشحن|التحميل|التصدير|ال[إا]رسال|المورد|التوزيع)\b"
+    r"|\b(?:ال)?مورد(?:نا|ها|ه)?(?:\s*[:=]|\s+(?:في|من|مقره|عنوانه)\b)"
+    r"|\bو?(?:ال)?(?:[يت]?شحن(?:ت|ها|ه)?|مشحونة?|[أايت]?رسل(?:ت|ها|ه)?|مرسلة?"
+    r"|تورد|ورود|[يت]?صدرت?|صادرة?|مصدرة?|نقلت?)\s+(?:من|عبر)\b"
+    r"|\b(?:التعبئة|تعبئتها|معب[أا]ة?|التغليف|مغلفة?)\s+في\b",
     re.I,
+)
+# The conjunction can be written as part of the second country's word.
+# Do not reduce e.g. “الصين والإمارات” to one apparent origin.
+_JOINED_COUNTRY = re.compile(
+    r"(?<!\w)(?:و|[أا]و)(?:" + "|".join(re.escape(name) for name in _NAMES if not name.isascii()) + r")(?!\w)"
 )
 
 
@@ -212,7 +230,8 @@ def normalize_country(raw: str | None, *, free_text=False, places=False) -> str 
     ):
         return None
     if free_text:
-        if _AMBIGUITY.search(text):
+        words = re.sub(r"[\u0640\u064b-\u065f\u0670]", "", text)
+        if _AMBIGUITY.search(words) or _JOINED_COUNTRY.search(words):
             return None
         found = {
             _NAMES[match[0]]

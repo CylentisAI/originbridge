@@ -5,7 +5,7 @@ silently follow an edit to the bill or to the shipment price.
 """
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 from io import BytesIO
 import math
@@ -23,6 +23,8 @@ FIELDS = ("Shipment ID", "Exporter", "Manufacturing site", "Destination", "Produ
           "Buyer", "Net weight (kg)", "Incoterm")
 ITEM_HEADERS = ("Line ID", "Description", "Input HS", "Cost (AED)", "Country", "Origin proof", "Can switch",
                 "Packaging", "Valid days", "Reference")
+OPTIONAL = ("Dispatch date", "Import date", "Import country", "Parts heading", "All materials (kg)",
+            "AU profit (AED)", "AU other export costs (AED)")
 DOC_HEADERS = ("Document", "Reference", "HS code", "Amount (AED)", "Net weight (kg)", "Incoterm", "Buyer", "Valid days")
 DOCUMENTS = {"Commercial invoice": "commercial_invoice", "Packing list": "packing_list",
              "Bill of lading": "bill_of_lading", "Letter of credit": "letter_of_credit"}
@@ -60,6 +62,45 @@ def _expiry(today, value, location):
     return (today+timedelta(days=int(n))).isoformat() if n is not None else None
 
 
+def _day(value, location):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        if value.time() == time():
+            return value.date().isoformat()
+    elif isinstance(value, date):
+        return value.isoformat()
+    elif isinstance(value, str):
+        try:
+            day = date.fromisoformat(value.strip())
+            if day.isoformat() == value.strip():
+                return day.isoformat()
+        except ValueError:
+            pass
+    raise ValueError(f"Use a date without a time at {location} (YYYY-MM-DD).")
+
+
+def _optional(fields):
+    if not any(i >= 29 for i in fields):
+        return {}
+    if tuple(fields.get(i, ("",))[0] for i in range(30, 37)) != OPTIONAL:
+        raise ValueError("Restore the optional field labels in Shipment rows 30–36.")
+    value = {n: fields[n][1] for n in range(30, 37)}
+    country = _text(value[32], "Shipment C32", False).upper()
+    if country and country not in COUNTRY_CODES:
+        raise ValueError("Use a two-letter import country at Shipment C32.")
+    parts = _text(value[33], "Shipment C33", False).casefold()
+    if parts and parts not in ("same_heading", "otherwise"):
+        raise ValueError("Select same_heading or otherwise at Shipment C33, or leave it blank.")
+    return dict(expected_shipment_date=_day(value[30], "Shipment C30"),
+                expected_import_date=_day(value[31], "Shipment C31"),
+                import_country=country or None, parts_heading=parts or None,
+                material_weight_kg=_number(value[34], "Shipment C34", required=False, digits=3,
+                                           least=0.001, greatest=1e12),
+                au_profit_aed=_number(value[35], "Shipment C35", required=False),
+                au_other_export_costs_aed=_number(value[36], "Shipment C36", required=False))
+
+
 def _sheet(sheet, width, maximum):
     # Some publishers omit Excel's optional dimension tag. Read an explicit bounded rectangle.
     if (sheet.max_column or 0) > 120 or (sheet.max_row or 0) > 2000:
@@ -90,7 +131,7 @@ def _read(data):
             return None
         if set(workbook.sheetnames) not in (set(TABS), {"Shipment", "Materials"}):
             raise ValueError("Use Shipment and Materials, with an optional Documents tab. Remove other sheets.")
-        return (_sheet(workbook["Shipment"], 4, 28), _sheet(workbook["Materials"], 11, 260),
+        return (_sheet(workbook["Shipment"], 4, 36), _sheet(workbook["Materials"], 12, 260),
                 _sheet(workbook["Documents"], 9, 12) if "Documents" in workbook.sheetnames else None)
     finally:
         workbook.close()
@@ -101,7 +142,9 @@ def read_template(data, infer_category):
     if source is None:
         return None
     fields, materials, docs = source
-    if (materials.get(6) != ITEM_HEADERS or (docs is not None and docs.get(6) != DOC_HEADERS) or
+    headers = materials.get(6, ())
+    if (headers not in (ITEM_HEADERS + (None,), ITEM_HEADERS + ("Weight (kg)",)) or
+            (docs is not None and docs.get(6) != DOC_HEADERS) or
             tuple(fields.get(idx, ("",))[0] for idx in range(7, 24)) != FIELDS):
         raise ValueError("Template header or field names changed. Restore the original labels and column order.")
     read_tabs = list(TABS) if docs is not None else ["Shipment", "Materials"]
@@ -112,7 +155,9 @@ def read_template(data, infer_category):
     for idx, cells in materials.items():
         if idx < 7:
             continue
-        key, description, hs, amount, origin, proof, swap, packing, days, reference = cells
+        key, description, hs, amount, origin, proof, swap, packing, days, reference, kg = cells
+        if kg is not None and headers[-1] is None:
+            raise ValueError("Add Weight (kg) at Materials L6 before entering input weights.")
         row = f"Materials row {idx}"
         country = _text(origin, row, False).upper()
         if country and country not in COUNTRY_CODES:
@@ -130,6 +175,7 @@ def read_template(data, infer_category):
             category=infer_category(description, hs), hs_code=hs, origin_country=country or None,
             cost_aed=_number(amount, f"Materials E{idx}", least=0.01), packaging_role=role,
             origin_verified=bool(verified and country and evidence), swappable=can_replace,
+            weight_kg=_number(kg, f"Materials L{idx}", required=False, least=0.001, digits=3, greatest=1e12),
             declaration_expiry_date=_expiry(as_of, days, f"Materials J{idx}"),
             source_reference=f"{row} · {evidence or 'reference missing'}",
         ))
@@ -157,7 +203,15 @@ def read_template(data, infer_category):
             doc_consignee=_text(buyer, f"Documents H{idx}", False) or None,
             doc_expiry_date=_expiry(as_of, remaining, f"Documents I{idx}"),
         ))
+    # Existing workbooks have no C24. Use named leads unless the user
+    # explicitly chose the fictional exercise in this workbook.
+    mode = "directory"
+    if 24 in fields and any(value is not None for value in fields[24]):
+        if fields[24][0] != "Supplier list" or fields[24][1] not in ("directory", "exercise"):
+            raise ValueError("Select directory or exercise in Shipment C24.")
+        mode = fields[24][1]
     shipment = ShipmentInput(
+        sourcing_mode=mode, **_optional(fields),
         shipment_id=_text(inputs[7], "Shipment C7"), exporter_name=_text(inputs[8], "Shipment C8"),
         exporter_zone=_text(inputs[9], "Shipment C9"), destination_corridor=_text(inputs[10], "Shipment C10"),
         product_name=_text(inputs[11], "Shipment C11"), product_hs_code=_text(inputs[12], "Shipment C12", False),

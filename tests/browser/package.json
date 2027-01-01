@@ -3,7 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "node check.cjs && node handoff.cjs"
+    "test": "node check.cjs && node handoff.cjs && node conversation.cjs",
+    "test:handsets": "node handsets.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

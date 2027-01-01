@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from datetime import date
 import hashlib
 import json
 
+from cepa.planning.treaties import SIGNED_PENDING_CEPAS, TREATIES
 from cepa.schedules import (
     AUSTRALIA_RULES, ENTRY, INDIA_RULES, MANIFEST, TABLES, hs_digits,
 )
@@ -55,10 +57,14 @@ class TreatySpec:
 
     @property
     def in_force(self):
-        return self.corridor in ENTRY
+        return self.corridor in SCREENED
 
     @property
     def allowed_origin_countries(self) -> set[str]:
+        if self.corridor in PARTNER_SCREENS:
+            from cepa.partner_screen import policies
+            policy = policies()[self.corridor[4:]]
+            return {"AE", policy["country"]} if policy["bilateral"] else {"AE"}
         return {"AE", self.partner_country}
 
 
@@ -100,7 +106,7 @@ INSUFFICIENT_OPERATIONS: dict[str, str] = {
 }
 
 
-TREATIES = {
+FOUNDING_SCREENS = {
     "UAE-IN": TreatySpec(
         "UAE-IN", "IN", "India", "South Asia", "Mumbai", "BOM", ENTRY["UAE-IN"].isoformat(),
         "India–UAE CEPA · Ch. 3 and Annex 3B", "Art. 3.7", "Art. 3.4", 10, 10,
@@ -115,17 +121,23 @@ TREATIES = {
     ),
 }
 
-# A destination directory, not a representation about agreements, effective dates or rates.
-DIRECTORY = {
-    "TR": "Türkiye", "ID": "Indonesia", "KR": "South Korea", "MY": "Malaysia", "VN": "Vietnam",
-    "CL": "Chile", "NZ": "New Zealand", "JO": "Jordan", "RS": "Serbia", "MU": "Mauritius",
-    "CR": "Costa Rica", "GE": "Georgia", "KH": "Cambodia", "AZ": "Azerbaijan", "UA": "Ukraine",
-    "IL": "Israel", "EAEU": "Eurasian Economic Union", "CD": "DR Congo", "KE": "Kenya",
-    "PH": "Philippines", "NG": "Nigeria", "GA": "Gabon", "SL": "Sierra Leone", "CF": "Central African Republic",
+# One market registry. A planning model is never evidence for a national rate.
+PARTNER_SCREENS = {
+    key: TreatySpec(key, t.partner_country, t.partner_name, t.region, t.dest_city, t.dest_code,
+                    coverage_tier="NATIONAL_REVIEW")
+    for key, t in TREATIES.items() if key not in FOUNDING_SCREENS
 }
-RESEARCH_ONLY = {f"UAE-{iso}": TreatySpec(f"UAE-{iso}", iso, name, "", "", iso)
-                 for iso, name in DIRECTORY.items()}
-ALL_CORRIDORS = {**TREATIES, **RESEARCH_ONLY, "UAE-UNSET": TreatySpec("UAE-UNSET", "", "Select a market", "", "", "")}
+SCREENED = {**FOUNDING_SCREENS, **PARTNER_SCREENS}
+# Retain imports for clients of the earlier register. Each live market now
+# has a national path in addition to its own preserved planning model.
+PLANNING_ONLY = {k: t for k, t in TREATIES.items() if k not in SCREENED}
+RESEARCH_ONLY = {**PLANNING_ONLY, **SIGNED_PENDING_CEPAS}
+ALL_CORRIDORS = {
+    **SCREENED,
+    **{key: TreatySpec(key, t.partner_country, t.partner_name, t.region, t.dest_city, t.dest_code,
+                      coverage_tier="PENDING_REVIEW") for key, t in RESEARCH_ONLY.items()},
+    "UAE-UNSET": TreatySpec("UAE-UNSET", "", "Select a market", "", "", ""),
+}
 
 
 def normalize_hs(hs_code: str) -> str:
@@ -173,9 +185,14 @@ _rows(9, "CTSH", "90 91 96 97")
 _rows(9, "CTH", "92 93 94 95")
 
 
-def lookup_psr(corridor: str, product_hs_code: str) -> tuple[TreatySpec, PsrRule]:
+def lookup_psr(corridor: str, product_hs_code: str, on: date | None = None) -> tuple[TreatySpec, PsrRule]:
+    if corridor in PARTNER_SCREENS:
+        from cepa.partner_screen import screen
+        from cepa.schedules import as_of_today
+        item = screen(corridor, product_hs_code, on or as_of_today())
+        return item.treaty, item.psr
     if corridor not in ALL_CORRIDORS:
-        raise ValueError(f"Unsupported destination {corridor!r}. Choose UAE-IN or UAE-AU.")
+        raise ValueError(f"Unsupported destination {corridor!r}. Choose a listed destination.")
     treaty = ALL_CORRIDORS[corridor]
     hs = normalize_hs(product_hs_code)
     prefix = hs
@@ -204,7 +221,25 @@ def lookup_psr(corridor: str, product_hs_code: str) -> tuple[TreatySpec, PsrRule
 
 
 def rulebook_hash(corridor: str, product_hs_code: str) -> str:
+    if corridor in PARTNER_SCREENS:
+        # The rulebook pins the entire edition. The signed input separately
+        # binds the import date and the exact printed code including controls.
+        from cepa.national import destination_key
+        from cepa.national_data import digest, version
+        from cepa.partner_screen import policy_digest
+        iso = corridor[4:]
+        return digest([corridor, destination_key(corridor, product_hs_code), version(iso),
+                       policy_digest(iso)])
     treaty, psr = lookup_psr(corridor, product_hs_code)
     payload = {"regime": asdict(treaty), "rule": asdict(psr), "source_manifest": MANIFEST,
-               "hs": hs_digits(product_hs_code), "screen": "v3.0"}
+               "hs": hs_digits(product_hs_code), "screen": "v3.2-decimal-inputs"}
+    if corridor == "UAE-IN":
+        from cepa.schedules import INDIA_WEIGHT_SOURCES
+        payload["textile_weights"] = INDIA_WEIGHT_SOURCES
+    if corridor == "UAE-AU":
+        from cepa.schedules import AUSTRALIA_IMPORT_SOURCES
+        payload["import_screen"] = AUSTRALIA_IMPORT_SOURCES
+    if corridor in TREATIES:
+        from cepa.national_data import version
+        payload["destination_schedule"] = version(corridor[4:])
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

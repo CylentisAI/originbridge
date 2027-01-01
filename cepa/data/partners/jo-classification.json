@@ -1,0 +1,404 @@
+{
+  "0901210000": [
+    {
+      "code": "09012100100",
+      "label_ar": "بن,محمص وغيرمنزوع منةالكافيين,فىعبوات مفرغةمن الهواءبشكل حصص للاستعمال في ماكينات القهوه",
+      "label_en": "Roasted caffeinated coffee in vacuum-packed portions for coffee machines",
+      "observed_at": "2026-12-29T11:04:54.772275+00:00",
+      "query": "090121",
+      "row": 1,
+      "sha256": "54f3ed092f6889e6991c4a9b55480e1d0aaaf6f7cc6cfd26b00053960fb17a2b",
+      "source_file": "jo-tariff-090121.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "KGM"
+    },
+    {
+      "code": "09012100900",
+      "label_ar": "بن , محمص و غير منزوع منه الكافيين ,(غ.م.ك)",
+      "label_en": "Other roasted coffee, not decaffeinated",
+      "observed_at": "2026-12-29T11:04:54.772275+00:00",
+      "query": "090121",
+      "row": 2,
+      "sha256": "54f3ed092f6889e6991c4a9b55480e1d0aaaf6f7cc6cfd26b00053960fb17a2b",
+      "source_file": "jo-tariff-090121.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "KGM"
+    }
+  ],
+  "1806900000": [
+    {
+      "code": "18069000100",
+      "label_ar": "مصنوعات من شوكولاته تحتوي على العاب",
+      "label_en": "Chocolate articles containing toys",
+      "observed_at": "2026-12-29T11:05:08.813050+00:00",
+      "query": "180690",
+      "row": 1,
+      "sha256": "874f58bec6d7d92c5dce918eeb13cdb2723fc557afd77d6b4fec679381d485b2",
+      "source_file": "jo-tariff-180690.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "KGM"
+    },
+    {
+      "code": "18069000900",
+      "label_ar": "شوكولاتة ومحضرات غذائية أخر,تحتوي على كاكاو, (غ.م.ك)",
+      "label_en": "Other chocolate and cocoa-containing food preparations",
+      "observed_at": "2026-12-29T11:05:08.813050+00:00",
+      "query": "180690",
+      "row": 2,
+      "sha256": "874f58bec6d7d92c5dce918eeb13cdb2723fc557afd77d6b4fec679381d485b2",
+      "source_file": "jo-tariff-180690.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "KGM"
+    }
+  ],
+  "3304100000": [
+    {
+      "code": "33041000100",
+      "label_ar": "محضّرات أملاح البحر الميّت , لتجميل الشّفاه",
+      "label_en": "Lip make-up preparations of Dead Sea salts",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 1,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33041000900",
+      "label_ar": "محضّرات تجميل الشّفاه,(غ.م.ك)",
+      "label_en": "Other lip make-up preparations",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 2,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    }
+  ],
+  "3304200000": [
+    {
+      "code": "33042000100",
+      "label_ar": "محضّرات أملاح البحر الميّت,لتجميل العيون",
+      "label_en": "Eye make-up preparations of Dead Sea salts",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 3,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33042000900",
+      "label_ar": "محضّرات تجميل العيون,(غ.م.ك)",
+      "label_en": "Other eye make-up preparations",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 4,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    }
+  ],
+  "3304300000": [
+    {
+      "code": "33043000110",
+      "label_ar": "مستحضّرات للقدمين و اليدين تحتوي على منتجات البحر الميت للتجميل و الزينة",
+      "label_en": "Hand or foot preparations for make-up or adornment containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 5,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33043000190",
+      "label_ar": "مستحضرات العناية باليدين و القدمين تحتوي على منتجات البحر الميت (غ.م.ك)",
+      "label_en": "Other hand or foot care preparations containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 6,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33043000910",
+      "label_ar": "محضّرات للقدمين و اليدين للتجميل و الزينة",
+      "label_en": "Hand or foot preparations for make-up or adornment",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 7,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33043000990",
+      "label_ar": "محضّرات العناية بالأيدي والأقدام,(غ.م.ك)",
+      "label_en": "Other hand or foot care preparations",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 8,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    }
+  ],
+  "3304910000": [
+    {
+      "code": "33049100110",
+      "label_ar": "مستحضّرات على شكل مساحيق تحتوي على منتجات البحر الميّت للتجميل و الزينة",
+      "label_en": "Powders containing Dead Sea products for make-up or adornment",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 9,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049100190",
+      "label_ar": "مستحضّرات تجميل أو زينة , على شكل مساحيق,(غ.م.ك)",
+      "label_en": "Other make-up or beauty powders",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 10,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049100210",
+      "label_ar": "مستحضّرات للعناية بالبشرة مستخدمةللتجميل والزينة, على شكل مساحيق,تحنوي على منتجات البحر الميّت",
+      "label_en": "Skin-care powders for make-up or adornment containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 11,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049100910",
+      "label_ar": "مستحضّرات (غ.م.ك) , على شكل مساحيق,تحتوي على منتجات البحر الميّت",
+      "label_en": "Other powders containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 12,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049100990",
+      "label_ar": "مستحضّرات (غ.م.ك) , على شكل مساحيق",
+      "label_en": "Other powders",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 13,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    }
+  ],
+  "3304990000": [
+    {
+      "code": "33049900110",
+      "label_ar": "مستحضّرات تجميل أو زينة(غ.م.ك) , تحتوي على منتجات البحر الميّت",
+      "label_en": "Other make-up or beauty preparations containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 14,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049900210",
+      "label_ar": "مستحضّرات للعناية بالبشرة مستخدمةللتجميل والزينة(غ.م.ك),تحتوي على منتجات البحر الميّت",
+      "label_en": "Skin-care preparations for make-up or adornment containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 15,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049900290",
+      "label_ar": "مستحضّرات للعناية بالبشرة مستخدمةللتجميل والزينة(غ.م.ك)",
+      "label_en": "Other skin-care preparations for make-up or adornment",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 16,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049900910",
+      "label_ar": "مستحضّرات (غ.م.ك),تحتوي على منتجات البحر الميّت",
+      "label_en": "Other preparations containing Dead Sea products",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 17,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    },
+    {
+      "code": "33049900990",
+      "label_ar": "مستحضّرات (غ.م.ك)",
+      "label_en": "Other preparations",
+      "observed_at": "2026-12-29T11:05:13.401054+00:00",
+      "query": "3304",
+      "row": 18,
+      "sha256": "f36f38f5c82c07c2e27847435e026cd8aa89a40c03915a6f8c788bb077402eaa",
+      "source_file": "jo-tariff-3304.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "QTY"
+    }
+  ],
+  "3923303000": [
+    {
+      "code": "39233030000",
+      "label_ar": "قوارير وزجاجات ودوارق وأصناف مماثلة,من لدائن ,المستوردةمن قبل المصانع كمدخلات انتاج",
+      "label_en": "Plastic bottles, flasks and similar articles imported by factories as production inputs",
+      "observed_at": "2026-12-29T11:05:17.090249+00:00",
+      "query": "392330",
+      "row": 1,
+      "sha256": "c65a7c61e2a10166d1602f6a89a80a068106ca6d83ac9ba71c4a84fe34afd52c",
+      "source_file": "jo-tariff-392330.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "NMB"
+    }
+  ],
+  "3923309000": [
+    {
+      "code": "39233090000",
+      "label_ar": "قوارير وزجاجات ودوارق وأصناف مماثلة,من لدائن (غ.م.ك)",
+      "label_en": "Other plastic bottles, flasks and similar articles",
+      "observed_at": "2026-12-29T11:05:17.090249+00:00",
+      "query": "392330",
+      "row": 2,
+      "sha256": "c65a7c61e2a10166d1602f6a89a80a068106ca6d83ac9ba71c4a84fe34afd52c",
+      "source_file": "jo-tariff-392330.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "NMB"
+    }
+  ],
+  "7610100000": [
+    {
+      "code": "76101000000",
+      "label_ar": "أبواب ونوافذ,أطرالأبواب والنوافذ وعتبات للأبوب,من ألمنيوم",
+      "label_en": "Aluminium doors, windows, frames and door thresholds",
+      "observed_at": "2026-12-29T11:05:41.200131+00:00",
+      "query": "761010",
+      "row": 1,
+      "sha256": "3915be243b892213e70b6d4e5b71e5d090e8abdf78ac283b10ffd4cc5452c936",
+      "source_file": "jo-tariff-761010.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "KGM"
+    }
+  ],
+  "8481801000": [
+    {
+      "code": "84818010000",
+      "label_ar": "أدوات أخرمن أصناف صناعةالحنفيات لترشيد إستهلاك المياه",
+      "label_en": "Other taps and similar appliances for water conservation",
+      "observed_at": "2026-12-29T11:05:36.507946+00:00",
+      "query": "848180",
+      "row": 1,
+      "sha256": "34bc2f5c82cdadec916a0f88a97cd05231e35e1a48d2a3c84af5cde521be6db9",
+      "source_file": "jo-tariff-848180.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "NMB"
+    }
+  ],
+  "8481802000": [
+    {
+      "code": "84818020000",
+      "label_ar": "صمامات للاستخدامات الطبية",
+      "label_en": "Valves for medical use",
+      "observed_at": "2026-12-29T11:05:36.507946+00:00",
+      "query": "848180",
+      "row": 2,
+      "sha256": "34bc2f5c82cdadec916a0f88a97cd05231e35e1a48d2a3c84af5cde521be6db9",
+      "source_file": "jo-tariff-848180.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "DZN"
+    }
+  ],
+  "8481804000": [
+    {
+      "code": "84818040000",
+      "label_ar": "أدوات أخر من أصناف صناعةالحنفيات(غ.م.ك),المستورد من قبل المصانع كمدخلات انتاج",
+      "label_en": "Other taps and similar appliances imported by factories as production inputs",
+      "observed_at": "2026-12-29T11:05:36.507946+00:00",
+      "query": "848180",
+      "row": 3,
+      "sha256": "34bc2f5c82cdadec916a0f88a97cd05231e35e1a48d2a3c84af5cde521be6db9",
+      "source_file": "jo-tariff-848180.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "KGM"
+    }
+  ],
+  "8481807000": [
+    {
+      "code": "84818070000",
+      "label_ar": "أدوات أخرمن أصناف صناعةالحنفياتمستوردمن قبل المصانع كمستلزمات انتاج لاستخداماتهاالخاصة",
+      "label_en": "Other taps and similar appliances imported by factories as production supplies for their own use",
+      "observed_at": "2026-12-29T11:05:36.507946+00:00",
+      "query": "848180",
+      "row": 4,
+      "sha256": "34bc2f5c82cdadec916a0f88a97cd05231e35e1a48d2a3c84af5cde521be6db9",
+      "source_file": "jo-tariff-848180.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "NMB"
+    }
+  ],
+  "8481809000": [
+    {
+      "code": "84818090100",
+      "label_ar": "صمامات ومحابس أنظمة الإطفاء بما فيها الهيدرنت ومحابس البسطة",
+      "label_en": "Firefighting valves including hydrants and landing valves",
+      "observed_at": "2026-12-29T11:05:36.507946+00:00",
+      "query": "848180",
+      "row": 5,
+      "sha256": "34bc2f5c82cdadec916a0f88a97cd05231e35e1a48d2a3c84af5cde521be6db9",
+      "source_file": "jo-tariff-848180.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "NMB"
+    },
+    {
+      "code": "84818090900",
+      "label_ar": "أدوات أخر من أصناف صناعة الحنفيات (غ.م.ك)",
+      "label_en": "Other taps and similar appliances",
+      "observed_at": "2026-12-29T11:05:36.507946+00:00",
+      "query": "848180",
+      "row": 6,
+      "sha256": "34bc2f5c82cdadec916a0f88a97cd05231e35e1a48d2a3c84af5cde521be6db9",
+      "source_file": "jo-tariff-848180.html",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff",
+      "unit": "NMB"
+    }
+  ]
+}

@@ -12,7 +12,10 @@ from cepa.web_app import app
 @pytest.fixture(autouse=True)
 def local_context(tmp_path, monkeypatch):
     monkeypatch.setenv("ORIGINBRIDGE_DB_PATH", str(tmp_path/"cases.db"))
-    for name in ("OPENAI_API_KEY", "WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID",
+    monkeypatch.setenv("CEPA_OFFLINE_ONLY", "1")
+    for name in ("ORIGINBRIDGE_SUPPLIER_CACHE", "ORIGINBRIDGE_SUPPLIER_WAKE", "ORIGINBRIDGE_MCP_TOKEN", "WHATSAPP_EXPORTERS", "WHATSAPP_SUPPLIER_ROUTES", "OB_HANDSETS_PRIVATE", "ORIGINBRIDGE_WHATSAPP_MODE", "WHATSAPP_TEST_CONTACTS", "WHATSAPP_GRAPH_VERSION",
+                 "ORIGINBRIDGE_MODEL_FILE", "ORIGINBRIDGE_LLAMA_MODULE", "ORIGINBRIDGE_VOICE_PYTHON",
+                 "OPENAI_API_KEY", "WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID",
                  "WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN", "ORIGINBRIDGE_ALLOW_EXTERNAL_INTAKE",
                  "ORIGINBRIDGE_PUBLIC_URL"):
         monkeypatch.delenv(name, raising=False)

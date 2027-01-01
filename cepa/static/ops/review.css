@@ -1,0 +1,67 @@
+@import url('../review-parts.css');
+[data-section="review"] .rv-stack{display:grid;gap:17px;min-width:0}
+[data-section="review"] .rv-stack>.card+.card{margin-block:0}
+[data-section="review"] .rv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:17px}
+[data-section="review"] .rv-grid>*{min-width:0}
+[data-section="review"] .rv-row{margin-block-end:10px}
+[data-section="review"] .rv-row :is(.eyebrow,h2,h3){margin:0}
+[data-section="review"] .rv-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+[data-section="review"] .rv-form button{justify-self:start}
+[data-section="review"] .rv-rights{margin-block:-4px 0}
+[data-section="review"] .rv-rights label{margin-block:12px}
+[data-section="review"] .rv-rights p{margin-block-start:0}
+[data-section="review"] .rv-grant{padding-block:17px}
+[data-section="review"] .rv-grant+.rv-grant,[data-section="review"] .rv-editions>div+div{border-block-start:1px solid var(--line)}
+[data-section="review"] .rv-tinted,[data-section="review"] .rv-info-box{padding:16px 18px;border:1px solid var(--rv-border);border-radius:12px;background:var(--rv-tint);margin-block:12px}
+[data-section="review"] .rv-info-box,[data-section="review"] .rv-empty{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+[data-section="review"] .rv-info-box{margin:0;background:#dff3e9}
+[data-section="review"] .rv-info-box>div,[data-section="review"] .rv-empty>div:last-child{flex:1;min-width:min(220px,100%)}
+[data-section="review"] .rv-empty{padding:25px}
+[data-section="review"] .rv-empty p{max-width:68ch;color:var(--muted)}
+[data-section="review"] .rv-crest{border-radius:12px;background:var(--rv-shade);padding:11px;color:var(--teal)}
+[data-section="review"] .rv-grant h3{font-size:1.1rem}
+[data-section="review"] .rv-editions{margin-top:14px}
+[data-section="review"] .rv-editions>div{padding-block:12px}
+[data-section="review"] .rv-editions .rv-row{margin-block-end:2px}
+[data-section="review"] .rv-editions .rv-row>a{display:inline-flex;align-items:center;gap:5px}
+[data-section="review"] .rv-editions .actions{gap:7px}
+[data-section="review"] .rv-editions .actions a{padding:8px 11px}
+[data-section="review"] .rv-request{border-block-start:3px solid #1c7463}
+[data-section="review"] .rv-request .rv-grid{gap:clamp(15px,3vw,42px);margin-top:20px}
+[data-section="review"] blockquote{border-inline-start:3px solid #99b7ae;padding:8px 14px;margin:12px 0;background:#f6f8f6;font-size:1.03rem;white-space:pre-wrap}
+[data-section="review"] .rv-outbound{background:#f1f5f8;padding:17px;border-radius:12px}
+[data-section="review"] .rv-outbound .rv-tag{background:#e1e9ee;color:#405764}
+[data-section="review"] .rv-consequence h3{margin-bottom:8px}
+[data-section="review"] .rv-consequence .rv-tinted{padding:16px}
+[data-section="review"] .rv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-section="review"] .rv-metrics>div{display:grid;gap:3px;min-width:0}
+[data-section="review"] .rv-metrics strong{color:var(--teal);font-size:clamp(1.1rem,1.7vw,1.4rem)}
+[data-section="review"] .rv-metrics>div:last-child{grid-column:1/-1}
+[data-section="review"] .rv-form p{margin:0}
+[data-section="review"] .rv-form span+span{display:block;margin-block-start:5px}
+[data-section="review"] .rv-form h3{margin:0}
+[data-section="review"] .rv-dialog{width:min(660px,calc(100vw - 28px));padding:clamp(17px,3vw,28px);box-shadow:0 8px 48px #12362835}
+[data-section="review"] .rv-dialog>.rv-row:first-child{flex-wrap:nowrap;margin-bottom:17px}
+[data-section="review"] .rv-dialog>.rv-row>button{padding:8px;min-width:38px}
+[data-section="review"] .rv-dialog .rv-tinted{margin-top:15px}
+[data-section="review"] .rv-dialog [role=status]{font-size:.9rem;color:var(--muted)}
+[data-section="review"] .rv-actions button{display:inline-flex;align-items:center}
+[data-section="review"] .rv-editions .rv-content{padding-bottom:0}
+@media(max-width:1050px){
+ [data-section="review"] .rv-grid{gap:14px}
+ [data-section="review"] .rv .rv-summary{grid-template-columns:1fr 1fr}
+ [data-section="review"] .rv .rv-summary>div:last-child{grid-column:1/-1}
+ [data-section="review"] .rv-choices{gap:9px}
+ [data-section="review"] .rv .rv-register>div{grid-template-columns:1fr}
+ [data-section="review"] .rv .rv-register>div>div:last-child{text-align:start}
+}
+@media(max-width:775px){
+ [data-section="review"] .rv-grid{grid-template-columns:minmax(0,1fr)}
+ [data-section="review"] .rv-tinted{padding:14px}
+ [data-section="review"] .rv-dialog .actions button{min-height:44px}
+}
+@media(max-width:440px){
+ [data-section="review"] .rv-choices{grid-template-columns:1fr}
+ [data-section="review"] .rv :is(input:not([type=checkbox]),select,textarea){font-size:16px}
+ [data-section="review"] .rv .actions button{min-height:44px}
+}

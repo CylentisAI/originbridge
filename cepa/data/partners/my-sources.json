@@ -1,0 +1,463 @@
+{
+  "direction": "AE-MY",
+  "editions": [
+    [
+      "2025-10-01",
+      "2025-10-31",
+      "old"
+    ],
+    [
+      "2025-11-01",
+      "2025-12-15",
+      "transition"
+    ],
+    [
+      "2025-12-16",
+      "2025-12-31",
+      "new"
+    ],
+    [
+      "2026-01-01",
+      "2026-10-31",
+      "new"
+    ],
+    [
+      "2026-11-01",
+      "2026-12-29",
+      "amended"
+    ]
+  ],
+  "entry": "2025-10-01",
+  "quotas": {
+    "0103910000": [
+      1319,
+      1371,
+      "u",
+      "15%",
+      "20%",
+      "Department of Veterinary Services"
+    ],
+    "0103920000": [
+      1319,
+      1371,
+      "u",
+      "15%",
+      "20%",
+      "Department of Veterinary Services"
+    ],
+    "0105119000": [
+      1319,
+      1371,
+      "u",
+      "10%",
+      "20%",
+      "Department of Veterinary Services"
+    ],
+    "0105944100": [
+      1320,
+      1372,
+      "u",
+      "10%",
+      "20%",
+      "Department of Veterinary Services"
+    ],
+    "0105949100": [
+      1320,
+      1372,
+      "u",
+      "10%",
+      "20%",
+      "Department of Veterinary Services"
+    ],
+    "0203110000": [
+      1320,
+      1372,
+      "kg",
+      "25%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0203210000": [
+      1320,
+      1372,
+      "kg",
+      "25%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0207110000": [
+      1321,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207120000": [
+      1321,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207130000": [
+      1321,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207141000": [
+      1321,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207142000": [
+      1321,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207143000": [
+      1322,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207149100": [
+      1322,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0207149900": [
+      1322,
+      1373,
+      "kg",
+      "20%",
+      "40%",
+      "Department of Veterinary Services"
+    ],
+    "0401101000": [
+      1323,
+      1374,
+      "kg",
+      "20%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0401201000": [
+      1323,
+      1374,
+      "kg",
+      "20%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0401401000": [
+      1323,
+      1374,
+      "kg",
+      "20%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407111000": [
+      1324,
+      1375,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407119000": [
+      1324,
+      1375,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407191100": [
+      1324,
+      1375,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407191900": [
+      1324,
+      1375,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407210000": [
+      1324,
+      1375,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407291000": [
+      1325,
+      1375,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407901000": [
+      1325,
+      1376,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0407902000": [
+      1325,
+      1376,
+      "100u",
+      "10%",
+      "50%",
+      "Department of Veterinary Services"
+    ],
+    "0704901000": [
+      1325,
+      1376,
+      "kg",
+      "0%",
+      "90%",
+      "Federal Agriculture Marketing Authority"
+    ]
+  },
+  "replacements": {
+    "3506911000": [
+      "zero",
+      4,
+      "7%",
+      "0%"
+    ],
+    "8414591000": [
+      "zero",
+      4,
+      "7%",
+      "0%"
+    ],
+    "8536509500": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "8536901200": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "8536902200": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "8536903200": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "8536909300": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "8536909400": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "9010501000": [
+      "zero",
+      4,
+      "5%",
+      "0%"
+    ],
+    "9010509000": [
+      "zero",
+      4,
+      "5%",
+      "0%"
+    ],
+    "9028901000": [
+      "zero",
+      4,
+      "6%",
+      "0%"
+    ],
+    "9504304000": [
+      "zero",
+      4,
+      "7%",
+      "0%"
+    ],
+    "9504509000": [
+      "zero",
+      4,
+      "7%",
+      "0%"
+    ]
+  },
+  "retired": [
+    [
+      "3824999910",
+      405
+    ],
+    [
+      "3824999990",
+      405
+    ]
+  ],
+  "schema": 1,
+  "sources": {
+    "cepa": {
+      "file": "MY.pdf",
+      "pages": [
+        1,
+        1401
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "e8d06dba93e7edde5d878f2130fe4971d139097ffac1901ac60ba1b0ef7c2df2",
+      "title": "Malaysia Customs · P.U. (A) 238/2025 · First and Second Schedules",
+      "url": "https://www.customs.gov.my/images/06-prosedur/perintah-kastam/perjanjian/PUA238_2025_perintah_duti_kastam_barang_di_bawah_perjanjian_perkongsian_ekonomi_komprehensifmalaysia_emiriah_arab_bersatu.pdf"
+    },
+    "commence": {
+      "file": "MY-PUA321.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "0697d99bde638296c0ae84294c541049b7d4967ccb84b98233c1356716dd08cf",
+      "title": "Malaysia · P.U. (A) 321/2025 · corrected commencement",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3052128/P.U.%20%28A%29%20321_2025.pdf"
+    },
+    "entry": {
+      "file": "MY-entry.pdf",
+      "pages": [
+        1,
+        1
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "3011c6451eb24ca00f09fc0be0d5b630a48b091b08169b6228840a188d8ea4e2",
+      "title": "MITI · MY–UAE CEPA commencement",
+      "url": "https://www.miti.gov.my/miti/resources/Preferential%20Certificate%20of%20Origin/Announcement/Notice_MY_UAE_CEPA_2025.pdf"
+    },
+    "links": {
+      "file": "MY-PUA430.pdf",
+      "pages": [
+        1,
+        5
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "95380f3b6dba53a29d46f7a13c246017963e48380995dbff1c45e7dc6bba04e7",
+      "title": "Malaysia · P.U. (A) 430/2025 · classification and valuation",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3254036/PUA%20430_2025.pdf"
+    },
+    "new": {
+      "file": "PUA384.pdf",
+      "pages": [
+        1,
+        1466
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "e51c740cf95290cb71cd473596adc21ef159d1aa4f2a0282c73b4b3815beea99",
+      "title": "Malaysia Customs · P.U. (A) 384/2025 · ordinary tariff and Appendix B",
+      "url": "https://www.customs.gov.my/images/06-prosedur/perintah-kastam/perintah/PUA_384.pdf"
+    },
+    "old": {
+      "file": "2022-114.pdf",
+      "pages": [
+        1,
+        1406
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "6610b843ae049fd05414a31902429937b6f6269c89b2fd6a87fc58242d25afb0",
+      "title": "Malaysia · P.U. (A) 114/2022 · ordinary tariff and Appendix B",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/1729676/P.U.%20(A)%20114_2022%20(DUTI%20KASTAM).pdf"
+    },
+    "read": {
+      "file": "act388-latest.pdf",
+      "pages": [
+        1,
+        94
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "e84fa9d767ebb9ca4e327a54e0a287a24577c446be4f940b6f70d75f9d45b9aa",
+      "title": "Malaysia · Act 388 · interpretation of cross-references, section 35",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/16312_BI/Act%20388%20%28Muktamad%29.pdf"
+    },
+    "replace": {
+      "file": "PUA136.pdf",
+      "pages": [
+        1,
+        5
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "0279b13a9cf178f09308ce1af8e34277f33e84d0dc765d0ea080cebbce2c0dff",
+      "title": "Malaysia · P.U. (A) 136/2023 · Chapters 24 and 38",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/1813188/PUA136.pdf"
+    },
+    "silver": {
+      "file": "PUA350.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "b3b7641554ac41eeee2f6e8a142915c31afe98b30794076a025385f703ad49e0",
+      "title": "Malaysia · P.U. (A) 350/2026 · ordinary duty on 7115.90.10 00",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3742995/PUA%20350_2026.pdf"
+    },
+    "treaty": {
+      "file": "U-MY.pdf",
+      "pages": [
+        1,
+        358
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "661cfd5b3d8d98865d4ff37151f8ffdafa84bcbcd1749fe16c9879a6adfefda0",
+      "title": "UAE Ministry · MY–UAE CEPA · Article 2.4 and Annex 7A",
+      "url": "https://www.trade.gov.ae/documents/d/guest/uae_malaysia_cepa_eng"
+    },
+    "zero": {
+      "file": "PUA216.pdf",
+      "pages": [
+        1,
+        5
+      ],
+      "retrieved": "2026-12-29",
+      "sha256": "0763643259076a52e01594a924541b39ed581b5d7ebfb84f399e19ad3ad0608a",
+      "title": "Malaysia · P.U. (A) 216/2022 · First Schedule changes",
+      "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/1735781/PUA216.pdf"
+    }
+  }
+}

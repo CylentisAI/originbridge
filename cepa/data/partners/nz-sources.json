@@ -1,0 +1,545 @@
+{
+  "direction": "AE exports",
+  "partner": "NZ",
+  "retrieved": "2026-12-29",
+  "url": "https://www.customs.govt.nz/business/tariffs/working-tariff-document",
+  "tariffs": {
+    "2026-10-20": {
+      "cover-page": {
+        "url": "https://www.customs.govt.nz/media/o5ilq0iv/cover-page-effective-20-october-2026.pdf",
+        "title": "Cover Page (pdf, 723 KB) Effective 20 October 2026",
+        "file": "cover-page-effective-20-october-2026.pdf",
+        "size": 740120,
+        "sha256": "9c3ef13c7c1de14c4f3502bda20405633b76e890edfc0b6b78878c090781c342",
+        "retrieved": "2026-12-29",
+        "pages": 2
+      },
+      "valid-pages": {
+        "url": "https://www.customs.govt.nz/media/zaibzbek/valid-pages-effective-20-october-2026.pdf",
+        "title": "Valid Pages (pdf, 230 KB) Effective 20 October 2026",
+        "file": "valid-pages-effective-20-october-2026.pdf",
+        "size": 235178,
+        "sha256": "f03ac13b302de01c78e643ecc3cf26051fe647465e4ddab593ea0732260a5c38",
+        "retrieved": "2026-12-29",
+        "pages": 2
+      },
+      "introduction": {
+        "url": "https://www.customs.govt.nz/media/pqhbw322/introduction-effective-20-october-2026.pdf",
+        "title": "Introduction to the Working Tariff Document (pdf, 1.01 MB) Effective 20 October 2026",
+        "file": "introduction-effective-20-october-2026.pdf",
+        "size": 1064157,
+        "sha256": "6f3926541e9840bdc98035dc932121be85b0d98a365227ed1689f89923ef79e0",
+        "retrieved": "2026-12-29",
+        "pages": 20
+      },
+      "section-i": {
+        "url": "https://www.customs.govt.nz/media/0rupicdv/section-i-effective-20-october-2026.pdf",
+        "title": "Section I, Chapters 1-5: Live animals; animal products (pdf, 677 KB) Effective 20 October 2026",
+        "file": "section-i-effective-20-october-2026.pdf",
+        "size": 692943,
+        "sha256": "d6863171f3996ddcc2945cf4cab98af8727f0bfc8eee46da6d3de0dbc39ae702",
+        "retrieved": "2026-12-29",
+        "pages": 50
+      },
+      "section-ii": {
+        "url": "https://www.customs.govt.nz/media/cfch3obt/section-ii-effective-20-october-2026.pdf",
+        "title": "Section II, Chapters 6 - 14: Vegetable products (pdf, 621 KB) Effective 20 October 2026",
+        "file": "section-ii-effective-20-october-2026.pdf",
+        "size": 635690,
+        "sha256": "3d12e31e5c839c39888f18e753e555389c9f2114d13f778db4ee5b615cfce7e3",
+        "retrieved": "2026-12-29",
+        "pages": 52
+      },
+      "section-iii": {
+        "url": "https://www.customs.govt.nz/media/nxiflz4t/section-iii-effective-20-october-2026.pdf",
+        "title": "Section III, Chapter 15: Animal or vegetable fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes (pdf, 298 KB) Effective 20 October 2026",
+        "file": "section-iii-effective-20-october-2026.pdf",
+        "size": 305281,
+        "sha256": "af7367b6ded3d47f17be2f1078541daed663159063eabac2eafd7d5099f8b1ca",
+        "retrieved": "2026-12-29",
+        "pages": 8
+      },
+      "section-iv": {
+        "url": "https://www.customs.govt.nz/media/pdlfronj/section-iv-effective-20-october-2026.pdf",
+        "title": "Section IV, Chapters 16 - 24: Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes (pdf, 886 KB) Effective 20 October 2026",
+        "file": "section-iv-effective-20-october-2026.pdf",
+        "size": 907417,
+        "sha256": "0b55df6d6bdf2e21160ad6814bc0167f6e363c91245ada12c0f4f4206a906697",
+        "retrieved": "2026-12-29",
+        "pages": 72
+      },
+      "section-v": {
+        "url": "https://www.customs.govt.nz/media/24vj4hu3/section-v-effective-20-october-2026.pdf",
+        "title": "Section V, Chapters 25 – 27: Salt, sulphur, earths and stone; Ores, slag; Mineral fuels, mineral oils (pdf, 439 KB) Effective 20 October 2026",
+        "file": "section-v-effective-20-october-2026.pdf",
+        "size": 449025,
+        "sha256": "c56553b757be3cdc6f92412880d0cd9cc80e226fe5402f96e09121b95f556380",
+        "retrieved": "2026-12-29",
+        "pages": 20
+      },
+      "section-vi": {
+        "url": "https://www.customs.govt.nz/media/tmccw34c/section-vi-effective-20-october-2026.pdf",
+        "title": "Section VI, Chapters 28 - 38: Products of the chemical or allied industries (pdf, 1.13 MB) Effective 20 October 2026",
+        "file": "section-vi-effective-20-october-2026.pdf",
+        "size": 1186025,
+        "sha256": "dcac4abd76c73a8ae987dc746004dbfeb2378ca7b3594da56c905a5c6ca09bf5",
+        "retrieved": "2026-12-29",
+        "pages": 96
+      },
+      "section-vii": {
+        "url": "https://www.customs.govt.nz/media/d2xpiife/section-vii-effective-20-october-2026.pdf",
+        "title": "Section VII, Chapters 39 - 40: Plastics and articles thereof; rubber and articles thereof (pdf, 728 KB) Effective 20 October 2026",
+        "file": "section-vii-effective-20-october-2026.pdf",
+        "size": 745766,
+        "sha256": "84af3c71b073fa827ebb810e82780b27f581abfdeff5f85a695cc689c4a4566a",
+        "retrieved": "2026-12-29",
+        "pages": 40
+      },
+      "section-viii": {
+        "url": "https://www.customs.govt.nz/media/ucjo3vkg/section-viii-effective-20-october-2026.pdf",
+        "title": "Section VIII, Chapters 41 - 43: Raw hides and skins, leather, furskins and articles thereof; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut) (pdf, 388 KB) Effective 20 October 2026",
+        "file": "section-viii-effective-20-october-2026.pdf",
+        "size": 397104,
+        "sha256": "25f02731a4adf2db6728557ee4d99f48929c74ac6af5eac29c122ded4b90d713",
+        "retrieved": "2026-12-29",
+        "pages": 18
+      },
+      "section-ix": {
+        "url": "https://www.customs.govt.nz/media/smokrxjz/section-ix-effective-20-october-2026.pdf",
+        "title": "Section IX, Chapters 44 - 46: Wood and articles of wood; wood charcoal; cork and articles of cork; manufactures of straw, of esparto or of other plaiting materials basketware and wickerwork (pdf, 641 KB) Effective 20 October 2026",
+        "file": "section-ix-effective-20-october-2026.pdf",
+        "size": 656267,
+        "sha256": "a4f2ceb72efa70e0075a37a6ca9b3601a27258c963747dd13cc12a56673f4bfb",
+        "retrieved": "2026-12-29",
+        "pages": 36
+      },
+      "section-x": {
+        "url": "https://www.customs.govt.nz/media/ygdpxt3q/section-x-effective-20-october-2026.pdf",
+        "title": "Section X, Chapters 47 - 49: Pulp of wood or of other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard; paper and paperboard and articles thereof (pdf, 450 KB) Effective 20 October 2026",
+        "file": "section-x-effective-20-october-2026.pdf",
+        "size": 460885,
+        "sha256": "0f971f9de602b0cf933399c0fd5474fce9e792f1107ee48beeba652b68eacb34",
+        "retrieved": "2026-12-29",
+        "pages": 26
+      },
+      "section-xi": {
+        "url": "https://www.customs.govt.nz/media/rxuexxcm/section-xi-effective-20-october-2026.pdf",
+        "title": "Section XI, Chapters 50 - 63: Textiles and textile articles (pdf, 1.38 MB) Effective 20 October 2026",
+        "file": "section-xi-effective-20-october-2026.pdf",
+        "size": 1446818,
+        "sha256": "815f5157a1d1fcf9165f53c6a5f1aa6b80e6f32f4b5919b719eb95559b01fd04",
+        "retrieved": "2026-12-29",
+        "pages": 132
+      },
+      "section-xii": {
+        "url": "https://www.customs.govt.nz/media/wifoehgn/section-xii-effective-20-october-2026.pdf",
+        "title": "Section XII, Chapters 64 - 67: Footwear, headgear, umbrellas, sun umbrellas, walking-sticks, seat-sticks, whips, riding-crops and parts thereof; prepared feathers and articles made therewith; artificial flowers; articles of human hair (pdf, 459 KB) Effective 20 October 2026",
+        "file": "section-xii-effective-20-october-2026.pdf",
+        "size": 470003,
+        "sha256": "5163852272d2b60cdd3971e01a406edd5f9a43ce5eb8b07443e64b7809eda984",
+        "retrieved": "2026-12-29",
+        "pages": 26
+      },
+      "section-xiii": {
+        "url": "https://www.customs.govt.nz/media/xeqlrljh/section-xiii-effective-20-october-2026.pdf",
+        "title": "Section XIII, Chapters 68 - 70: Articles of stone, plaster, cement, asbestos, mica or similar materials; ceramic products; glass and glassware (pdf, 501 KB) Effective 20 October 2026",
+        "file": "section-xiii-effective-20-october-2026.pdf",
+        "size": 513093,
+        "sha256": "371f81d0f7713eb02473e0a7d3471db14ea1b5e045f1c42d51a469e07ecd757b",
+        "retrieved": "2026-12-29",
+        "pages": 28
+      },
+      "section-xiv": {
+        "url": "https://www.customs.govt.nz/media/0gyn5h55/section-xiv-effective-20-october-2026.pdf",
+        "title": "Section XIV, Chapters 71: Natural or cultured pearls, precious or semi-precious stones, precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin (pdf, 365 KB) Effective 20 October 2026",
+        "file": "section-xiv-effective-20-october-2026.pdf",
+        "size": 374091,
+        "sha256": "8deb370d375ab841b25224ba677a74cc5b48b2eacceea25532eed128febc7aa5",
+        "retrieved": "2026-12-29",
+        "pages": 8
+      },
+      "section-xv": {
+        "url": "https://www.customs.govt.nz/media/qafctvly/section-xv-effective-20-october-2026.pdf",
+        "title": "Section XV, Chapters 72 - 83: Base metals and articles of base metal (pdf, 1.26 MB) Effective 20 October 2026",
+        "file": "section-xv-effective-20-october-2026.pdf",
+        "size": 1322340,
+        "sha256": "2e19d5c3da7b3ef2f9c499d323c1f7b8f44c4597cddf3f34797f0c73bd3335c9",
+        "retrieved": "2026-12-29",
+        "pages": 112
+      },
+      "section-xvi": {
+        "url": "https://www.customs.govt.nz/media/tttlhbds/section-xvi-effective-20-october-2026.pdf",
+        "title": "Section XVI, Chapters 84 - 85: Machinery and mechanical appliances; electrical equipment; parts thereof; sound recorders and reproducers, television image and sound recorders and reproducers, and parts and accessories of such articles (pdf, 1.46 MB) Effective 20 October 2026",
+        "file": "section-xvi-effective-20-october-2026.pdf",
+        "size": 1528978,
+        "sha256": "a1ece4e8398817838ed7fd01a47149e2b214c13887248d65dee8b5e55e652946",
+        "retrieved": "2026-12-29",
+        "pages": 120
+      },
+      "section-xvii": {
+        "url": "https://www.customs.govt.nz/media/3mih1ait/section-xvii-effective-20-october-2026.pdf",
+        "title": "Section XVII, Chapters 86 - 89: Vehicles, aircraft, vessels and associated transport equipment (pdf, 775 KB) Effective 20 October 2026",
+        "file": "section-xvii-effective-20-october-2026.pdf",
+        "size": 793435,
+        "sha256": "e9079fb2f95f84cff24aeb708a321b788210dc2d1c8761ad63bb8de50f70b4ea",
+        "retrieved": "2026-12-29",
+        "pages": 58
+      },
+      "section-xviii": {
+        "url": "https://www.customs.govt.nz/media/szfjtuws/section-xviii-effective-20-october-2026.pdf",
+        "title": "Section XVIII, Chapters 90 - 92: Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus; clocks and watches; musical instruments; parts and accessories thereof (pdf, 515 KB) Effective 20 October 2026",
+        "file": "section-xviii-effective-20-october-2026.pdf",
+        "size": 527798,
+        "sha256": "38a11e05c7a3984f5c0afcc3a27717b4840d71f1ad40032bda56930d3306c305",
+        "retrieved": "2026-12-29",
+        "pages": 22
+      },
+      "section-xix": {
+        "url": "https://www.customs.govt.nz/media/tvcfgtim/section-xix-effective-20-october-2026.pdf",
+        "title": "Section XIX, Chapter 93: Arms and ammunition; parts and accessories thereof (pdf, 265 KB) Effective 20 October 2026",
+        "file": "section-xix-effective-20-october-2026.pdf",
+        "size": 270886,
+        "sha256": "5600b254f095c3acc60181595905cc2f024d5fd2c321b0ae8e4ad1261d01ef5e",
+        "retrieved": "2026-12-29",
+        "pages": 6
+      },
+      "section-xx": {
+        "url": "https://www.customs.govt.nz/media/xtbnupp1/section-xx-effective-20-october-2026.pdf",
+        "title": "Section XX, Chapters 94 - 96: Miscellaneous manufactured articles (pdf, 577 KB) Effective 20 October 2026",
+        "file": "section-xx-effective-20-october-2026.pdf",
+        "size": 590874,
+        "sha256": "0de5c50ecdb51d358bc3edf4acc8a900aceab11b292fb0a3d33e6545219e031f",
+        "retrieved": "2026-12-29",
+        "pages": 34
+      },
+      "section-xxi": {
+        "url": "https://www.customs.govt.nz/media/4lqdbgax/section-xxi-effective-20-october-2026.pdf",
+        "title": "Section XXI, Chapters 97 - 98: Works of art, collectors’ pieces, and antiques (pdf, 236 KB) Effective 20 October 2026",
+        "file": "section-xxi-effective-20-october-2026.pdf",
+        "size": 241868,
+        "sha256": "d35e8bf8e83e91735243968c4d73845f4dfae5a9dece2cba36544a6a10011e18",
+        "retrieved": "2026-12-29",
+        "pages": 6
+      },
+      "excise": {
+        "url": "https://www.customs.govt.nz/media/st0lucax/excise-and-excise-equivalent-duties-table-effective-20-october-2026.pdf",
+        "title": "Excise And Excise Equivalent Duties Table (pdf, 467 KB) Effective 20 October 2026",
+        "file": "excise-and-excise-equivalent-duties-table-effective-20-october-2026.pdf",
+        "size": 478493,
+        "sha256": "1b2987abfcfabd9575b5085aa879b7637d0419524578191c343e16f647bd5542",
+        "retrieved": "2026-12-29",
+        "pages": 14
+      },
+      "concessions": {
+        "url": "https://www.customs.govt.nz/media/y0ah02lh/part-ii-concessions-effective-20-october-2026.pdf",
+        "title": "Part II Concessions (pdf, 314 KB) Effective 20 October 2026",
+        "file": "part-ii-concessions-effective-20-october-2026.pdf",
+        "size": 321819,
+        "sha256": "5f5ac76e1a0b2b7b1175ecffcc923b586f7d4de23a29948c8bf171a26e5a7239",
+        "retrieved": "2026-12-29",
+        "pages": 4
+      },
+      "prohibitions-and-restrictions": {
+        "url": "https://www.customs.govt.nz/media/p2kpbg3k/prohibitions-and-restrictions-effective-20-october-2026.pdf",
+        "title": "Prohibited or Restricted Imports (pdf, 219 KB) Effective 20 October 2026",
+        "file": "prohibitions-and-restrictions-effective-20-october-2026.pdf",
+        "size": 224301,
+        "sha256": "edb109e51b40136e98a83e7b45cf3ff17ffb3ce1c3d3a085bca021561bfc785a",
+        "retrieved": "2026-12-29",
+        "pages": 4
+      },
+      "index": {
+        "url": "https://www.customs.govt.nz/media/00fpx35h/index-effective-20-october-2026.pdf",
+        "title": "Tariff Index (pdf, 1.16 MB) Effective 20 October 2026",
+        "file": "index-effective-20-october-2026.pdf",
+        "size": 1216656,
+        "sha256": "7d9c95dd53d43df1a6cfe41b2e8b0b490d864ca7585089fa6f92b89dbd8d2a1d",
+        "retrieved": "2026-12-29",
+        "pages": 56
+      }
+    },
+    "2027-01-01": {
+      "cover-page": {
+        "url": "https://www.customs.govt.nz/media/wgeeofgy/cover-page-effective-1-january-2027.pdf",
+        "title": "Cover Page - effective 1 January 2027 (pdf, 360 KB) Effective 1 January 2027",
+        "file": "cover-page-effective-1-january-2027.pdf",
+        "size": 368581,
+        "sha256": "e0f38f588f30a332c657fb7443724c6477d949738944c8a8c4803196c2c0488e",
+        "retrieved": "2026-12-29",
+        "pages": 2
+      },
+      "valid-pages": {
+        "url": "https://www.customs.govt.nz/media/4lwldijm/valid-pages-effective-1-january-2027.pdf",
+        "title": "Valid Pages - effective 1 January 2027 (pdf, 64 KB) Effective 1 January 2027",
+        "file": "valid-pages-effective-1-january-2027.pdf",
+        "size": 65402,
+        "sha256": "d91a4f6abee8af6f1ca48fae9dc3f562174787deee48a024d2bf53db8d73ec06",
+        "retrieved": "2026-12-29",
+        "pages": 2
+      },
+      "introduction": {
+        "url": "https://www.customs.govt.nz/media/vlspiw51/introduction-effective-1-january-2027.pdf",
+        "title": "Introduction to the Working Tariff Document - effective 1 January 2027 (pdf, 573 KB) Effective 1 January 2027",
+        "file": "introduction-effective-1-january-2027.pdf",
+        "size": 586482,
+        "sha256": "57c22b395870e0d13fe0259c0cd05c9f0b4495d18f6d9b572e79295c3cf2c0b2",
+        "retrieved": "2026-12-29",
+        "pages": 20
+      },
+      "section-i": {
+        "url": "https://www.customs.govt.nz/media/k34mclnk/section-i-effective-1-january-2027.pdf",
+        "title": "Section I, Chapters 1-5: Live animals; animal products - effective 1 January 2027 (pdf, 467 KB) Effective 1 January 2027",
+        "file": "section-i-effective-1-january-2027.pdf",
+        "size": 478538,
+        "sha256": "44e2650081e178c5cf4057c1ac2fada27cab392c8db8ebd1ad1e639ea1ad39cb",
+        "retrieved": "2026-12-29",
+        "pages": 50
+      },
+      "section-ii": {
+        "url": "https://www.customs.govt.nz/media/nqbfac2l/section-ii-effective-1-january-2027.pdf",
+        "title": "Section II, Chapters 6 - 14: Vegetable products - effective 1 January 2027 (pdf, 464 KB) Effective 1 January 2027",
+        "file": "section-ii-effective-1-january-2027.pdf",
+        "size": 475548,
+        "sha256": "b3017b20f593424c0a28a2ee18d4c573258b762440935cd705b57031dac97767",
+        "retrieved": "2026-12-29",
+        "pages": 52
+      },
+      "section-iii": {
+        "url": "https://www.customs.govt.nz/media/rlyncj2b/section-iii-effective-1-january-2027.pdf",
+        "title": "Section III, Chapter 15: Animal or vegetable fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes - effective 1 January 2027 (pdf, 185 KB) Effective 1 January 2027",
+        "file": "section-iii-effective-1-january-2027.pdf",
+        "size": 189114,
+        "sha256": "f67eb53ae4f95c012bf3f8f68d7b616231bae3a35dfd9c53e9caec9e9683645b",
+        "retrieved": "2026-12-29",
+        "pages": 8
+      },
+      "section-iv": {
+        "url": "https://www.customs.govt.nz/media/d3ybbs42/section-iv-effective-1-january-2027.pdf",
+        "title": "Section IV, Chapters 16 - 24: Prepared foodstuffs; beverages, spirits and vinegar; tobacco and manufactured tobacco substitutes - effective 1 January 2027 (pdf, 526 KB) Effective 1 January 2027",
+        "file": "section-iv-effective-1-january-2027.pdf",
+        "size": 538392,
+        "sha256": "bef5a24b2b538e841c89ed460cc8f3e10adb0a9fbcf1d91dfaf47aa4d1d55f16",
+        "retrieved": "2026-12-29",
+        "pages": 72
+      },
+      "section-v": {
+        "url": "https://www.customs.govt.nz/media/d1ufatz0/section-v-effective-1-january-2027.pdf",
+        "title": "Section V, Chapters 25 – 27: Salt, sulphur, earths and stone; Ores, slag; Mineral fuels, mineral oils - effective 1 January 2027 (pdf, 287 KB) Effective 1 January 2027",
+        "file": "section-v-effective-1-january-2027.pdf",
+        "size": 293596,
+        "sha256": "ecef1464f4ddb401fe8bbc97ffb037b579457e10a591f2d339456f93337e4416",
+        "retrieved": "2026-12-29",
+        "pages": 20
+      },
+      "section-vi": {
+        "url": "https://www.customs.govt.nz/media/ufvnwoic/section-vi-effective-1-january-2027.pdf",
+        "title": "Section VI, Chapters 28 - 38: Products of the chemical or allied industries - effective 1 January 2027 (pdf, 1.13 MB) Effective 1 January 2027",
+        "file": "section-vi-effective-1-january-2027.pdf",
+        "size": 1189437,
+        "sha256": "3f3192fd6d8036269015c2863a76aec350282da1e79dbfd99cb6d07b6c6fd84b",
+        "retrieved": "2026-12-29",
+        "pages": 96
+      },
+      "section-vii": {
+        "url": "https://www.customs.govt.nz/media/mcwei3z1/section-vii-effective-1-january-2027.pdf",
+        "title": "Section VII, Chapters 39 - 40: Plastics and articles thereof; rubber and articles thereof - effective 1 January 2027 (pdf, 730 KB) Effective 1 January 2027",
+        "file": "section-vii-effective-1-january-2027.pdf",
+        "size": 747515,
+        "sha256": "ce6f89b2c71ec56c259fba4f61fe8750843f147dc5e510f9ed04b7dd4bbfa0a1",
+        "retrieved": "2026-12-29",
+        "pages": 40
+      },
+      "section-viii": {
+        "url": "https://www.customs.govt.nz/media/wiafutex/section-viii-effective-1-january-2027.pdf",
+        "title": "Section VIII, Chapters 41 - 43: Raw hides and skins, leather, furskins and articles thereof; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut) - effective 1 January 2027 (pdf, 252 KB) Effective 1 January 2027",
+        "file": "section-viii-effective-1-january-2027.pdf",
+        "size": 257590,
+        "sha256": "78da603a0f506ede1e382823cd43d1fe4a327934a6c5f5907ce6313dd3cb188f",
+        "retrieved": "2026-12-29",
+        "pages": 18
+      },
+      "section-ix": {
+        "url": "https://www.customs.govt.nz/media/chxk4lpn/section-ix-effective-1-january-2027.pdf",
+        "title": "Section IX, Chapters 44 - 46: Wood and articles of wood; wood charcoal; cork and articles of cork; manufactures of straw, of esparto or of other plaiting materials basketware and wickerwork - effective 1 January 2027 (pdf, 650 KB) Effective 1 January 2027",
+        "file": "section-ix-effective-1-january-2027.pdf",
+        "size": 665264,
+        "sha256": "017c96844da4b47c074095c3c511bed4c79deb3679fecb212f529354332abcd4",
+        "retrieved": "2026-12-29",
+        "pages": 36
+      },
+      "section-x": {
+        "url": "https://www.customs.govt.nz/media/paohfx2a/section-x-effective-1-january-2027.pdf",
+        "title": "Section X, Chapters 47 - 49: Pulp of wood or of other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard; paper and paperboard and articles thereof - effective 1 January 2027 (pdf, 451 KB) Effective 1 January 2027",
+        "file": "section-x-effective-1-january-2027.pdf",
+        "size": 461791,
+        "sha256": "06dd7c9e05eb5fa5756919752153a03a8c2b482ed119bd52643e8bcaf38f7272",
+        "retrieved": "2026-12-29",
+        "pages": 26
+      },
+      "section-xi": {
+        "url": "https://www.customs.govt.nz/media/g0hdf0ag/section-xi-effective-1-january-2027.pdf",
+        "title": "Section XI, Chapters 50 - 63: Textiles and textile articles - effective 1 January 2027 (pdf, 1.37 MB) Effective 1 January 2027",
+        "file": "section-xi-effective-1-january-2027.pdf",
+        "size": 1441527,
+        "sha256": "cb3c908eb483bc634d805c7bb9b9f003bfa4e0b42f32bcc5c3df3f49dd8d4268",
+        "retrieved": "2026-12-29",
+        "pages": 132
+      },
+      "section-xii": {
+        "url": "https://www.customs.govt.nz/media/y2bhelj4/section-xii-effective-1-january-2027.pdf",
+        "title": "Section XII, Chapters 64 - 67: Footwear, headgear, umbrellas, sun umbrellas, walking-sticks, seat-sticks, whips, riding-crops and parts thereof; prepared feathers and articles made therewith; artificial flowers; articles of human hair-effective 1 Jan 2027 (pdf, 286 KB) Effective 1 January 2027",
+        "file": "section-xii-effective-1-january-2027.pdf",
+        "size": 293127,
+        "sha256": "228561146ef9b5141113f604cf08172854e4da767389cec2c13e2ef3cd80b097",
+        "retrieved": "2026-12-29",
+        "pages": 26
+      },
+      "section-xiii": {
+        "url": "https://www.customs.govt.nz/media/nmziy2ze/section-xiii-effective-1-january-2027.pdf",
+        "title": "Section XIII, Chapters 68 - 70: Articles of stone, plaster, cement, asbestos, mica or similar materials; ceramic products; glass and glassware - effective 1 January 2027 (pdf, 501 KB) Effective 1 January 2027",
+        "file": "section-xiii-effective-1-january-2027.pdf",
+        "size": 512579,
+        "sha256": "de2dadbb1a73661f5e5f5f302903ea19a1cf53d2aa71d92172806b7f590c36ac",
+        "retrieved": "2026-12-29",
+        "pages": 28
+      },
+      "section-xiv": {
+        "url": "https://www.customs.govt.nz/media/zcolurw2/section-xiv-effective-1-january-2027.pdf",
+        "title": "Section XIV, Chapters 71: Natural or cultured pearls, precious or semi-precious stones, precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin - effective 1 January 2027 (pdf, 186 KB) Effective 1 January 2027",
+        "file": "section-xiv-effective-1-january-2027.pdf",
+        "size": 190191,
+        "sha256": "11844a2879dcd7259e023ef0117f576983ad785a75c32087e867da0ab201d79e",
+        "retrieved": "2026-12-29",
+        "pages": 8
+      },
+      "section-xv": {
+        "url": "https://www.customs.govt.nz/media/zlbblcqy/section-xv-effective-1-january-2027.pdf",
+        "title": "Section XV, Chapters 72 - 83: Base metals and articles of base metal - effective 1 January 2027 (pdf, 704 KB) Effective 1 January 2027",
+        "file": "section-xv-effective-1-january-2027.pdf",
+        "size": 720563,
+        "sha256": "377ba6e54348ddc72f239c72ae348316267dec08eb8442c6c9fa29412983cb2c",
+        "retrieved": "2026-12-29",
+        "pages": 112
+      },
+      "section-xvi": {
+        "url": "https://www.customs.govt.nz/media/zcvnqc3w/section-xvi-effective-1-january-2027.pdf",
+        "title": "Section XVI, Chapters 84 - 85: Machinery and mechanical appliances; electrical equipment; parts thereof; sound recorders and reproducers, television image and sound recorders and reproducers, and parts and accessories of such articles-effective 1 Jan 2027 (pdf, 1.46 MB) Effective 1 January 2027",
+        "file": "section-xvi-effective-1-january-2027.pdf",
+        "size": 1529729,
+        "sha256": "997aee93ee990f667358ca92e68b21121430986609ed2062dfd86d9d1d460713",
+        "retrieved": "2026-12-29",
+        "pages": 120
+      },
+      "section-xvii": {
+        "url": "https://www.customs.govt.nz/media/3nmjtfuz/section-xvii-effective-1-january-2027.pdf",
+        "title": "Section XVII, Chapters 86 - 89: Vehicles, aircraft, vessels and associated transport equipment - effective 1 January 2027 (pdf, 488 KB) Effective 1 January 2027",
+        "file": "section-xvii-effective-1-january-2027.pdf",
+        "size": 499497,
+        "sha256": "39b3e60eda3049a46007d17f08084ca61ab94d01fff15df16de37de98cb93a29",
+        "retrieved": "2026-12-29",
+        "pages": 58
+      },
+      "section-xviii": {
+        "url": "https://www.customs.govt.nz/media/e4fpt3wf/section-xviii-effective-1-january-2027.pdf",
+        "title": "Section XVIII, Chapters 90 - 92: Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments and apparatus; clocks and watches; musical instruments; parts and accessories thereof - effective 1 January 2027 (pdf, 295 KB) Effective 1 January 2027",
+        "file": "section-xviii-effective-1-january-2027.pdf",
+        "size": 302298,
+        "sha256": "492fbaae0df3f85e776a67b3f42d17cfbb596ad46dbefd735ab2212b7eede71e",
+        "retrieved": "2026-12-29",
+        "pages": 22
+      },
+      "section-xix": {
+        "url": "https://www.customs.govt.nz/media/0wehomoa/section-xix-effective-1-january-2027.pdf",
+        "title": "Section XIX, Chapter 93: Arms and ammunition; parts and accessories thereof - effective 1 January 2027 (pdf, 172 KB) Effective 1 January 2027",
+        "file": "section-xix-effective-1-january-2027.pdf",
+        "size": 176560,
+        "sha256": "fdef215c0800df785240a010832bd8517d4c4574090e68f0fc21bf75fa012d26",
+        "retrieved": "2026-12-29",
+        "pages": 6
+      },
+      "section-xx": {
+        "url": "https://www.customs.govt.nz/media/2o0nmvjh/section-xx-effective-1-january-2027.pdf",
+        "title": "Section XX, Chapters 94 - 96: Miscellaneous manufactured articles - effective 1 January 2027 (pdf, 575 KB) Effective 1 January 2027",
+        "file": "section-xx-effective-1-january-2027.pdf",
+        "size": 589195,
+        "sha256": "c82ac2aaee808aa56d007ba818a7b01819f27e6e471cf3769f563fb0e0820f5c",
+        "retrieved": "2026-12-29",
+        "pages": 34
+      },
+      "section-xxi": {
+        "url": "https://www.customs.govt.nz/media/hz2lnv33/section-xxi-effective-1-january-2027.pdf",
+        "title": "Section XXI, Chapters 97 - 98: Works of art, collectors’ pieces, and antiques - effective 1 January 2027 (pdf, 152 KB) Effective 1 January 2027",
+        "file": "section-xxi-effective-1-january-2027.pdf",
+        "size": 155478,
+        "sha256": "b474183b5e93bb159cb23e04572c60ce4ee8bf4ae4b9e846b3d6944dd4bde9bc",
+        "retrieved": "2026-12-29",
+        "pages": 6
+      },
+      "excise": {
+        "url": "https://www.customs.govt.nz/media/z50pz2ty/excise-duties-effective-1-january-2027.pdf",
+        "title": "Excise And Excise Equivalent Duties Table - effective 1 January 2027 (pdf, 467 KB) Effective 1 January 2027",
+        "file": "excise-duties-effective-1-january-2027.pdf",
+        "size": 478310,
+        "sha256": "a124faaf2ae179bb23b4ead8371220d01dd88c2044d100ff9811150aaa4597b6",
+        "retrieved": "2026-12-29",
+        "pages": 14
+      },
+      "concessions": {
+        "url": "https://www.customs.govt.nz/media/ebqldwas/concessions-effective-1-january-2027.pdf",
+        "title": "Part II Concessions - effective 1 January 2027 (pdf, 147 KB) Effective 1 January 2027",
+        "file": "concessions-effective-1-january-2027.pdf",
+        "size": 150962,
+        "sha256": "caed36cf8bc3c9da5419291cc851d5f96941f73f54f012dea81ae44cedb53cac",
+        "retrieved": "2026-12-29",
+        "pages": 4
+      },
+      "prohibitions-and-restrictions": {
+        "url": "https://www.customs.govt.nz/media/u2mjx3z0/prohibitions-and-restrictions-effective-1-january-2027.pdf",
+        "title": "Prohibited or Restricted Imports - effective 1 January 2027 (pdf, 89 KB) Effective 1 January 2027",
+        "file": "prohibitions-and-restrictions-effective-1-january-2027.pdf",
+        "size": 91362,
+        "sha256": "975163a01aee0bb3f5e93ccea377cdc12b01ce844ef05c1eb697746c964a5935",
+        "retrieved": "2026-12-29",
+        "pages": 4
+      },
+      "index": {
+        "url": "https://www.customs.govt.nz/media/vyih4kwe/index-effective-1-january-2027.pdf",
+        "title": "Tariff Index - Effective - January 2027 (pdf, 454 KB) effective 1 January 2027",
+        "file": "index-effective-1-january-2027.pdf",
+        "size": 464768,
+        "sha256": "07881383c817f7d49de56be48ed00b61fd419a6ecbd99b7c30076b2a579724b6",
+        "retrieved": "2026-12-29",
+        "pages": 56
+      }
+    }
+  },
+  "agreements": {
+    "origin": {
+      "url": "https://www.mfat.govt.nz/assets/Trade-agreements/UAE-CEPA/Chapter-3-Rules-of-Origin.pdf",
+      "title": "MFAT · Chapter 3",
+      "file": "annex-nz-origin.pdf",
+      "size": 356250,
+      "sha256": "54f625ae2a55fe734f3d8d3752e14fd57fd9e5a9c7e422a35f528c3371c45adc",
+      "retrieved": "2026-12-29",
+      "pages": 24
+    },
+    "mfat": {
+      "url": "https://www.mfat.govt.nz/assets/Trade-agreements/UAE-CEPA/Annex-3-A-Product-Specific-Rules-of-Origin.pdf",
+      "title": "MFAT · Annex 3-A",
+      "file": "annex-nz-mfat.pdf",
+      "size": 1793353,
+      "sha256": "889f7b0b48469268600147fee3b1864fb50f61703ab4b24f3c6cabba6bfa7eb5",
+      "retrieved": "2026-12-29",
+      "pages": 149
+    },
+    "moet": {
+      "url": "https://www.moet.gov.ae/documents/20121/1347101/UAE%2BNew%2BZealand%2BCEPA.pdf/2331272a-9222-9b4b-8ac2-f6b4cf30bba5?version=1.0&t=1756282429198",
+      "title": "UAE Ministry of Economy and Tourism · NZ CEPA",
+      "file": "annex-nz-moet.pdf",
+      "size": 14476281,
+      "sha256": "6cc9c6f225b3a7d2b8ff714987422b186a6fede84eb8c0d1559ed213ca8d0d80",
+      "retrieved": "2026-12-29",
+      "pages": 535
+    }
+  }
+}

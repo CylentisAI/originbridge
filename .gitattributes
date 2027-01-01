@@ -1,0 +1,12 @@
+
+cepa/data/directory.json text eol=lf
+cepa/data/discovery/*.json text eol=lf
+cepa/data/discovery/*.gz binary
+cepa/data/partners/*.json text eol=lf
+cepa/data/partners/*.gz binary
+cepa/static/vendor/** -text -diff
+cepa/data/imports/*.json text eol=lf
+cepa/data/imports/*.gz binary
+tools/*.json text eol=lf
+cepa/fonts/hangul/*.ttf binary
+cepa/fonts/hangul/OFL.txt text eol=lf

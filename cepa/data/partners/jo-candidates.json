@@ -1,0 +1,1143 @@
+{
+  "sources": {
+    "030357": [
+      {
+        "file": "jo-tariff-030357.html",
+        "sha256": "b8717e10287a0cc5e4661b475e70e0eea960e87abb14e8b31a855072647e08ab",
+        "checked": "2026-12-29T13:54:26.154589+00:00",
+        "query": "030357",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-030357.html",
+        "sha256": "017afd20ac747e4d9405f43412ad6f11ba79233b6fe51979bf7a6b011210f606",
+        "checked": "2026-12-29T13:54:32.659135+00:00",
+        "query": "030357",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "030457": [
+      {
+        "file": "jo-tariff-030457.html",
+        "sha256": "11b78124da3ab52005342a6a92047cceb1d601d3a21d614b310f0bd8b0da92b1",
+        "checked": "2026-12-29T13:54:36.347723+00:00",
+        "query": "030457",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-030457.html",
+        "sha256": "f2f8994d175564075ffa9ac78ec7b7b6f8c3270c69dcae7acc83e393207a43ab",
+        "checked": "2026-12-29T13:54:43.469304+00:00",
+        "query": "030457",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "210120": [
+      {
+        "file": "jo-tariff-210120.html",
+        "sha256": "c7ccf1fd3a99eb8ae7de07d00fe7c13d6a40736401e431ec961953ec051949d6",
+        "checked": "2026-12-29T13:54:57.387721+00:00",
+        "query": "210120",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-210120.html",
+        "sha256": "fab6cc12734e44607e0fb42d6c205cb2220aacf293c06f647e4761c495d54783",
+        "checked": "2026-12-29T13:55:03.895719+00:00",
+        "query": "210120",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "210220": [
+      {
+        "file": "jo-tariff-210220.html",
+        "sha256": "1e4fab4229bdf37a4fb16981de29b2fbb80c9107acbb014d9fa969ae35036ab4",
+        "checked": "2026-12-29T13:54:47.141290+00:00",
+        "query": "210220",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-210220.html",
+        "sha256": "0cc91a4abc51562c01075380bb3e9cee40ef58ad98320da7ffd3a3553f8030e5",
+        "checked": "2026-12-29T13:54:53.689381+00:00",
+        "query": "210220",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220300": [
+      {
+        "file": "jo-tariff-220300.html",
+        "sha256": "cb4c295068d76acf80b1bcc881ba948884f2a04996aa9bd679b47280c445462f",
+        "checked": "2026-12-29T13:55:48.850445+00:00",
+        "query": "220300",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220300.html",
+        "sha256": "aaa569b9ff52245cb45e39241ffaa7e4148ad1b1e26aa3eb78b14a7227e563de",
+        "checked": "2026-12-29T13:55:55.048712+00:00",
+        "query": "220300",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220410": [
+      {
+        "file": "jo-tariff-220410.html",
+        "sha256": "aef42f6006cad3d7fdd4bc70822a001db29ae965d943d997c776c5aa0298870c",
+        "checked": "2026-12-29T14:00:13.385820+00:00",
+        "query": "220410",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220410.html",
+        "sha256": "cf605d4a2de2389b1ea6a0d0adfa5fac6d5aad1186b75c2a8a6e53c04bc14e33",
+        "checked": "2026-12-29T14:00:20.000657+00:00",
+        "query": "220410",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220421": [
+      {
+        "file": "jo-tariff-220421.html",
+        "sha256": "a2d529b287c430b717c218ccb1b826aa9161d9e8cd75a74c3402c1367a082633",
+        "checked": "2026-12-29T14:00:23.714952+00:00",
+        "query": "220421",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220421.html",
+        "sha256": "13a9b269de0938dbb0415604b8cf1e049331e6e0f93028d4c4315c64b123cb39",
+        "checked": "2026-12-29T14:00:29.926556+00:00",
+        "query": "220421",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220422": [
+      {
+        "file": "jo-tariff-220422.html",
+        "sha256": "4f5e9172f44b87d193714c89eb5d7dce444177070dade29bd36178d795693d21",
+        "checked": "2026-12-29T14:00:33.615671+00:00",
+        "query": "220422",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220422.html",
+        "sha256": "32d5a81089e6a5e319c4676b6b939b38a335af294fce7e84c0df88f84a9ead4a",
+        "checked": "2026-12-29T14:00:40.752083+00:00",
+        "query": "220422",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220429": [
+      {
+        "file": "jo-tariff-220429.html",
+        "sha256": "febae920e12dda668600d728f7272d212c86ccf7504a54f8aa4d8814e541ea83",
+        "checked": "2026-12-29T14:00:44.541371+00:00",
+        "query": "220429",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220429.html",
+        "sha256": "a2574ca74c8c5d1c24f127d78f4f61d2ccab737c594fbd399ae28bbad5f0ef17",
+        "checked": "2026-12-29T14:00:51.423128+00:00",
+        "query": "220429",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220430": [
+      {
+        "file": "jo-tariff-220430.html",
+        "sha256": "ae07e785e98913c8c2f60a35d9d7f11fde0e3b2e61543fde6904de6de8436759",
+        "checked": "2026-12-29T14:00:55.107433+00:00",
+        "query": "220430",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220430.html",
+        "sha256": "8a1344868bfdf7046d6d727f98f6806949ddd45dcbe414c44eaed5eb54acd3a8",
+        "checked": "2026-12-29T14:01:01.342119+00:00",
+        "query": "220430",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220510": [
+      {
+        "file": "jo-tariff-220510.html",
+        "sha256": "649f9108533350293d6b13ab4b41b673a2104b771731b2ab7231b0c6f9b42578",
+        "checked": "2026-12-29T14:01:05.068993+00:00",
+        "query": "220510",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220510.html",
+        "sha256": "4dd1eff12bb7e7c87b57625a62ddf7df238b96b7ee2fd2263cd577075b1ccf48",
+        "checked": "2026-12-29T14:01:11.657512+00:00",
+        "query": "220510",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220590": [
+      {
+        "file": "jo-tariff-220590.html",
+        "sha256": "e86eb9168cd08a82b6a534ac021441ddd5da6f42f20cfc6ff1d90f02c2e4051a",
+        "checked": "2026-12-29T14:01:15.375817+00:00",
+        "query": "220590",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220590.html",
+        "sha256": "66ed83f4ef5a5d3b9f0db002ff617c0fa63bad491fac3f018b0ef468ef563639",
+        "checked": "2026-12-29T14:01:21.600990+00:00",
+        "query": "220590",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220600": [
+      {
+        "file": "jo-tariff-220600.html",
+        "sha256": "1fee11e2ded3067b3bcc0bb2e736f23d55d3b3469ccbcb6ab0af35e35132cc83",
+        "checked": "2026-12-29T14:01:25.305226+00:00",
+        "query": "220600",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220600.html",
+        "sha256": "f44da8ef2a327076ad3578a99d5dc35b0276641b831727ef2a2947f7b896bcf9",
+        "checked": "2026-12-29T14:01:32.035590+00:00",
+        "query": "220600",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220820": [
+      {
+        "file": "jo-tariff-220820.html",
+        "sha256": "dc3234d3b6cd33c503f94100e11895e3602c0efb62270f6a426e5de15b933a15",
+        "checked": "2026-12-29T14:01:35.702770+00:00",
+        "query": "220820",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220820.html",
+        "sha256": "76f3574227df53101b5a1d2e6a4547f241926ee5dc16e65a626af813913cc4cf",
+        "checked": "2026-12-29T14:01:42.523003+00:00",
+        "query": "220820",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220830": [
+      {
+        "file": "jo-tariff-220830.html",
+        "sha256": "95aa5619dc71feb8a1e967ddc8fbe0287aee96b6e543846ee693c624925c434a",
+        "checked": "2026-12-29T14:01:46.256872+00:00",
+        "query": "220830",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220830.html",
+        "sha256": "5dbe920c2dcf0a4ff171a76b0461aac5c65c4cb2307719f67e290eacc06395c0",
+        "checked": "2026-12-29T14:01:53.162790+00:00",
+        "query": "220830",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220840": [
+      {
+        "file": "jo-tariff-220840.html",
+        "sha256": "41cad59bcedcc850869b4366738937bcd520c3b5e5ff6f20ad1bbb64515d4a6b",
+        "checked": "2026-12-29T14:01:56.972576+00:00",
+        "query": "220840",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220840.html",
+        "sha256": "19444dd840d070cd0aa2e3c5514e9960cdd53aee20891f1e70f3f0dd52e47583",
+        "checked": "2026-12-29T14:02:03.938396+00:00",
+        "query": "220840",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220850": [
+      {
+        "file": "jo-tariff-220850.html",
+        "sha256": "94a178fc01370ccaf5653af40b8d8d4063ac0b28d909f4c75a5da7d92088e1ae",
+        "checked": "2026-12-29T14:02:07.727219+00:00",
+        "query": "220850",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220850.html",
+        "sha256": "7bb7489ea0314cf5480a07c1f91f956af0b83089d02beab9144feb7fde76a6df",
+        "checked": "2026-12-29T14:02:14.633600+00:00",
+        "query": "220850",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220860": [
+      {
+        "file": "jo-tariff-220860.html",
+        "sha256": "1d346f37b3d502cf19d89a78fb390c51b46476691f976850aa60ffa2e260ecdb",
+        "checked": "2026-12-29T14:02:18.271585+00:00",
+        "query": "220860",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220860.html",
+        "sha256": "9c179c2c989002c05327203012daba39c11887113f5421b11ca6717c299282e9",
+        "checked": "2026-12-29T14:02:25.204691+00:00",
+        "query": "220860",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220870": [
+      {
+        "file": "jo-tariff-220870.html",
+        "sha256": "95a98e7a452ad926ff419850e4630a78d6580689f129b7a441d27cce07e337e2",
+        "checked": "2026-12-29T14:02:28.861133+00:00",
+        "query": "220870",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220870.html",
+        "sha256": "dab6bd3cb01ee8a3b3db246697abaeafcb43935ccdeb8bdee3e55109dd203cf0",
+        "checked": "2026-12-29T14:02:36.005865+00:00",
+        "query": "220870",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "220890": [
+      {
+        "file": "jo-tariff-220890.html",
+        "sha256": "5d9c1a29127f372623dc23c6e1cdc4f58b69a0ad63f1060d8768b8db74eafcb4",
+        "checked": "2026-12-29T14:02:39.674100+00:00",
+        "query": "220890",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-220890.html",
+        "sha256": "ef0442765b98698a1645cce21393ea7cd3223f8df5a2157d02ca6a22c1036c25",
+        "checked": "2026-12-29T14:02:46.538044+00:00",
+        "query": "220890",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "370500": [
+      {
+        "file": "jo-tariff-370500.html",
+        "sha256": "cfc6f6dbcdcce4bdcac87c6abe3d2a9c6e6bbafe311eea1de9055b95e54925c0",
+        "checked": "2026-12-29T13:55:28.378596+00:00",
+        "query": "370500",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-370500.html",
+        "sha256": "d81583d2f63100b5ccce53ffa51aa47b36e13dc77500a491da0bc766ceee5fe4",
+        "checked": "2026-12-29T13:55:35.228012+00:00",
+        "query": "370500",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "481920": [
+      {
+        "file": "jo-tariff-481920.html",
+        "sha256": "16df0e407fdde60c1375f14c18a61b2d5cb6c4a6ad9aa7697c8bc2ada3f36e13",
+        "checked": "2026-12-29T13:55:38.959666+00:00",
+        "query": "481920",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-481920.html",
+        "sha256": "d3c7d5097ecabc0d013c8362b2cb4ee1425e2b4420e50bbc82a8355f775c169b",
+        "checked": "2026-12-29T13:55:45.177005+00:00",
+        "query": "481920",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "721310": [
+      {
+        "file": "jo-tariff-721310.html",
+        "sha256": "937231503fbf7cf121768ff5ec1d501882bf711b1c1da98234f1ff79d4dcef66",
+        "checked": "2026-12-29T13:54:15.607183+00:00",
+        "query": "721310",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-721310.html",
+        "sha256": "9de30ef9d7b0e2ba3ca4e21939b0847013e3406d3198027df16a162e4e77ae61",
+        "checked": "2026-12-29T13:54:22.159706+00:00",
+        "query": "721310",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ],
+    "854159": [
+      {
+        "file": "jo-tariff-854159.html",
+        "sha256": "08bf0267a6d647be2075a3f60891506a227a5dc9cc8b96fe427252cdf1fd09e8",
+        "checked": "2026-12-29T13:55:18.123671+00:00",
+        "query": "854159",
+        "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+      },
+      {
+        "file": "jo-integrated-854159.html",
+        "sha256": "aa4ecf5b365140592bb37904dfa1da6183966106a97bae7fc10ebe878237a925",
+        "checked": "2026-12-29T13:55:24.658278+00:00",
+        "query": "854159",
+        "source_url": "https://services.customs.gov.jo/JCcits/Search_Cits.aspx?parent=search"
+      }
+    ]
+  },
+  "items": {
+    "03035700000": {
+      "label_ar": "اسماك ابو سيف (اكزيفياس جلاديوس) ,مجمدة",
+      "label_en": "Frozen swordfish (Xiphias gladius)",
+      "unit": "KGM",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "03045700000": {
+      "label_ar": "سمك الشفنين (الراي) وسمك السفن (راجيدايي)",
+      "label_en": "Rays and skates (Rajidae)",
+      "unit": "KGM",
+      "display_duty": "5",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "21012010000": {
+      "label_ar": "خلاصات وأرواح ومركزات شاي هذه الأصناف أوأساسهاالشاي أوالمته المستوردمن قبل المصانع كمدخلات انتاج على ان لا تكون مهيأة للبيع بالتجزئة",
+      "label_en": "Tea or maté extracts and preparations for factory use as inputs, not in retail packaging",
+      "unit": "KGM",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "21012090000": {
+      "label_ar": "خلاصات وأرواح ومركزات شاي أو متة ومحضرات أساسها هذه الأصناف أو أساسها الشاي أو المته (غ.م.ك)",
+      "label_en": "Other tea or maté extracts and preparations",
+      "unit": "KGM",
+      "display_duty": "25",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "21022000100": {
+      "label_ar": "خمائر ميتة غير فعالة",
+      "label_en": "Inactive yeast",
+      "unit": "KGM",
+      "display_duty": "10",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "21022000900": {
+      "label_ar": "كائنات مجهرية دقيقة وحيدة الخلية,ميتة(غ.م.ك)",
+      "label_en": "Other dead single-cell microorganisms",
+      "unit": "KGM",
+      "display_duty": "10",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22030010000": {
+      "label_ar": "جعّة ( بيرة ) ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Beer, alcohol content up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22030020000": {
+      "label_ar": "جعه (بيرة) ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Beer, over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22030090000": {
+      "label_ar": "جعّة ( بيرة ) ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Beer, over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22041010000": {
+      "label_ar": "نبيذ فوار ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Sparkling wine, alcohol up to 10%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22041020000": {
+      "label_ar": "نبيذ فوار ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Sparkling wine, alcohol over 10% and up to 20%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22041090000": {
+      "label_ar": "نبيذ فوار ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Sparkling wine, alcohol over 20%",
+      "unit": "LTF LTR ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042110000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول، في أوعية لا تزيد سعتها عن 2 لتر ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, containers up to 2 L, alcohol up to 10%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042120000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول، في أوعية لا تزيد سعتها عن 2 لتر ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, containers up to 2 L, alcohol over 10% and up to 20%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042190000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول، في أوعية لا تزيد سعتها عن 2 لتر ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, containers up to 2 L, alcohol over 20%",
+      "unit": "LTF LTR ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042210000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول، في أوعية تزيد سعتها عن 2 لتر ولا تتجاوز 10 لتر ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, containers over 2 L up to 10 L, alcohol up to 10%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042220000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول، في أوعية تزيد سعتها عن 2 لتر ولا تتجاوز 10 لتر ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, containers over 2 L up to 10 L, alcohol over 10% and up to 20%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042290000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول، في أوعية تزيد سعتها عن 2 لتر ولا تتجاوز 10 لتر ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, containers over 2 L up to 10 L, alcohol over 20%",
+      "unit": "LTF LTR ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042910000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول (غ.م.ك) ،بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, alcohol up to 10%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042920000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول (غ.م.ك) ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, alcohol over 10% and up to 20%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22042990000": {
+      "label_ar": "انبذة آخر ؛ سلافة عنب منع أو أوقف إختمارها بإضافة كحول (غ.م.ك) ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Other wine or grape must with fermentation stopped or prevented by alcohol, alcohol over 20%",
+      "unit": "LTF LTR ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22043010000": {
+      "label_ar": "أنواع أخر من سلافة العنب ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other grape must, alcohol up to 10%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22043020000": {
+      "label_ar": "أنواع أخر من سلافة العنب ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other grape must, alcohol over 10% and up to 20%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22043090000": {
+      "label_ar": "أنواع أخر من سلافة العنب ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Other grape must, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22051010000": {
+      "label_ar": "فرموت وأنبذة أخر من عنب طازج منكهة بنباتات أو مواد عطرية ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Vermouth and other flavoured fresh grape wine, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22051020000": {
+      "label_ar": "فرموت وأنبذة أخر من عنب طازج منكهة بنباتات أو مواد عطرية ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Vermouth and other flavoured fresh grape wine, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22051090000": {
+      "label_ar": "فرموت وأنبذة أخر من عنب طازج منكهة بنباتات أو مواد عطرية ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Vermouth and other flavoured fresh grape wine, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22059010000": {
+      "label_ar": "فرموت وأنبذة أخر من عنب طازج منكهة بنباتات أو مواد عطرية (غ.م.ك) ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other vermouth and flavoured fresh grape wine, alcohol up to 10%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22059020000": {
+      "label_ar": "فرموت وأنبذة أخر من عنب طازج منكهة بنباتات أو مواد عطرية (غ.م.ك) ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other vermouth and flavoured fresh grape wine, alcohol over 10% and up to 20%",
+      "unit": "LTF LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22059090000": {
+      "label_ar": "فرموت وأنبذة أخر من عنب طازج منكهة بنباتات أو مواد عطرية (غ.م.ك) ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Other vermouth and flavoured fresh grape wine, alcohol over 20%",
+      "unit": "LTF LTR ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22060010000": {
+      "label_ar": "مشروبات مخمرة أخر..؛ مخاليط من مشروبات مخمرة ومخاليط من مشروبات مخمرة مع مشروبات غير كحولية، غير مذكورة ولا داخلة في مكان آخر،بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other fermented drinks or mixtures including fermented drinks, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22060020000": {
+      "label_ar": "مشروبات مخمرة أخر..؛ مخاليط من مشروبات مخمرة ومخاليط من مشروبات مخمرة مع مشروبات غير كحولية، غير مذكورة ولا داخلة في مكان آخر،بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other fermented drinks or mixtures including fermented drinks, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22060090000": {
+      "label_ar": "مشروبات مخمرة أخر..؛ مخاليط من مشروبات مخمرة ومخاليط من مشروبات مخمرة مع مشروبات غير كحولية، غير مذكورة ولا داخلة في مكان آخر،بنسبة كحول تزيد عن 20%",
+      "label_en": "Other fermented drinks or mixtures including fermented drinks, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22082010000": {
+      "label_ar": "مشروبات روحية ناتجة عن تقطير النبيذ أو تفل العنب (أو دى في) ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Spirits distilled from wine or grape marc, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22082020000": {
+      "label_ar": "مشروبات روحية ناتجة عن تقطير النبيذ أو تفل العنب (أو دى في) ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Spirits distilled from wine or grape marc, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22082090000": {
+      "label_ar": "مشروبات روحية ناتجة عن تقطير النبيذ أو تفل العنب (أو دى في) ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Spirits distilled from wine or grape marc, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22083010000": {
+      "label_ar": "ويسكي ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Whiskies, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22083020000": {
+      "label_ar": "ويسكي ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Whiskies, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22083090000": {
+      "label_ar": "ويسكي ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Whiskies, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22084010000": {
+      "label_ar": "روم ومشروبات روحية أخر ناتجة عن تقطير منتجات قصب السكر المخمرة ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Rum and other spirits distilled from fermented sugar-cane products, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22084020000": {
+      "label_ar": "روم ومشروبات روحية أخر ناتجة عن تقطير منتجات قصب السكر المخمرة ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Rum and other spirits distilled from fermented sugar-cane products, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22084090000": {
+      "label_ar": "روم ومشروبات روحية أخر ناتجة عن تقطير منتجات قصب السكر المخمرة ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Rum and other spirits distilled from fermented sugar-cane products, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22085010000": {
+      "label_ar": "جن وجنيفا ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Gin and geneva, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22085020000": {
+      "label_ar": "جن وجنيفا ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Gin and geneva, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22085090000": {
+      "label_ar": "جن وجنيفا ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Gin and geneva, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22086010000": {
+      "label_ar": "فودكا ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Vodka, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22086020000": {
+      "label_ar": "فودكا ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Vodka, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22086090000": {
+      "label_ar": "فودكا ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Vodka, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22087010000": {
+      "label_ar": "مشروبات كحولية معطرة (ليكورز) ومشروبات كحولية معروفة باسم كورديال ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Liqueurs and cordials, alcohol up to 10%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22087020000": {
+      "label_ar": "مشروبات كحولية معطرة (ليكورز) ومشروبات كحولية معروفة باسم كورديال ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Liqueurs and cordials, alcohol over 10% and up to 20%",
+      "unit": "LTR LTF",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22087090000": {
+      "label_ar": "مشروبات كحولية معطرة (ليكورز) ومشروبات كحولية معروفة باسم كورديال ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Liqueurs and cordials, alcohol over 20%",
+      "unit": "LTR LTF ABV",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22089050000": {
+      "label_ar": "كحول إيثيل غير محول,يقل عيار..,المستورد من قبل المصانع كمدخلات إنتاج أو للاستخدام الطبي",
+      "label_en": "Undenatured ethyl alcohol imported by factories as an input or for medical use. Check the full wording.",
+      "unit": "LTF LTR",
+      "display_duty": "10",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22089091000": {
+      "label_ar": "مشروبات روحية آخر (غ.م.ك) ، بنسبة كحول لا تزيد عن 10%",
+      "label_en": "Other spirits, alcohol up to 10%",
+      "unit": "LTR LTR",
+      "display_duty": "0",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22089092000": {
+      "label_ar": "مشروبات روحية آخر (غ.م.ك) ، بنسبة كحول تزيد عن 10% ولا تتجاوز 20%",
+      "label_en": "Other spirits, alcohol over 10% and up to 20%",
+      "unit": "LTR LTR",
+      "display_duty": "0",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "22089099000": {
+      "label_ar": "مشروبات روحية آخر (غ.م.ك) ، بنسبة كحول تزيد عن 20%",
+      "label_en": "Other spirits, alcohol over 20%",
+      "unit": "LTR LTR ABV",
+      "display_duty": "0",
+      "rows": [
+        6,
+        4
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "37050010000": {
+      "label_ar": "التعليمية الاخبارية",
+      "label_en": "Educational or news material",
+      "unit": "NMB",
+      "display_duty": "5",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "37050020000": {
+      "label_ar": "- - - الافلام المصغرة (ميكرو فيلم) عدا التعليمية والاخبارية.",
+      "label_en": "Other microfilm",
+      "unit": "NMB",
+      "display_duty": "5",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "37050090000": {
+      "label_ar": "الواح و افلام لتصوير الفوتوغرافي,مصورة ومظهرة,عدا افلام التصوير السنمائي",
+      "label_en": "Exposed and developed photographic plates and film, excluding cinema film",
+      "unit": "NMB",
+      "display_duty": "5",
+      "rows": [
+        5,
+        3
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "48192000100": {
+      "label_ar": "ـ علب ، صناديق قابلة للطي من ورق أو ورق غير مموج للمنتجات الزراعية",
+      "label_en": "Folding non-corrugated cartons or boxes for agricultural products",
+      "unit": "NMB",
+      "display_duty": "25",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "48192000900": {
+      "label_ar": "علب ، صناديق قابلة للطي من ورق أو ورق غير مموج",
+      "label_en": "Other folding non-corrugated cartons or boxes",
+      "unit": "NMB",
+      "display_duty": "25",
+      "rows": [
+        4,
+        2
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "72131000000": {
+      "label_ar": "محتوية على تسنينات أو تضليعات أو حزوز أو غيرها من التشكيلات الناتجة أثناء عملية \"الدرفلة\"",
+      "label_en": "Indentations, ribs, grooves or other deformations produced during rolling",
+      "unit": "KGM KGC",
+      "display_duty": "25",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    },
+    "85415900000": {
+      "label_ar": "أدوات شبه موصلة أخر (غ.م.ك)",
+      "label_en": "Other semiconductor devices",
+      "unit": "NMB",
+      "display_duty": "0",
+      "rows": [
+        3,
+        1
+      ],
+      "effective_on": null,
+      "apply_rate": false
+    }
+  },
+  "no_rows": [
+    {
+      "file": "jo-tariff-844159.html",
+      "sha256": "be5f61272af98142a739fdaee175e0bbcd998cf15e46392c2a9bf06596386b39",
+      "checked": "2026-12-29T13:55:07.602003+00:00",
+      "query": "844159",
+      "source_url": "https://asytrade.customs.gov.jo/customs/tariff"
+    }
+  ]
+}

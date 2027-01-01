@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-ar="OriginBridge — قواعد المنشأ والتوريد المحلي لاتفاقيات الإمارات">OriginBridge — Open UAE CEPA Origin &amp; Local Sourcing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111315'/%3E%3Cpath d='M16 7l9 4.5-9 4.5-9-4.5L16 7zm-9 9.5l9 4.5 9-4.5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/workspace/styles.css" />
+</head>
+<body>
+  <nav class="skip-links" aria-label="Page shortcuts" data-ar-label="روابط الانتقال السريع">
+    <a tabindex="0" href="#canvas-center" data-ar="انتقل إلى الشحنة المحدّدة">Skip to the selected shipment</a>
+    <a tabindex="0" href="#rail-right" data-ar="انتقل إلى القرارات والإجراءات">Skip to decisions and actions</a>
+  </nav>
+  <!-- SLIM TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <span class="brand-name" lang="en" dir="ltr">OriginBridge</span>
+        <span class="sep">/</span>
+        <span class="brand-tag" data-ar="مساحة العمل التجارية">Trade workspace</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="util-btn" type="button" id="switch-language" lang="ar" dir="rtl" aria-label="Switch to Arabic · العربية">العربية</button>
+      <button class="util-btn util-btn-agent" id="btn-open-agent-desk" aria-controls="agent-desk-overlay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span data-ar="وكيل واتساب">WhatsApp agent</span>
+      </button>
+      <button class="util-btn" id="btn-open-triage" aria-controls="triage-overlay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span data-ar="فحص رمز السلعة">Product Code Check</span>
+      </button>
+      <button class="util-btn" id="btn-open-protocol" aria-controls="protocol-overlay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span data-ar="الربط التقني">Connect AI / API</span>
+      </button>
+      <button class="util-btn" id="btn-open-verifier" aria-controls="verifier-overlay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-ar="التحقق من الختم">Verify Digital Seal</span>
+      </button>
+      <button class="util-btn" id="btn-open-benchmark" aria-controls="benchmark-overlay">
+        <span class="dot dot-emerald"></span>
+        <span id="bm-nav-label" data-ar="المقارنة المحفوظة">Saved comparison</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="model-bar" role="region" aria-label="Planning and schedule status" data-ar-label="حالة التخطيط وجدول التعرفة">
+    <span><strong data-ar="نموذج التخطيط">Planning model</strong> <span id="screen-summary" role="status" aria-live="polite" data-ar="جارٍ فحص الشحنة المحدّدة…">Checking the selected shipment…</span></span>
+    <nav aria-label="Related tools" data-ar-label="أدوات ذات صلة"><a tabindex="0" href="/markets" id="look-up" data-ar="التعرفة الجمركية">Tariff explorer</a><a tabindex="0" href="/markets#suppliers" data-ar="المورّدون">Suppliers</a><a tabindex="0" href="/desk" data-ar="مكتب الشحن">Shipment desk</a><a tabindex="0" href="/operations" data-ar="العمليات">Operations</a></nav>
+  </div>
+  <div id="workspace-error" role="alert" hidden></div>
+  <div class="sr-only" role="status" id="planning-feedback"></div>
+  <!-- 3-PANE BORDERLESS OPERATING WORKSPACE -->
+  <div class="app-shell">
+    <!-- LEFT RAIL: SHIPMENTS QUEUE -->
+    <aside class="rail-left" aria-label="Shipment queue" data-ar-label="قائمة الشحنات">
+      <div class="rail-top">
+        <button class="btn-drop" id="btn-open-drop" aria-controls="drop-overlay">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-ar="استيراد كشف تكلفة أو رسالة">Import Cost Sheet or Note</span>
+        </button>
+      </div>
+
+      <div class="rail-section-label" data-ar="تخطيط الشحنات من دبي">Dubai shipments · planning</div>
+      <div class="queue-list" id="queue-list"></div>
+
+      <div class="rail-foot">
+        <div class="rail-stat"><span class="dot dot-emerald"></span><span id="stat-corridors" data-ar="نماذج 20 سوقاً">20 market models</span></div>
+        <div class="rail-stat muted" id="stat-suppliers"><span data-ar="20 مورّداً محتملاً ·">20 supplier leads ·</span> <a tabindex="0" href="https://github.com/CylentisAI/originbridge" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-underline-offset:2px;" data-ar="المصدر برخصة MIT ↖">MIT Source ↗</a></div>
+      </div>
+    </aside>
+
+    <!-- CENTER CANVAS: CORRIDOR, DUTY LEVER, ORIGIN BAR & INTERACTIVE BOM -->
+    <main class="canvas-center" id="canvas-center" tabindex="-1" aria-label="Selected shipment" data-ar-label="الشحنة المحدّدة">
+      <div class="empty-canvas" data-ar="جارٍ تحميل مسار التصدير من دبي…">Loading Dubai export corridor…</div>
+    </main>
+
+    <!-- RIGHT RAIL: CONTEXTUAL DECISION, UAE SUPPLIERS, RFQ OR SIGNED DOSSIER -->
+    <aside class="rail-right" id="rail-right" aria-label="Decisions and actions" data-ar-label="القرارات والإجراءات" tabindex="-1">
+      <div class="empty-canvas" data-ar="حدّد شحنة لعرض الإجراءات المتاحة.">Select a shipment to inspect actions.</div>
+    </aside>
+  </div>
+
+  <!-- SLIDE-OVER: EDIT SHIPMENT PARAMETERS (NEVER HOGS MAIN SCREEN) -->
+  <dialog class="overlay hidden" id="edit-overlay" aria-labelledby="edit-title">
+    <div class="slideover">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="edit-title" data-ar="بيانات الشحنة والجمارك">Shipment &amp; Customs Details</h2>
+          <p class="muted" data-ar="غيّر الوجهة أو الرمز أو السعر أو التصنيع لإعادة الحساب. تظهر الأسماء كما وردت في المصدر، ويمكنك كتابة الأرقام بالعربية أو بالإنجليزية.">Change destination country, product code, price, or factory step to recalculate live.</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="edit-overlay">✕</button>
+      </div>
+      <div class="slideover-body">
+        <label class="field">
+          <span data-ar="اتفاقية الوجهة التجارية">Destination Trade Deal</span>
+          <select id="e-corridor">
+            <option value="UAE-IN" data-ar="الإمارات ← الهند (مايو 2022)">UAE → India Trade Deal (In force May 2022)</option>
+            <option value="UAE-AU" data-ar="الإمارات ← أستراليا (أكتوبر 2025)">UAE → Australia Trade Deal (In force Oct 2025)</option>
+            <option value="UAE-TR" data-ar="الإمارات ← تركيا (سبتمبر 2023)">UAE → Türkiye Trade Deal (In force Sep 2023)</option>
+            <option value="UAE-ID" data-ar="الإمارات ← إندونيسيا (سبتمبر 2023)">UAE → Indonesia Trade Deal (In force Sep 2023)</option>
+          </select>
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span data-ar="رمز النظام المنسّق للسلعة (HS)">Customs Product Code (HS)</span>
+            <input type="text" id="e-hs" dir="ltr" class="mono" />
+          </label>
+          <label class="field">
+            <span data-ar="عدد الشحنات السنوي">Shipments Per Year</span>
+            <input type="number" id="e-annual" dir="ltr" class="mono" min="1" required />
+          </label>
+        </div>
+        <label class="field">
+          <span data-ar="اسم المنتج المصدّر">Export Product Name</span>
+          <input type="text" id="e-product" dir="auto" />
+        </label>
+        <div class="two-col">
+          <label class="field">
+            <span data-ar="قيمة التصدير على ظهر السفينة (FOB) بالدرهم">Export Price at Port — FOB (AED)</span>
+            <input type="number" id="e-fob" dir="ltr" class="mono" min="0.01" step="any" required />
+          </label>
+          <label class="field">
+            <span data-ar="سعر تسليم باب المصنع (EXW) بالدرهم">Factory-Gate Price — Ex-Works (AED)</span>
+            <input type="number" id="e-exw" dir="ltr" class="mono" min="0.01" step="any" placeholder="Optional" data-ar-placeholder="اختياري" />
+          </label>
+        </div>
+        <label class="field">
+          <span data-ar="العمالة المباشرة بالدرهم">Direct labour (AED)</span>
+          <input type="number" id="e-labor" dir="ltr" class="mono" min="0" step="0.01" />
+        </label>
+        <label class="field">
+          <span data-ar="المصاريف العامة المباشرة بالدرهم">Direct overhead (AED)</span>
+          <input type="number" id="e-overhead" dir="ltr" class="mono" min="0" step="0.01" />
+        </label>
+        <label class="field">
+          <span data-ar="هل تمّ التصنيع النهائي في الإمارات؟">Final manufacture in the UAE</span>
+          <select id="e-final"><option value="" data-ar="بانتظار التأكيد">To confirm</option><option value="yes" data-ar="نعم">Yes</option><option value="no" data-ar="لا">No</option></select>
+        </label>
+        <label class="field">
+          <span data-ar="العمليات المنفّذة داخل الإمارات">Work Done Inside the UAE</span>
+          <select id="e-op">
+            <option value="unconfirmed" data-ar="بانتظار التأكيد">To confirm</option>
+            <option value="chemical_formulation_blending" data-ar="تركيب وخلط المواد الكيميائية">Chemical Formulation &amp; Blending</option>
+            <option value="machining_assembly_testing" data-ar="التشغيل الدقيق والتجميع والاختبار">Precision Machining, Assembly &amp; Testing</option>
+            <option value="extrusion_fabrication" data-ar="البثق وتصنيع الهياكل">Extrusion &amp; Structural Fabrication</option>
+            <option value="roasting_conching_processing" data-ar="التحميص وعجن الشوكولاتة وتصنيع الأغذية">Roasting, Conching &amp; Food Processing</option>
+            <option value="substantial_manufacturing" data-ar="التصنيع المتكامل">General Full Manufacturing</option>
+            <option value="simple_repackaging_labeling" data-ar="إعادة التعبئة ووضع الملصقات فقط (غير مؤهل)">Simple Repackaging &amp; Labeling Only (Not Eligible)</option>
+            <option value="simple_dilution_mixing" data-ar="التخفيف أو الخلط البسيط فقط (غير مؤهل)">Simple Dilution / Mixing Only (Not Eligible)</option>
+            <option value="simple_sorting_washing" data-ar="الفرز أو الغسل البسيط فقط (غير مؤهل)">Simple Sorting / Washing Only (Not Eligible)</option>
+            <option value="simple_assembly_disassembly" data-ar="التجميع أو التفكيك البسيط (غير مؤهل)">Basic Screwdriver Assembly / Disassembly (Not Eligible)</option>
+            <option value="simple_combining_sets" data-ar="جمع سلع مستوردة في مجموعات هدايا (غير مؤهل)">Combining Imported Items Into Gift Sets (Not Eligible)</option>
+            <option value="simple_preservation_freezing_drying" data-ar="التجميد أو التبريد أو التجفيف البسيط فقط (غير مؤهل)">Simple Freezing / Chilling / Drying Only (Not Eligible)</option>
+            <option value="simple_cutting_slicing_peeling" data-ar="التقطيع أو التقشير أو الطحن البسيط (غير مؤهل)">Simple Cutting / Slicing / Peeling / Grinding (Not Eligible)</option>
+            <option value="simple_painting_polishing_ironing" data-ar="الطلاء أو التلميع أو الكبس البسيط (غير مؤهل)">Simple Painting / Polishing / Pressing (Not Eligible)</option>
+            <option value="simple_slaughter_of_animals" data-ar="ذبح الحيوانات فقط (غير مؤهل)">Simple Slaughter of Animals (Not Eligible)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-ar="اسم المصدّر في الإمارات">UAE Exporter Name</span>
+          <input type="text" id="e-exporter" dir="auto" />
+        </label>
+        <label class="field">
+          <span data-ar="المنطقة الحرّة أو الصناعية">Free Zone / Industrial Park</span>
+          <input type="text" id="e-zone" dir="auto" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="edit-overlay" data-ar="إلغاء">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-shipment" data-ar="تطبيق وإعادة الحساب">Apply &amp; Recalculate</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: DROP BOM (CSV / EXCEL) OR PASTE WHATSAPP / INVOICE NOTE -->
+  <dialog class="overlay hidden" id="drop-overlay" aria-labelledby="drop-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="drop-title" data-ar="استيراد كشف تكلفة أو فاتورة أو رسالة واتساب">Import Any Product Cost Sheet, Invoice, or WhatsApp Note</h2>
+          <p class="muted" data-ar="يمكنك رفع ملفات إكسل متعددة الأوراق بعناوين عربية أو إنجليزية وعملات مختلفة، أو ملفات PDF وWord وJSON ومحادثات واتساب وصور الفواتير. إن غاب بلد المنشأ، يبقى الحقل معلّقاً لتؤكّده.">Drop ugly multi-tab Excel sheets (English or Arabic headers, mixed currencies), PDFs, Word docs, WhatsApp chats, JSON, or paper invoice photos. Blank countries are held for you, never guessed.</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="drop-overlay">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div id="upload-feedback" role="status" class="hidden"></div>
+        <label class="dropzone" id="file-dropzone">
+          <input type="file" class="sr-only" id="bom-file-input" aria-label="Choose a cost sheet or invoice" data-ar-label="اختر كشف تكلفة أو فاتورة" accept=".csv,.tsv,.xlsx,.xlsm,.pdf,.docx,.txt,.eml,.json,.jpg,.jpeg,.png,.webp" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div><strong data-ar="أفلت ملف Excel أو CSV أو PDF أو Word أو JSON أو محادثة واتساب نصية. صور الفواتير تتطلب الاستخراج الخارجي.">Drop Excel, CSV, PDF, Word, WhatsApp .txt, JSON, or invoice photo with external extraction</strong> <span data-ar="أو اختر ملفاً من جهازك">or click to browse</span></div>
+          <span class="muted" data-ar="يقرأ العناوين العربية والإنجليزية ويتجاوز صفوف الإجماليات ويحوّل الدولار واليورو واليوان والروبية الهندية والجنيه الإسترليني إلى الدرهم.">Auto-finds header rows, skips Subtotal/Total rows, converts USD/EUR/CNY/INR/GBP to AED, and reads English + Arabic</span>
+        </label>
+
+        <div class="divider-label"><span data-ar="أو الصق نصّاً من واتساب أو البريد بالعربية أو الإنجليزية">OR PASTE ENGLISH / ARABIC WHATSAPP OR EMAIL TEXT</span></div>
+
+        <textarea id="messy-note-input" aria-label="English or Arabic shipment note" data-ar-label="رسالة شحن بالعربية أو الإنجليزية" dir="auto" rows="5" placeholder="Example: Shipping skincare serum code 3304.99 to Mumbai India, FOB AED 580,000. Peptide base €42k from France; Pump bottles $32k from Ningbo; Oud oil AED 54k from UAE..." data-ar-placeholder="شحنة مصل للبشرة HS ٣٣٠٤٩٩٩٠ إلى الهند. قيمة التصدير ٥٨٠٬٠٠٠ درهم. اكتب كل مكوّن ورمزه وبلد منشئه وتكلفته في سطر مستقل."></textarea>
+
+        <div class="row-between">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="use-live-llm" />
+            <span data-ar="السماح بالاستخراج الخارجي عند توفّره">External extraction (opt in when configured)</span>
+          </label>
+          <button class="btn btn-ghost btn-sm" id="btn-sample-note" data-ar="تجربة رسالة عربية">Fill Arabic/English Sample</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="drop-overlay" data-ar="إلغاء">Cancel</button>
+        <button class="btn btn-primary" id="btn-parse-note" data-ar="قراءة الرسالة وفحص المنشأ">Read &amp; Check Origin</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: CONNECT AI / DEVELOPER API / OPEN RULE-PACKS -->
+  <dialog class="overlay hidden" id="protocol-overlay" aria-labelledby="protocol-title">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="protocol-title" data-ar="ربط المساعدات الذكية وبرامج الشحن وقواعد الاتفاقيات">Connect AI Assistants, Shipping Software &amp; Open Treaty Rules</h2>
+          <p class="muted" data-ar="اربط OriginBridge بمنصات ChatGPT أو Claude أو CargoWise أو SAP أو Odoo، أو استضفه على سحابتك الخاصة في الإمارات.">Plug OriginBridge into ChatGPT, Claude, CargoWise, SAP, Odoo, or host privately in your own UAE cloud.</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="protocol-overlay">✕</button>
+      </div>
+      <div class="modal-tabs" role="group" aria-label="Integration options" data-ar-label="طرق الربط">
+        <button class="mtab active" data-ptab="mcp" data-ar="ربط المساعد الذكي (MCP)">ChatGPT / Claude Plug-In (MCP)</button>
+        <button class="mtab" data-ptab="rest" data-ar="واجهة البرمجة والاستضافة">Web API &amp; Self-Host</button>
+        <button class="mtab" data-ptab="rulepack" data-ar="ملفات قواعد الاتفاقيات (JSON)">Open Treaty Rule-Packs (JSON)</button>
+      </div>
+      <div class="modal-body" id="protocol-body" tabindex="0" role="region" aria-label="Integration instructions" data-ar-label="تعليمات الربط"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: STANDALONE DIGITAL SEAL VERIFIER -->
+  <dialog class="overlay hidden" id="verifier-overlay" aria-labelledby="verifier-title">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="verifier-title" data-ar="التحقق من إيصال المنشأ">Verify an Origin Receipt</h2>
+          <p class="muted" data-ar="طابق ملفاً محفوظاً مع الإيصال والمفتاح العام. يقتصر التحقق على سلامة المحتوى.">Check a saved dossier against its receipt and public key. Verification covers integrity only.</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="verifier-overlay">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div id="verify-banner" role="status" class="hidden"></div>
+        <div class="two-col">
+          <label class="field">
+            <span data-ar="ملخّص أدلة المنشأ بالنص الأصلي">Origin Evidence Summary</span>
+            <textarea id="v-dossier" dir="auto" rows="12" class="mono" placeholder="Sign a qualifying shipment to load it here, or paste any saved summary..." data-ar-placeholder="وقّع مسوّدة مؤهلة لعرضها هنا، أو الصق الملخّص المحفوظ بنصّه الأصلي."></textarea>
+          </label>
+          <div class="stack">
+            <label class="field">
+              <span data-ar="إيصال التوقيع الرقمي (JSON)">Digital Signature Receipt (JSON)</span>
+              <textarea id="v-receipt" dir="ltr" rows="7" class="mono"></textarea>
+            </label>
+            <label class="field">
+              <span data-ar="مفتاح التحقق العام">Public Verification Key</span>
+              <input type="text" id="v-pubkey" dir="ltr" class="mono" />
+            </label>
+            <label class="field">
+              <span data-ar="البصمة المتوقعة لكشف التكلفة">Expected Cost-Sheet Fingerprint</span>
+              <input type="text" id="v-bomhash" dir="ltr" class="mono" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btn-modal-tamper" data-ar="تغيير رقم لاختبار العبث">Edit 1 Digit (Tamper Test)</button>
+        <button class="btn btn-primary" id="btn-modal-verify" data-ar="التحقق من الختم">Verify Digital Seal</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: PRODUCT CODE CHECK & EXCLUSION GUARD -->
+  <dialog class="overlay hidden" id="triage-overlay" aria-labelledby="triage-title">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="triage-title" data-ar="فحص رمز السلعة والاستثناءات">Product Code Check &amp; Excluded-Item Guard</h2>
+          <p class="muted" data-ar="اكتب وصف السلعة بالعربية أو الإنجليزية لعرض الرموز المحتملة والاستثناءات والحصص. يقتصر البحث على أمثلة الدليل.">Type any product in plain English to see matching customs codes and catch excluded items or import quotas before shipping.</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="triage-overlay">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <div class="row-gap triage-search">
+          <input type="text" id="triage-query" aria-label="Product description" data-ar-label="وصف السلعة" dir="auto" style="flex:1; height:36px; padding:0 12px; border-radius:7px; border:1px solid var(--hairline-strong); font:inherit;" placeholder="e.g. skincare serum, lip balm, aluminium window frames, air conditioning chiller..." data-ar-placeholder="مثل مصل للبشرة أو مرطّب شفاه أو إطارات ألمنيوم أو مبرّد تكييف" />
+          <select id="triage-corridor" aria-label="Product code destination" data-ar-label="بلد الوجهة لفحص الرمز" style="height:36px; padding:0 10px; border-radius:7px; border:1px solid var(--hairline-strong); font:inherit;">
+            <option value="UAE-IN" data-ar="الإمارات ← الهند">UAE → India</option>
+            <option value="UAE-AU" data-ar="الإمارات ← أستراليا">UAE → Australia</option>
+            <option value="UAE-TR" data-ar="الإمارات ← تركيا">UAE → Türkiye</option>
+            <option value="UAE-ID" data-ar="الإمارات ← إندونيسيا">UAE → Indonesia</option>
+          </select>
+          <button class="btn btn-primary" id="btn-run-triage" data-ar="فحص الرمز">Check Product Code</button>
+        </div>
+        <div class="row-gap">
+          <span class="muted" style="font-size:11.5px;" data-ar="أمثلة سريعة">Quick test:</span>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="botanical skincare serum and lip balm" data-ar="العناية بالبشرة ومرطّب الشفاه">Skincare vs Lip Balm</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="HVAC control valve vs packaged air conditioning chiller" data-ar="الصمامات ومبرّدات التكييف">Valves vs AC Chiller</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="aluminium curtain wall frames" data-ar="إطارات الألمنيوم">Aluminium Frames</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="gold jewellery and platinum alloy" data-ar="حصص الذهب والبلاتين">Gold &amp; Platinum Quotas</button>
+          <button class="btn btn-ghost btn-xs triage-chip" data-q="LDPE polymer resin" data-ar="حصة راتنج البلاستيك">Plastic Resin Quota</button>
+        </div>
+        <div id="triage-results" aria-live="polite" class="stack"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: AUTONOMOUS TRADE-RESCUE AGENT & LIVE WHATSAPP DESK -->
+  <dialog class="overlay hidden" id="agent-desk-overlay" aria-labelledby="agent-desk-title">
+    <div class="modal modal-xl">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="agent-desk-title" data-ar="وكيل واتساب · تجربة المتصفح">WhatsApp agent · Browser demo</h2>
+          <p class="muted" data-ar="اختر شحنة واعتمد المستلم وراجع الردّ. لا تُرسل رسائل خارجية.">Choose a shipment, approve the recipient and review the reply. No external messages.</p>
+        </div>
+        <div class="row-gap">
+          <button class="btn btn-ghost btn-xs" id="btn-agent-new-case" data-ar="شحنة أخرى">Another shipment</button>
+          <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="agent-desk-overlay">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="agent-desk-body" style="padding:14px 18px; overflow:hidden;"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: BLIND ACCURACY TEST VS GPT-6.3-ASTRA -->
+  <dialog class="overlay hidden" id="benchmark-overlay" aria-labelledby="bm-title">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 tabindex="-1" id="bm-title" data-ar="المقارنة المحفوظة">Saved comparison</h2>
+          <p class="muted" id="bm-sub" data-ar="تضمّ المقارنة الأصلية عشر حالات من الإصدار b63f6c4. تُعرض نتائجها التاريخية بمعزل عن الفحوص الآلية الحالية.">Original ten-case comparison from b63f6c4. Historical results are separate from current automated checks.</p>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close dialog" data-ar-label="إغلاق النافذة" data-close="benchmark-overlay">✕</button>
+      </div>
+      <div class="modal-tabs" id="bm-tabs" role="group" aria-label="Comparison and validation" data-ar-label="المقارنة والتحقق">
+        <button class="btab" data-view="saved" aria-controls="bm-body" data-ar="الاختبار المحفوظ">Saved test</button>
+        <button class="btab" data-view="rulings" aria-controls="bm-body" data-ar="أحكام سابقة">Historical rulings</button>
+        <button class="btab" data-view="current" aria-controls="bm-body" data-ar="الفحوص الحالية">Current checks</button>
+      </div>
+      <div class="modal-body stack" id="bm-body" tabindex="0" role="region" aria-labelledby="bm-title"></div>
+    </div>
+  </dialog>
+
+  <script src="/static/numbers.js"></script>
+  <script src="/static/workspace/language.js"></script>
+  <script src="/static/workspace/app.js"></script>
+</body>
+</html>

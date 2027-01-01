@@ -9,7 +9,15 @@ from cepa.models import ShipmentInput
 def test_cross_market_reclassification():
     data = run_cepa_agent(fixture("C01"))
     rows = {r["corridor"]: r for r in data["radar"]["corridors"]}
-    assert len(rows) == 2 and len(data["radar"]["research_only"]) == 24
+    assert len(rows) == 20 and len(data["radar"]["signed_pending"]) == 6
+    assert [r["corridor"] for r in rows.values() if r["coverage_tier"] == "SCHEDULE_SCREEN"] == ["UAE-IN"]
+    assert all(row["shipment_screen"] for row in rows.values())
+    for key, row in rows.items():
+        if key != "UAE-IN":
+            assert row["confirmed_code"] is None and row["effective_cepa_rate_pct"] is None
+            assert row["duty_at_stake_aed"] is None and row["qualifies_now"] is None
+            assert row["status"] == "RECLASSIFY_FOR_MARKET" and row["shipment_scope"] is None
+    assert all(row["planning"]["corridor"] == key for key, row in rows.items())
     assert rows["UAE-IN"]["status"] == "DOES_NOT_QUALIFY"
     assert rows["UAE-AU"]["status"] == "RECLASSIFY_FOR_MARKET"
     assert rows["UAE-AU"]["candidate_lines"] == ["33049900"]

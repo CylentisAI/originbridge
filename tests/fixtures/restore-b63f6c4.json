@@ -1,0 +1,2422 @@
+{
+ "suppliers": [
+  {
+   "supplier_id": "AE-CAPACO-JAFZA",
+   "name": "CAPACO (Caps & Closures Manufacturing)",
+   "country": "AE",
+   "zone_or_city": "JAFZA South, Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "cosmetic_packaging",
+    "plastic_caps_closures",
+    "rigid_plastic_bottles"
+   ],
+   "hs_prefixes": [
+    "3923"
+   ],
+   "specialties": [
+    "Clean-room precision caps & closures",
+    "HEPA-filtered injection molding",
+    "Personal care & food closures"
+   ],
+   "website": "https://capaco.ae",
+   "source_note": "Verified JAFZA South manufacturer; indicative cost delta vs East Asia import until RFQ quote.",
+   "indicative_price_delta_pct": 6.0,
+   "estimated_lead_time_days": 14,
+   "moq_tier": "Mid-volume SME (10,000+ units)"
+  },
+  {
+   "supplier_id": "AE-MPI-DIP",
+   "name": "Modern Plastic Industry LLC",
+   "country": "AE",
+   "zone_or_city": "Dubai Investments Park (DIP), Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "cosmetic_packaging",
+    "rigid_plastic_bottles",
+    "plastic_caps_closures"
+   ],
+   "hs_prefixes": [
+    "3923"
+   ],
+   "specialties": [
+    "PET/HDPE cosmetic bottles & jars",
+    "Custom injection-molded caps & closures",
+    "UAE-origin CoO eligible"
+   ],
+   "website": "https://www.madeinuae.org",
+   "source_note": "Verified Dubai DIP rigid plastics converter; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 7.5,
+   "estimated_lead_time_days": 12,
+   "moq_tier": "SME-friendly (5,000+ units)"
+  },
+  {
+   "supplier_id": "AE-BERICAP-JAFZA",
+   "name": "Bericap Middle East FZE",
+   "country": "AE",
+   "zone_or_city": "JAFZA, Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "cosmetic_packaging",
+    "plastic_caps_closures",
+    "food_packaging"
+   ],
+   "hs_prefixes": [
+    "3923"
+   ],
+   "specialties": [
+    "Dispensing closures & flip-top caps",
+    "Tamper-evident beverage & personal care closures"
+   ],
+   "website": "https://www.bericap.com",
+   "source_note": "Verified JAFZA closure plant; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 8.0,
+   "estimated_lead_time_days": 18,
+   "moq_tier": "Commercial / Scale (25,000+ units)"
+  },
+  {
+   "supplier_id": "AE-IPP-NIP",
+   "name": "Integrated Plastics Packaging (Lutfi Group)",
+   "country": "AE",
+   "zone_or_city": "National Industries Park / JAFZA, Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "food_packaging",
+    "flexible_barrier_packaging"
+   ],
+   "hs_prefixes": [
+    "3920",
+    "3921",
+    "3923",
+    "4819"
+   ],
+   "specialties": [
+    "High-barrier flexible laminates & pouches",
+    "Confectionery & food-safe packaging films"
+   ],
+   "website": "https://www.ippl.ae",
+   "source_note": "Verified Dubai National Industries Park converter; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 5.5,
+   "estimated_lead_time_days": 15,
+   "moq_tier": "SME-friendly (5,000+ pouches / rollstock)"
+  },
+  {
+   "supplier_id": "AE-ENPI-DXB",
+   "name": "ENPI Group (Emirates National Plastic Industries)",
+   "country": "AE",
+   "zone_or_city": "Dubai / Sharjah Industrial Corridor, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "food_packaging",
+    "flexible_barrier_packaging",
+    "rigid_plastic_bottles"
+   ],
+   "hs_prefixes": [
+    "3920",
+    "3923"
+   ],
+   "specialties": [
+    "PET preforms & thermoformed containers",
+    "Custom printed barrier films & pouches"
+   ],
+   "website": "https://enpigroup.com",
+   "source_note": "Verified UAE packaging manufacturer; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 6.5,
+   "estimated_lead_time_days": 16,
+   "moq_tier": "Mid-volume SME"
+  },
+  {
+   "supplier_id": "AE-NUPLAS-JAFZA",
+   "name": "Nuplas Industries",
+   "country": "AE",
+   "zone_or_city": "JAFZA, Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "food_packaging",
+    "flexible_barrier_packaging"
+   ],
+   "hs_prefixes": [
+    "3920",
+    "3923",
+    "7607"
+   ],
+   "specialties": [
+    "GMP/HACCP certified barrier foils & BOPP films",
+    "Thermoformed food & cosmetic packs"
+   ],
+   "website": "https://nuplas-uae.com",
+   "source_note": "Verified JAFZA GMP-certified packaging manufacturer; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 7.0,
+   "estimated_lead_time_days": 15,
+   "moq_tier": "Mid-volume SME"
+  },
+  {
+   "supplier_id": "AE-STERLING-DIP",
+   "name": "Sterling Perfumes Industries LLC",
+   "country": "AE",
+   "zone_or_city": "Dubai Investments Park 2 (DIP 2), Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "fragrance_oils_actives",
+    "cosmetic_formulation"
+   ],
+   "hs_prefixes": [
+    "3302",
+    "3303",
+    "3304"
+   ],
+   "specialties": [
+    "Fragrance compounding & essential oil blends",
+    "Personal care bulk formulation in UAE"
+   ],
+   "website": "https://www.sterlingparfums.com",
+   "source_note": "Verified DIP 2 manufacturer; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 5.0,
+   "estimated_lead_time_days": 14,
+   "moq_tier": "SME & Mid-market"
+  },
+  {
+   "supplier_id": "AE-RASASI-DIC",
+   "name": "Rasasi Perfumes Manufacturing LLC",
+   "country": "AE",
+   "zone_or_city": "Dubai Industrial City (DIC), Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "fragrance_oils_actives",
+    "cosmetic_formulation"
+   ],
+   "hs_prefixes": [
+    "3302",
+    "3303"
+   ],
+   "specialties": [
+    "Fragrance oil compounding & aromatics",
+    "Dubai Industrial City manufacturing facility"
+   ],
+   "website": "https://www.rasasi.com",
+   "source_note": "Verified DIC manufacturer; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 6.0,
+   "estimated_lead_time_days": 21,
+   "moq_tier": "Commercial"
+  },
+  {
+   "supplier_id": "AE-GULF-EXTRUSIONS",
+   "name": "Gulf Extrusions Co. LLC (Al Ghurair Group)",
+   "country": "AE",
+   "zone_or_city": "Jebel Ali / JAFZA Corridor, Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "aluminum_extrusions",
+    "structural_profiles",
+    "metal_enclosures"
+   ],
+   "hs_prefixes": [
+    "7604",
+    "7608",
+    "7610"
+   ],
+   "specialties": [
+    "Architectural & industrial aluminium profiles",
+    "Anodized & powder-coated extrusions from UAE billet"
+   ],
+   "website": "https://www.gulfex.com",
+   "source_note": "Verified Jebel Ali aluminium extruder sourcing UAE primary metal; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 4.5,
+   "estimated_lead_time_days": 14,
+   "moq_tier": "SME & Industrial (2+ tonnes)"
+  },
+  {
+   "supplier_id": "AE-TALEX-KEZAD",
+   "name": "TALEX (Taweelah Aluminium Extrusion Co.)",
+   "country": "AE",
+   "zone_or_city": "KEZAD (Khalifa Economic Zones Abu Dhabi), UAE",
+   "make_in_uae": true,
+   "categories": [
+    "aluminum_extrusions",
+    "structural_profiles",
+    "hvac_components"
+   ],
+   "hs_prefixes": [
+    "7604",
+    "7608",
+    "7610"
+   ],
+   "specialties": [
+    "Precision industrial & automotive extrusions",
+    "Direct EGA UAE hot-metal integration"
+   ],
+   "website": "https://www.talex.ae",
+   "source_note": "Verified KEZAD aluminium extruder; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 5.0,
+   "estimated_lead_time_days": 18,
+   "moq_tier": "Industrial"
+  },
+  {
+   "supplier_id": "AE-DUCAB-JAFZA",
+   "name": "Ducab / Ducab Metals Business (DMB)",
+   "country": "AE",
+   "zone_or_city": "JAFZA & KEZAD, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "copper_windings_cable",
+    "electrical_components",
+    "aluminum_extrusions"
+   ],
+   "hs_prefixes": [
+    "7408",
+    "7413",
+    "7605",
+    "8544"
+   ],
+   "specialties": [
+    "EC-grade copper rod & windings",
+    "Aluminium conductors & low/medium voltage cable assemblies"
+   ],
+   "website": "https://www.ducab.com",
+   "source_note": "Verified Make-it-in-the-Emirates flagship manufacturer; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 4.0,
+   "estimated_lead_time_days": 12,
+   "moq_tier": "SME & Industrial"
+  },
+  {
+   "supplier_id": "AE-LEMINAR-DIC",
+   "name": "Leminar Industries / Leminar Coils (Al Shirawi Group)",
+   "country": "AE",
+   "zone_or_city": "Dubai Industrial City (DIC), Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "hvac_components",
+    "metal_enclosures",
+    "valve_assemblies"
+   ],
+   "hs_prefixes": [
+    "8415",
+    "8419",
+    "8481",
+    "7308"
+   ],
+   "specialties": [
+    "HVAC coils, coated heat exchangers & dampers",
+    "Flow-control & sheet-metal HVAC housings"
+   ],
+   "website": "https://www.leminarindustries.com",
+   "source_note": "Verified DIC HVAC manufacturer; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 5.5,
+   "estimated_lead_time_days": 14,
+   "moq_tier": "SME & Project"
+  },
+  {
+   "supplier_id": "AE-HIDAYATH-DIC",
+   "name": "Hidayath Heavy Industry LLC",
+   "country": "AE",
+   "zone_or_city": "Dubai Industrial City (DIC), Dubai, UAE",
+   "make_in_uae": true,
+   "categories": [
+    "valve_assemblies",
+    "metal_enclosures",
+    "structural_profiles"
+   ],
+   "hs_prefixes": [
+    "7307",
+    "7326",
+    "7610",
+    "8481"
+   ],
+   "specialties": [
+    "Stainless steel & alloy precision fabrication",
+    "Industrial valve manifolds, flanges & enclosures"
+   ],
+   "website": "https://www.hidayath.com",
+   "source_note": "Verified DIC stainless/metal fabricator; indicative cost delta until RFQ quote.",
+   "indicative_price_delta_pct": 6.5,
+   "estimated_lead_time_days": 16,
+   "moq_tier": "SME & Project"
+  },
+  {
+   "supplier_id": "IN-SHUBH-AHM",
+   "name": "Shubh Propack Pvt. Ltd.",
+   "country": "IN",
+   "zone_or_city": "Ahmedabad, Gujarat, India",
+   "make_in_uae": false,
+   "categories": [
+    "cosmetic_packaging",
+    "rigid_plastic_bottles",
+    "plastic_caps_closures"
+   ],
+   "hs_prefixes": [
+    "3923"
+   ],
+   "specialties": [
+    "Airless cosmetic pump bottles & lotion dispensers",
+    "PET/HDPE cosmetic jars (counts as originating under UAE–India bilateral cumulation)"
+   ],
+   "website": "https://www.shubhpack.com",
+   "source_note": "Verified Gujarat cosmetic packaging exporter; qualifies via UAE–India CEPA Art. 3.7 bilateral cumulation.",
+   "indicative_price_delta_pct": 3.0,
+   "estimated_lead_time_days": 18,
+   "moq_tier": "SME-friendly (5,000+ units)"
+  },
+  {
+   "supplier_id": "IN-RADCOM-MUM",
+   "name": "Radcom Packaging Pvt. Ltd.",
+   "country": "IN",
+   "zone_or_city": "Vasai / Mumbai, Maharashtra, India",
+   "make_in_uae": false,
+   "categories": [
+    "cosmetic_packaging",
+    "rigid_plastic_bottles",
+    "plastic_caps_closures"
+   ],
+   "hs_prefixes": [
+    "3923"
+   ],
+   "specialties": [
+    "PET/HDPE skincare bottles, sprayers & lotion pumps",
+    "Direct Nhava Sheva–Jebel Ali sea corridor (3–4 days transit)"
+   ],
+   "website": "https://www.radcompackaging.com",
+   "source_note": "Verified Mumbai packaging exporter; qualifies via UAE–India CEPA Art. 3.7 bilateral cumulation.",
+   "indicative_price_delta_pct": 2.5,
+   "estimated_lead_time_days": 15,
+   "moq_tier": "SME-friendly (5,000+ units)"
+  },
+  {
+   "supplier_id": "IN-EPL-MUM",
+   "name": "EPL Limited (formerly Essel Propack)",
+   "country": "IN",
+   "zone_or_city": "Mumbai, Maharashtra, India",
+   "make_in_uae": false,
+   "categories": [
+    "cosmetic_packaging",
+    "flexible_barrier_packaging"
+   ],
+   "hs_prefixes": [
+    "3923"
+   ],
+   "specialties": [
+    "Laminated skincare & beauty tubes",
+    "Barrier cosmetic packaging at global quality specs"
+   ],
+   "website": "https://www.eplglobal.com",
+   "source_note": "Verified Indian listed tube manufacturer; qualifies via UAE–India CEPA bilateral cumulation.",
+   "indicative_price_delta_pct": 3.5,
+   "estimated_lead_time_days": 21,
+   "moq_tier": "Mid-volume to Enterprise"
+  },
+  {
+   "supplier_id": "IN-LTVALVES-CHN",
+   "name": "L&T Valves Limited",
+   "country": "IN",
+   "zone_or_city": "Chennai / Coimbatore, India",
+   "make_in_uae": false,
+   "categories": [
+    "valve_assemblies",
+    "brass_steel_castings"
+   ],
+   "hs_prefixes": [
+    "8481",
+    "7325",
+    "7419"
+   ],
+   "specialties": [
+    "Industrial valve bodies, castings & trim sets",
+    "Qualifies via UAE–India CEPA Art. 3.7 bilateral cumulation"
+   ],
+   "website": "https://www.lntvalves.com",
+   "source_note": "Verified Indian valve manufacturer; qualifies via UAE–India CEPA bilateral cumulation.",
+   "indicative_price_delta_pct": 4.0,
+   "estimated_lead_time_days": 21,
+   "moq_tier": "Commercial / Industrial"
+  },
+  {
+   "supplier_id": "IN-UFLEX-NOIDA",
+   "name": "UFlex Limited",
+   "country": "IN",
+   "zone_or_city": "Noida / Gujarat, India",
+   "make_in_uae": false,
+   "categories": [
+    "food_packaging",
+    "flexible_barrier_packaging"
+   ],
+   "hs_prefixes": [
+    "3920",
+    "3923"
+   ],
+   "specialties": [
+    "High-barrier chocolate & coffee pouches",
+    "Aseptic & specialty flexible laminates"
+   ],
+   "website": "https://www.uflexltd.com",
+   "source_note": "Verified Indian flexible packaging exporter; qualifies via UAE–India CEPA bilateral cumulation.",
+   "indicative_price_delta_pct": 2.0,
+   "estimated_lead_time_days": 18,
+   "moq_tier": "Mid-volume SME"
+  },
+  {
+   "supplier_id": "AU-AUSTRALIAN-BOTANICALS",
+   "name": "Native Extracts / Australian Botanical Ingredients",
+   "country": "AU",
+   "zone_or_city": "New South Wales / Queensland, Australia",
+   "make_in_uae": false,
+   "categories": [
+    "fragrance_oils_actives",
+    "cosmetic_formulation"
+   ],
+   "hs_prefixes": [
+    "1302",
+    "3301",
+    "3302"
+   ],
+   "specialties": [
+    "Australian botanical skincare actives & essential oils",
+    "Counts as originating under Australia–UAE CEPA bilateral accumulation"
+   ],
+   "website": "https://www.austrade.gov.au",
+   "source_note": "Representative Australian botanical export cluster; verify supplier CoO under Australia–UAE CEPA Annex 3B/3C.",
+   "indicative_price_delta_pct": 8.0,
+   "estimated_lead_time_days": 20,
+   "moq_tier": "SME-friendly"
+  },
+  {
+   "supplier_id": "AU-BRADKEN-VALVES",
+   "name": "Bradken / Australian Precision Foundry Cluster",
+   "country": "AU",
+   "zone_or_city": "Newcastle, NSW / Brisbane, QLD, Australia",
+   "make_in_uae": false,
+   "categories": [
+    "valve_assemblies",
+    "brass_steel_castings",
+    "metal_enclosures"
+   ],
+   "hs_prefixes": [
+    "7325",
+    "7419",
+    "8481"
+   ],
+   "specialties": [
+    "High-grade alloy valve castings & wear parts",
+    "Qualifies under Australia–UAE CEPA bilateral accumulation"
+   ],
+   "website": "https://www.bradken.com",
+   "source_note": "Verified Australian foundry; qualifies under Australia–UAE CEPA bilateral accumulation.",
+   "indicative_price_delta_pct": 9.0,
+   "estimated_lead_time_days": 24,
+   "moq_tier": "Industrial"
+  }
+ ],
+ "markets": [
+  "UAE-IN",
+  "UAE-AU",
+  "UAE-TR",
+  "UAE-ID",
+  "UAE-KR",
+  "UAE-MY",
+  "UAE-VN",
+  "UAE-CL",
+  "UAE-NZ",
+  "UAE-JO",
+  "UAE-RS",
+  "UAE-MU",
+  "UAE-CR",
+  "UAE-GE",
+  "UAE-KH",
+  "UAE-AZ",
+  "UAE-UA",
+  "UAE-IL",
+  "UAE-EAEU",
+  "UAE-CD"
+ ],
+ "pending": [
+  "UAE-KE",
+  "UAE-PH",
+  "UAE-NG",
+  "UAE-GA",
+  "UAE-SL",
+  "UAE-CF"
+ ],
+ "tools": [
+  "check_cepa_origin",
+  "optimize_local_swap",
+  "find_uae_suppliers",
+  "draft_bilingual_rfq",
+  "sign_openorigin_dossier",
+  "verify_openorigin_receipt",
+  "scan_all_cepa_corridors",
+  "audit_export_doc_pack",
+  "stress_test_origin_drift",
+  "triage_hs_code"
+ ],
+ "resources": [
+  "openorigin://rulepacks/uae-cepa-2027",
+  "openorigin://suppliers/uae-verified"
+ ],
+ "scenarios": {
+  "skincare_india": {
+   "shipment_id": "DXB-IN-3304-01",
+   "exporter_name": "Al Noor Botanics LLC (Sample SME)",
+   "exporter_zone": "Dubai Investments Park (DIP), Dubai, UAE",
+   "destination_corridor": "UAE-IN",
+   "product_name": "Desert Botanical Brightening Serum (50ml)",
+   "product_hs_code": "3304.99",
+   "fob_value_aed": 650000.0,
+   "ex_works_value_aed": 620000.0,
+   "direct_labor_aed": 62000.0,
+   "direct_overhead_aed": 44000.0,
+   "manufacturing_operation": "chemical_formulation_blending",
+   "annual_shipments": 12,
+   "has_trq_authorization": false,
+   "incoterm": "FOB",
+   "consignee_name": "Veda Botanics Retail Pvt Ltd (Mumbai)",
+   "declared_net_weight_kg": 1240.0,
+   "third_country_transit": false,
+   "transit_country": "",
+   "transit_under_customs_control": true,
+   "transit_non_manipulation_cert": true,
+   "third_party_invoicing_declared": false,
+   "bom_lines": [
+    {
+     "line_id": "BOM-01",
+     "description": "Botanical Active Peptide Complex (proprietary formula)",
+     "hs_code": "2936.90",
+     "category": "cosmetic_formulation",
+     "origin_country": "FR",
+     "supplier_name": "Provence Actives SAS (France)",
+     "cost_aed": 175000.0,
+     "currency": "EUR",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #FR-8821",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-02",
+     "description": "Emulsifier & Stabilizer Base Polymers",
+     "hs_code": "3402.42",
+     "category": "cosmetic_formulation",
+     "origin_country": "DE",
+     "supplier_name": "RheinChem GmbH (Germany)",
+     "cost_aed": 135000.0,
+     "currency": "EUR",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #DE-4410",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-03",
+     "description": "Oud & Neroli Fragrance Oil Compound",
+     "hs_code": "3302.90",
+     "category": "fragrance_oils_actives",
+     "origin_country": "AE",
+     "supplier_name": "Sterling Perfumes Industries (DIP 2, Dubai)",
+     "cost_aed": 54000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "UAE Supplier Decl #AE-901",
+     "swappable": false,
+     "declaration_expiry_date": "2027-09-30"
+    },
+    {
+     "line_id": "BOM-04",
+     "description": "50ml Airless PET Bottles, Lotion Pumps & Outer Closures",
+     "hs_code": "3923.30",
+     "category": "cosmetic_packaging",
+     "origin_country": "CN",
+     "supplier_name": "Ningbo Eastern Pack Co. (China)",
+     "cost_aed": 118000.0,
+     "currency": "CNY",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #CN-2026-559",
+     "swappable": true,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-05",
+     "description": "Printed Retail Cartons & Bilingual Labels",
+     "hs_code": "4819.20",
+     "category": "food_packaging",
+     "origin_country": "AE",
+     "supplier_name": "Dubai Packaging Press LLC (Al Quoz)",
+     "cost_aed": 26000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "UAE Supplier Decl #AE-318",
+     "swappable": false,
+     "declaration_expiry_date": "2027-01-18"
+    }
+   ],
+   "supporting_docs": [
+    {
+     "doc_id": "INV-DXB-3304",
+     "doc_type": "commercial_invoice",
+     "text": "Commercial Invoice INV-DXB-3304 · FOB Jebel Ali · AED 650,000 · HS 3304.99.90.",
+     "referenced_line_ids": [],
+     "doc_hs_code": "3304.99.90",
+     "doc_value_aed": 650000.0,
+     "doc_net_weight_kg": null,
+     "doc_incoterm": "FOB",
+     "doc_consignee": "Veda Botanics Retail Pvt Ltd (Mumbai)",
+     "doc_expiry_date": null,
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    },
+    {
+     "doc_id": "PKL-DXB-3304",
+     "doc_type": "packing_list",
+     "text": "Packing List PKL-DXB-3304 · 12,000 units · Net Weight 1,240.0 kg · UAE Origin Ready.",
+     "referenced_line_ids": [],
+     "doc_hs_code": "3304.99.90",
+     "doc_value_aed": null,
+     "doc_net_weight_kg": 1240.0,
+     "doc_incoterm": null,
+     "doc_consignee": "Veda Botanics Retail Pvt Ltd (Mumbai)",
+     "doc_expiry_date": null,
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    },
+    {
+     "doc_id": "BL-JEA-7721",
+     "doc_type": "bill_of_lading",
+     "text": "Ocean Bill of Lading BL-JEA-7721 · Port of Loading: Jebel Ali → Nhava Sheva · Net 1,240.0 kg.",
+     "referenced_line_ids": [],
+     "doc_hs_code": "3304.99.90",
+     "doc_value_aed": null,
+     "doc_net_weight_kg": 1240.0,
+     "doc_incoterm": "FOB",
+     "doc_consignee": "Veda Botanics Retail Pvt Ltd (Mumbai)",
+     "doc_expiry_date": null,
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    },
+    {
+     "doc_id": "LC-BOM-9904",
+     "doc_type": "letter_of_credit",
+     "text": "Irrevocable Documentary Credit LC-BOM-9904 · Ceiling AED 650,000 · FOB Jebel Ali · CEPA CoO Required.",
+     "referenced_line_ids": [],
+     "doc_hs_code": null,
+     "doc_value_aed": 650000.0,
+     "doc_net_weight_kg": null,
+     "doc_incoterm": "FOB",
+     "doc_consignee": "Veda Botanics Retail Pvt Ltd (Mumbai)",
+     "doc_expiry_date": "2027-02-28",
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    }
+   ]
+  },
+  "valves_australia": {
+   "shipment_id": "DXB-AU-8481-02",
+   "exporter_name": "Gulf Flow Controls FZE (Sample SME)",
+   "exporter_zone": "JAFZA South, Dubai, UAE",
+   "destination_corridor": "UAE-AU",
+   "product_name": "Motorized Chilled-Water HVAC Control Valves (DN80)",
+   "product_hs_code": "8481.80",
+   "fob_value_aed": 820000.0,
+   "ex_works_value_aed": 790000.0,
+   "direct_labor_aed": 95000.0,
+   "direct_overhead_aed": 55000.0,
+   "manufacturing_operation": "machining_assembly_testing",
+   "annual_shipments": 8,
+   "has_trq_authorization": false,
+   "incoterm": "FOB",
+   "consignee_name": "",
+   "declared_net_weight_kg": null,
+   "third_country_transit": false,
+   "transit_country": "",
+   "transit_under_customs_control": true,
+   "transit_non_manipulation_cert": true,
+   "third_party_invoicing_declared": false,
+   "bom_lines": [
+    {
+     "line_id": "BOM-01",
+     "description": "Pre-machined Valve Body Assembly (Rough Cast)",
+     "hs_code": "8481.90",
+     "category": "valve_assemblies",
+     "origin_country": "CN",
+     "supplier_name": "Wenzhou Fluid Hardware Co. (China)",
+     "cost_aed": 260000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #CN-8481",
+     "swappable": true,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-02",
+     "description": "Electric Rotary Actuators & Control PCBs",
+     "hs_code": "8501.10",
+     "category": "electrical_components",
+     "origin_country": "JP",
+     "supplier_name": "Osaka Motion Systems (Japan)",
+     "cost_aed": 150000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #JP-1120",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-03",
+     "description": "Stainless Flange & Manifold Sub-Assembly",
+     "hs_code": "7307.21",
+     "category": "valve_assemblies",
+     "origin_country": null,
+     "supplier_name": "Hidayath Heavy Industry (DIC — CoO Missing)",
+     "cost_aed": 135000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": false,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "PO #DXB-774 (Origin field blank)",
+     "swappable": true,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-04",
+     "description": "Copper Power Harnesses & Glands",
+     "hs_code": "8544.42",
+     "category": "copper_windings_cable",
+     "origin_country": "AE",
+     "supplier_name": "Ducab Metals Business (JAFZA, Dubai)",
+     "cost_aed": 48000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "UAE Decl #DUC-204",
+     "swappable": false,
+     "declaration_expiry_date": null
+    }
+   ],
+   "supporting_docs": []
+  },
+  "chocolate_trap": {
+   "shipment_id": "DXB-IN-1806-03",
+   "exporter_name": "Crescent Confectionery Trading LLC (Sample SME)",
+   "exporter_zone": "Al Quoz Industrial Area, Dubai, UAE",
+   "destination_corridor": "UAE-IN",
+   "product_name": "Luxury Assorted Chocolate Gift Tins (500g)",
+   "product_hs_code": "1806.90",
+   "fob_value_aed": 400000.0,
+   "ex_works_value_aed": 380000.0,
+   "direct_labor_aed": 35000.0,
+   "direct_overhead_aed": 25000.0,
+   "manufacturing_operation": "simple_repackaging_labeling",
+   "annual_shipments": 10,
+   "has_trq_authorization": false,
+   "incoterm": "FOB",
+   "consignee_name": "",
+   "declared_net_weight_kg": null,
+   "third_country_transit": false,
+   "transit_country": "",
+   "transit_under_customs_control": true,
+   "transit_non_manipulation_cert": true,
+   "third_party_invoicing_declared": false,
+   "bom_lines": [
+    {
+     "line_id": "BOM-01",
+     "description": "Bulk Finished Couverture Chocolate Blocks",
+     "hs_code": "1806.20",
+     "category": "food_ingredients",
+     "origin_country": "BE",
+     "supplier_name": "Antwerp Cocoa Works (Belgium)",
+     "cost_aed": 190000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #BE-9902",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-02",
+     "description": "High-Barrier Foil Pouches & Embossed Gift Boxes",
+     "hs_code": "3923.29",
+     "category": "food_packaging",
+     "origin_country": "AE",
+     "supplier_name": "Integrated Plastics Packaging (Dubai)",
+     "cost_aed": 65000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "UAE Decl #IPP-441",
+     "swappable": false,
+     "declaration_expiry_date": null
+    }
+   ],
+   "supporting_docs": []
+  },
+  "aluminum_india": {
+   "shipment_id": "DXB-IN-7610-04",
+   "exporter_name": "Emirates Facade Systems LLC (Sample SME)",
+   "exporter_zone": "Dubai Industrial City (DIC), Dubai, UAE",
+   "destination_corridor": "UAE-IN",
+   "product_name": "Thermal-Break Architectural Aluminium Curtain Wall Frames",
+   "product_hs_code": "7610.10",
+   "fob_value_aed": 1100000.0,
+   "ex_works_value_aed": 1050000.0,
+   "direct_labor_aed": 125000.0,
+   "direct_overhead_aed": 75000.0,
+   "manufacturing_operation": "extrusion_fabrication",
+   "annual_shipments": 10,
+   "has_trq_authorization": false,
+   "incoterm": "FOB",
+   "consignee_name": "",
+   "declared_net_weight_kg": null,
+   "third_country_transit": false,
+   "transit_country": "",
+   "transit_under_customs_control": true,
+   "transit_non_manipulation_cert": true,
+   "third_party_invoicing_declared": false,
+   "bom_lines": [
+    {
+     "line_id": "BOM-01",
+     "description": "Raw 6063-T6 Architectural Aluminium Extrusion Profiles",
+     "hs_code": "7604.29",
+     "category": "aluminum_extrusions",
+     "origin_country": "CN",
+     "supplier_name": "Foshan Metal Extrusions Ltd (China)",
+     "cost_aed": 340000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #CN-7604",
+     "swappable": true,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-02",
+     "description": "Low-E Tempered Architectural Glazing Units",
+     "hs_code": "7008.00",
+     "category": "glass_glazing",
+     "origin_country": "DE",
+     "supplier_name": "EuroGlass AG (Germany)",
+     "cost_aed": 400000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "Inv #DE-7008",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-03",
+     "description": "EPDM Thermal Gaskets & Powder Coating (UAE)",
+     "hs_code": "4016.93",
+     "category": "structural_profiles",
+     "origin_country": "AE",
+     "supplier_name": "Dubai Industrial Coatings LLC (DIC)",
+     "cost_aed": 95000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "UAE Decl #DIC-119",
+     "swappable": false,
+     "declaration_expiry_date": null
+    }
+   ],
+   "supporting_docs": []
+  },
+  "carotar_audit": {
+   "shipment_id": "DXB-IN-CAROTAR-05",
+   "exporter_name": "Mirage Skincare FZE (Sample SME)",
+   "exporter_zone": "JAFZA, Dubai, UAE",
+   "destination_corridor": "UAE-IN",
+   "product_name": "Radiant Night Serum (50ml)",
+   "product_hs_code": "33049990",
+   "fob_value_aed": 800000.0,
+   "ex_works_value_aed": null,
+   "direct_labor_aed": 0.0,
+   "direct_overhead_aed": 0.0,
+   "manufacturing_operation": "chemical_formulation_blending",
+   "annual_shipments": 10,
+   "has_trq_authorization": false,
+   "incoterm": "FOB",
+   "consignee_name": "Lotus Skincare Distributors Pvt Ltd",
+   "declared_net_weight_kg": 1420.0,
+   "third_country_transit": false,
+   "transit_country": "",
+   "transit_under_customs_control": true,
+   "transit_non_manipulation_cert": true,
+   "third_party_invoicing_declared": false,
+   "bom_lines": [
+    {
+     "line_id": "BOM-01",
+     "description": "French Peptide Concentrate",
+     "hs_code": "2936.90",
+     "category": "cosmetic_formulation",
+     "origin_country": "FR",
+     "supplier_name": "Provence Actives",
+     "cost_aed": 289440.0,
+     "currency": "EUR",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "BOM upload",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-02",
+     "description": "German Polymer Stabilizer",
+     "hs_code": "3402.42",
+     "category": "cosmetic_formulation",
+     "origin_country": "DE",
+     "supplier_name": "RheinChem GmbH",
+     "cost_aed": 100500.0,
+     "currency": "EUR",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "BOM upload",
+     "swappable": false,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-11",
+     "description": "50ml Airless Cosmetic Pump Bottles (Local Distributor)",
+     "hs_code": "3923.30",
+     "category": "cosmetic_packaging",
+     "origin_country": "AE",
+     "supplier_name": "Al Salam Packaging Trading LLC",
+     "cost_aed": 140000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "BOM upload",
+     "swappable": true,
+     "declaration_expiry_date": null
+    },
+    {
+     "line_id": "BOM-12",
+     "description": "Oud & Rose Fragrance Compound",
+     "hs_code": "3302.90",
+     "category": "fragrance_oils_actives",
+     "origin_country": "AE",
+     "supplier_name": "Sterling Perfumes DIP 2",
+     "cost_aed": 55000.0,
+     "currency": "AED",
+     "cost_foreign": null,
+     "origin_verified": true,
+     "is_indirect_material": false,
+     "packaging_role": "none",
+     "weight_kg": null,
+     "sub_bom": [],
+     "custom_switch_premium_pct": null,
+     "source_reference": "BOM upload",
+     "swappable": false,
+     "declaration_expiry_date": "2027-01-12"
+    }
+   ],
+   "supporting_docs": [
+    {
+     "doc_id": "PK-449",
+     "doc_type": "packing_list",
+     "text": "Packing List #PK-449 · Supplier: Al Salam Packaging Trading LLC (Deira Warehouse). Item: 50ml Airless Cosmetic Pump Bottles (Ref BOM-11). Outer Carton Marking: Made in Ningbo, P.R.C.",
+     "referenced_line_ids": [
+      "BOM-11"
+     ],
+     "doc_hs_code": "3304.99.90",
+     "doc_value_aed": null,
+     "doc_net_weight_kg": 1420.0,
+     "doc_incoterm": null,
+     "doc_consignee": "Lotus Skincare Distributors Pvt Ltd",
+     "doc_expiry_date": null,
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    },
+    {
+     "doc_id": "INV-9912",
+     "doc_type": "commercial_invoice",
+     "text": "Commercial Invoice #INV-9912 · CIF Mumbai · AED 800,000 · Listed under HS 3304.10.00.",
+     "referenced_line_ids": [],
+     "doc_hs_code": "3304.10.00",
+     "doc_value_aed": 800000.0,
+     "doc_net_weight_kg": null,
+     "doc_incoterm": "CIF",
+     "doc_consignee": "Lotus Skincare Distributors Pvt Ltd",
+     "doc_expiry_date": null,
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    },
+    {
+     "doc_id": "BL-DXB-8812",
+     "doc_type": "bill_of_lading",
+     "text": "Bill of Lading #BL-DXB-8812 · Jebel Ali to Nhava Sheva · Declared Net Weight 1,385.0 kg.",
+     "referenced_line_ids": [],
+     "doc_hs_code": "3304.99.90",
+     "doc_value_aed": null,
+     "doc_net_weight_kg": 1385.0,
+     "doc_incoterm": "FOB",
+     "doc_consignee": "Lotus Skincare Distributor Ltd",
+     "doc_expiry_date": null,
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    },
+    {
+     "doc_id": "LC-MUM-7740",
+     "doc_type": "letter_of_credit",
+     "text": "Letter of Credit #LC-MUM-7740 · Strictly FOB Jebel Ali · Exact document match required per UCP 600.",
+     "referenced_line_ids": [],
+     "doc_hs_code": null,
+     "doc_value_aed": 800000.0,
+     "doc_net_weight_kg": null,
+     "doc_incoterm": "FOB",
+     "doc_consignee": "Lotus Skincare Distributors Pvt Ltd",
+     "doc_expiry_date": "2027-02-15",
+     "doc_issue_date": null,
+     "shipped_on_board_date": null,
+     "retroactive_endorsement": false,
+     "doc_issuer_name": null,
+     "doc_issuer_country": null
+    }
+   ]
+  }
+ },
+ "evidence": {
+  "skincare_india@UAE-IN": [
+   "DOES_NOT_QUALIFY",
+   30.97,
+   35.0,
+   143000.0,
+   "563fd0f667d98889989336867817e49cbe821a2dd175c632f132fa9f5bb73725",
+   "50b7b785f9732d6ebf69689cbc6652b9df411576ad508aeb0f8c879cf5c8bb52",
+   [
+    [
+     "SWAP-BOM-04",
+     135920.0,
+     [
+      [
+       "AE-CAPACO-JAFZA",
+       "AE-MPI-DIP",
+       "AE-BERICAP-JAFZA"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "skincare_india@UAE-AU": [
+   "QUALIFIES",
+   34.15,
+   40.0,
+   32500.0,
+   "26a2b5820d8ae7cd1ef552e58bed995e5aa2f3e9a8a42326ee850b6ab84e36ac",
+   "e328a2358f208025b2c63b54ec740832ea7d42440105a95e5f8fbe792513b7a8",
+   []
+  ],
+  "skincare_india@UAE-TR": [
+   "QUALIFIES",
+   34.15,
+   40.0,
+   42250.0,
+   "4e23f97ce01a452334ca2649abf0ea8b38448c812b673f0a4006f1c7bfd99b6c",
+   "2bf5a9a64df7adac58acac91c70aaf45f8d215e2d4242e3a99b52a574085dccb",
+   []
+  ],
+  "skincare_india@UAE-ID": [
+   "QUALIFIES",
+   34.15,
+   40.0,
+   97500.0,
+   "0e91ddacef7a8aeb8baaafc33df8bccd486b00a5d7983413fd47156327226d68",
+   "6c9d1bf32d54afe526a0f2b95f31c84f650e5d46c46a9e8fde7a34e969601a34",
+   []
+  ],
+  "skincare_india@UAE-KR": [
+   "QUALIFIES",
+   34.15,
+   40.0,
+   42250.0,
+   "d199e4ebdfac0a3982e583ffc8f7ac3661556e9d71d96035ab723e872f0fa1c6",
+   "dd16e6c776c0e2659132347a2b18357c0c8be9c3832990f2be27de7367b43a4f",
+   []
+  ],
+  "skincare_india@UAE-MY": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   65000.0,
+   "6590ba143c19ff9d9513960819c6dec57fdc7e3a25f6f7e2c7ae2b1ac1297dfb",
+   "742df067446f5f15d49dff163dd2ae33ee762d50ac433445f2e49fee608b79bb",
+   []
+  ],
+  "skincare_india@UAE-VN": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   97500.0,
+   "11974a0aefba63f71783e14513cf69adffbeb940fd029cd50632b8209d60d828",
+   "0ec9c062476c3e253d141d91539821473f26623b8ee04e5757a5471c3bde9ab7",
+   []
+  ],
+  "skincare_india@UAE-CL": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   39000.0,
+   "9bcc5023882486f0b3c7c32152a0ae595b36b77b3768b33bf174aaa11dac893d",
+   "7a535904a01ed58e9f8e367f134fdf7939bb587a98e9d9ceb57160984cb2455f",
+   []
+  ],
+  "skincare_india@UAE-NZ": [
+   "QUALIFIES",
+   34.15,
+   40.0,
+   32500.0,
+   "766930c698d05b875f6948a1bb12aefb5cdcbcb6d148297f621ab46a4d98f40d",
+   "4b7c138a0616efd1c9ef0af033188bf8016dd146ceae0fdca0730687ddb24a63",
+   []
+  ],
+  "skincare_india@UAE-JO": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   97500.0,
+   "7af3349a7444beb5273e35ef50450872eb214ea4d877df07f93d8923d92640d4",
+   "93e85d81d80623e98cff0b471f06d8eab8e0342b4f388e9aa763cb548c48000a",
+   []
+  ],
+  "skincare_india@UAE-RS": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   52000.0,
+   "f7301766dd1cd1a8344b59a5a4e74480e1fd5d302903b1edea64a81585b34aee",
+   "def6c72be0e739ab666fcc2620c819b39f9e601967d0807c753f4daee2189c3f",
+   []
+  ],
+  "skincare_india@UAE-MU": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   65000.0,
+   "e48652ade5b00e49fc4ef0c00d2e7f2b9cef1ca2f1aec35c38e36fb3b2bcb02f",
+   "33c9bc3a44f6a20f427555f52f204ed16d76ae171306b1cd5ac1382de57ffc79",
+   []
+  ],
+  "skincare_india@UAE-CR": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   91000.0,
+   "dd0ea2b3c702a1ca6819a85ffff5305ad3c2575e3cf90f1b1befc0a88c39ca2a",
+   "2142b14544830fd8fb9f14c6565af85ad8fd7ade520b0713fb4ae30530accb31",
+   []
+  ],
+  "skincare_india@UAE-GE": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   32500.0,
+   "88c45b1fa55471a4173fbaaa422d2221dae7664a988aaf297ca1c35961963469",
+   "75cb340bd878af41d2d8234cae4f1be6952e7c2ad47ee2d62fd4f694fa449179",
+   []
+  ],
+  "skincare_india@UAE-KH": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   97500.0,
+   "5ab31204dd9952b131869c5fddd6a062ca0e0c7f04ad6fecd1ee6acd57232240",
+   "a182703a7a73ef9a7571cd098c4e588d0c6a3a64491f71dbcd6b355528238e6f",
+   []
+  ],
+  "skincare_india@UAE-AZ": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   97500.0,
+   "faaf761e2ad7fd95be66bef4ededabfd4c073ae243ef3cd823fa3f6512339bd3",
+   "54a76a0c7c2c780ad75a720f7fe4c48ee4ab831af786c9e87999d1797ed491b5",
+   []
+  ],
+  "skincare_india@UAE-UA": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   42250.0,
+   "ce77e799f623004f81f23a082561713edd18d2df92813ec55ffbb75afc0af216",
+   "195e0d3a4dc770a5f85d5a3e73979cbc8cfff64854e063a6937307bb30576789",
+   []
+  ],
+  "skincare_india@UAE-IL": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   52000.0,
+   "f7ea7f0d13434db41f93581462d647ed5d552152bc10e2f021a386694c317193",
+   "c0e4a032a86fda9c9ecac2a5257d427467b769983c87561352ebf17c9796106c",
+   []
+  ],
+  "skincare_india@UAE-EAEU": [
+   "QUALIFIES",
+   34.15,
+   50.0,
+   42250.0,
+   "fb0dc08525e04f0be9640e6de8705d0392f1ff82e2c5d5aca031260b67cf10ac",
+   "91c1bd332a5c1502782811d203cd1509f110d407ac714055cffe38eb16917583",
+   []
+  ],
+  "skincare_india@UAE-CD": [
+   "QUALIFIES",
+   30.97,
+   35.0,
+   130000.0,
+   "347572753e7d51a62cf554be128d0f9fe56b8ca3d8ef700a86e63ebad8914fc3",
+   "983ca84652bab4a0c36c13d97372f67959b2fad8be2ead209107159990e32ee9",
+   []
+  ],
+  "skincare_india@UAE-KE": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   30.97,
+   35.0,
+   0.0,
+   "9031b4c0681625a0a34de043d799eccff60e5fc35b5ffd3e1f1293c4e71b42b9",
+   "001d083136e4ff0b019794693b5ea738ef14dcab9472b5384665f9aa2ebde0ae",
+   []
+  ],
+  "skincare_india@UAE-PH": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   30.97,
+   35.0,
+   0.0,
+   "615602a774d554317560ece1cdd2c05ddcd757e113ae649ed90de41e2aba65da",
+   "d2e6088e1821bc6effe71ec81536db82063c9296ecfbed427b33aa35bc303f09",
+   []
+  ],
+  "skincare_india@UAE-NG": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   30.97,
+   35.0,
+   0.0,
+   "bc8031531ec0c587816443eccecf3ae4e7d775e371f90cb7c61d0523c0b8424e",
+   "51f0a23f726814749891a67a1364248a2c8d751ddb4dfc5686301adcbf8fab7c",
+   []
+  ],
+  "skincare_india@UAE-GA": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   30.97,
+   35.0,
+   0.0,
+   "858b76a10e1e7e51559ad206472ac621ecf1feefe8ccf55a3dceebdd7d79a6f7",
+   "1d31fc2aefa1415f17cb3fe971beb5460e6158aeba4fbb1800d019dcd7369e73",
+   []
+  ],
+  "skincare_india@UAE-SL": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   30.97,
+   35.0,
+   0.0,
+   "2ec911dc62dc64ab65721e0f2d3d7dc38562980cffc6576595aa3d2347cdea40",
+   "1a35f719eff9f500e5b0b123794615f67040fcce6c5c2bf5da04f7a1f1ce7bee",
+   []
+  ],
+  "skincare_india@UAE-CF": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   30.97,
+   35.0,
+   0.0,
+   "343138c8c8966b4a54ff6804963ae027434922cfab7913d7f0cd422f3a07b15c",
+   "8160083c30de7360939686842eb209653ac4d7a16bdb0994d4e0f1fdd5009238",
+   []
+  ],
+  "valves_australia@UAE-IN": [
+   "DOES_NOT_QUALIFY",
+   31.01,
+   35.0,
+   67650.0,
+   "34045c6dea2dd5e96db43fa631b8654219c7acc60c29b4723ebf57d08a941574",
+   "c84f8f98d8b9de3a263637ae74f8d4fd12b8478090b4afc21d89095bccf8bd8f",
+   [
+    [
+     "SWAP-BOM-01",
+     53350.0,
+     [
+      [
+       "AE-LEMINAR-DIC",
+       "AE-HIDAYATH-DIC",
+       "IN-LTVALVES-CHN"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "valves_australia@UAE-AU": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   33.54,
+   40.0,
+   41000.0,
+   "81ba19dd001be58a1f123e521d8fc5e464c5f4e42a35fa5ce2deeb4dab39df78",
+   "5e9dce7d540b4ee5f7f1ea7b5d491c46f0259b7215bcdef7d1799781c741b618",
+   []
+  ],
+  "valves_australia@UAE-TR": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   33.54,
+   40.0,
+   30340.0,
+   "0578ba4910e5098b4f0fe2b951de8c6396dd67563b39456c022321ae56389a69",
+   "ccc0201f360c93646777fa0321e4f48d7f547126e48d86d0d7956d264df0030a",
+   []
+  ],
+  "valves_australia@UAE-ID": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   33.54,
+   40.0,
+   41000.0,
+   "c3e98369674c2ec2ea4e5a10b2b6855480449aa09a6605148b717852e8cbe525",
+   "d4f5b68f3dc3688ceecee32df164697375a8b0aedcc4ef4bfc67e00fefc5a8c3",
+   []
+  ],
+  "valves_australia@UAE-KR": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   33.54,
+   40.0,
+   65600.0,
+   "e036764e3b89c45b32fc7702fa460625a4c9b77dc373becaeaa6641e1120730a",
+   "901655a27c09229e9fc3fc3fc139a8682640aa330a1ba0d27d32a946da709ff8",
+   []
+  ],
+  "valves_australia@UAE-MY": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   82000.0,
+   "700ac3fd3a3e63a59b6d70738b70343e7edd15b5560e8438bbebdb5ae79ab874",
+   "4d945b66d64f2a5905a00adf20a52f3e168d705f731eef68186accee799be7e8",
+   []
+  ],
+  "valves_australia@UAE-VN": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   82000.0,
+   "fe10dd99c1c3893f5ff695dc4ae4637e6a0fa3e77a292f0bcf1f8ef148fa966d",
+   "636a40708ef330af39d39696601d3a4a47dbea4261988877afa9ee780eb1fc82",
+   []
+  ],
+  "valves_australia@UAE-CL": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   49200.0,
+   "a1416ff186724582e22ba8a5a3c977368e4f19831a84d94126e282e039045bee",
+   "0fa2db742080e2eb68b3d33ae5bc9d573e68efc185e872f219b804bebc91aa49",
+   []
+  ],
+  "valves_australia@UAE-NZ": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   33.54,
+   40.0,
+   41000.0,
+   "78386bf8ed7864886d7c99fa5be0834bd131a1be67e0940afe47aa9362ba5263",
+   "b84b17264624ee4acf90b4b04269de7db465f7f2a391dbce06124dd43b1b9eb9",
+   []
+  ],
+  "valves_australia@UAE-JO": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   82000.0,
+   "4e186746b1b8f10fe49d3d2057b6c216b17fa5476105dfcafb702bd437771e21",
+   "0ba4de3477b943c7b741ff4743645c1bd8d640df4472a5778447061f2efcda05",
+   []
+  ],
+  "valves_australia@UAE-RS": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   49200.0,
+   "ee6ebab0723b80e5666b1c31f2fdcdf25a8af31f2079548864037bceabbd19c5",
+   "e817b36a6c8d1436df1867196b73e2de78ab089da63b668cbd154e28f59e215d",
+   []
+  ],
+  "valves_australia@UAE-MU": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   41000.0,
+   "ab01946709d52610ce6dc0cc51bcd9014669dc7956b9d3b5a4194c16a9b04f38",
+   "f85d8738b82a13b05fc4179ec25191c499639c455f648daa8539f06df3851036",
+   []
+  ],
+  "valves_australia@UAE-CR": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   73800.0,
+   "f9eaa55a41d691baeafddc0d45fca50467aee5fccabe1dcfc55b3d82f4da3853",
+   "3a0cd8cb7128a403087a1fe6a75fdd37b1a33ea96c957bf1b1077a016fecf5b4",
+   []
+  ],
+  "valves_australia@UAE-GE": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   41000.0,
+   "22a6d224b9267586492294958385c54f9dcb890efd196a423be74e5eede8256f",
+   "2c1f1326d36fea4fcbd16e430bbe7f6c99055832ebe3e33064cdf585deebfd28",
+   []
+  ],
+  "valves_australia@UAE-KH": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   123000.0,
+   "09bec8c4f325bdc25d9c671a910b53438c820e8d51ab1d0bb9b6b977f9b05d77",
+   "7b6365892603837c587314c14ad545b9cf67827bd4e32c081b6e12093fd0e06f",
+   []
+  ],
+  "valves_australia@UAE-AZ": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   82000.0,
+   "b268a91d8d9ee4494fa65b10f0a2114891c8ac6ab8d4822ffd0420d5be5a86ff",
+   "23beff593397e0395a53552bc5d1977f53c696a4554dc2c4b7e5450be17ebb77",
+   []
+  ],
+  "valves_australia@UAE-UA": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   41000.0,
+   "8278cdee99501a2a2b2a8c924d49f63d85b0a152074d535aab53e1224cba35c5",
+   "30f02abb140b8afb5a29e577a3c23c1f6875aa72f832af23ad6d0681bb4684b3",
+   []
+  ],
+  "valves_australia@UAE-IL": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   49200.0,
+   "9a01aac6bf09296eb4a36325c0720d0e4b18338b2f299faf1fb587e210f6fa57",
+   "ebd47155bbc719b008149917499063c846c78b9ed2f2a7b33bfe47ef0d92ca95",
+   []
+  ],
+  "valves_australia@UAE-EAEU": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   33.54,
+   50.0,
+   61500.0,
+   "725f692ad7681c3a92747db0665798199f2571fbe745ceece7fdfdddfa0e43ef",
+   "16dba585d928f67c0ea2f4c5084ce7a4ff9b5d56fc58f6c3db1c513a4b79f6fb",
+   []
+  ],
+  "valves_australia@UAE-CD": [
+   "HOLD_MISSING_ORIGIN_FACTS",
+   31.01,
+   35.0,
+   82000.0,
+   "ad3e921b123b7ad8b16042ca7194ed662b77ca0dc0c1187a72e8c78132f353f5",
+   "4ada02379b12765eca213f80639aac0dc67dd571c695ded7a56378c47c3c0197",
+   []
+  ],
+  "valves_australia@UAE-KE": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   31.01,
+   35.0,
+   0.0,
+   "7bd3f1735a86a8ac5abf760cdbda640aab005214d5ee8db0766a834d568be8bd",
+   "ccbd8898853af58108b88610e20e9c4dd2c8dc1f4e9da7e2d1e31f59465444b6",
+   []
+  ],
+  "valves_australia@UAE-PH": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   31.01,
+   35.0,
+   0.0,
+   "89a13f0dbc079c6e403b6df48a44f41348e7fc4e6cec98b1db2680b131128f56",
+   "e9abd25e1da82aaed05b0793102ef316ab28b61a822435ea3dfee9ab3c721e99",
+   []
+  ],
+  "valves_australia@UAE-NG": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   31.01,
+   35.0,
+   0.0,
+   "6ab12fff6b899cc5f7c5456025ee6e4102d2467a60f5ec45a97f930e5da892c4",
+   "4865574a3e67aaa15d43e95b3ac6311e49c935f500b22f7d0728a5fd2623b77d",
+   []
+  ],
+  "valves_australia@UAE-GA": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   31.01,
+   35.0,
+   0.0,
+   "b062b2176c95205df03e8634fc50f61415a3defdbe3a5b0cd87194f2b65ddebf",
+   "1ed464c224b258e5aee52a139fbc6a8a0cdc1c63eb6801812fed1433030a24e9",
+   []
+  ],
+  "valves_australia@UAE-SL": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   31.01,
+   35.0,
+   0.0,
+   "2bf16b5a4fa886c2186508ca90f31c1f5969740ee13fad0d41396abeab994c59",
+   "c4a9fb0ee6266bb74cf0d851cd1d87ad468c6431b2f3ab84c25fd9063b3cd73f",
+   []
+  ],
+  "valves_australia@UAE-CF": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   31.01,
+   35.0,
+   0.0,
+   "f871f294ef63b8a3a1a6497d37e0bf13c9d520c95ffcc1a22e2dfd05fe84b585",
+   "b2368054b6e2aa80c0111f6a02c2e4cc190949496bb4ac22fd7ce94278a22689",
+   []
+  ],
+  "chocolate_trap@UAE-IN": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   132000.0,
+   "c2f968b650b6a180a65c44dc616ef81a594de30ccbad6821d92c270a8bca5719",
+   "9d9cf44f455073bb0c375f177add9917a21efda254b7f220edacbe9fa44121fe",
+   []
+  ],
+  "chocolate_trap@UAE-AU": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   52.5,
+   40.0,
+   20000.0,
+   "78c20d70217f9b596f58be8515ea8c57ecb0bae49f0f729b2ff8def678267cb7",
+   "551df1b6bf01b6c5bed9c5911ae52ed12dea8950eae0dcc679729938f3c04332",
+   []
+  ],
+  "chocolate_trap@UAE-TR": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   52.5,
+   40.0,
+   48000.0,
+   "d35f420170cac6f9aa9407587a1cd44aefecd8dc6d541aacb645079048dbc864",
+   "df63f2fb0567e3abcddccde7301d48e0dc7e89294a8e6ce65a0928cd38970b77",
+   []
+  ],
+  "chocolate_trap@UAE-ID": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   52.5,
+   40.0,
+   60000.0,
+   "55ca6d039282a231d0bc78478c1379a8c30f7147f226c0b3b2996b6c4cea92b2",
+   "588b616c0be615600bd3076152a48fbf47120d7b305471e95ec44e912484afee",
+   []
+  ],
+  "chocolate_trap@UAE-KR": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   52.5,
+   40.0,
+   32000.0,
+   "0efea234195f563ea6bd347d34c58a3aaf705ad378ca893091311cdc805c0c33",
+   "86f9316ae3170b55f68ce305fb7b56e7d6cbe8e963858d5b6bf897efcb3efc4a",
+   []
+  ],
+  "chocolate_trap@UAE-MY": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   60000.0,
+   "118e877fcd331c3ed12ea04e963dddf2e4725aa0b7480dd8e088a21ea1e2abd2",
+   "40b9f06a299ea1944d5b772a56ed0a1b101c09c172d93a8661584e3bac63ee33",
+   []
+  ],
+  "chocolate_trap@UAE-VN": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   80000.0,
+   "49fa7d6b21ae02b71168b94e6bf22ce725d2bf2af9589044eb9f15d37eb1c115",
+   "404b3dda721a440e656f3693d090d1486fb9dba5be34cf7dc3d28f8e3c3ce187",
+   []
+  ],
+  "chocolate_trap@UAE-CL": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   24000.0,
+   "0590f610457cd24facc3fc690e770d23cddc6a91ce1a0314959c6bb14e7225af",
+   "1a0c75dc43218897a11f2e673a248bf9093b93523111acfc1d7029e4b8afd7e0",
+   []
+  ],
+  "chocolate_trap@UAE-NZ": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   52.5,
+   40.0,
+   20000.0,
+   "abb2f038ea10aaf3acef7c0c6b37e7357503f3bcdd7d260e021a92c8491f1f6d",
+   "761766563521ed2dcab575596fc38f35df0292a6fd149517e84db46b6a0ad673",
+   []
+  ],
+  "chocolate_trap@UAE-JO": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   80000.0,
+   "7e2509140f6493bfa63871745b109cfdfc63a5febc9147be8cd3361bd98d19d3",
+   "aad39fc0d6e5cdb63b0c4d898d67c1c8d29cd43012fb61e202e08b637d08b3c6",
+   []
+  ],
+  "chocolate_trap@UAE-RS": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   60000.0,
+   "4ceff72d2cf16e9971faeb65a7bf3e91341e7c733d22bbfdaf5ade78eef42270",
+   "c8ccd9523e4a70f2a55ca9d93e7e08b5ecce16a62b03a4ac41bc781ba2a5359c",
+   []
+  ],
+  "chocolate_trap@UAE-MU": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   60000.0,
+   "d01e6154b2103f6d4cd8d399332890893b840b967d23ccd29e13fff35fb45150",
+   "eaaa0009f38ec49f649f2acf0dc5e88b0f0a2182e935dfb4e981de9b2287a3da",
+   []
+  ],
+  "chocolate_trap@UAE-CR": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   56000.0,
+   "98b3b5952ae594bd04b6dc10d11e6c621c1867d234a8c11be18e14c0beb24fe3",
+   "e9f1848a0cdf3fc76b796a2585293eb8fdb1e4139a084248543d605ba59b44ae",
+   []
+  ],
+  "chocolate_trap@UAE-GE": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   48000.0,
+   "ffdd7f182d5f2e689cb5b26b90e5e11b76e79264a12d203e1ff38949da90d156",
+   "dd0fcbe590da2d906665ee243ab30da4dd955bafefe5d0030e9f14c0c9f5c509",
+   []
+  ],
+  "chocolate_trap@UAE-KH": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   60000.0,
+   "799a7295b5accc9485f625ffb6324b5f1eb29d7cc5d51f9b79cbf39ade7face1",
+   "8841f55aac7da5278c180c8e059dfad6f0f45850def211602ffd2bfe2441797b",
+   []
+  ],
+  "chocolate_trap@UAE-AZ": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   60000.0,
+   "d26e99a5e5291c35fb0b5d7285a12bfda9b39557342f9c1d6a48657979e422bd",
+   "e930000e0ca81a0846856a28a58c4ff59fc1c7640d13bdfd43311e751394efa6",
+   []
+  ],
+  "chocolate_trap@UAE-UA": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   40000.0,
+   "87e68f4882d37f331b05baaaccc777296433a8ee15cb53b61e0133d32b102f97",
+   "fd0a6a360c9450f2b8667c24734e184882ce8071002267ec54dbb719acc35a29",
+   []
+  ],
+  "chocolate_trap@UAE-IL": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   48000.0,
+   "052f578fec284c826bd212964ce391bdcb25e5ff09926bd2ef484d3fc43e6d4e",
+   "8b9e148d24f8b50f7237aff8a32a97219e02d5f22dd623fe34f90504b0d0d5ba",
+   []
+  ],
+  "chocolate_trap@UAE-EAEU": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   52.5,
+   50.0,
+   48000.0,
+   "f1c133ac00386daf327cea222a6e707f1f42b81ae99ac0b70e3fd73772a81227",
+   "222b03e9c796a038caf487ce8a460508184e7651d90ac6006299c7d2fbdadf08",
+   []
+  ],
+  "chocolate_trap@UAE-CD": [
+   "BLOCKED_INSUFFICIENT_OPERATION",
+   50.0,
+   35.0,
+   80000.0,
+   "a0be5eef0b94831ac6e9e0f7ee8883c2992263263159042c46b84a9a6b713bf0",
+   "eb18e5ddec3b7bd0f155cce92f115f2fa7a1a3876b9cb5cc38aec116d5edab74",
+   []
+  ],
+  "chocolate_trap@UAE-KE": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   50.0,
+   35.0,
+   0.0,
+   "73e54688e6e30f89cd97482f65b8ccc61750fa566b4f6cddaae7f5efe5958358",
+   "448ddbce75a3bc687b8d4f05d3bffd838dc9735eeb7c80957f5f35330ece4bdf",
+   []
+  ],
+  "chocolate_trap@UAE-PH": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   50.0,
+   35.0,
+   0.0,
+   "5f0f9a1babeb6226fcc8e513b9dc5eedf2b370b542cb3e26bfa108a14e1d7b97",
+   "650f834a95d85ddbc4b764060e58ea4810c172ae3d00317ee866fa0efac1b6c2",
+   []
+  ],
+  "chocolate_trap@UAE-NG": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   50.0,
+   35.0,
+   0.0,
+   "1afa1cd9facfdfa427a329acc4ca1af2cec9ff5d2852c978f9553fba5382a1c9",
+   "70eca73a78387f58346fbfbf3b7ccad9944bce0e54c103db5f8933ebf4bb2ce8",
+   []
+  ],
+  "chocolate_trap@UAE-GA": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   50.0,
+   35.0,
+   0.0,
+   "3896e14159621a57c8b249747aae2417686404949d550dd0166d03c46a4ff47a",
+   "420d08ae31dfa54303fdcd834b69ee4e2b8a6eb03a749fb69e3732f0264c8bca",
+   []
+  ],
+  "chocolate_trap@UAE-SL": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   50.0,
+   35.0,
+   0.0,
+   "321fa6e81debc6ba00c98598e0332f6ee6f5a7c37deafa1750076afac2dba084",
+   "d5259b7be8f1b6e5cf6268ca5c9a9172f14c92932181234b15f6e145def6d835",
+   []
+  ],
+  "chocolate_trap@UAE-CF": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   50.0,
+   35.0,
+   0.0,
+   "452f23e98d589836dda5768c4e376f63f25f63da1bab46ccf1dfef674221331b",
+   "eb01c30b6b560130de46d72d0fdc97c2c2a6a5bcf44cff91a952877eee2af918",
+   []
+  ],
+  "aluminum_india@UAE-IN": [
+   "DOES_NOT_QUALIFY",
+   29.52,
+   35.0,
+   121000.0,
+   "ebe5b14a062d065cdd239abdccfa8bce6eca52b9a7170946d32c4400eaec714c",
+   "e0d4d776fc21b9a98dbf3ffa2f7251396b2fed64b8a54b66acca2e498bb606b9",
+   [
+    [
+     "SWAP-BOM-01",
+     105700.0,
+     [
+      [
+       "AE-GULF-EXTRUSIONS",
+       "AE-TALEX-KEZAD",
+       "AE-DUCAB-JAFZA"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "aluminum_india@UAE-AU": [
+   "QUALIFIES",
+   32.73,
+   40.0,
+   55000.0,
+   "2d548680af8a8b856f3afa16cc3954afaebc6f7774ca4c7871acf425590519b9",
+   "6c52ec134ff50d18c1f2948c8b54a023b48fa07b160a178fa9a4a05cfff1df64",
+   []
+  ],
+  "aluminum_india@UAE-TR": [
+   "QUALIFIES",
+   32.73,
+   40.0,
+   66000.0,
+   "d54a6c54fe8c665705428910275e227ef2d36bfb332744189bc5cc7a34ae63d9",
+   "ddb82536f7db164be842a1a5f21744b767e35e5c28646b1963501a3827f0e093",
+   []
+  ],
+  "aluminum_india@UAE-ID": [
+   "QUALIFIES",
+   32.73,
+   40.0,
+   165000.0,
+   "c76003ad96be399674a760fd14bae7993065b3d25b9d90def6370e107279f19f",
+   "6a3811c35e93fd0573315ddac9c5baab803c29b3ff49f4cd1719edfe356df10a",
+   []
+  ],
+  "aluminum_india@UAE-KR": [
+   "QUALIFIES",
+   32.73,
+   40.0,
+   88000.0,
+   "5dfdad1219cb9afc0ae75aef539c43718f44d8b66d7fcfa77dc3ad1d1b1dfa0a",
+   "cd4dbb2f706761995b435e9b3529d4ce7936f77d47eb72d747ad9cee435e1f86",
+   []
+  ],
+  "aluminum_india@UAE-MY": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   110000.0,
+   "71bc2363226e22c1dfe687f7c4d40a86fd2f0d635a36a8401b6fc2a382ef17c1",
+   "45f4d90c2449168850f109d568c808c8c52b23db2b09df7d00e3e304bc1ad33c",
+   []
+  ],
+  "aluminum_india@UAE-VN": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   110000.0,
+   "fc930f5e204fd78fd1121b7a9006b718e547cc669c39faca6ea94ac18c01539c",
+   "65bda1ffd4cc107fcab9e4315a25a73d303aa186835160fcbded805fc43cb7f5",
+   []
+  ],
+  "aluminum_india@UAE-CL": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   66000.0,
+   "c783fc14470483f82e028e5500ce1fe4378ef69b86bbeaf7ebad9f7bee32f422",
+   "e171e99df0b6d07283c5bc5cd5c353d8e0d819833595f2089d49454629170ea8",
+   []
+  ],
+  "aluminum_india@UAE-NZ": [
+   "QUALIFIES",
+   32.73,
+   40.0,
+   55000.0,
+   "9fc9d8b0fb18df858f249bd37cd119ad85814b2179402e9a59a33b189c082791",
+   "d522785a3104317108424f132ea5fc40b69bb29e44227aae64f26a9a6e64179a",
+   []
+  ],
+  "aluminum_india@UAE-JO": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   110000.0,
+   "b2e2081d2de1bf896d223e023452154ce97ec61bf8d052c782c713172520421f",
+   "441cd902198d1240990e0fe4f883b6d1f7a47bb447d79dd3d5e9f37631118f8e",
+   []
+  ],
+  "aluminum_india@UAE-RS": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   66000.0,
+   "fda51c9877da224c20b42107de355793b8f92d1cd4b671e8be0555e3ec0b2b31",
+   "1e3bc016a5c4389179fc5514549bf8709a78ac5a4dbda15ed684fd69cbe848ea",
+   []
+  ],
+  "aluminum_india@UAE-MU": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   55000.0,
+   "329a712e6ddd6de058c98885c95e7f1153c407ac5ed066dd02c65a136114a52e",
+   "4444c02de2dc75b75d8c5fcb3c46cc4eb6a6242b7cceb379f6f23cb69e92fb8f",
+   []
+  ],
+  "aluminum_india@UAE-CR": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   99000.0,
+   "b350c5363f9ac0c6815961434965ded39059e491779d3a70dfb5235c6ef3b2ed",
+   "82bd130a765e7860093ad72a0f9411c04313a57121c4245efa8f5fccacce2651",
+   []
+  ],
+  "aluminum_india@UAE-GE": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   55000.0,
+   "3a9b2762d0480ec7bd55d94f5617b86f456b23bc5e552ea2812e0a70a0b86cc1",
+   "4d5abe5c5425b96458668da5ef2c94eca21987e99f93faf00148de419ec2a83f",
+   []
+  ],
+  "aluminum_india@UAE-KH": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   165000.0,
+   "415c180f54c500d48ec694669a6f490ab611ca59d6c455ac792e5e3a42a8cd1b",
+   "2aa074a4d51147e756804649de528f38f505956733637a86c10eebb629481f9c",
+   []
+  ],
+  "aluminum_india@UAE-AZ": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   110000.0,
+   "900a3157bfb1d124f7621680d6fcf0fe97fdd5efb747d7ef2a8bf2e583622281",
+   "65761a5225ba8e8e88aecd390dc569f68dcca0c6d5f4f3d8bf83ba32328f6424",
+   []
+  ],
+  "aluminum_india@UAE-UA": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   55000.0,
+   "8823eca1fc09bb43a4568cc2bd5ddffba1e28d15ea973a10750cbadce91809e9",
+   "e57aa85a20af815a9dd6a2c2b5ecc66016010aff5dde5988414901934fbd9294",
+   []
+  ],
+  "aluminum_india@UAE-IL": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   66000.0,
+   "4e28be5c1699d5eadb01333e716fa0822df283cdd3fd28721f8f51b57a193fac",
+   "d1e1cb9a69f96eff518189563be0bf0ef215128966b3f44cbe7b487dd5f44a15",
+   []
+  ],
+  "aluminum_india@UAE-EAEU": [
+   "QUALIFIES",
+   32.73,
+   50.0,
+   82500.0,
+   "e0392be3cabedb05a781fce936e52c57c385e89ba13e5e11ec8f160c5d4084b4",
+   "f8f512be2e2803e989bc649c3915912f958c796b5447482a30daf84d2d46420b",
+   []
+  ],
+  "aluminum_india@UAE-CD": [
+   "QUALIFIES",
+   29.52,
+   35.0,
+   110000.0,
+   "c5edff005b91d3cd5293501f391000c6c373ad6666239552a31a65f2151f0ad1",
+   "6418460798babc7be1d1dd2dba028a5b77836fd4984ac8d685ccbcd7f4e84ffa",
+   []
+  ],
+  "aluminum_india@UAE-KE": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   29.52,
+   35.0,
+   0.0,
+   "2ff4616dad93e81df68d3e00c483e35d527a7a7dd6c492dd580bb871224b0721",
+   "564c797536eda9bb69024c09bfa12b39d567111b092ef971142d5a391744ba75",
+   []
+  ],
+  "aluminum_india@UAE-PH": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   29.52,
+   35.0,
+   0.0,
+   "1ffd6a6df485e4affece106b8830320d69a876b30291064d3165b28fdff67a97",
+   "400baa1952ea140e175cc855b64ed5f043e995bfbda5baa70a697ca22391eaf1",
+   []
+  ],
+  "aluminum_india@UAE-NG": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   29.52,
+   35.0,
+   0.0,
+   "a741fb30a385d73a93dc694176f331eca15d36a06554909a7302d8ce2076a44f",
+   "11b4abcc9d13d515f2051687e70f63f3440c0c232fc03d37566964dfec82c9db",
+   []
+  ],
+  "aluminum_india@UAE-GA": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   29.52,
+   35.0,
+   0.0,
+   "af3001268c7311dd49f6c404d39335210e564744249f4a1ac073eb60d960906d",
+   "d8346700af334068f6456ca3e7e086b06dffd245dfbdd10315ee968348bb4f3d",
+   []
+  ],
+  "aluminum_india@UAE-SL": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   29.52,
+   35.0,
+   0.0,
+   "bed48a384c8c7b1b1e61fc0ae746ad8b591092fb5f6476e85b3e0d0b6d2d7304",
+   "36f8eea18d7a7482e7f163b2b26016955021c13143110bc13ab17fe3dedbc27c",
+   []
+  ],
+  "aluminum_india@UAE-CF": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   29.52,
+   35.0,
+   0.0,
+   "c9b95f3cce549a5204f494bca5c72e53846e33a6907493ac13b163d263d3dd94",
+   "7be27ef804526c9bf378b78bd5fcd2f7687a25c322cee8c966f6462cb09803ed",
+   []
+  ],
+  "carotar_audit@UAE-IN": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   176000.0,
+   "563fd0f667d98889989336867817e49cbe821a2dd175c632f132fa9f5bb73725",
+   "3a1ad2570eb373be6c2c2e12556581b19d71f27efa50e6bea402c9e2fe2ecaf8",
+   [
+    [
+     "SWAP-BOM-11",
+     167600.0,
+     [
+      [
+       "AE-CAPACO-JAFZA",
+       "AE-MPI-DIP",
+       "AE-BERICAP-JAFZA"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "carotar_audit@UAE-AU": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   40000.0,
+   "26a2b5820d8ae7cd1ef552e58bed995e5aa2f3e9a8a42326ee850b6ab84e36ac",
+   "f1e78cc9da8259e633eaf5fa7031748bfeabe5618087188de77664b8514e5e43",
+   []
+  ],
+  "carotar_audit@UAE-TR": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   52000.0,
+   "4e23f97ce01a452334ca2649abf0ea8b38448c812b673f0a4006f1c7bfd99b6c",
+   "44ea62895af50e69ed20dc36fa7ec77d2a7fecedad51be3f8bdd8b2504a1dff3",
+   []
+  ],
+  "carotar_audit@UAE-ID": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   120000.0,
+   "0e91ddacef7a8aeb8baaafc33df8bccd486b00a5d7983413fd47156327226d68",
+   "10cf7ea1cad90853f9c9620692c088d35706cba3db1661b79a18f18b671bb227",
+   []
+  ],
+  "carotar_audit@UAE-KR": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   52000.0,
+   "d199e4ebdfac0a3982e583ffc8f7ac3661556e9d71d96035ab723e872f0fa1c6",
+   "824cc5a59354b74a46c3e18c16a8f8c65cb1b67fcca21c44a6cf1b53baad3f45",
+   []
+  ],
+  "carotar_audit@UAE-MY": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   80000.0,
+   "6590ba143c19ff9d9513960819c6dec57fdc7e3a25f6f7e2c7ae2b1ac1297dfb",
+   "47cd40e419d6cf5e2bbbf90ad0432d15537ee486369e08fea6905afb89df2d4f",
+   []
+  ],
+  "carotar_audit@UAE-VN": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   35.0,
+   120000.0,
+   "11974a0aefba63f71783e14513cf69adffbeb940fd029cd50632b8209d60d828",
+   "1257f403e9f2a0928ce4403a231eee029cdd408be341a299d5a56ca5289adca8",
+   []
+  ],
+  "carotar_audit@UAE-CL": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   48000.0,
+   "9bcc5023882486f0b3c7c32152a0ae595b36b77b3768b33bf174aaa11dac893d",
+   "c791c2babcd7e03f3f01c7f1a9349d31b11917fabfe74524a2d1260711614d44",
+   []
+  ],
+  "carotar_audit@UAE-NZ": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   40000.0,
+   "766930c698d05b875f6948a1bb12aefb5cdcbcb6d148297f621ab46a4d98f40d",
+   "5cfb7e5a67698b744020c13bcf094e6dfcb73d080e6e57e831d7fcc6a73efd65",
+   []
+  ],
+  "carotar_audit@UAE-JO": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   120000.0,
+   "7af3349a7444beb5273e35ef50450872eb214ea4d877df07f93d8923d92640d4",
+   "28384e5cd9bc2111945b5b990ef47d9eb612541671fcc87f034d15a213576fc9",
+   []
+  ],
+  "carotar_audit@UAE-RS": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   64000.0,
+   "f7301766dd1cd1a8344b59a5a4e74480e1fd5d302903b1edea64a81585b34aee",
+   "0fe8f47bea828af23c62361d8b3e68acfce7c91a3b47c4f29033d68789e387c7",
+   []
+  ],
+  "carotar_audit@UAE-MU": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   80000.0,
+   "e48652ade5b00e49fc4ef0c00d2e7f2b9cef1ca2f1aec35c38e36fb3b2bcb02f",
+   "bd69dcb621d33a525dd6600f39203de8f1fa7d276f438be5e5113353f22c1bb2",
+   []
+  ],
+  "carotar_audit@UAE-CR": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   112000.0,
+   "dd0ea2b3c702a1ca6819a85ffff5305ad3c2575e3cf90f1b1befc0a88c39ca2a",
+   "f1e88e72ddd05760406726cbb52e2f250b33608b8769d1bde9d9b2da2de3be11",
+   []
+  ],
+  "carotar_audit@UAE-GE": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   40000.0,
+   "88c45b1fa55471a4173fbaaa422d2221dae7664a988aaf297ca1c35961963469",
+   "f84cbd0a81eef99ffa6582d5c5ef077e60904d6c1991384adb52ed3b9307bbe2",
+   []
+  ],
+  "carotar_audit@UAE-KH": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   120000.0,
+   "5ab31204dd9952b131869c5fddd6a062ca0e0c7f04ad6fecd1ee6acd57232240",
+   "d1b937d20da7b96b48592057b3ff6cbf1c6ad594932a5e26bcd105c660f2e0f0",
+   []
+  ],
+  "carotar_audit@UAE-AZ": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   120000.0,
+   "faaf761e2ad7fd95be66bef4ededabfd4c073ae243ef3cd823fa3f6512339bd3",
+   "b3df330d142bb5abf66f580aa1550d4e3052cd108728f22408613551d268f197",
+   []
+  ],
+  "carotar_audit@UAE-UA": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   52000.0,
+   "ce77e799f623004f81f23a082561713edd18d2df92813ec55ffbb75afc0af216",
+   "b5bd99455158ee0fe437f27119b18d819c5a0fc5946026bd9e1e46d156664ca3",
+   []
+  ],
+  "carotar_audit@UAE-IL": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   64000.0,
+   "f7ea7f0d13434db41f93581462d647ed5d552152bc10e2f021a386694c317193",
+   "b5cb92a56cd48ea1ca15ab160f6f06a06542fae1a8f17fe46f283f248d83f6a9",
+   []
+  ],
+  "carotar_audit@UAE-EAEU": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   50.0,
+   52000.0,
+   "fb0dc08525e04f0be9640e6de8705d0392f1ff82e2c5d5aca031260b67cf10ac",
+   "ade0183056eeec36b85ec4a3b819b3eb747efd459dbc573879b07cc25426b0ad",
+   []
+  ],
+  "carotar_audit@UAE-CD": [
+   "BLOCKED_ORIGIN_CONTRADICTION",
+   33.76,
+   40.0,
+   160000.0,
+   "347572753e7d51a62cf554be128d0f9fe56b8ca3d8ef700a86e63ebad8914fc3",
+   "1d719617c15bba49f39e20202ce2ae37bfbbedfd32851cb094740fc9136d7ca2",
+   []
+  ],
+  "carotar_audit@UAE-KE": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   33.76,
+   40.0,
+   0.0,
+   "9031b4c0681625a0a34de043d799eccff60e5fc35b5ffd3e1f1293c4e71b42b9",
+   "0d03aab49316e71356f81137b83ab96ecef4a47e057e9762f20672087121d33a",
+   []
+  ],
+  "carotar_audit@UAE-PH": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   33.76,
+   40.0,
+   0.0,
+   "615602a774d554317560ece1cdd2c05ddcd757e113ae649ed90de41e2aba65da",
+   "bc576848d985da250a25b1dbd60b9460718619b2bf1763c968460f22fbd3cca6",
+   []
+  ],
+  "carotar_audit@UAE-NG": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   33.76,
+   40.0,
+   0.0,
+   "bc8031531ec0c587816443eccecf3ae4e7d775e371f90cb7c61d0523c0b8424e",
+   "c83f708c61dc2dcaec6d28ea1e2531bb88582a84a58a3d070ac22f8984a75260",
+   []
+  ],
+  "carotar_audit@UAE-GA": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   33.76,
+   40.0,
+   0.0,
+   "858b76a10e1e7e51559ad206472ac621ecf1feefe8ccf55a3dceebdd7d79a6f7",
+   "53b9e0aaf59e9db8665362ecc59f6e2f9d5a1a34dfcda5f2da4902441a300d7e",
+   []
+  ],
+  "carotar_audit@UAE-SL": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   33.76,
+   40.0,
+   0.0,
+   "2ec911dc62dc64ab65721e0f2d3d7dc38562980cffc6576595aa3d2347cdea40",
+   "a907561126deb23b78a436673159f50fdd8a3c0183e5473e950c411566bc2d71",
+   []
+  ],
+  "carotar_audit@UAE-CF": [
+   "HOLD_TREATY_NOT_IN_FORCE",
+   33.76,
+   40.0,
+   0.0,
+   "343138c8c8966b4a54ff6804963ae027434922cfab7913d7f0cd422f3a07b15c",
+   "16448d2b907812babdcaf2ae6e2d0e3d79eafa56874704d42c40b25758085096",
+   []
+  ]
+ },
+ "legacy_signature": {
+  "dossier_text": "OPENORIGIN/0.1 · DUBAI CHAMBER CEPA ORIGIN EVIDENCE DOSSIER (PRE-SUBMISSION DRAFT)\n====================================================================================\nShipment ID       : DXB-IN-3304-01\nExporter          : Al Noor Botanics LLC (Sample SME) (Dubai Investments Park (DIP), Dubai, UAE)\nCorridor / Treaty : UAE-IN — UAE–India Comprehensive Economic Partnership Agreement (CEPA)\nProduct           : Desert Botanical Brightening Serum (50ml) (HS 3304.99)\nFOB Value (AED)   : 650,000.00\nVerdict Status    : QUALIFIES\nApplied PSR Rule  : CTSH + VA 40% (FOB) / 35% (Build-Up/Ex-Works) [AND]\nBest RVC / QVC    : 50.17% via Build-Up (Ex-Works) (Required >= 35.0%)\nTariff Shift (CTC): PASS (Required: CTSH)\nDe Minimis Used   : NO\nFree Zone Clause  : Chapter 3 / UAE MoE CoO Guidelines (UAE Free Zone manufacturing qualifies when meeting Ch. 3)\nCustoms Duty Est. : MFN 22.0% (AED 143,000.00) -> CEPA 0.0% (AED 0.00)\nEstimated Savings : AED 143,000.00 / shipment\n\nBILL OF MATERIALS EVIDENCE LEDGER\n------------------------------------------------------------------------------------\n- BOM-01 | HS 2936.90 | Origin: FR (Verified=True) | AED 175,000.00 | Botanical Active Peptide Complex (proprietary formula) [Provence Actives SAS (France)]\n- BOM-02 | HS 3402.42 | Origin: DE (Verified=True) | AED 135,000.00 | Emulsifier & Stabilizer Base Polymers [RheinChem GmbH (Germany)]\n- BOM-03 | HS 3302.90 | Origin: AE (Verified=True) | AED 54,000.00 | Oud & Neroli Fragrance Oil Compound [Sterling Perfumes Industries (DIP 2, Dubai)]\n- BOM-04 | HS 3923.30 | Origin: AE (Verified=True) | AED 125,080.00 | 50ml Airless PET Bottles, Lotion Pumps & Outer Closures [CAPACO (Caps & Closures Manufacturing) (JAFZA South, Dubai, UAE)]\n- BOM-05 | HS 4819.20 | Origin: AE (Verified=True) | AED 26,000.00 | Printed Retail Cartons & Bilingual Labels [Dubai Packaging Press LLC (Al Quoz)]\n\nHUMAN REVIEW & ATTESTATION\n------------------------------------------------------------------------------------\nReviewed By       : Archived software replay\nReviewer Note     : Confirmed BOM costs, origin declarations, and manufacturing scope.\nBOM Snapshot Hash : c31215c2cd9e60b53bfb254621d3b124e3f1adf2343fd8c6ca621714a0a71e11\nRulebook Hash     : 563fd0f667d98889989336867817e49cbe821a2dd175c632f132fa9f5bb73725\nNotice            : Pre-submission working dossier. Final Preferential Certificate of Origin\n                    must be issued via Dubai Chamber / UAE Ministry of Economy official portal.\n",
+  "receipt": {
+   "bom_sha256": "c31215c2cd9e60b53bfb254621d3b124e3f1adf2343fd8c6ca621714a0a71e11",
+   "corridor": "UAE-IN",
+   "dossier_sha256": "5689d5124816025baacfa446f8126b23f9e6c5d2fa85877fa17b1190c831563d",
+   "issued_at_utc": "2026-12-29T07:39:37Z",
+   "key_sha256": "fbc6c86e4c36b70a2591a75db011495d80a1fb9538d9f6ac145f91e40e46dd44",
+   "profile": "OpenOrigin/0.1",
+   "reviewer": "Archived software replay",
+   "rulebook_sha256": "563fd0f667d98889989336867817e49cbe821a2dd175c632f132fa9f5bb73725",
+   "status": "pre_submission_verified_draft",
+   "verdict_status": "QUALIFIES",
+   "signature": "664e832aad72bd7295ad40349562c3d75a8cdb20f27e3fc1b41974a8e1ce1bed9f2f5d6d94b3aaea24f86fd44d2082897ad426975d2d6ce925a632d76ed2be0f"
+  },
+  "public_key_hex": "4dbec368284a3a1babf08929acf1354efcb1529130e6b4114c48d36004f53c54"
+ }
+}

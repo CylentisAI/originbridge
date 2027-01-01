@@ -1,0 +1,107 @@
+{
+  "generated_at_utc": "2026-12-25T10:53:04Z",
+  "total_published_rulings_tested": 6,
+  "passed_count": 6,
+  "gaps_caught_and_fixed_before_mit_release": 5,
+  "total_statutory_gaps_closed_including_chapter3_audit": 26,
+  "all_20_cepas_multi_treaty_fixes": [
+    "UAE-T\u00fcrkiye CEPA: Corrected Rules of Origin citation from Chapter 3 to Chapter 7 (+ Annex 2-1A/2-1B), 15% EXW De Minimis & Approved Exporter self-certification",
+    "UAE-Israel CEPA: Enforced statutory 6-month (183-day) CoO expiry (instead of 12 months) & Art. 3.6 15% Ex-Works De Minimis",
+    "UAE-Vietnam CEPA (Circular No. 24/2026/TT-BCT): Enforced EXW-only 35% QVC calculation, generous 20% Ex-Works De Minimis & C/O Form UAE-Vietnam",
+    "UAE-Indonesia CEPA (PMK No. 88/PMK.010/2023): Corrected official form to SKA Form IUAE, FOB-only valuation & prohibited self-certification",
+    "Per-Treaty Self-Certification Gate (Check K): Blocks exporter self-declarations on competent-authority-only corridors (India, Indonesia, Malaysia, EAEU, DRC) while allowing Approved Exporter declarations on AU, NZ, KR, TR, IL, CL, VN, GE, KH, CR, JO, RS, MU, AZ, UA",
+    "Updated De Minimis from hardcoded 10% EXW to verified 15% EXW across 12 modern CEPAs (AU, TR, IL, CL, NZ, KH, GE, RS, AZ, UA, CR, MU) and 20% EXW on Vietnam",
+    "UAE-EAEU EPA (Oct 2026): Enforced stricter 50% Ad Valorem RVC, 5% De Minimis & 5-nation bloc cumulation (AM/BY/KZ/KG/RU) + accurate UAE MoE preferential CoO authority distinction"
+  ],
+  "chapter3_statutory_fixes": [
+    "Updated UAE CEPA legal status to ALL 20 officially in-force CEPAs as of Dec 2026 (promoted Malaysia Oct 2025, Chile Nov 2025, Vietnam Feb 2026; added EAEU Oct 2026 & DR Congo Oct 2026) + 6 genuinely pending guardrails (KE, PH, NG, GA, SL, CF)",
+    "Added EAEU 5-nation bloc cumulation (AM/BY/KZ/KG/RU) in TreatySpec.allowed_origin_countries",
+    "Added Direct Consignment / Third-Country Transit customs-control & Non-Manipulation Certificate gate (India Art. 3.12 / Australia Art. 3.14)",
+    "Implemented Art. 3.8 / Art. 3.10-3.12 Retail Packaging (ignored for CTC, kept in RVC) vs Transport Packaging (disregarded completely)",
+    "Distinguished Australia Art. 3.8 Indirect Materials (originating in Build-Up) vs India Art. 3.10 Indirect Materials (neutral)",
+    "Added HS Ch. 50-63 textile weight-based De Minimis (7% India Art. 3.4 / 10% Australia Art. 3.6) and 1% WO cap",
+    "Fixed Intermediate Roll-Up De Minimis bug (now counts only CTC-failed sub-parts, not total foreign sub-parts)",
+    "Expanded Article 3.5 Insufficient Operations from 3 to all 9 statutory non-qualifying processes (incl. CKD assembly, gift sets, freezing, cutting, painting, slaughter)",
+    "Added UAE-India Annex 3B Gold Jewellery sub-heading rules (71131910 3.5% VA, 71131920 6% VA, 71131930 7% VA) with longest-prefix 8->6->4 digit PSR lookup",
+    "Added universal India Annex 2A sector-level exclusion guardrails (Ch. 04 Dairy, Ch. 24 Tobacco, 7404 Copper Scrap, 7602 Aluminium Scrap) + Tyres/CBU Cars/Sugar/Rice/TVs",
+    "Added Art. 3.15 / Art. 3.17 undeclared Third-Party Invoicing check in pre-flight document audit",
+    "Added Art. 3.14 CoO Retroactive Endorsement (>3 working days post-B/L) and 12-month CoO expiry checks in pre-flight document audit",
+    "Upgraded CAROTAR 2020 contradiction gate to zero-tolerance (blocks false origin claim even if remaining lines pass 40% RVC) & expanded global foreign-origin markings",
+    "Added structured CAROTAR 2020 Form I summary in 5-year Audit Vault & Ex-Works <= FOB Incoterms validation guard"
+  ],
+  "cases": [
+    {
+      "id": "RULING-01",
+      "case_name": "M/s. Haldia Petrochemicals Ltd. v. Commissioner of Customs (Port), Kolkata",
+      "forum_and_citation": "CESTAT Kolkata, Customs Appeal No. 75493/2026, Final Order No. 75939/2026 (2 Jul 2026)",
+      "statute": "India-UAE CEPA Notification No. 22/2022-Customs Sl. No. 1619",
+      "hs_code": "2710.12.21",
+      "gap_caught_before_fix": "27101221 missing from 8-digit schedule; engine previously defaulted to 11.0% MFN instead of exact 2.75% (2.5% BCD + 10% SWS).",
+      "status": "QUALIFIES",
+      "effective_mfn_pct": 2.75,
+      "effective_cepa_pct": 0.0,
+      "duty_saved_aed": 275000.0,
+      "passed": true
+    },
+    {
+      "id": "RULING-02",
+      "case_name": "Tikka Jewellers Pvt. Ltd. v. DGFT & Ors. + CBIC Notif. 18/2026-Customs",
+      "forum_and_citation": "High Court of Gujarat, SCA No. 9206/2025 (17 Jul 2025) & Notif. 15/2026, 18/2026-Customs (eff. 13 May 2026)",
+      "statute": "Notification 22/2022-Customs Table III Sl. No. 12 (180t Gold TRQ via DGFT / IIBX)",
+      "hs_code": "7108.12.00",
+      "gap_caught_before_fix": "71081200 missing & no additive AIDC support; engine previously allowed 0% without TRQ and overstated savings 10x (11% vs real 1% TRQ margin).",
+      "status_without_trq": "HOLD_TRQ_AUTH_REQUIRED",
+      "status_with_trq": "QUALIFIES",
+      "effective_mfn_pct": 15.0,
+      "effective_cepa_pct_with_trq": 14.0,
+      "duty_saved_aed_with_trq": 50000.0,
+      "passed": true
+    },
+    {
+      "id": "RULING-03",
+      "case_name": "DGFT Notification No. 60/2024-25 & No. 18/2025-26 (Platinum/Gold Alloy Loophole)",
+      "forum_and_citation": "Directorate General of Foreign Trade, Govt. of India (5 Mar 2025 & Jun 2025)",
+      "statute": "ITC(HS) 71101110 / 71101120 / 71101900 Restricted Import Policy (>=99% Pt Purity Rule)",
+      "hs_code": "7110.11.10",
+      "gap_caught_before_fix": "71101110 missing from schedule & HS triage; engine previously cleared gold-blended alloys as unrestricted CEPA.",
+      "status": "HOLD_TRQ_AUTH_REQUIRED",
+      "duty_saved_aed": 0.0,
+      "passed": true
+    },
+    {
+      "id": "RULING-04",
+      "case_name": "M/s. Shahnaz Commodities International Pvt. Ltd. v. Commissioner of Customs",
+      "forum_and_citation": "CAAR Mumbai CAAR/MUM/ARC/44-46/2022 (7 Dec 2022), upheld Madras HC CMA 600/2023",
+      "statute": "CTI 2008 19 20 Thermal Roasting vs Art. 3.5 Insufficient Operations + India Exclusion & DGFT Rs. 351/kg MIP",
+      "hs_code": "2008.19.20",
+      "gap_caught_before_fix": "20081920 missing from India Exclusion List; engine distinguished roasting vs sorting but missed the India agricultural carve-out & Rs. 351/kg MIP.",
+      "status_india_roasted": "EXCLUDED_FROM_CEPA",
+      "status_simple_sorting": "BLOCKED_INSUFFICIENT_OPERATION",
+      "ctc_passed_for_roasting": true,
+      "passed": true
+    },
+    {
+      "id": "RULING-05",
+      "case_name": "Rebanta International (CESTAT Kolkata 2026), Veekay Diamants (CESTAT Chennai 2026) & Copper 7408 TRQ",
+      "forum_and_citation": "CESTAT Kolkata C/76522/2024-DB (7 Aug 2026); CESTAT Chennai Final Order 40671/2026 (2 Jun 2026)",
+      "statute": "CAROTAR 2020 Pre-Flight HS & LVAC Verification + Notif. 22/2022 Table III Copper Wire TRQ (74081190)",
+      "hs_code": "6203.42.00 / 7408.11.90",
+      "gap_caught_before_fix": "Pre-flight doc audit already caught 6-digit HS mismatch, but Copper Wire 74081190 Table III TRQ was missing from schedule.",
+      "doc_audit_status": "HOLD_DISCREPANCIES_FOUND",
+      "copper_trq_status_without_auth": "HOLD_TRQ_AUTH_REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "RULING-06",
+      "case_name": "Australian Border Force ACN 2025/27 & ACN 2025/28 (Australia-UAE CEPA)",
+      "forum_and_citation": "Australian Border Force Notices 2025/27 & 2025/28 (in force 1 Oct 2025)",
+      "statute": "Customs Act 1901 Div. 1Q, Customs Tariff Act 1995 Schedule 16, Art. 3.19 Free Zones",
+      "hs_code": "7610.10.00",
+      "gap_caught_before_fix": "UAE-AU ICS customs_filing_codes previously hardcoded rule_type='PSR' even for 100% UAE/AU originating goods (which require 'PE') and omitted ACN 2025/28 CoO waiver note.",
+      "status": "QUALIFIES",
+      "ics_rule_type": "PE",
+      "free_zone_eligible": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,725 @@
+{
+  "AZ": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "E(0) and EX are staging codes. The base column alone does not determine a concession. Some lines use amounts per unit.",
+    "periods": [],
+    "sources": [
+      {
+        "file": "AZ.pdf",
+        "pages": [
+          429,
+          1269
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "d601355bcda0401071422771453db9fbbc6c84ea3522dd6bc67fc53dbec93458",
+        "title": "Azerbaijan · Annex 2A-b, 2024 nomenclature",
+        "url": "https://economy.gov.az/storage/pdf/TarifCedvelleri.pdf"
+      }
+    ]
+  },
+  "CD": {
+    "digits": 8,
+    "kind": "schedule",
+    "note": "Use the DRC schedule for imports from the UAE. Confirm entry into force and staging year, including exclusions.",
+    "periods": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10+"
+    ],
+    "sources": [
+      {
+        "file": "CD.pdf",
+        "pages": [
+          17,
+          130
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "a560513911a15b10db58aaa47e4bf2cb5e0aa1a2debf7507f1a179dd8c7f9fb3",
+        "title": "DR Congo · Annex 2A, HS 2022",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-drc_cepa_eng"
+      }
+    ]
+  },
+  "CL": {
+    "digits": 8,
+    "kind": "schedule",
+    "note": "HS 2022. Annex 2A only. Base on 1 January 2023. E(0) immediate, E(3) three instalments, EX excluded. Check origin, valuation and applicable amendments.",
+    "periods": [
+      "2025-11-24",
+      "2026-01-01",
+      "2027-01-01+"
+    ],
+    "sources": [
+      {
+        "file": "CL-master.pdf",
+        "pages": [
+          24,
+          458
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "f15a5f54c291f98c32794069cd985248097fc6d7bd03d13c063b97b33194ffe7",
+        "title": "Chile · Annex 2A tariff schedule",
+        "url": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1"
+      },
+      {
+        "file": "CL-master.pdf",
+        "pages": [
+          21,
+          23
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "f15a5f54c291f98c32794069cd985248097fc6d7bd03d13c063b97b33194ffe7",
+        "title": "Chile · General notes, staging and rounding",
+        "url": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1"
+      },
+      {
+        "file": "CL-PSR.pdf",
+        "pages": [
+          1,
+          8
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "f4968617edea19d5092d1e7c8983b1495d1fc7a1471d079e6278601c56c83b36",
+        "title": "Chile · Annex 3A product-specific rules",
+        "url": "https://www.prochile.gob.cl/docs/default-source/certificación-de-origen/certificación-por-entidad/emiratos-arabes-unidos/anexo-3a-requisitos-especificos.pdf?sfvrsn=7aa6de65_1"
+      },
+      {
+        "file": "CL-master.pdf",
+        "pages": [
+          863,
+          906
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "f15a5f54c291f98c32794069cd985248097fc6d7bd03d13c063b97b33194ffe7",
+        "title": "Chile · Chapter 3 and Annex 3A",
+        "url": "https://www.subrei.gob.cl/docs/default-source/acuerdos/texto-del-acuerdo-entre-chile-y-eau.pdf?sfvrsn=71884bc0_1"
+      }
+    ]
+  },
+  "CR": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "The published base rate precedes any phase-out. Check the category against the notes to Annex 2B.",
+    "periods": [],
+    "sources": [
+      {
+        "file": "CRb.pdf",
+        "pages": [
+          1,
+          199
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "962c0938e074a0301a4f1402995d29f05381542242c62520dd1565311bc02dbc",
+        "title": "Costa Rica · Annex 2B, Costa Rica schedule",
+        "url": "https://comex.go.cr/media/10295/anexo-2b.pdf"
+      },
+      {
+        "file": "CRc.pdf",
+        "pages": [
+          13,
+          14
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "b793f6e193ce98b89b5ea19f999ab02478d80fe7ba19d8709e1258d65dec09f2",
+        "title": "Costa Rica · Annex 2B, general notes",
+        "url": "https://www.comex.go.cr/media/10309/cap%C3%ADtulo-2-comercio-de-mercanc%C3%ADas.pdf"
+      }
+    ]
+  },
+  "EAEU": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "Match the customs union code, applicable member, entry date and year. Many lines include minimum or per-unit charges. Review exclusions and conditions.",
+    "periods": [
+      "Entry",
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7+"
+    ],
+    "sources": [
+      {
+        "file": "EAEU.pdf",
+        "pages": [
+          165,
+          455
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "fe7c683eb9a50b39401d5ef033f501b72e10a07a71fbe901c2a905f15225bde5",
+        "title": "Eurasian Economic Union · Annex 2C",
+        "url": "https://eec.eaeunion.org/upload/medialibrary/55b/ql3zzje0crbhq1dftfp6kls8w5rv7pnp/EAEU_UAE-EPA-for-website.pdf"
+      }
+    ]
+  },
+  "GE": {
+    "digits": 11,
+    "kind": "schedule",
+    "note": "The printed base and category are distinct. Check the relevant elimination notes, specific charges and origin requirements.",
+    "periods": [],
+    "sources": [
+      {
+        "file": "GE.pdf",
+        "pages": [
+          296,
+          829
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "e9c13bf14de61bfcd1b9330dd297ef37f3b19b28855375ed2cb656d497b50527",
+        "title": "Georgia · Annex 2A, Georgian tariff schedule",
+        "url": "https://www.economy.ge/uploads/files/sagareo_vachroba/2024/geo_uae_cepa_geo_1_.pdf"
+      }
+    ]
+  },
+  "ID": {
+    "digits": 8,
+    "kind": "scan",
+    "note": "PMK 87/2023, Annex A. Check the national code and item against the later classification annex. Annual cells use independent readings or a visual transcription. Gaps remain unknown. Split lines, quotas in Annex B and any MFN references need separate confirmation.",
+    "periods": [
+      "2023",
+      "2024",
+      "2025",
+      "2026",
+      "2027",
+      "2028",
+      "2029",
+      "2030",
+      "2031",
+      "2032",
+      "2033+"
+    ],
+    "sources": [
+      {
+        "file": "ID.pdf",
+        "pages": [
+          7,
+          489
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "c12e0bdec9a059f38896fd88ecd8489a4f112a1f3b63d45d69bd33e64bb80c04",
+        "title": "Indonesia · PMK 87/2023, Annex A",
+        "url": "https://jdih.kemenkeu.go.id/api/download/4c80abfe-9780-4cc5-a8ad-631b880a7187/2023pmkeuangan087.pdf"
+      },
+      {
+        "file": "ID.pdf",
+        "pages": [
+          490,
+          498
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "c12e0bdec9a059f38896fd88ecd8489a4f112a1f3b63d45d69bd33e64bb80c04",
+        "title": "Indonesia · quota annexes, manual check",
+        "url": "https://jdih.kemenkeu.go.id/api/download/4c80abfe-9780-4cc5-a8ad-631b880a7187/2023pmkeuangan087.pdf"
+      },
+      {
+        "file": "ID-Rules.pdf",
+        "pages": [
+          7,
+          30
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "1fed6b23de1505d9ddfc1cb08c22e0420de07b01dda7dff3595a3fbc1782440f",
+        "title": "Indonesia · PMK 88/2023, implementation and origin",
+        "url": "https://jdih.kemenkeu.go.id/api/download/2e1419b5-2419-4629-a7d8-47900e7c065a/2023pmkeuangan088.pdf"
+      },
+      {
+        "file": "ID-Goods.pdf",
+        "pages": [
+          22,
+          28
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "34c332e913af71c9ae08404334140932d85b2b252c09f891ace29886e30bc1fc",
+        "title": "Indonesia · IUAE legal text on goods",
+        "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/iuae-cepa-legal-text-in-goods.pdf"
+      },
+      {
+        "file": "id-pmk-50-tahun-2026.pdf",
+        "pages": [
+          1,
+          421
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "31d89a89d01af2e90da1e06d9a75a84f5eaede6fa59123fbec973e018b1e940f",
+        "title": "Indonesia · PMK 50/2026, classification and serial cross-check",
+        "url": "https://jdih.kemenkeu.go.id/api/download/11a0ec3c-7cde-4dac-a02a-9f06d7e650f0/2026pmkeuangan050.pdf",
+        "use": "classification"
+      }
+    ]
+  },
+  "IL": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "The last column carries the treatment code. Base amounts, WTO quotas, exceptions and staging require the annex notes. A general rate is not a preferential rate.",
+    "periods": [],
+    "sources": [
+      {
+        "file": "U-IL.pdf",
+        "pages": [
+          28,
+          408
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "c33cc176140d99ea702a5a7eaf7a894097513429c2e307abd3b9260ce82aebca",
+        "title": "Israel · Annex 2B, rows identified as tariff lines",
+        "url": "https://www.trade.gov.ae/documents/d/guest/israel_uae_cepa_eng"
+      },
+      {
+        "file": "U-IL.pdf",
+        "pages": [
+          25,
+          27
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "c33cc176140d99ea702a5a7eaf7a894097513429c2e307abd3b9260ce82aebca",
+        "title": "Israel · Annex 2B, general notes",
+        "url": "https://www.trade.gov.ae/documents/d/guest/israel_uae_cepa_eng"
+      }
+    ]
+  },
+  "JO": {
+    "digits": 10,
+    "kind": "scan",
+    "note": "Jordanian MFN and GAFTA columns. Fractions, explicit percentages and JD per litre stay in their printed units. Verify the original classification, agreement route and conditions. No conversion or new CEPA rate is assumed.",
+    "periods": [
+      "GAFTA"
+    ],
+    "sources": [
+      {
+        "file": "U-JO.pdf",
+        "pages": [
+          15,
+          155
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "4921030793a6f0d99057e934b6199fb1759c960b9e753971037bde000757ac91",
+        "title": "Jordan · Jordanian schedule, Article 2.3",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa"
+      },
+      {
+        "file": "U-JO.pdf",
+        "pages": [
+          10,
+          10
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "4921030793a6f0d99057e934b6199fb1759c960b9e753971037bde000757ac91",
+        "title": "Jordan · Article 2.3",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa"
+      },
+      {
+        "file": "U-JO.pdf",
+        "pages": [
+          335,
+          365
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "4921030793a6f0d99057e934b6199fb1759c960b9e753971037bde000757ac91",
+        "title": "Jordan · Chapter 7 and Annex 7A (Arabic)",
+        "url": "https://www.trade.gov.ae/documents/d/guest/uae-jordan-cepa"
+      }
+    ]
+  },
+  "KH": {
+    "digits": 8,
+    "kind": "scan",
+    "note": "AHTN 2022. Annual cells require two matching readings or an individual review. Gaps are unknown. PDF repeats printed pp. 2A-601 to 2A-670. Only the first run counts.",
+    "periods": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12",
+      "Year 13",
+      "Year 14",
+      "Year 15"
+    ],
+    "sources": [
+      {
+        "file": "KH-min.pdf",
+        "pages": [
+          18,
+          687
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "2a52918b94147bbb6e5c0c7d2a627d87dd505b8985f46a908ad9ce3b9c084ca5",
+        "title": "Cambodia · Cambodian tariff schedule, AHTN 2022",
+        "url": "https://storageftaportal.moc.gov.kh/1271_UAE%20Cambodia%20CEPA%20Legal%20Text-compressed%C2%A0(1).pdf"
+      },
+      {
+        "file": "KH-min.pdf",
+        "pages": [
+          17,
+          17
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "2a52918b94147bbb6e5c0c7d2a627d87dd505b8985f46a908ad9ce3b9c084ca5",
+        "title": "Cambodia · Annex and offer direction",
+        "url": "https://storageftaportal.moc.gov.kh/1271_UAE%20Cambodia%20CEPA%20Legal%20Text-compressed%C2%A0(1).pdf"
+      },
+      {
+        "file": "KH.pdf",
+        "pages": [
+          8,
+          42
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "dfdf9db3f5040d32578b9fe0470d3952a5c52bd00b37f1aa2252ea60ce217518",
+        "title": "Cambodia · Ministry of Industry, CEPA chapters and product rules",
+        "url": "https://www.khmersme.gov.kh/wp-content/uploads/2025/01/Comprehensives-Economic-Partnership-Agreement-between-UAE-and-Cambodia_EN_.pdf"
+      }
+    ]
+  },
+  "KR": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "The percentage column is the 2022 base. Use the staging code and chapter notes to establish treatment. Some lines are split by use or quantity.",
+    "periods": [],
+    "sources": [
+      {
+        "file": "KR-a.pdf",
+        "pages": [
+          1,
+          234
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "4f31d4f0c7e5af4b75b20fc864e75565d748e04d0f4945bf5cbbb0a77b8d7d6f",
+        "title": "Korea · Annex 2.1, HSK 2022",
+        "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/eng/2.1.%20KOREA%20SCHEDULE%20OF%20TARIFF%20COMMITMENTS_Eng.pdf"
+      },
+      {
+        "file": "KR.pdf",
+        "pages": [
+          17,
+          20
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "279ab6d9af1377dacf91b35d1394c9c00d8c805f8d2b26e8c324305c3d26e3a2",
+        "title": "Korean Ministry of Trade · CEPA text and staging notes",
+        "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/full_agreement_Eng.pdf"
+      }
+    ]
+  },
+  "MU": {
+    "digits": 8,
+    "kind": "schedule",
+    "note": "The schedule shows the August 2023 base and five treaty years. Check sensitive goods, exclusions and the MRA integrated tariff.",
+    "periods": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5"
+    ],
+    "sources": [
+      {
+        "file": "MU-a.pdf",
+        "pages": [
+          1,
+          349
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "ab1a53d643995246e4157db8c464baefd9052c225d0b7b9852b510e236c00a72",
+        "title": "Mauritius Trade Easy · Annex 2A, HS 2022",
+        "url": "https://www.mauritiustrade.mu/ressources/pdf/Mauritius-schedule-to-UAE-2A.pdf"
+      },
+      {
+        "file": "MU-n.pdf",
+        "pages": [
+          1,
+          1
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "173f0eee63f96aad42ce029eeba5be80e7eeddb36253dfd66df76889c4214976",
+        "title": "Mauritius · tariff schedule notes",
+        "url": "https://www.mauritiustrade.mu/ressources/pdf/Notes-to-Schedule-of-the-Republic-of-Mauritius-to-UAE.pdf"
+      },
+      {
+        "file": "MU.pdf",
+        "retrieved": "2026-12-29",
+        "sha256": "c631ca50bfe4d5e8117983c35822af2dca858aa19285f5ce7d25de23141b035a",
+        "title": "Mauritius Revenue Authority · integrated tariff, 1 October 2026",
+        "url": "https://www.mra.mu/download/TariffInf011026.pdf"
+      }
+    ]
+  },
+  "MY": {
+    "digits": 10,
+    "kind": "national",
+    "note": "Import duty under the MY–UAE order. Check N.O., quotas, special rates and conditions in the order. Non-numeric entries require review.",
+    "periods": [
+      "2025",
+      "2026",
+      "2027",
+      "2028",
+      "2029",
+      "2030",
+      "2031",
+      "2032+"
+    ],
+    "sources": [
+      {
+        "file": "MY.pdf",
+        "pages": [
+          101,
+          1398
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "e8d06dba93e7edde5d878f2130fe4971d139097ffac1901ac60ba1b0ef7c2df2",
+        "title": "Malaysia Customs · P.U. (A) 238/2025",
+        "url": "https://www.customs.gov.my/images/06-prosedur/perintah-kastam/perjanjian/PUA238_2025_perintah_duti_kastam_barang_di_bawah_perjanjian_perkongsian_ekonomi_komprehensifmalaysia_emiriah_arab_bersatu.pdf"
+      }
+    ]
+  },
+  "NZ": {
+    "digits": 10,
+    "kind": "customs",
+    "note": "General commitment on p. 24. New Zealand Customs snapshot 29 Dec 2026, NZDT. D is the details row and check letter, N and U are NML and UAE rate rows. Only explicit UAE records show a preference. NML alone is normal treatment. Check unit, excise and other charges separately. Treaty pp. 25 onward cover the opposite tariff direction.",
+    "periods": [
+      "UAE · 2026-12-29"
+    ],
+    "sources": [
+      {
+        "file": "NZ.pdf",
+        "pages": [
+          24,
+          24
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "ca1a6da2f61312f77f8de26ddd9ef2c3797a78695eba26dbf287b200b7eecc1b",
+        "title": "New Zealand MFAT · Annex 2A-a",
+        "url": "https://www.mfat.govt.nz/assets/Trade-agreements/UAE-CEPA/Full-Text-of-the-Agreement.pdf"
+      },
+      {
+        "file": "NZ-tariff.tar.gz",
+        "retrieved": "2026-12-29",
+        "sha256": "6c156876d35e7cb103c89204bb7c3266651b15cbf4f8be6fe99678ca8d2b1746",
+        "title": "New Zealand Customs · CusMod details and rates, 29 Dec 2026",
+        "url": "https://www.customs.govt.nz/media/0nmaamqd/tariff.tar.gz"
+      },
+      {
+        "file": "NZ-Readme.pdf",
+        "pages": [
+          1,
+          5
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "2112c1e660596d3f07f9b41ccb85f242edff75be1223ccd433f9edb5335fa24e",
+        "title": "New Zealand Customs · tariff files, factors and formulas",
+        "url": "https://www.customs.govt.nz/media/y1dmuyec/tariff-and-concession-readme.pdf"
+      },
+      {
+        "file": "NZ-Guidance.pdf",
+        "pages": [
+          1,
+          6
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "db9f57de42b2950d7fd271015d4a6ed9e3341996d90ce1484186e47263962562",
+        "title": "New Zealand Customs · origin guidance",
+        "url": "https://www.customs.govt.nz/media/l1oblrtd/uae-cepa-roo-guidance-information.pdf"
+      },
+      {
+        "file": "NZ.pdf",
+        "pages": [
+          241,
+          413
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "ca1a6da2f61312f77f8de26ddd9ef2c3797a78695eba26dbf287b200b7eecc1b",
+        "title": "New Zealand · Chapter 3 and HS 2022 origin rules",
+        "url": "https://www.mfat.govt.nz/assets/Trade-agreements/UAE-CEPA/Full-Text-of-the-Agreement.pdf"
+      }
+    ]
+  },
+  "RS": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "Base duties may include specific charges. Check the category, notes and agreement year before pricing.",
+    "periods": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5"
+    ],
+    "sources": [
+      {
+        "file": "RS.pdf",
+        "pages": [
+          1,
+          296
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "c1b3776322087868ce0622ef976d3ceadf0f34cd459afcbaf6223e9d7be89294",
+        "title": "Serbia · Annex I, concessions on imports to Serbia",
+        "url": "https://must.gov.rs/extfile/sr/14487/ANEKS%20I%20LISTA%20KONCESIJA%20ZA%20UVOZ%20U%20SRBIJU.pdf"
+      }
+    ]
+  },
+  "TR": {
+    "digits": 12,
+    "kind": "national",
+    "note": "Main customs duty in the BAE column or column 3 of List II for chapters 25–97. Check footnotes, agricultural components, additional duties, quotas and later changes.",
+    "periods": [
+      "2026"
+    ],
+    "sources": [
+      {
+        "file": "TR-arch",
+        "retrieved": "2026-12-29",
+        "sha256": "64d1f61526ac670afd044a3ee7357cf339b616b78f729e8accbd563f95e66c7e",
+        "title": "Türkiye Ministry of Trade · 2026 Import Regime, 27 August edition",
+        "url": "https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip"
+      }
+    ]
+  },
+  "UA": {
+    "digits": 10,
+    "kind": "schedule",
+    "note": "Open Annex 2A in the Ministry archive. Check the category, base, compound duties and treaty year. The UAE offer is in a separate workbook.",
+    "periods": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5"
+    ],
+    "sources": [
+      {
+        "file": "UA-arch",
+        "retrieved": "2026-12-29",
+        "sha256": "e7aa58051e9cfc6300444525356bc5021357d6820309690bcf48d17a0c61d1f7",
+        "title": "Ukraine Ministry of Economy · Annex 2A, Ukrainian tariff schedule",
+        "url": "https://me.gov.ua/view/617350b4-ab5b-4265-8f7b-1022579964af"
+      }
+    ]
+  },
+  "VN": {
+    "digits": 8,
+    "kind": "schedule",
+    "note": "HS 2022. The Gazette gives 2026 and 2027 terms. The 11-year Vietnamese treaty schedule is a separate commitment. Check classification, proof and conditions before using a rate.",
+    "periods": [
+      "2026",
+      "2027"
+    ],
+    "sources": [
+      {
+        "file": "VN1.pdf",
+        "pages": [
+          1,
+          200
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "b58a13ea65c091b7d6e5fb05dcbaa2198a1cdea7b97e85d4b0bc4a8c2c720af7",
+        "title": "Viet Nam · Decree 143/2026/NĐ-CP, part 1",
+        "url": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/5/6/143-2026-nd-cp-05052026-1-signed-17780674489641860647063.pdf"
+      },
+      {
+        "file": "VN2.pdf",
+        "pages": [
+          1,
+          200
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "258566f6afc3248e5c64c52a51265738db61146730f990a2a806fc03dccc9700",
+        "title": "Viet Nam · Decree 143/2026/NĐ-CP, part 2",
+        "url": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/5/6/143-2026-nd-cp-05052026-2-signed-1778067527893613005980.pdf"
+      },
+      {
+        "file": "VN3.pdf",
+        "pages": [
+          1,
+          182
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "26d6ee89ca09c21148d4fa2c12b0df099ed52a76c2d1e87feb9df8178ea59b63",
+        "title": "Viet Nam · Decree 143/2026/NĐ-CP, part 3",
+        "url": "https://bcp.cdnchinhphu.vn/334894974524682240/2026/5/6/143-2026-nd-cp-05052026-3-signed-1778067574573150415015.pdf"
+      },
+      {
+        "file": "VN-Main.pdf",
+        "pages": [
+          1,
+          4
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "f661289186fce429ed1c943d57572e8478552932e30f73ac9645df62cb58dbf3",
+        "title": "Vietnam · Decree 143/2026/NĐ-CP",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/143-ndcp.signed.pdf"
+      },
+      {
+        "file": "VN-TT24.pdf",
+        "pages": [
+          1,
+          31
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "380e8116f94078ebc35f890722ec915752596dd82fa0e1570b918a97a6b74bfc",
+        "title": "Vietnam · Circular 24/2026/TT-BCT",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/24-bct.pdf"
+      },
+      {
+        "file": "VN-Cons.pdf",
+        "pages": [
+          1,
+          34
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "e717f26243f36dd36c28aa220b5862e4d699104d03cfa3b5b26142a066f128f6",
+        "title": "Vietnam · consolidated Circular 49/VBHN-BCT",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/49-vbhn-bct.pdf"
+      },
+      {
+        "file": "VN-GZ143-1.pdf",
+        "pages": [
+          1,
+          586
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "540edbb45e6e2748d6d2b3677fa974eb6e8138119ecd3cf0596cb6a599fb17e8",
+        "title": "Vietnam · Official Gazette 280, Decree 143/2026/NĐ-CP (19 May 2026)",
+        "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/19/469481-1778818807_v1_1779152467_signed.pdf"
+      },
+      {
+        "file": "vn-origin/fta2ab.pdf",
+        "pages": [
+          1,
+          673
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "5335b380902ab0462668aaed0e32ddee056eb3009caa24db11a16d4c2c53099b",
+        "title": "Vietnam · CEPA 2A-b, import commitments, HS 2022",
+        "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/2.3.Tieu%20Phu%20luc%202A-b-%20Bieu%20cam%20ket%20thue%20cua%20VN.pdf"
+      },
+      {
+        "file": "vn-origin/fta2a.pdf",
+        "pages": [
+          1,
+          6
+        ],
+        "retrieved": "2026-12-29",
+        "sha256": "62c4dd99a6f9c94c5938791fcf4b4ae0bd3dc9555be791ce64165a4eb13ade6a",
+        "title": "Vietnam · CEPA 2A, staging provisions",
+        "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/2.1.%20Hang%20hoa%20-%20Phu%20luc%202A-clean.pdf"
+      }
+    ]
+  }
+}

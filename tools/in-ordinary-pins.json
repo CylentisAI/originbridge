@@ -1,0 +1,145 @@
+{
+  "sources": {
+    "in-02-gaz-2026.pdf": {
+      "bytes": 1118857,
+      "checked": "2026-12-29T12:19:34.535258+00:00",
+      "modified": "Sun, 01 Feb 2026 14:21:05 GMT",
+      "sha256": "17f67501d1df0e579d49b90a1ab95cd7b44591b343be143ca0c3c3d33a727a8b",
+      "url": "https://egazette.gov.in/WriteReadData/2026/269755.pdf"
+    },
+    "in-06-2026.pdf": {
+      "bytes": 696001,
+      "checked": "2026-12-29T12:19:21.892541+00:00",
+      "modified": "Thu, 12 Mar 2026 17:01:58 GMT",
+      "sha256": "17ffe952bdf106330787748b491522a024e848e40d352f3684447925045c2fef",
+      "url": "https://egazette.gov.in/WriteReadData/2026/270900.pdf"
+    },
+    "in-15-2026.pdf": {
+      "bytes": 716815,
+      "checked": "2026-12-29T12:18:52.732950+00:00",
+      "modified": "Tue, 12 May 2026 18:13:35 GMT",
+      "sha256": "26774e5554e204ea88ff77a609928ccc79b07f940594042debd8e4207601f258",
+      "url": "https://egazette.gov.in/WriteReadData/2026/272489.pdf"
+    },
+    "in-25-2026.pdf": {
+      "bytes": 1162498,
+      "checked": "2026-12-29T12:18:28.191754+00:00",
+      "modified": "Wed, 08 Jul 2026 18:02:19 GMT",
+      "sha256": "689c97832c530e7b14fd7358d0572556f9acb2212b8402b1ccba32371a77f73b",
+      "url": "https://egazette.gov.in/WriteReadData/2026/274288.pdf"
+    },
+    "in-31-2026.pdf": {
+      "bytes": 609928,
+      "checked": "2026-12-29T12:18:12.178746+00:00",
+      "modified": "Wed, 23 Sep 2026 16:16:45 GMT",
+      "sha256": "237cfb73c22d2dedb69963c7fbae086cb355710c15db4fadb6d2e6ae16cefcf6",
+      "url": "https://egazette.gov.in/WriteReadData/2026/276439.pdf"
+    },
+    "in-34-2026.pdf": {
+      "bytes": 1067408,
+      "checked": "2026-12-29T12:17:26.662789+00:00",
+      "modified": "Tue, 27 Oct 2026 18:05:26 GMT",
+      "sha256": "11dbe187cc06f37e37f1c8d58344f2a0397f6397d77ea469e25a07b63853cf57",
+      "url": "https://egazette.gov.in/WriteReadData/2026/277454.pdf"
+    },
+    "in-45-2025-amend.pdf": {
+      "bytes": 477010,
+      "checked": "2026-12-29T12:02:31.863472+00:00",
+      "modified": "Fri, 31 Oct 2025 16:34:42 GMT",
+      "sha256": "15db5081e5efe1050eb104e4012f471493e299d11967826595b97c93ced9a20f",
+      "url": "https://egazette.gov.in/WriteReadData/2025/267306.pdf"
+    },
+    "in-45-2025.pdf": {
+      "bytes": 3728169,
+      "checked": "2026-12-29T12:02:28.233543+00:00",
+      "modified": "Fri, 24 Oct 2025 21:11:07 GMT",
+      "sha256": "5618b7986d921bb53703040fcae10dcd662ae07b0ceb01e9f7cd1116be78159b",
+      "url": "https://egazette.gov.in/WriteReadData/2025/267119.pdf"
+    },
+    "in-45-2025corr.pdf": {
+      "bytes": 455226,
+      "checked": "2026-12-29T12:02:29.899512+00:00",
+      "modified": "Fri, 12 Jun 2026 17:31:37 GMT",
+      "sha256": "1344417fa832735a8e5464ffd1f3dede2913b93220a937995719340642065907",
+      "url": "https://egazette.gov.in/WriteReadData/2026/273407.pdf"
+    },
+    "in-48-2025.pdf": {
+      "bytes": 1504559,
+      "checked": "2026-12-29T12:19:54.693765+00:00",
+      "modified": "Fri, 14 Nov 2025 12:26:22 GMT",
+      "sha256": "0d098a51c66b72c91d0b06f5ee212ae60ae371fc56ae80bd762e45a544ab8c10",
+      "url": "https://egazette.gov.in/WriteReadData/2025/267675.pdf"
+    },
+    "in-DGTR-extrusions-2026.pdf": {
+      "bytes": 347593,
+      "checked": "2026-12-29T12:02:45.782393+00:00",
+      "modified": "Mon, 09 Nov 2026 08:53:57 GMT",
+      "sha256": "5e7b1076b53145f9786770f7f223bc2481566e158ddc15bb9c87bb8a9d17b933",
+      "url": "https://www.dgtr.gov.in/sites/default/files/2026-11/Eng%20Initiation%20Notification%20Aluminium%20Extrusion%2009.11.2026.pdf"
+    },
+    "in-act-2023.pdf": {
+      "bytes": 398733,
+      "checked": "2026-12-29T12:09:53.215080+00:00",
+      "modified": "Fri, 31 Mar 2023 17:47:25 GMT",
+      "sha256": "47073290530bdbeb7c8b8cb9bfd40c16b18c17f06b422ef824f35dec0739aa80",
+      "url": "https://egazette.gov.in/WriteReadData/2023/244830.pdf"
+    },
+    "in-act-2024-1.pdf": {
+      "bytes": 173413,
+      "checked": "2026-12-29T12:12:41.637093+00:00",
+      "modified": "Thu, 01 Feb 2024 21:45:52 GMT",
+      "sha256": "5b00e5f1bd9912fbaf5bca5125a003a3b7fc6a668af75073bd3d67e7eac0a4b0",
+      "url": "https://egazette.gov.in/WriteReadData/2024/251711.pdf"
+    },
+    "in-act-2024-2.pdf": {
+      "bytes": 2477172,
+      "checked": "2026-12-29T12:09:55.481692+00:00",
+      "modified": "Fri, 16 Aug 2024 13:34:02 GMT",
+      "sha256": "16bf85c2bd66af15ba709816a8fd00501a9092e21ae3c9576537a435825ac73a",
+      "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf"
+    },
+    "in-act-2025.pdf": {
+      "bytes": 1280178,
+      "checked": "2026-12-29T12:05:51.461266+00:00",
+      "modified": "Sat, 29 Mar 2025 13:39:03 GMT",
+      "sha256": "6eb45d58a1859b5a25ab3d4ce9a56726121662d76b2ce3ee3b87b66274d42dd6",
+      "url": "https://egazette.gov.in/WriteReadData/2025/262125.pdf"
+    },
+    "in-act-2026.pdf": {
+      "bytes": 1600615,
+      "checked": "2026-12-29T12:06:02.069901+00:00",
+      "modified": "Mon, 30 Mar 2026 20:20:13 GMT",
+      "sha256": "f01136356e61b2534328153941a68f13afd06fe8587d347757c89101d9cc564f",
+      "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+    },
+    "in-budgetTRU-2025.pdf": {
+      "bytes": 658912,
+      "checked": "2026-12-29T12:06:03.901861+00:00",
+      "modified": "Fri, 31 Jan 2025 20:58:04 GMT",
+      "sha256": "3eb8a9d57904fdf2f5db985805255be33afed64ae797ddb59a22e78bd4433663",
+      "url": "https://www.indiabudget.gov.in/budget2025-26/doc/cen/dojstru1.pdf"
+    },
+    "in-budgetTRU-2026.pdf": {
+      "bytes": 1172501,
+      "checked": "2026-12-29T12:02:33.550813+00:00",
+      "modified": "Sat, 31 Jan 2026 23:12:20 GMT",
+      "sha256": "e12ea9e57ae214a8ee2e5e5c246af5d5015e3f6c35a49d6c6bf295aa3e5a6c23",
+      "url": "https://www.indiabudget.gov.in/doc/cen/dojstru1.pdf"
+    },
+    "in-customs-tariff-act-1975.pdf": {
+      "bytes": 34957893,
+      "checked": "2026-12-29T12:09:48.300126+00:00",
+      "modified": "Fri, 10 Jul 2026 20:10:24 GMT",
+      "sha256": "ef57fc86636b9e32312ab99f0efc232b36f4cf4fd51a8d0c0c0eb3a9ceaeaa35",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/81945b1f-a032-4a3c-8253-1a37b4543ab7/content"
+    },
+    "in-finance-bill-2025.pdf": {
+      "bytes": 1904925,
+      "checked": "2026-12-29T12:08:34.043211+00:00",
+      "modified": "Fri, 31 Jan 2025 02:52:52 GMT",
+      "sha256": "78458589dca5ad3152ae4e493cede2215678860c0af01578cb221f60eb355602",
+      "url": "https://indiabudget.gov.in/budget2025-26/doc/Finance_Bill.pdf"
+    }
+  },
+  "version": 1
+}

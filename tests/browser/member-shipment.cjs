@@ -1,0 +1,75 @@
+// Switching the importing member is a new what-if. Never carry earlier proof or customs value.
+require('./journey.cjs')('member-shipment',async({context,audit,wait,assert})=>{
+ const c=await context(),p=await c.newPage(),$=s=>p.locator(s)
+ await p.goto('/markets')
+ await wait(p,'markets')
+ const trial='/api/cases/markets/UAE-EAEU/shipment'
+ const from=await c.request.post(trial,{data:{}})
+ assert.equal(from.status(),200)
+ const {input}=await from.json()
+ input.import_country='AM'
+ input.expected_shipment_date='2027-01-08'
+ input.expected_import_date='2027-01-11'
+ const saved=await c.request.post('/api/cases',{data:{shipment:input}})
+ assert.equal(saved.status(),200,await saved.text())
+ const identity=(await saved.json()).case_id
+ const item='/api/cases/'+identity
+ const prior=await (await c.request.get(item)).json()
+ assert.equal(prior.shipment.import_country,'AM')
+ const check=async()=>{
+   const [req]=await Promise.all([p.waitForResponse(r=>r.url().endsWith('/shipment')),
+      $('[data-shipment-test=case]').click()])
+   assert.equal(req.status(),200)
+   const data=await req.json()
+   await $('[data-shipment-result][aria-busy=false] h4').waitFor()
+   assert.ok(data.read_only&&!data.case_changed)
+   return {data,request:req.request().postDataJSON()}
+ }
+ for(const [lang,w] of [['en',1280],['ar',360]]){
+   await p.setViewportSize({width:w,height:860})
+   await p.goto('/markets?market=UAE-EAEU&date=2026-12-29&hs=4819300001&case='+identity+'&lang='+lang)
+   await wait(p,'markets')
+   const select=$('[data-union-member]')
+   await select.waitFor()
+   assert.equal(await select.inputValue(),'AM')
+   const original=await check()
+   assert.equal(original.data.result.status,'HOLD_EVIDENCE')
+   assert.equal(original.data.result.evidence.national.importing_member,'AM')
+   assert.equal(original.data.result.duty_at_stake_per_shipment_aed,null)
+   await select.selectOption('KZ')
+   const fields=$('[data-entry-fields]')
+   assert.ok(await fields.isVisible())
+   assert.equal(await $('[data-shipment-result]').textContent(),'')
+   for(const key of ['code','day','value'])assert.equal(await $('[data-entry-'+key+']').inputValue(),'')
+   await $('[data-entry-code]').fill('4819300001')
+   await $('[data-entry-day]').fill('2026-12-29')
+   await $('[data-entry-value]').fill('100000')
+   const early=await check()
+   assert.equal(early.data.result.duty_at_stake_per_shipment_aed,null)
+   assert.match(early.data.summary.en,/entry cannot precede dispatch/i)
+   await $('[data-entry-day]').fill('2027-01-11')
+   await $('[data-entry-value]').fill('')
+   const missing=await check()
+   assert.equal(missing.request.value,null)
+   assert.equal(missing.data.result.duty_at_stake_per_shipment_aed,null)
+   assert.equal(missing.data.changed_market,true)
+   await $('[data-entry-value]').fill('100000')
+   const changed=await check()
+   assert.equal(changed.request.member,'KZ')
+   assert.equal(changed.request.value,100000)
+   assert.equal(changed.data.entry,'2027-01-11')
+   assert.match(changed.data.summary.en,/forecast/i)
+   assert.equal(changed.data.result.duty_at_stake_per_shipment_aed,3300)
+   assert.ok(!p.url().includes('100000'))
+   await audit(p,'changed-'+lang)
+   await select.selectOption('BY')
+   assert.ok(!await fields.isVisible())
+   const held=await check()
+   assert.equal(held.data.result.evidence.national.importing_member,'BY')
+   assert.equal(held.data.result.duty_at_stake_per_shipment_aed,null)
+   await audit(p,'held-'+lang)
+   await select.selectOption('KZ')
+   assert.equal(await $('[data-entry-value]').inputValue(),'')
+   assert.deepEqual(await (await c.request.get(item)).json(),prior)
+ }
+})

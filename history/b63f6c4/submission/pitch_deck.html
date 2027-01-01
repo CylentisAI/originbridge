@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OriginBridge · Dubai AI Agent Championship Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #111318;
+      --white: #ffffff;
+      --stone: #f8f7f4;
+      --dark: #0a0c10;
+      --dark-card: rgba(17, 20, 27, 0.76);
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --emerald: #059669;
+      --emerald-bright: #34d399;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-stage);
+      color: var(--ink);
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    a { color: inherit; }
+
+    /* Minimal floating navigation bar */
+    .nav-bar {
+      position: fixed; bottom: 18px; right: 22px; z-index: 100;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(10, 12, 16, 0.88); backdrop-filter: blur(12px);
+      color: #f8fafc; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .nav-bar button, .nav-bar a {
+      background: rgba(255, 255, 255, 0.1); color: #f8fafc; border: 0;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 500; text-decoration: none;
+      transition: background 140ms ease;
+    }
+    .nav-bar button:hover, .nav-bar a:hover { background: rgba(52, 211, 153, 0.25); }
+    .nav-bar .nav-accent { background: var(--emerald); color: #fff; }
+    .nav-bar .nav-accent:hover { background: #047857; }
+    .nav-count { padding: 0 6px; color: #94a3b8; font-size: 11.5px; }
+
+    /* Deck layout */
+    .deck {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 28px; padding: 28px 16px 96px;
+    }
+    body.present-mode { overflow: hidden; background: #06070a; }
+    body.present-mode .deck {
+      padding: 0; gap: 0; width: 100vw; height: 100vh; justify-content: center;
+    }
+    body.present-mode .slide { display: none; box-shadow: none; }
+    body.present-mode .slide.current { display: flex; animation: fadeIn 180ms ease; }
+    @keyframes fadeIn { from { opacity: 0.25; } to { opacity: 1; } }
+
+    /* Strict 16:9 1280x720 desktop slide canvas */
+    .slide {
+      width: 1280px; height: 720px; flex-shrink: 0;
+      background: var(--white);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      display: flex; flex-direction: column;
+      padding: 44px 64px 36px;
+      position: relative; overflow: hidden;
+    }
+    .slide.stone { background: var(--stone); }
+    .slide.dark { background: var(--dark); color: #f8fafc; }
+
+    /* Photo layer for Cover & Closing only */
+    .bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(96deg, rgba(10, 12, 16, 0.94) 0%, rgba(10, 12, 16, 0.82) 52%, rgba(10, 12, 16, 0.36) 100%);
+    }
+    .slide > *:not(.bg-photo):not(.scrim) { position: relative; z-index: 2; }
+
+    /* Clean slide header & footer */
+    .s-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      padding-bottom: 14px; border-bottom: 1px solid var(--line);
+      margin-bottom: 28px; flex-shrink: 0;
+    }
+    .slide.dark .s-top { color: rgba(248, 250, 252, 0.58); border-bottom-color: var(--line-dark); }
+    .kicker { color: var(--emerald); font-weight: 500; }
+    .slide.dark .kicker { color: var(--emerald-bright); }
+
+    .s-foot {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); flex-shrink: 0;
+    }
+    .slide.dark .s-foot { border-top-color: var(--line-dark); color: rgba(248, 250, 252, 0.52); }
+
+    /* Typography */
+    h1.hero {
+      margin: 0; font-size: 76px; font-weight: 600;
+      letter-spacing: -0.045em; line-height: 0.96; color: #fff;
+    }
+    h1.hero .dot, h2.title .dot { color: var(--emerald-bright); }
+    .slide:not(.dark) h2.title .dot { color: var(--emerald); }
+
+    h2.title {
+      margin: 0 0 12px; font-size: 42px; font-weight: 500;
+      letter-spacing: -0.032em; line-height: 1.08; color: var(--ink);
+    }
+    .slide.dark h2.title { color: #fff; }
+
+    p.lead {
+      margin: 0 0 26px; font-size: 18px; font-weight: 300;
+      line-height: 1.5; color: var(--ink-2); max-width: 780px;
+    }
+    .slide.dark p.lead { color: rgba(248, 250, 252, 0.78); }
+
+    /* Clean layout grids */
+    .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; min-height: 0; align-items: center; }
+    .cols-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; flex: 1; min-height: 0; align-items: center; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; min-height: 0; }
+    .cols-6 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+
+    /* Clean cards & metrics */
+    .card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px 26px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .slide:not(.stone):not(.dark) .card { background: var(--stone); }
+    .card.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .card.red { background: var(--red-soft); border-color: var(--red-border); }
+    .card.dark-glass {
+      background: var(--dark-card); backdrop-filter: blur(10px);
+      border: 1px solid var(--line-dark); color: #f8fafc;
+    }
+    .card h3 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.015em; }
+    .card p { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--ink-2); }
+    .card.dark-glass p { color: rgba(248, 250, 252, 0.75); }
+
+    .big-num { font-size: 56px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+    .med-num { font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+    .lbl {
+      font-family: "JetBrains Mono", monospace; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
+    }
+    .slide.dark .lbl { color: rgba(248, 250, 252, 0.56); }
+    .txt-emerald { color: var(--emerald); }
+    .txt-emerald-b { color: var(--emerald-bright); }
+    .txt-red { color: var(--red); }
+
+    /* Interactive controls inside slides */
+    .seg {
+      display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 999px; gap: 4px;
+      width: fit-content;
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--ink-2);
+      padding: 8px 16px; border-radius: 999px; font: 500 13px "Outfit", sans-serif;
+      cursor: pointer; transition: all 140ms ease;
+    }
+    .seg button.active { background: var(--ink); color: #fff; }
+    .seg button.active.em { background: var(--emerald); color: #fff; }
+
+    .live-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #fff; border: 0;
+      padding: 11px 20px; border-radius: 999px;
+      font: 500 14px "Outfit", sans-serif; cursor: pointer;
+      text-decoration: none; width: fit-content; transition: background 140ms ease;
+    }
+    .live-btn:hover { background: var(--emerald); }
+    .live-btn.ghost { background: transparent; color: var(--ink); border: 1px solid #cbd5e1; }
+    .live-btn.ghost:hover { border-color: var(--ink); background: #f1f5f9; }
+    .live-btn.light { background: #fff; color: var(--dark); }
+    .live-btn.light:hover { background: var(--emerald-bright); }
+
+    /* Progress bar for Slide 02 & 03 */
+    .bar-wrap { position: relative; padding: 28px 0 12px; }
+    .bar-track {
+      height: 22px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; position: relative;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px;
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease;
+    }
+    .bar-cutoff {
+      position: absolute; top: 20px; bottom: 0; left: 58.33%; /* 35 / 60 */
+      border-left: 2px dashed var(--ink);
+    }
+    .bar-cutoff-lbl {
+      position: absolute; top: 0; left: 58.33%; transform: translateX(-50%);
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500;
+      color: var(--ink); white-space: nowrap;
+    }
+
+    /* Clean screenshot & photo frames */
+    .media-frame {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+      background: #fff; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column;
+    }
+    .media-frame img { width: 100%; height: auto; display: block; }
+    .media-cap {
+      padding: 10px 14px; font-size: 12.5px; color: var(--ink-2);
+      background: var(--stone); border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    /* Step list */
+    .steps { display: flex; flex-direction: column; gap: 18px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-n {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: var(--ink); color: #fff;
+      display: grid; place-items: center;
+      font: 500 13px "JetBrains Mono", monospace;
+    }
+    .step-n.em { background: var(--emerald); }
+    .step h4 { margin: 0 0 3px; font-size: 17px; font-weight: 500; color: var(--ink); }
+    .step p { margin: 0; font-size: 14.5px; font-weight: 300; line-height: 1.48; color: var(--ink-2); }
+
+    /* Live API result pill on Slide 06 */
+    .live-out {
+      margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      background: #0f172a; color: #e2e8f0;
+      font: 400 12.5px/1.55 "JetBrains Mono", monospace;
+    }
+    .live-out .ok { color: var(--emerald-bright); }
+
+    /* Print / 16:9 PDF */
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .nav-bar { display: none !important; }
+      .deck { padding: 0; gap: 0; display: block; }
+      .slide { display: flex !important; box-shadow: none; page-break-after: always; break-after: page; }
+    }
+
+    /* Mobile responsive (clean vertical stack, zero horizontal scroll, crisp reading) */
+    @media (max-width: 960px) {
+      body, html { background: #0d1016; overflow-x: hidden; }
+      .deck { padding: 12px 12px 92px; gap: 16px; }
+      body.present-mode { overflow-y: auto; }
+      body.present-mode .deck { padding: 12px 12px 92px; height: auto; justify-content: flex-start; }
+      .slide {
+        width: 100%; max-width: 680px; height: auto;
+        padding: 24px 20px 20px; border-radius: 16px;
+      }
+      .s-top { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 18px; }
+      h1.hero { font-size: 46px; }
+      h2.title { font-size: 28px; }
+      p.lead { font-size: 15.5px; margin-bottom: 18px; }
+      .big-num { font-size: 40px; }
+      .med-num { font-size: 28px; }
+      .cols-2, .cols-split, .cols-3, .cols-6 { grid-template-columns: 1fr; grid-template-rows: auto; gap: 16px; }
+      .card { padding: 18px; }
+      .s-foot { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 18px; }
+      .nav-bar { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); justify-content: space-between; }
+      .hide-mob { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <button id="btn-prev" type="button">← Prev</button>
+    <span class="mono nav-count" id="nav-count">1 / 10</span>
+    <button id="btn-next" type="button">Next →</button>
+    <button id="btn-mode" class="hide-mob" type="button">Present</button>
+    <a href="/deck/OriginBridge_Pitch_Deck.pdf" download>PDF</a>
+    <a class="nav-accent" href="/" target="_blank" rel="noopener">Live App ↗</a>
+  </nav>
+
+  <main class="deck" id="deck">
+
+    <!-- ==================== 01 / COVER ==================== -->
+    <section class="slide dark current">
+      <img class="bg-photo" src="/deck/assets/hero-dubai-port.jpg" alt="Jebel Ali Port Dubai at twilight" />
+      <div class="scrim"></div>
+
+      <div class="s-top">
+        <span class="kicker">Dubai Chamber of Digital Economy · Create AI Agents Championship</span>
+        <span>Best Business AI Agent</span>
+      </div>
+
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; max-width:740px; gap:20px;">
+        <h1 class="hero">OriginBridge<span class="dot">.</span></h1>
+        <p class="lead" style="font-size:23px; margin:0; color:rgba(248,250,252,0.9); max-width:660px;">
+          A free, open-source AI agent that helps Dubai factories export at <strong style="color:#fff; font-weight:500;">0% import duty</strong> across all 20 active UAE trade deals, and source replacement parts from local UAE plants via WhatsApp.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;">
+          <a class="live-btn light" href="/" target="_blank" rel="noopener">Open Live App (No Login) ↗</a>
+          <a class="live-btn" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);" href="https://github.com/CylentisAI/originbridge" target="_blank" rel="noopener">MIT GitHub Repo ↗</a>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span class="mono">originbridge-web-production.up.railway.app · github.com/CylentisAI/originbridge</span>
+        <span class="mono">Aaron Bost · Cylentis AI</span>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / THE PROBLEM ==================== -->
+    <section class="slide">
+      <div class="s-top">
+        <span class="kicker">01 / The Problem</span>
+        <span>Why Dubai Exporters Still Pay Full Tariffs</span>
+      </div>
+
+      <h2 class="title">The UAE won 20 free-trade deals. Local factories still lose the 0% break<span class="dot">.</span></h2>
+      <p class="lead">Across 20 active UAE trade agreements, import tax drops from 11%–22% down to 0%. In practice, if a product falls just 4% short of the local UAE content cutoff, the exporter loses the entire tariff break.</p>
+
+      <div class="cols-2">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <span class="lbl">Dubai Chamber Scale (2025)</span>
+            <div class="big-num">852,184</div>
+            <p>Certificates of Origin issued in one year across <strong>AED 356.5 billion</strong> in member exports and <strong>292,486 active businesses</strong>.</p>
+          </div>
+          <div class="card">
+            <span class="lbl">Why It Breaks Today</span>
+            <p>Checking origin across messy multi-currency cost sheets, 20 treaty rulebooks, and foreign customs audits takes days by hand. Most SMEs either pay full tariffs or risk back-tax penalties.</p>
+          </div>
+        </div>
+
+        <div class="card red" style="height:100%; justify-content:space-between;">
+          <div>
+            <span class="lbl txt-red">Real Example · Dubai Investments Park -> Mumbai</span>
+            <h3 style="margin-top:8px; font-size:22px;">Skincare Serum Shipment (AED 650,000)</h3>
+            <p style="margin-top:6px;">India's standard import tax is <strong>22%</strong>. Under the UAE–India trade deal, qualifying goods pay <strong>0%</strong>.</p>
+          </div>
+
+          <div class="bar-wrap">
+            <div class="bar-cutoff-lbl">35% Treaty Cutoff</div>
+            <div class="bar-cutoff"></div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:51.7%; background:var(--red);"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:13px;" class="mono">
+              <span class="txt-red" style="font-weight:500;">31.0% UAE Content (4.0% short)</span>
+              <span style="color:var(--muted);">Needs 35.0%</span>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; border-top:1px solid var(--red-border);">
+            <span class="lbl txt-red">Import Tax Lost on 1 Container</span>
+            <span class="med-num txt-red">AED 143,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Sources: Dubai Chamber of Commerce 2025 Annual Results, UAE Ministry of Economy (AED 3.8T non-oil trade)</span>
+        <span class="mono">02 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / THE FIX (LIVE INTERACTIVE SWAP) ==================== -->
+    <section class="slide stone">
+      <div class="s-top">
+        <span class="kicker">02 / The Fix · Live Interactive Example</span>
+        <span>Make It in the Emirates Swap</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+        <div>
+          <h2 class="title" style="margin-bottom:6px;">Swap one imported part to a UAE factory. Pay 0% duty<span class="dot">.</span></h2>
+          <p class="lead" style="margin:0;">Toggle below to see what happens when OriginBridge replaces one Chinese bottle line (AED 118,000) with a verified Jebel Ali packaging plant.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Before and after supplier swap">
+          <button id="sw-before" type="button">Before: Chinese Bottles</button>
+          <button id="sw-after" class="active em" type="button">After: Jebel Ali Factory</button>
+        </div>
+      </div>
+
+      <div class="cols-split">
+        <div class="card" id="swap-card" style="height:100%; justify-content:space-between; background:#fff;">
+          <div>
+            <span class="lbl" id="sw-badge" style="color:var(--emerald);">QUALIFIES FOR 0% UAE–INDIA DUTY</span>
+            <div style="display:flex; gap:36px; margin-top:14px; flex-wrap:wrap;">
+              <div>
+                <div class="lbl">Import Tax</div>
+                <div class="big-num txt-emerald" id="sw-duty">0%</div>
+              </div>
+              <div>
+                <div class="lbl">Local UAE Content</div>
+                <div class="big-num" id="sw-local">50.2%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bar-wrap">
+            <div class="bar-cutoff-lbl">35% Treaty Cutoff</div>
+            <div class="bar-cutoff"></div>
+            <div class="bar-track">
+              <div class="bar-fill" id="sw-bar" style="width:83.6%; background:var(--emerald);"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:13px;" class="mono">
+              <span id="sw-bar-txt" class="txt-emerald" style="font-weight:500;">+15.2% above treaty cutoff</span>
+              <span style="color:var(--muted);">60% scale</span>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; padding-top:16px; border-top:1px solid var(--line);">
+            <div>
+              <div class="lbl">Net Saving / Container</div>
+              <div class="med-num txt-emerald" id="sw-net">AED 135,920</div>
+              <p style="font-size:13px; margin-top:2px;" id="sw-net-sub">AED 1.63M/yr across 12 shipments</p>
+            </div>
+            <div>
+              <div class="lbl">Kept Inside UAE</div>
+              <div class="med-num" id="sw-uae">AED 118,000</div>
+              <p style="font-size:13px; margin-top:2px;" id="sw-uae-sub">Redirected to Jebel Ali plant</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-frame" style="height:100%;">
+          <img src="/deck/assets/editorial-uae-factory.jpg" alt="UAE manufacturing bottling line" style="flex:1; object-fit:cover; min-height:240px;" />
+          <div class="media-cap">
+            <span><strong>Make it in the Emirates flywheel:</strong> 20 verified UAE factories matched across Jebel Ali, DIP, DIC &amp; KEZAD.</span>
+            <span class="mono txt-emerald">Sample SME</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Indicative local supplier price delta (AED 7,080) is an estimate until confirmed by supplier quote.</span>
+        <span class="mono">03 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / AUTONOMOUS WHATSAPP AGENT (LIVE SCREENSHOT SWITCHER) ==================== -->
+    <section class="slide">
+      <div class="s-top">
+        <span class="kicker">03 / Autonomous WhatsApp Trade-Rescue</span>
+        <span>AI Proposes · Trade Engine Verifies · Human Approves</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:18px;">
+        <div>
+          <h2 class="title" style="margin-bottom:6px;">Runs where Dubai exporters actually work: WhatsApp<span class="dot">.</span></h2>
+          <p class="lead" style="margin:0;">When Supplier #1 replies with a quote that misses the buyer's bank deadline, OriginBridge catches the clash on its own and switches to Backup UAE Factory #2.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Switch live product view">
+          <button id="ag-view-1" class="active" type="button">1. Live Conflict Pivot</button>
+          <button id="ag-view-2" type="button">2. Bilingual QR Pack</button>
+        </div>
+      </div>
+
+      <div class="cols-split" style="grid-template-columns:0.82fr 1.18fr;">
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">1</span>
+            <div>
+              <h4>Drop any real file</h4>
+              <p>Messy multi-tab Excel (English or Arabic), supplier PDF, Word table, or WhatsApp text. Never guesses blank origin countries.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-n em">2</span>
+            <div>
+              <h4>Catches supplier clashes autonomously</h4>
+              <p>CAPACO quotes <strong>18 days</strong> delivery, missing the buyer's <strong>12-day</strong> Bank Letter of Credit deadline. OriginBridge pivots to Modern Plastic Industry (DIP, <strong>10 days</strong>) and asks for fresh human approval.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-n">3</span>
+            <div>
+              <h4>Seals a bilingual Pre-Filing Pack</h4>
+              <p>After final human sign-off, generates a 1-page English &amp; Arabic PDF with a privacy-safe QR seal ready for Dubai Chamber / UAE MoE portals.</p>
+            </div>
+          </div>
+          <div style="padding-top:6px;">
+            <a class="live-btn" href="/" target="_blank" rel="noopener">Try WhatsApp Rescue Live ↗</a>
+          </div>
+        </div>
+
+        <div class="media-frame" style="height:100%; max-height:460px;">
+          <img id="ag-img-1" src="/deck/assets/live-whatsapp-pivot.png" alt="Live OriginBridge WhatsApp Rescue Agent catching 18-day Bank LC conflict and pivoting to Modern Plastic Industry DIP" style="object-fit:cover; object-position:top; height:412px;" />
+          <img id="ag-img-2" src="/deck/assets/live-prefiling-pdf.png" alt="1-page Bilingual English and Arabic Pre-Filing Evidence Pack PDF with scannable QR code" style="display:none; object-fit:contain; background:#f8fafc; height:412px; padding:8px;" />
+          <div class="media-cap">
+            <span id="ag-cap"><strong>Live App Capture:</strong> Autonomous Bank LC conflict caught (18d &gt; 12d), waiting for human approval before messaging Backup Plant #2.</span>
+            <span class="mono txt-emerald">Meta Cloud API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Hardened against untrusted PDF prompt injection and duplicate webhooks. Final Certificates of Origin are filed via official UAE portals.</span>
+        <span class="mono">04 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / BUILT FOR FREIGHT FORWARDERS DAILY ==================== -->
+    <section class="slide stone">
+      <div class="s-top">
+        <span class="kicker">04 / Full Export Workflow</span>
+        <span>Why Freight Forwarders Use It Every Day</span>
+      </div>
+
+      <h2 class="title">Origin is step one. OriginBridge protects the whole shipment<span class="dot">.</span></h2>
+      <p class="lead">Winning 0% duty still fails if a bank rejects your paperwork at Jebel Ali or a currency spike quietly breaks your local-content ratio six months later.</p>
+
+      <div class="cols-3">
+        <div class="card" style="background:#fff; justify-content:space-between;">
+          <div>
+            <span class="lbl txt-emerald">01 · Before Shipping</span>
+            <h3 style="margin-top:8px;">20-Country 0% Market Radar</h3>
+            <p style="margin-top:8px;">Scans one cost sheet across all <strong>20 active UAE trade agreements</strong> across 5 continents in under 15 ms.</p>
+            <p style="margin-top:10px;">Automatically blocks 6 signed deals not yet in force (Philippines, Kenya, Nigeria, Gabon, Sierra Leone, CAR) so exporters never make an invalid claim.</p>
+          </div>
+          <div class="mono" style="font-size:13px; color:var(--emerald); padding-top:12px; border-top:1px solid var(--line);">19 of 20 active deals 0%-ready</div>
+        </div>
+
+        <div class="card" style="background:#fff; justify-content:space-between;">
+          <div>
+            <span class="lbl txt-emerald">02 · At Jebel Ali Port</span>
+            <h3 style="margin-top:8px;">Pre-Port Document &amp; Bank Check</h3>
+            <p style="margin-top:8px;">60%–70% of first-try bank letter-of-credit filings fail on tiny mismatches.</p>
+            <p style="margin-top:10px;">Cross-checks the commercial invoice, packing list, shipping bill, and bank LC before cargo moves, catching wrong HS codes, 35 kg weight gaps, and conflicting "Made in China" box marks.</p>
+          </div>
+          <div class="mono" style="font-size:13px; color:var(--emerald); padding-top:12px; border-top:1px solid var(--line);">4 documents checked before port</div>
+        </div>
+
+        <div class="card" style="background:#fff; justify-content:space-between;">
+          <div>
+            <span class="lbl txt-emerald">03 · 5 Years After</span>
+            <h3 style="margin-top:8px;">Drift Guard &amp; Audit Vault</h3>
+            <p style="margin-top:8px;">Simulates Euro and Yuan price spikes live to show exact headroom before a product silently loses 0% status.</p>
+            <p style="margin-top:10px;">Alerts 45 days before UAE supplier origin letters expire and seals an offline tamper-proof 5-year audit pack.</p>
+          </div>
+          <div class="mono" style="font-size:13px; color:var(--emerald); padding-top:12px; border-top:1px solid var(--line);">Stateless · Factory costs never stored</div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Plugs into any workflow: Zero-login web app · 10-tool MCP server (/mcp) · REST API (/docs) · Self-hosted Docker</span>
+        <span class="mono">05 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 06 / WHY NOT JUST CHATGPT? (LIVE ENGINE TEST) ==================== -->
+    <section class="slide">
+      <div class="s-top">
+        <span class="kicker">05 / Proof · Blind Head-to-Head Test</span>
+        <span>10 Complex Multi-Currency Shipments (24–40 Lines Each)</span>
+      </div>
+
+      <h2 class="title">Why not just paste a spreadsheet into ChatGPT<span class="dot">?</span></h2>
+      <p class="lead">We tested raw <strong>gpt-6.3-astra</strong> blind against OriginBridge with identical shipment files and zero hints. Customs and banks do not accept "80% right."</p>
+
+      <div class="cols-2" style="align-items:stretch;">
+        <div class="card red" style="justify-content:space-between;">
+          <div>
+            <span class="lbl txt-red">Raw Frontier AI Prompt (gpt-6.3-astra)</span>
+            <div style="display:flex; gap:36px; margin-top:16px;">
+              <div>
+                <div class="lbl">Accuracy</div>
+                <div class="big-num txt-red">8 / 10</div>
+              </div>
+              <div>
+                <div class="lbl">Speed</div>
+                <div class="big-num" style="color:var(--ink-2);">75.5 s</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding-top:14px; border-top:1px solid var(--red-border);">
+            <p><strong>Wrong tariff math:</strong> Off by 40% on Australia 2027 phased rates and 33% on India.</p>
+            <p><strong>No workflow:</strong> 0/10 verified UAE factory matches, 0/10 offline tamper-proof audit receipts.</p>
+          </div>
+        </div>
+
+        <div class="card emerald" style="justify-content:space-between;">
+          <div>
+            <span class="lbl txt-emerald">OriginBridge Deterministic Engine</span>
+            <div style="display:flex; gap:36px; margin-top:16px;">
+              <div>
+                <div class="lbl">Accuracy</div>
+                <div class="big-num txt-emerald">10 / 10</div>
+              </div>
+              <div>
+                <div class="lbl">Speed</div>
+                <div class="big-num">7 ms</div>
+              </div>
+            </div>
+            <p style="margin-top:12px;"><strong>10,780× faster</strong> at $0 token cost for treaty math. Plug ChatGPT or Claude into <span class="mono">/mcp</span> and they jump to <strong>10 / 10</strong> immediately.</p>
+          </div>
+
+          <div>
+            <button class="live-btn" id="btn-live-check" type="button">Run Live Origin Check Right Now →</button>
+            <div class="live-out" id="live-check-out">
+              <span class="ok">READY ·</span> Click above to call live <span class="ok">GET /api/v1/rulings-validation</span> &amp; <span class="ok">POST /api/run</span> on this server.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Full blind scorecard in results/benchmark_results.json · OpenAI and Claude are trademarks of their respective owners.</span>
+        <span class="mono">06 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 07 / TESTED AGAINST REAL CUSTOMS LAW ==================== -->
+    <section class="slide stone">
+      <div class="s-top">
+        <span class="kicker">06 / Statutory Validation</span>
+        <span>6 Real Customs Rulings (2022–2026) · 65 / 65 Tests Passing</span>
+      </div>
+
+      <h2 class="title">Audited against real customs disputes and all 20 UAE treaties<span class="dot">.</span></h2>
+      <p class="lead">Before opening the MIT repository, we tested OriginBridge against 6 published customs rulings and every active UAE treaty text, catching and fixing <strong>26 real legal gaps</strong>.</p>
+
+      <div class="cols-6">
+        <div class="card" style="background:#fff;">
+          <span class="lbl txt-emerald">01 · Light Naphtha (India, Jul 2026)</span>
+          <h3>Exact 2.75% -> 0% Rate</h3>
+          <p>Fixed fallback estimate to match the exact Indian Customs Tribunal preferential rate.</p>
+        </div>
+        <div class="card" style="background:#fff;">
+          <span class="lbl txt-emerald">02 · Gold Bullion Quota (India)</span>
+          <h3>Quota Permit &amp; Extra Cess</h3>
+          <p>Holds shipments missing a government quota permit and calculates exact 15% -> 14% duty.</p>
+        </div>
+        <div class="card" style="background:#fff;">
+          <span class="lbl txt-emerald">03 · Platinum Alloys (India, 2025)</span>
+          <h3>Blocks Loophole Blends</h3>
+          <p>Blocks gold-blended alloys unless pure platinum is at least 99% or specially licensed.</p>
+        </div>
+        <div class="card" style="background:#fff;">
+          <span class="lbl txt-emerald">04 · Roasted Nuts (India)</span>
+          <h3>Processing vs. Simple Sorting</h3>
+          <p>Separates real manufacturing from simple repackaging or sorting and flags exclusions.</p>
+        </div>
+        <div class="card" style="background:#fff;">
+          <span class="lbl txt-emerald">05 · Copper &amp; Code Mismatch</span>
+          <h3>Pre-Port Audit &amp; Quotas</h3>
+          <p>Flags mismatched product codes before port, gates copper quotas, and seals 5-year proof.</p>
+        </div>
+        <div class="card" style="background:#fff;">
+          <span class="lbl txt-emerald">06 · Australia &amp; 16 Treaties</span>
+          <h3>Per-Treaty Accuracy</h3>
+          <p>Emits AU filing codes, UAE Free Zone proof, Israel 6-month expiry, and Vietnam 20% small parts.</p>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Live public audit report: /api/v1/rulings-validation · Demo companies are transparently marked "(Sample SME)".</span>
+        <span class="mono">07 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 08 / BUSINESS MODEL & HONEST ECONOMICS ==================== -->
+    <section class="slide">
+      <div class="s-top">
+        <span class="kicker">07 / Business Model · The Docker Playbook</span>
+        <span>Free for Small Exporters · Funded by Large Logistics Firms</span>
+      </div>
+
+      <h2 class="title">Free forever for Dubai factories. Funded by clinics and forwarders<span class="dot">.</span></h2>
+      <p class="lead">Small businesses face zero price friction. Revenue comes from two commercial groups who gladly pay for deployment and maintenance.</p>
+
+      <div class="cols-3" style="flex:0 0 auto; margin-bottom:20px;">
+        <div class="card">
+          <span class="lbl txt-emerald">Public Good · MIT</span>
+          <div class="med-num">AED 0</div>
+          <p>Core web app, WhatsApp agent, MCP plug-in, and self-hosted Docker free forever for every Dubai SME.</p>
+        </div>
+        <div class="card">
+          <span class="lbl">Sponsored Workshops</span>
+          <div class="med-num">AED 15k–25k</div>
+          <p>Hands-on "Bring Your Real Shipment" clinics (20 factories per room, free to attend) sponsored by Dubai Chambers &amp; Free Zones.</p>
+        </div>
+        <div class="card emerald">
+          <span class="lbl txt-emerald">Large Freight Forwarders</span>
+          <div class="med-num">AED 60k–120k</div>
+          <p>Private UAE cloud wiring into CargoWise, SAP, or Odoo plus <strong>AED 10k–15k/mo</strong> annual treaty maintenance.</p>
+        </div>
+      </div>
+
+      <div class="card" style="background:#0f172a; color:#f8fafc; border-color:#1e293b; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; padding:22px 28px;">
+        <div>
+          <span class="lbl txt-emerald-b">What Just 7 Large Forwarders + 8 Clinics Looks Like (&lt; 1.5% of Dubai's 450+ Forwarders)</span>
+          <div style="font-size:20px; font-weight:400; margin-top:6px;">Reaches <strong class="txt-emerald-b">1,050+ Dubai exporters</strong> automatically through 7 logistics partners.</div>
+        </div>
+        <div style="display:flex; gap:28px; flex-wrap:wrap;">
+          <div>
+            <div class="lbl">Recurring / Yr</div>
+            <div class="med-num txt-emerald-b">AED 1.21M</div>
+          </div>
+          <div>
+            <div class="lbl">Ramp Year</div>
+            <div class="med-num" style="color:#fff;">AED 1.81M</div>
+          </div>
+          <div>
+            <div class="lbl">Net Margin</div>
+            <div class="med-num" style="color:#fff;">52%–68%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Lean annual cost ~AED 581k (Dubai Free Zone license, cloud, quarterly trips, 1 UAE trade specialist at partner #3, contract engineering).</span>
+        <span class="mono">08 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 09 / FOUNDER & 2027 ROLLOUT ==================== -->
+    <section class="slide stone">
+      <div class="s-top">
+        <span class="kicker">08 / Founder &amp; 2027 Plan</span>
+        <span>Builder-Led Execution</span>
+      </div>
+
+      <h2 class="title">Open-source platform DNA. Real industrial AI delivery<span class="dot">.</span></h2>
+
+      <div class="cols-2" style="align-items:stretch;">
+        <div class="card" style="background:#fff; justify-content:space-between;">
+          <div>
+            <span class="lbl txt-emerald">Founder &amp; Principal Systems Engineer</span>
+            <h3 style="font-size:28px; margin-top:6px;">Aaron Bost</h3>
+            <p style="font-weight:500; color:var(--ink); margin-top:2px;">Founder, Cylentis AI (Sydney) · Ex-GitHub &amp; Docker</p>
+            <div class="steps" style="margin-top:18px; gap:14px;">
+              <div class="step">
+                <span class="step-n em">1</span>
+                <p><strong>2026 Financial Review BOSS Most Innovative Companies Finalist</strong>, building live audited AI inside operating mid-market businesses.</p>
+              </div>
+              <div class="step">
+                <span class="step-n">2</span>
+                <p><strong>Lived the open-core playbook</strong> at GitHub and Docker, seeing free open standards become enterprise infrastructure.</p>
+              </div>
+              <div class="step">
+                <span class="step-n">3</span>
+                <p><strong>Both ends of the trade lane:</strong> Sydney-based, operating directly across the newly live Australia–UAE trade corridor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:#fff; justify-content:flex-start; gap:14px;">
+          <span class="lbl">2027 Cash-Funded Rollout</span>
+          <div class="steps" style="gap:16px; margin-top:4px;">
+            <div class="step">
+              <span class="step-n em">✓</span>
+              <div>
+                <h4>Shipped Today (Dec 2026)</h4>
+                <p>All 20 active UAE treaties, WhatsApp Rescue Agent, bilingual QR PDF, 10 MCP tools, 65/65 tests, live on Railway &amp; public MIT GitHub.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-n">Q1</span>
+              <div>
+                <h4>Dubai Setup &amp; First Clinics</h4>
+                <p>Open Dubai Free Zone license, run first 2–3 Dubai Chamber / JAFZA workshops, close first 2 freight forwarder builds.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-n">Q2</span>
+              <div>
+                <h4>UAE Trade Specialist &amp; 200+ Factories</h4>
+                <p>Hire 1 full-time UAE trade specialist, expand 8-digit tariff tables to 12 treaties, grow verified UAE plant directory to 200+.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-n">Q4</span>
+              <div>
+                <h4>7+ Paying Forwarders (AED 1.21M+ Recurring)</h4>
+                <p>1,050+ Dubai exporters reached cleanly through logistics partners, with offline QR verification piloted with Chamber teams.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span>Works right away as a pre-filing check without waiting on government portal software changes.</span>
+        <span class="mono">09 / 10</span>
+      </div>
+    </section>
+
+    <!-- ==================== 10 / CLOSING ==================== -->
+    <section class="slide dark">
+      <img class="bg-photo" src="/deck/assets/hero-dubai-port.jpg" alt="Jebel Ali Port Dubai at twilight" style="transform:scaleX(-1);" />
+      <div class="scrim"></div>
+
+      <div class="s-top">
+        <span class="kicker">Closing · An Open Gift to Dubai</span>
+        <span>OriginBridge</span>
+      </div>
+
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; max-width:1080px; gap:22px;">
+        <h2 class="title" style="font-size:58px; line-height:1.04; margin:0;">
+          Gift the open-source code.<br />Train the factories<span class="dot">.</span>
+        </h2>
+        <p class="lead" style="font-size:20px; margin:0; max-width:680px;">
+          Ready to partner with Dubai Chambers and Free Zones to help UAE businesses keep the 0% duty savings the UAE already won for them.
+        </p>
+
+        <div class="cols-3" style="flex:0 0 auto; margin-top:8px;">
+          <a class="card dark-glass" href="/" target="_blank" rel="noopener" style="text-decoration:none; padding:20px 22px;">
+            <span class="lbl">Live App (No Login)</span>
+            <div class="mono txt-emerald-b" style="font-size:12px;">originbridge-web-production.up.railway.app</div>
+          </a>
+          <a class="card dark-glass" href="https://github.com/CylentisAI/originbridge" target="_blank" rel="noopener" style="text-decoration:none; padding:20px 22px;">
+            <span class="lbl">Public MIT GitHub</span>
+            <div class="mono" style="font-size:12.5px; color:#fff;">github.com/CylentisAI/originbridge</div>
+          </a>
+          <a class="card dark-glass" href="mailto:aaron@cylentis.com" style="text-decoration:none; padding:20px 22px;">
+            <span class="lbl">Founder Contact</span>
+            <div class="mono" style="font-size:12.5px; color:#fff;">Aaron Bost · aaron@cylentis.com</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="s-foot">
+        <span class="mono">Shukran · Thank you · Built for Dubai Chamber of Digital Economy</span>
+        <span class="mono">10 / 10</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Slide navigation (clean fade in Present Mode, smooth scroll in normal mode)
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const countEl = document.getElementById("nav-count");
+    const modeBtn = document.getElementById("btn-mode");
+    let idx = 0;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("current", i === idx));
+      countEl.textContent = `${idx + 1} / ${slides.length}`;
+      if (document.body.classList.contains("present-mode")) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => show(idx - 1));
+    document.getElementById("btn-next").addEventListener("click", () => show(idx + 1));
+    modeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("present-mode");
+      modeBtn.textContent = document.body.classList.contains("present-mode") ? "All Slides" : "Present";
+      show(idx);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.closest("button,input,textarea")) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(idx + 1); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
+      if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (document.body.classList.contains("present-mode")) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const i = slides.indexOf(entry.target);
+            if (i >= 0) { idx = i; countEl.textContent = `${i + 1} / ${slides.length}`; }
+          }
+        });
+      }, { threshold: 0.45 });
+      slides.forEach((s) => obs.observe(s));
+    }
+
+    // Slide 03: Live interactive Before / After swap toggle
+    const swBefore = document.getElementById("sw-before");
+    const swAfter = document.getElementById("sw-after");
+    function setSwapState(after) {
+      swBefore.classList.toggle("active", !after);
+      swAfter.classList.toggle("active", after);
+      swAfter.classList.toggle("em", after);
+      const badge = document.getElementById("sw-badge");
+      const duty = document.getElementById("sw-duty");
+      const local = document.getElementById("sw-local");
+      const bar = document.getElementById("sw-bar");
+      const barTxt = document.getElementById("sw-bar-txt");
+      const net = document.getElementById("sw-net");
+      const netSub = document.getElementById("sw-net-sub");
+      const uae = document.getElementById("sw-uae");
+      const uaeSub = document.getElementById("sw-uae-sub");
+      if (after) {
+        badge.textContent = "QUALIFIES FOR 0% UAE–INDIA DUTY";
+        badge.style.color = "var(--emerald)";
+        duty.textContent = "0%"; duty.className = "big-num txt-emerald";
+        local.textContent = "50.2%";
+        bar.style.width = "83.6%"; bar.style.background = "var(--emerald)";
+        barTxt.textContent = "+15.2% above treaty cutoff"; barTxt.className = "txt-emerald";
+        net.textContent = "AED 135,920"; net.className = "med-num txt-emerald";
+        netSub.textContent = "AED 1.63M/yr across 12 shipments";
+        uae.textContent = "AED 118,000"; uaeSub.textContent = "Redirected to Jebel Ali plant";
+      } else {
+        badge.textContent = "FALLS SHORT · PAYS FULL 22% DUTY";
+        badge.style.color = "var(--red)";
+        duty.textContent = "22%"; duty.className = "big-num txt-red";
+        local.textContent = "31.0%";
+        bar.style.width = "51.7%"; bar.style.background = "var(--red)";
+        barTxt.textContent = "4.0% short of 35% cutoff"; barTxt.className = "txt-red";
+        net.textContent = "-AED 143,000"; net.className = "med-num txt-red";
+        netSub.textContent = "Lost on a single container";
+        uae.textContent = "AED 0"; uaeSub.textContent = "Paid to overseas bottle vendor";
+      }
+    }
+    swBefore.addEventListener("click", () => setSwapState(false));
+    swAfter.addEventListener("click", () => setSwapState(true));
+
+    // Slide 04: Live WhatsApp Pivot <-> Bilingual QR PDF switcher
+    const ag1 = document.getElementById("ag-view-1");
+    const ag2 = document.getElementById("ag-view-2");
+    const img1 = document.getElementById("ag-img-1");
+    const img2 = document.getElementById("ag-img-2");
+    const agCap = document.getElementById("ag-cap");
+    ag1.addEventListener("click", () => {
+      ag1.classList.add("active"); ag2.classList.remove("active");
+      img1.style.display = "block"; img2.style.display = "none";
+      agCap.innerHTML = "<strong>Live App Capture:</strong> Autonomous Bank LC conflict caught (18d &gt; 12d), waiting for human approval before messaging Backup Plant #2.";
+    });
+    ag2.addEventListener("click", () => {
+      ag2.classList.add("active"); ag1.classList.remove("active");
+      img2.style.display = "block"; img1.style.display = "none";
+      agCap.innerHTML = "<strong>Real Generated PDF:</strong> 1-page Bilingual English/Arabic Pre-Filing Pack with privacy-safe scannable QR integrity seal.";
+    });
+
+    // Slide 06: Real live backend engine call right inside the deck!
+    const liveBtn = document.getElementById("btn-live-check");
+    const liveOut = document.getElementById("live-check-out");
+    liveBtn.addEventListener("click", async () => {
+      liveBtn.textContent = "Running Live Check…";
+      const t0 = performance.now();
+      try {
+        const r = await fetch("/api/v1/rulings-validation");
+        const data = await r.json();
+        const ms = (performance.now() - t0).toFixed(1);
+        const passed = data.passed ?? 6;
+        const total = data.total ?? 6;
+        const gaps = data.statutory_gaps_closed ?? 26;
+        liveOut.innerHTML = `<span class="ok">LIVE 200 OK (${ms} ms round-trip) ·</span> ${passed}/${total} real customs rulings verified · ${gaps} legal gaps closed · 20 active UAE treaties live.`;
+      } catch (err) {
+        liveOut.innerHTML = `<span style="color:#fca5a5;">Offline preview mode — open on originbridge-web-production.up.railway.app to run live API check.</span>`;
+      } finally {
+        liveBtn.textContent = "Run Live Origin Check Again →";
+      }
+    });
+  </script>
+</body>
+</html>

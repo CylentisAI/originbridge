@@ -1,6 +1,8 @@
 """OriginBridge public sandbox, isolated case review and read-only APIs."""
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+import asyncio
 import base64
 import html
 import io
@@ -21,7 +23,16 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 
-from cepa import __version__
+from cepa import __version__, business_clock, channel, ops_access, operations, objectives
+from cepa.outcome_api import router as outcome_router
+from cepa.presentation import router as presentation_router
+from cepa.industry_api import router as industry_router
+from cepa.review_api import router as review_router
+from cepa.negotiation_api import router as negotiation_router
+from cepa.channel_input import Incoming
+from cepa.channel_ai import PLANNER, capabilities
+from cepa.channel_worker import Worker
+from cepa.whatsapp_graph import Sandbox, graph_ready
 from cepa.agent import apply_swap_plan, resolve_missing_origin, run_cepa_agent
 from cepa.agent_runtime import (
     approve_final_pack, approve_supplier_outreach, confirm_evidence, create_rescue_case,
@@ -41,20 +52,53 @@ from cepa.intake import parse_messy_text_to_shipment, parse_uploaded_file
 from cepa.lifecycle import build_audit_response_vault, compute_origin_drift_guard, triage_hs_candidates
 from cepa.mcp_server import MCP_RESOURCES, MCP_TOOLS, export_signed_rulepack, handle_mcp_jsonrpc, inspect_schedule
 from cepa.models import ShipmentInput
+from cepa.planning import workspace, examples as planning_examples, lifecycle as planning_lifecycle
+from cepa.mcp_server import export_planning_rulepack
 from cepa.receipt import KEY_MODE, PUBLIC_KEY_HEX, verify_origin_receipt
 from cepa.schedules import MANIFEST
-from cepa.suppliers import RESEARCH_LEADS, SUPPLIER_CATALOG
-from cepa.treaties import RESEARCH_ONLY, TREATIES
+from cepa.discovery.api import router as supplier_research_router
+from cepa.discovery.index import current as supplier_book
+from cepa.suppliers import DIRECTORY_NOTICE, RESEARCH_LEADS, SUPPLIER_CATALOG, SIMULATED_SUPPLIERS
+from cepa.treaties import SCREENED, SIGNED_PENDING_CEPAS, TREATIES
 from cepa.whatsapp_adapter import handle_whatsapp_webhook_payload, verify_meta_signature, verify_whatsapp_challenge
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "cepa" / "static"
 DECK = ROOT / "submission"
-COOKIE = "ob_session"
+COOKIE = ops_access.COOKIE
 PUBLIC_HOST = "originbridge-web-production.up.railway.app"
 MAX_BODY = 5 * 1024 * 1024
-app = FastAPI(title="OriginBridge · Shipment review sandbox", version=__version__, redoc_url=None)
+@asynccontextmanager
+async def lifespan(app):
+    agent = Worker()
+    agent.start()
+    monitor = objectives.Monitor()
+    monitor.start()
+    warm = asyncio.create_task(run_in_threadpool(PLANNER.prime))
+    supplier_warm = asyncio.create_task(run_in_threadpool(supplier_book))
+    try:
+        yield
+    finally:
+        await run_in_threadpool(monitor.close)
+        await run_in_threadpool(agent.close)
+        try:
+            await warm
+            await supplier_warm
+        finally:
+            await run_in_threadpool(PLANNER.stop)
+
+
+app = FastAPI(title="OriginBridge · Shipment review sandbox", version=__version__, redoc_url=None, docs_url=None,
+              lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
+app.include_router(ops_access.router)
+app.include_router(presentation_router)
+app.include_router(operations.router)
+app.include_router(supplier_research_router)
+app.include_router(review_router)
+app.include_router(outcome_router)
+app.include_router(industry_router)
+app.include_router(negotiation_router)
 
 # Only reviewed presentation assets are reachable. A file saved beside them
 # (e.g. an original pitch, outtake or private notes) is never published by name.
@@ -103,25 +147,45 @@ async def sandbox_boundary(req: Request, call_next):
         if not re.fullmatch("[0-9]{1,10}", length) or int(length) > MAX_BODY:
             return JSONResponse({"detail": "Request too large."}, status_code=413)
     token = req.cookies.get(COOKIE, "")
-    create_session = path.startswith("/api/cases") and not re.fullmatch("[A-Za-z0-9_-]{43}", token)
+    private = path.startswith("/api/cases")
+    create_session = private and not ops_access.SHAPE.fullmatch(token)
     if create_session:
         token = secrets.token_urlsafe(32)
-    req.state.owner = owner_digest("web:" + token)
-    response = await call_next(req)
-    if create_session:
+    req.state.secure = own.scheme == "https"
+    if private:
+        use_lab = req.cookies.get(ops_access.MASK) == "yes"
+        lab = req.cookies.get(ops_access.LAB, "") if ops_access.can_demo(req) else ""
+        target, web, room, stale, clock = await run_in_threadpool(ops_access.resolve, token, lab, use_lab)
+        if stale or use_lab and not room:
+            response = JSONResponse({"detail": "Session closed or exercise expired. Reload your workspace."}, status_code=409,
+                                    headers={"Cache-Control":"no-store"})
+            if stale:
+                ops_access._forget(response, COOKIE)
+            if use_lab and not room:
+                ops_access._forget(response, ops_access.MASK)
+            return response
+        req.state.web_key, req.state.web_owner = token, web
+        req.state.has_demo, req.state.owner = room, target
+        with business_clock.scope(target, reading=clock):
+            response = await call_next(req)
+    else:
+        req.state.owner = owner_digest("web:" + token)
+        response = await call_next(req)
+    if create_session and not any(v.startswith(COOKIE + "=") for v in response.headers.getlist("set-cookie")):
         response.set_cookie(COOKIE, token, max_age=86400, httponly=True, secure=own.scheme == "https",
                             samesite="strict", path="/api/cases")
-    if path.startswith(("/api/", "/verify/", "/mcp")):
+    if path.startswith(("/api/", "/verify/", "/mcp", "/presenter")):
         response.headers["Cache-Control"] = "no-store"
     else:
         response.headers["Cache-Control"] = "no-cache"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    if "Content-Security-Policy" not in response.headers and not path.startswith("/docs"):
+    mic = "(self)" if path in {"/", "/whatsapp", "/whatsapp/", "/workspace", "/workspace/", "/supplier-handset", "/operations"} and capabilities()["voice"] else "()"
+    response.headers["Permissions-Policy"] = f"camera=(), microphone={mic}, geolocation=()"
+    if "Content-Security-Policy" not in response.headers:
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
-            "font-src 'self' data:; script-src 'self'; connect-src 'self'; object-src 'none'; "
+            "font-src 'self' data:; script-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; "
             "frame-ancestors 'self'; base-uri 'none'; form-action 'self'"
         )
     return response
@@ -132,6 +196,7 @@ async def missing(_, exc):
     return JSONResponse({"detail": "Unknown or expired case in this session."}, status_code=404)
 
 
+@app.exception_handler(PermissionError)
 @app.exception_handler(PermissionGateError)
 async def forbidden(_, exc):
     return JSONResponse({"detail": str(exc)}, status_code=403)
@@ -263,6 +328,16 @@ class EvidenceRequest(Revision):
     fit_checked: bool = Field(default=False, strict=True)
 
 
+class ApproveMaterialsRequest(Inputs):
+    revision: int = Field(ge=1, strict=True)
+    bom_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    evidence_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reference: str = Field(min_length=2, max_length=120)
+    page: int = Field(ge=1, le=9999, strict=True)
+    checked: bool = Field(strict=True)
+    approver_name: str = Field(default="Export operations", min_length=2, max_length=90)
+
+
 class ApprovePackRequest(Revision):
     approver_name: str = Field(default="Export operations", min_length=1, max_length=90)
     quote_sha256: str | None = None
@@ -271,8 +346,14 @@ class ApprovePackRequest(Revision):
 
 
 @app.get("/")
-def index():
-    return FileResponse(STATIC / "index.html")
+@app.get("/whatsapp")
+@app.get("/whatsapp/")
+@app.get("/desk")
+def index(request: Request):
+    params = request.query_params
+    desk = (request.url.path == "/desk" or request.url.path == "/" and
+            any(k in params for k in ("sample", "days", "view", "reserve", "control", "deskTrial")))
+    return FileResponse(STATIC / ("index.html" if desk else "conversation.html"))
 
 
 @app.get("/deck")
@@ -302,9 +383,12 @@ def prompts():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "version": __version__, "corridors": list(TREATIES), "research_only": len(RESEARCH_ONLY),
-            "rule_version": MANIFEST["version"], "simulated_suppliers": len(SUPPLIER_CATALOG),
-            "schedule_counts": MANIFEST["counts"], "outbound": False, "key_mode": KEY_MODE,
+    return {"ok": True, "version": __version__, "corridors": list(TREATIES), "research_only": len(SIGNED_PENDING_CEPAS),
+            "signed_pending_corridors": list(SIGNED_PENDING_CEPAS), "screened": list(SCREENED), "directory_suppliers": len(SUPPLIER_CATALOG),
+            "rule_version": MANIFEST["version"], "simulated_suppliers": len(SIMULATED_SUPPLIERS),
+            "national_indexes":len(TREATIES), "schedule_counts": MANIFEST["counts"], "outbound": graph_ready(), "key_mode": KEY_MODE,
+            "whatsapp": (("test_handsets" if Sandbox.configured().mode == "sandbox" else "exporter_replies")
+                         if Sandbox.configured() else "local"),
             "public_key_hex": PUBLIC_KEY_HEX, "mcp_tools": len(MCP_TOOLS)}
 
 
@@ -331,18 +415,27 @@ def sample_note():
     }
 
 
+@app.get("/suppliers")
+@app.get("/suppliers/")
+@app.get("/markets")
+@app.get("/markets/")
+def market_desk():
+    return operations.workspace_page()
+
+
+@app.get("/api/markets")
 @app.get("/api/treaties")
 def list_treaties():
-    return {"treaties": [{"corridor": k, "name": t.name, "partner_name": t.partner_name,
-                           "in_force_date": t.in_force_date, "coverage_tier": t.coverage_tier,
-                           "lines": MANIFEST["counts"][t.partner_country]} for k, t in TREATIES.items()],
-            "research_only": {k: v.partner_name for k, v in RESEARCH_ONLY.items()}, "notice": MANIFEST["notice"]}
+    from cepa.markets import market_directory
+    return market_directory()
 
 
 @app.get("/api/suppliers")
 def list_suppliers():
-    return {"suppliers": [s.model_dump() for s in SUPPLIER_CATALOG], "simulated": True,
-            "research_leads": RESEARCH_LEADS, "notice": "Product leads only. All quote scenarios are simulated."}
+    return {"suppliers": [s.model_dump() for s in SUPPLIER_CATALOG], "simulated": False,
+            "exercises": [s.model_dump() for s in SIMULATED_SUPPLIERS],
+            "research_leads": RESEARCH_LEADS, "notice": DIRECTORY_NOTICE,
+            "research": supplier_book().register}
 
 
 @app.post("/api/run")
@@ -453,9 +546,127 @@ def snapshot():
                         filename="originbridge-agreements.json.gz")
 
 
+# Keep the original public contract. Starlette decodes %2F before routing,
+# so Israeli check digits also need a two-part fallback to the same validator.
+@app.get("/api/v1/schedule/{corridor}/{hs_code:path}", include_in_schema=False)
 @app.get("/api/v1/schedule/{corridor}/{hs_code}")
-def schedule_line(corridor: str, hs_code: str):
-    return inspect_schedule(corridor, hs_code)
+def schedule_line(corridor: str, hs_code: str, on: str | None = None,
+                  offset: int = Query(0, ge=0, le=25000), limit: int = Query(24, ge=1, le=50),
+                  value: float | None = Query(None, gt=0, le=1e13)):
+    return inspect_schedule(corridor, hs_code, on, value, offset, limit)
+
+
+@app.get("/api/markets/{corridor}")
+def explore_market(corridor: str, hs: str = "", on: str | None = None,
+                   offset: int = Query(0, ge=0, le=25000), limit: int = Query(24, ge=1, le=50),
+                   value: float | None = Query(None, gt=0, le=1e13)):
+    from cepa.national import explore
+    return explore(corridor,hs,on,value=value,offset=offset,limit=limit)
+
+
+class TariffValuation(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    hs: str = Field(max_length=40)
+    on: str = Field(max_length=10)
+    value: float | None = Field(default=None, gt=0, le=1e13)
+    offset: int = Field(default=0, ge=0, le=25000)
+
+
+@app.post("/api/markets/{corridor}/compare")
+def compare_market(corridor: str, request: TariffValuation):
+    # Keep the exporter's value out of URLs and browser navigation history.
+    from cepa.national import explore
+    return explore(corridor,request.hs,request.on,value=request.value,offset=request.offset)
+
+
+class ShipmentTrial(Inputs):
+    case_id: str | None = Field(default=None, pattern=r"^OB-[A-F0-9]{24}$")
+    revision: int | None = Field(default=None, ge=1)
+    hs: str | None = Field(default=None, max_length=40)
+    on: str | None = Field(default=None, max_length=10)
+    value: float | None = Field(default=None, gt=0, le=1e13)
+    exw: float | None = Field(default=None, gt=0, le=1e13)
+    member: str | None = Field(default=None, pattern=r"^(?:KZ|AM|BY|RU|KG)$")
+    parts: Literal["same_heading", "otherwise"] | None = None
+    input_cost: float | None = Field(default=None, gt=0, le=1e13)
+    sample_material: Literal["imported", "domestic", "pending"] | None = None
+
+
+@app.post("/api/cases/markets/{corridor}/shipment")
+def check_market_shipment(corridor: str, trial: ShipmentTrial, request: Request):
+    from cepa.market_shipment import preview
+    source = None
+    if trial.case_id is not None:
+        case = get_case(trial.case_id, owner=request.state.owner)
+        if trial.revision != case["revision"]:
+            raise HTTPException(409, "Reopen the latest version of this shipment.")
+        source = case["shipment"]
+    elif trial.revision is not None or trial.hs is not None:
+        raise ValueError("Identify the shipment and revision to test a custom classification.")
+    return preview(corridor, shipment=source, **trial.model_dump(exclude={"case_id","revision"}))
+
+
+class SurveillanceTrial(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    code: str = Field(pattern=r"^[0-9]{12}$")
+    on: str = Field(min_length=10, max_length=10)
+    edition: str = Field(min_length=64, max_length=64)
+    usd: str = Field(max_length=16)
+    gross: str = Field(max_length=20)
+
+
+@app.post("/api/cases/markets/{corridor}/surveillance")
+def check_import_measure(corridor: str, trial: SurveillanceTrial):
+    from cepa import import_surveillance
+    if trial.edition != import_surveillance.PIN:
+        raise HTTPException(409, "Reopen the current import measure.")
+    return import_surveillance.check(corridor, **trial.model_dump(exclude={"edition"}))
+
+
+class MaterialValues(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    hs: str = Field(max_length=40)
+    on: str = Field(max_length=10)
+    edition: str = Field(min_length=64, max_length=64)
+    basis: str = Field(max_length=3)
+    price_aed: str = Field(max_length=17)
+    vnm_aed: str = Field(max_length=17)
+    all_shifted: bool | None = None
+    failed_shift_aed: str | None = Field(default=None, max_length=17)
+    exw_aed: str | None = Field(default=None, max_length=17)
+    same_heading_aed: str | None = Field(default=None, max_length=17)
+    all_materials_aed: str | None = Field(default=None, max_length=17)
+    parts_heading: str | None = Field(default=None, max_length=12)
+    good_g: str | None = Field(default=None, max_length=18)
+    failed_g: str | None = Field(default=None, max_length=18)
+
+
+@app.post("/api/markets/{corridor}/materials")
+def compare_materials(corridor: str, request: MaterialValues):
+    from cepa.national import material_trial
+    return material_trial(corridor, request.hs, request.on, request.model_dump(exclude={"hs","on"},exclude_unset=True))
+
+
+@app.get("/api/v1/rulepacks/imports/{name}")
+def import_source(name: str):
+    from cepa.import_duty import DATA, MANIFEST
+    archives = {item["file"] for item in MANIFEST["packs"].values()}
+    if name not in {*archives, "manifest.json"}:
+        raise HTTPException(404, detail="No matching import supplement.")
+    return FileResponse(DATA / name, media_type="application/gzip" if name in archives else "application/json",
+                        filename=name)
+
+
+@app.get("/api/v1/rulepacks/destinations/{name}")
+def destination_source(name: str):
+    from cepa.national_data import DATA, SOURCES, MANIFEST as INDEX, shipment_pins
+    extra = {filename for iso in SOURCES for filename in shipment_pins(iso)}
+    archives={market+".json.gz" for market in SOURCES}
+    archives.update(k for k in (*INDEX["checks"], *extra) if k.endswith(".gz"))
+    if name not in {*archives,"manifest.json","sources.json",*INDEX["checks"],*extra}:
+        raise HTTPException(404, detail="No matching national source.")
+    return FileResponse(DATA / name, media_type="application/gzip" if name in archives else "application/json",
+                        filename=name)
 
 
 @app.post("/api/drift-test")
@@ -477,13 +688,22 @@ def audit_vault_endpoint(req: AuditVaultRequest):
                                       supplier_declaration_ref=req.supplier_declaration_ref)
 
 
+def _loopback_drafts(request: Request):
+    return (ops_access.local(request) and os.getenv("CEPA_OFFLINE_ONLY","1")=="1"
+            and not os.getenv("ORIGINBRIDGE_MCP_TOKEN"))
+
+
 @app.post("/mcp")
 async def mcp_streamable_http(request: Request):
     try:
         payload = await request.json()
     except Exception:
         return JSONResponse({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}, status_code=400)
-    result = await run_in_threadpool(handle_mcp_jsonrpc, payload)
+    configured = os.getenv("ORIGINBRIDGE_MCP_TOKEN", "")
+    allowed = (len(configured) >= 24 and secrets.compare_digest(
+        request.headers.get("authorization", "").encode(), ("Bearer " + configured).encode()))
+    result = await run_in_threadpool(handle_mcp_jsonrpc, payload, allow_draft=bool(allowed or _loopback_drafts(request)),
+                                     review_token=request.headers.get("x-originbridge-review", ""))
     return Response(status_code=202) if result is None else JSONResponse(result)
 
 
@@ -492,7 +712,8 @@ async def mcp_streamable_http(request: Request):
 def mcp_manifest_info(request: Request):
     if "text/event-stream" in request.headers.get("accept", ""):
         return Response(status_code=405, headers={"Allow": "POST"})
-    return {"endpoint": "/mcp", "method": "POST", "access": "Read-only JSON-RPC. No approvals.",
+    return {"endpoint": "/mcp", "method": "POST", "access": "JSON-RPC. Draft signing on offline loopback or with a configured token. No case approvals or sends.",
+            "local_drafts": _loopback_drafts(request),
             "tools": [t["name"] for t in MCP_TOOLS], "resources": [r["uri"] for r in MCP_RESOURCES]}
 
 
@@ -504,6 +725,46 @@ def api_list_cases(request: Request):
 @app.post("/api/cases")
 def api_create_case(req: CreateCaseRequest, request: Request):
     return create_rescue_case(**{**req.model_dump(), "shipment": req.shipment}, owner=request.state.owner)
+
+
+class ChatInput(Inputs):
+    mid: str = Field(min_length=12, max_length=96, pattern=r"^[a-zA-Z0-9_-]+$")
+    expected: str = Field(max_length=27, pattern=r"^(OB-[A-F0-9]{24})?$")
+    text: str = Field(default="", max_length=5000)
+    action: str = Field(default="", max_length=200)
+    lang: Literal["en", "ar"] = "en"
+
+
+class FocusInput(Inputs):
+    case_id: str = Field(pattern=r"^OB-[A-F0-9]{24}$")
+
+
+@app.get("/api/cases/chat/state")
+def chat_state(request: Request):
+    return channel.snapshot(request.state.owner)
+
+
+@app.post("/api/cases/chat/focus")
+def chat_focus(req: FocusInput, request: Request):
+    channel.focus(request.state.owner, req.case_id)
+    return channel.snapshot(request.state.owner)
+
+
+@app.post("/api/cases/chat/message")
+def chat_message(req: ChatInput, request: Request):
+    channel.receive(request.state.owner, Incoming(req.mid, text=req.text, action=req.action, language=req.lang),
+                    expected=req.expected, base_url=_base_url(request))
+    return channel.snapshot(request.state.owner)
+
+
+@app.post("/api/cases/chat/attachment")
+def chat_media(request: Request, mid: str = Form(..., min_length=12, max_length=96, pattern=r"^[a-zA-Z0-9_-]+$"),
+               expected: str = Form("", max_length=27), text: str = Form("", max_length=5000),
+               lang: Literal["en", "ar"] = Form("en"), file: UploadFile = File(...)):
+    event = Incoming(mid, text=text, filename=file.filename or "file",
+                     file=file.file.read(4*1024*1024+1), language=lang)
+    channel.receive(request.state.owner, event, expected=expected, base_url=_base_url(request))
+    return channel.snapshot(request.state.owner)
 
 
 @app.get("/api/cases/{case_id}")
@@ -523,13 +784,24 @@ def preview_question(req: PreviewQuestion):
 
 @app.post("/api/cases/{case_id}/ask")
 def case_question(case_id: str, req: Question, request: Request):
+    from cepa.commerce import pricing_question
     case = get_case(case_id, owner=request.state.owner)
-    return answer(req.question, case=case, language=req.language)
+    result = answer(req.question, case=case, language=req.language)
+    if case.get("negotiation") or pricing_question(req.question):
+        from cepa.negotiation_answers import desk_answer
+        return desk_answer(request.state.owner, case, req.question, result)
+    return result
 
 
 @app.post("/api/cases/{case_id}/documents")
 def api_documents(case_id: str, req: DocumentEdit, request: Request):
     return update_documents(case_id, req, owner=request.state.owner)
+
+
+@app.post("/api/cases/{case_id}/recheck-rules")
+def api_recheck_rules(case_id: str, req: Revision, request: Request):
+    from cepa.agent_runtime import recheck_rules
+    return recheck_rules(case_id, owner=request.state.owner, revision=req.revision)
 
 
 @app.post("/api/cases/{case_id}/approve-outreach")
@@ -555,6 +827,13 @@ def api_upload_supplier_quote_pdf(case_id: str, request: Request, file: UploadFi
 @app.post("/api/cases/{case_id}/confirm-evidence")
 def approve_evidence(case_id: str, req: EvidenceRequest, request: Request):
     return confirm_evidence(case_id, **req.model_dump(), owner=request.state.owner)
+
+
+@app.post("/api/cases/{case_id}/approve-materials")
+def api_approve_materials(case_id: str, req: ApproveMaterialsRequest, request: Request):
+    from cepa.agent_runtime import approve_current_materials
+    return approve_current_materials(case_id, **req.model_dump(), public_base_url=_base_url(request),
+                                     owner=request.state.owner)
 
 
 @app.post("/api/cases/{case_id}/approve-pack")
@@ -742,3 +1021,79 @@ async def whatsapp_webhook_receive(request: Request):
         return await run_in_threadpool(handle_whatsapp_webhook_payload, payload)
     except (AttributeError, TypeError) as exc:
         raise HTTPException(400, detail="Malformed webhook.") from exc
+
+
+@app.get("/workspace")
+@app.get("/workspace/")
+def trade_workspace():
+    return FileResponse(STATIC / "workspace" / "index.html")
+
+
+@app.get("/api/planning/scenarios")
+def planning_scenarios():
+    # Narratives from the original demonstration contain fixed percentages,
+    # amounts and supplier descriptions. Preserve those words as original
+    # copy. Only a fresh run can describe the planning or national result.
+    scenarios = [
+        {**row, "shipment": {**row["shipment"], "scenario_kind": "sample",
+                             "confirmed_final_manufacture_uae": True}}
+        for row in planning_examples.DEMO_SCENARIOS.values()
+    ]
+    return {
+        "scenarios": scenarios,
+        "archive": "b63f6c4",
+        "historical_fields": ["title", "badge", "summary"],
+        "current_assessment": False,
+        "scope": "The scenario briefs are historical exercise copy. Check figures, suppliers and eligibility separately.",
+        "scope_ar": "أوصاف التمارين تاريخية. تحقّق من المبالغ والموردين والأهلية بشكل مستقل.",
+        "assess": "/api/planning/run",
+    }
+
+
+@app.get("/api/planning/benchmark")
+@app.get("/api/planning/rulings")
+def historical_result(request: Request):
+    name = "benchmark_results" if request.url.path.endswith("/benchmark") else "published_rulings_validation"
+    raw = json.loads((Path(workspace.__file__).parent / (name + ".json")).read_text(encoding="utf8"))
+    return {**raw, "available": True, "archive": "b63f6c4", "scope": "Historical run. See the current checks separately."}
+
+
+@app.get("/api/planning/rulepacks")
+def planning_rulepacks():
+    return export_planning_rulepack()
+
+
+@app.post("/api/planning/run")
+def planning_run(req: RunRequest):
+    return workspace.run(req.shipment)
+
+
+@app.post("/api/planning/apply-swap")
+def planning_swap(req: SwapRequest):
+    return workspace.swap(req.shipment, req.plan_id, req.supplier_overrides)
+
+
+@app.post("/api/planning/resolve-origin")
+def planning_resolve(req: ResolveOriginRequest):
+    return workspace.resolve(req.shipment, line_id=req.line_id, origin_country=req.origin_country,
+                             origin_verified=req.origin_verified, supplier_name=req.supplier_name)
+
+
+@app.post("/api/planning/drift-test")
+def planning_drift(req: DriftTestRequest):
+    return planning_lifecycle.compute_origin_drift_guard(
+        req.shipment, workspace.engine.evaluate_shipment(req.shipment), fx_shock_pct=req.fx_shock_pct)
+
+
+@app.post("/api/planning/triage-hs")
+def planning_triage(req: HsTriageRequest):
+    return planning_lifecycle.triage_hs_candidates(**req.model_dump())
+
+
+class VaultDraft(AuditVaultRequest):
+    proof: VerifyReceiptRequest | None = None
+
+
+@app.post("/api/planning/audit-vault")
+def planning_audit_vault(req: VaultDraft):
+    return workspace.vault(req.shipment, req.supplier_declaration_ref, req.proof and req.proof.model_dump())

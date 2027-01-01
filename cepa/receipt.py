@@ -1,4 +1,4 @@
-"""Sign an approved review record only. This is never a customs or origin certificate."""
+"""Sign review records and isolated planning drafts. Neither is an origin certificate."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,9 +11,16 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 
 
 PROFILE = "OpenOrigin/0.2"
+LEGACY_PROFILE = "OpenOrigin/0.1"
+# A standalone planning draft must never share the case signing identity.
+_DRAFT_SIGNER = Ed25519PrivateKey.generate()
+DRAFT_PUBLIC_KEY_HEX = _DRAFT_SIGNER.public_key().public_bytes_raw().hex()
 
 
 def _load_signer() -> Ed25519PrivateKey:
+    if local_file := os.getenv("ORIGINBRIDGE_DEMO_KEY_FILE", "").strip():
+        from cepa.demo_identity import get_key
+        return get_key(local_file)
     configured = os.getenv("ORIGINBRIDGE_SIGNING_KEY_HEX", "").strip()
     if configured:
         return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(configured))
@@ -21,7 +28,8 @@ def _load_signer() -> Ed25519PrivateKey:
 
 
 _SIGNER = _load_signer()
-KEY_MODE = "configured" if os.getenv("ORIGINBRIDGE_SIGNING_KEY_HEX", "").strip() else "ephemeral_demo"
+KEY_MODE = ("local_demo" if os.getenv("ORIGINBRIDGE_DEMO_KEY_FILE", "").strip()
+            else "configured" if os.getenv("ORIGINBRIDGE_SIGNING_KEY_HEX", "").strip() else "ephemeral_demo")
 PUBLIC_KEY_HEX = _SIGNER.public_key().public_bytes_raw().hex()
 KEY_SHA256 = hashlib.sha256(bytes.fromhex(PUBLIC_KEY_HEX)).hexdigest()
 
@@ -59,6 +67,7 @@ def sign_origin_dossier(
     corridor: str,
     reviewer_name: str,
     pdf_bytes: bytes | None = None,
+    planning_draft: bool = False,
 ) -> dict[str, Any]:
     """Emit an OpenOrigin/0.2 Ed25519 receipt bound to exact dossier bytes and BOM hash."""
     dossier_bytes = _canonical_dossier_bytes(dossier_text)
@@ -77,11 +86,18 @@ def sign_origin_dossier(
         "status": "approved_simulation_record",
         "verdict_status": verdict_status,
     }
+    key, public = _SIGNER, PUBLIC_KEY_HEX
+    if planning_draft:
+        if pdf_bytes is not None or verdict_status != "QUALIFIES":
+            raise ValueError("A standalone draft needs a passing model and cannot seal a case PDF.")
+        key, public = _DRAFT_SIGNER, DRAFT_PUBLIC_KEY_HEX
+        body.update(status="planning_draft", key_mode="ephemeral_draft",
+                    key_sha256=hashlib.sha256(bytes.fromhex(public)).hexdigest())
     canonical = json.dumps(body, sort_keys=True, separators=(",", ":")).encode("ascii")
-    signature_hex = _SIGNER.sign(canonical).hex()
+    signature_hex = key.sign(canonical).hex()
     return {
         "receipt": {**body, "signature": signature_hex},
-        "public_key_hex": PUBLIC_KEY_HEX,
+        "public_key_hex": public,
     }
 
 
@@ -97,7 +113,7 @@ def verify_origin_receipt(
     reasons: list[str] = []
     if pdf_bytes is not None and hashlib.sha256(pdf_bytes).hexdigest() != receipt.get("pdf_sha256"):
         reasons.append("PDF bytes differ from the reviewed document.")
-    if receipt.get("profile") != PROFILE:
+    if receipt.get("profile") not in (PROFILE, LEGACY_PROFILE):
         reasons.append(f"Unsupported profile: {receipt.get('profile')}")
 
     actual_dossier_sha256 = hashlib.sha256(_canonical_dossier_bytes(dossier_text)).hexdigest()
@@ -122,7 +138,7 @@ def verify_origin_receipt(
     return {
         "valid": len(reasons) == 0,
         "pdf_checked": pdf_bytes is not None,
-        "matches_running_key": public_key_hex.lower().strip() == PUBLIC_KEY_HEX,
+        "matches_running_key": public_key_hex.lower().strip() == (DRAFT_PUBLIC_KEY_HEX if receipt.get("status") == "planning_draft" else PUBLIC_KEY_HEX),
         "meaning": "Integrity under the supplied public key only. Confirm its fingerprint independently. This does not authenticate a supplier or establish origin.",
         "profile": receipt.get("profile"),
         "dossier_sha256": actual_dossier_sha256,

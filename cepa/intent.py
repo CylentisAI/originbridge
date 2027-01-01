@@ -39,6 +39,21 @@ def _features(sentence):
     return features
 
 
+# Question words or pronouns alone cannot ground a language model's proposed
+# tool. The vocabulary itself comes from this installation's labelled examples.
+_GENERIC = set(normalize(
+    "who when why where which actually what whose all do done say still same anything someone "
+    "there again yes no right only any too many my us ours it really they them their answer "
+    "from out work have has need through help exactly tell find show explain written look next "
+    "مين وين شو وش لماذا متى كيف هل كم فعلا هذا ذلك ممكن هي هو انا لنا بعد لي الان هذه "
+    "عندي عندكم ليش اي اين ايش عن من فيه ما اريد تقدر قل اشرح طيب"
+).split())
+_RECOVERY_WORDS = set(normalize(
+    "recover recovery rescue stuck unstuck blocked blocker blockage concession concessions salvage "
+    "extend extension alternative alternatives workaround ننقذ انقاذ عالق عالقة عقبة العقبة بديل حل"
+).split())
+
+
 class IntentModel:
     def __init__(self, examples):
         rows = [(k, _features(q)) for k, examples_for_k in examples.items() for q in examples_for_k]
@@ -46,6 +61,24 @@ class IntentModel:
         documents = Counter(feature for _, row in rows for feature in row)
         self.idf = {t: math.log((self.size + 1) / (n + 1)) + 1 for t, n in documents.items()}
         self.rows = [(k, self.vector(x)) for k, x in rows]
+        self.vocabulary = {
+            label: {k[1:] for group, sample in rows if group == label for k in sample
+                    if k.startswith("=") and len(k) > 2 and k[1:] not in _GENERIC}
+            for label in examples if label != "clarify"
+        }
+
+    def has_signal(self, text, tool):
+        """Check that an optional model's label has a subject in the actual message.
+
+        This gate only decides whether to use a suggestion. Unknown messages
+        remain eligible for ordinary clarification and explicit safety checks.
+        """
+        terms = set(normalize(text).split())
+        if tool == "recover":
+            return bool(terms & _RECOVERY_WORDS) or any(
+                not terms.isdisjoint(self.vocabulary.get(label, ())) for label in ("supplier", "deadline", "quote", "split")
+            )
+        return not terms.isdisjoint(self.vocabulary.get(tool, ()))
 
     def vector(self, features):
         # Count unseen features in the norm. A long unrelated question with one

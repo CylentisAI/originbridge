@@ -1,0 +1,41 @@
+// Surveillance is a separate formality. No amount from this form may reach the tariff or shipment.
+const run=require('./journey.cjs')
+run('surveillance',async({context,audit,wait,assert})=>{
+ const c=await context(),p=await c.newPage(),$=s=>p.locator(s)
+ const form=$('[data-surveillance]'),result=$('[data-surveillance-result]')
+ for(const [lang,w,date] of [['en',1280,'2026-12-29'],['ar',375,'2027-01-11']]){
+   await p.setViewportSize({width:w,height:850})
+   await p.goto('/markets?market=UAE-TR&date='+date+'&hs=848180400000&lang='+lang)
+   await wait(p,'markets')
+   await form.waitFor()
+   assert.ok((await $('.m-insight').first().innerText()).includes('2026/37'))
+   const send=async(usd,kg,below)=>{
+     await form.locator('[name=usd]').fill(usd)
+     assert.equal(await result.textContent(),'')
+     await form.locator('[name=gross]').fill(kg)
+     const [response]=await Promise.all([p.waitForResponse(x=>x.url().endsWith('/surveillance')),
+       form.locator('button').click()])
+     assert.equal(response.status(),200)
+     const check=await response.json()
+     assert.equal(check.below,below)
+     assert.equal(check.control.as_of,date)
+     assert.equal(check.case_changed,false)
+     await $('[data-surveillance-result]:not([aria-busy])').waitFor()
+     assert.equal(await result.textContent(),check.answer[lang==='ar'?1:0])
+     assert.ok(!p.url().includes(usd))
+   }
+   await send('1499.99','100',true)
+   await audit(p,'below-'+lang)
+   await send('1500','100',false)
+   await audit(p,'equal-'+lang)
+   await send('1500','100.000001',true)
+   await $('[data-shipment-test=example]').click()
+   await $('[data-shipment-result][aria-busy=false] h4').waitFor()
+   assert.ok((await $('[data-shipment-result]').innerText()).includes('2,464'))
+   await p.goto('/markets?market=UAE-TR&date=2026-12-29&hs=842531000011')
+   await wait(p,'markets')
+   await $('.m-answer').waitFor()
+   assert.equal(await form.count(),0)
+ }
+ assert.deepEqual(await (await c.request.get('/api/cases')).json(),{cases:[]})
+})

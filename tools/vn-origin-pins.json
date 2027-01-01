@@ -1,0 +1,541 @@
+{
+  "annex": {
+    "alternatives_30": [
+      "71"
+    ],
+    "chapter_shift": [
+      "09"
+    ],
+    "english_continued": {
+      "59": 46,
+      "87": 49
+    },
+    "english_pages": [
+      [
+        1,
+        8,
+        41
+      ],
+      [
+        9,
+        18,
+        42
+      ],
+      [
+        19,
+        32,
+        43
+      ],
+      [
+        33,
+        45,
+        44
+      ],
+      [
+        46,
+        59,
+        45
+      ],
+      [
+        60,
+        71,
+        46
+      ],
+      [
+        72,
+        80,
+        47
+      ],
+      [
+        81,
+        87,
+        48
+      ],
+      [
+        88,
+        94,
+        49
+      ],
+      [
+        95,
+        97,
+        50
+      ]
+    ],
+    "exceptions": [
+      [
+        "ex0406",
+        [
+          "0406"
+        ],
+        "ex",
+        "Cheese or curd",
+        "CTH",
+        "35",
+        [
+          41,
+          3,
+          19,
+          20
+        ]
+      ],
+      [
+        "ex0801",
+        [
+          "0801"
+        ],
+        "ex",
+        "Coconuts, Brazil nuts or cashews, fresh or dried, any shell or peel state",
+        "CTSH",
+        "unlabelled",
+        [
+          42,
+          3,
+          19,
+          20
+        ]
+      ],
+      [
+        "ex0802",
+        [
+          "0802"
+        ],
+        "ex",
+        "Other nuts, fresh or dried, any shell or peel state in the English treaty",
+        "CTSH",
+        "unlabelled",
+        [
+          42,
+          3,
+          19,
+          20
+        ]
+      ],
+      [
+        "ex0901",
+        [
+          "0901"
+        ],
+        "ex",
+        "Coffee",
+        "CTSH",
+        "35",
+        [
+          42,
+          3,
+          19,
+          20
+        ]
+      ],
+      [
+        "ex0902",
+        [
+          "0902"
+        ],
+        "ex",
+        "Tea",
+        "CTSH",
+        "35",
+        [
+          42,
+          3,
+          19,
+          20
+        ]
+      ],
+      [
+        "ex2515",
+        [
+          "2515"
+        ],
+        "ex",
+        "Marble",
+        "CTSH",
+        "35",
+        [
+          43,
+          4,
+          21,
+          21
+        ]
+      ],
+      [
+        "ex7102_7104",
+        [
+          "7102",
+          "7103",
+          "7104"
+        ],
+        "ex",
+        "Worked natural, synthetic or reconstructed precious and semi-precious stones",
+        "CTSH",
+        "30",
+        [
+          46,
+          8,
+          24,
+          24
+        ]
+      ],
+      [
+        "metal_unwrought",
+        [
+          "7106",
+          "7108",
+          "7110"
+        ],
+        "form",
+        "Unwrought precious metal",
+        "CTH",
+        null,
+        [
+          47,
+          8,
+          24,
+          [
+            24,
+            25
+          ]
+        ]
+      ],
+      [
+        "metal_semi_powder",
+        [
+          "7106",
+          "7108",
+          "7110"
+        ],
+        "form",
+        "Semi-manufactured precious metal or powder",
+        null,
+        null,
+        [
+          47,
+          8,
+          25,
+          25
+        ]
+      ],
+      [
+        "ex_clad_semi",
+        [
+          "7107",
+          "7109",
+          "7111"
+        ],
+        "ex",
+        "Semi-manufactured metal clad with precious metal",
+        null,
+        null,
+        [
+          47,
+          8,
+          25,
+          25
+        ]
+      ]
+    ],
+    "same_heading_parts": [
+      "84",
+      "85",
+      "87",
+      "90",
+      "94"
+    ],
+    "subheading_shift": [
+      "15",
+      "16",
+      "17",
+      "18",
+      "20",
+      "21",
+      "23",
+      "81"
+    ],
+    "wholly_obtained": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "10",
+      "12"
+    ]
+  },
+  "as_of": "2026-12-29",
+  "sources": {
+    "U-VN": {
+      "bytes": 22885534,
+      "pages": 257,
+      "sha256": "b45055981792e0016babfaf8394549f6c1b16cba4e08e4d7e29044523d4e5cd4",
+      "title": "Signed CEPA in English",
+      "url": "https://www.trade.gov.ae/documents/d/guest/uae_vn_cepa"
+    },
+    "VN-Cons": {
+      "bytes": 10316198,
+      "pages": 34,
+      "sha256": "e717f26243f36dd36c28aa220b5862e4d699104d03cfa3b5b26142a066f128f6",
+      "title": "49/VBHN-BCT, Ministry consolidation",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/49-vbhn-bct.pdf"
+    },
+    "VN-Main": {
+      "bytes": 4923286,
+      "pages": 144,
+      "sha256": "f661289186fce429ed1c943d57572e8478552932e30f73ac9645df62cb58dbf3",
+      "title": "Decree 143/2026/NĐ-CP, first printed volume",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/143-ndcp.signed.pdf"
+    },
+    "ec-72": {
+      "bytes": 321329,
+      "pages": 2,
+      "sha256": "b78f1c400f699624f1cab150638b7567376cffcb606350032e2bedab3e569619",
+      "title": "Circular 72/2022/TT-BTC, deferred application",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/11/38279/42504-1-2022901-90272-2022-tt-btc.pdf"
+    },
+    "eicn-01": {
+      "bytes": 1160745,
+      "hs8": 877,
+      "pages": 109,
+      "sha256": "3b84ea8100eeaf914ccd3b64a96b5669fc3b4a344b08caa14cb69a762179586e",
+      "title": "Circular 31/2022/TT-BTC, Gazette 523 + 524",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41003-1-2022523-52431-2022-tt-btc.pdf"
+    },
+    "eicn-02": {
+      "bytes": 1095073,
+      "hs8": 726,
+      "pages": 95,
+      "sha256": "a000bacae10e68cfd7664a31e1cd69db1089bc8287e01298920adee2832427d6",
+      "title": "Circular 31/2022/TT-BTC, Gazette 525 + 526",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41006-1-2022525-52631-2022-tt-btc.pdf"
+    },
+    "eicn-03": {
+      "bytes": 1081982,
+      "hs8": 670,
+      "pages": 103,
+      "sha256": "b1e02c025442b48636b1964bf1618c16414d1b4e834e81d1f36ed33364fbb4da",
+      "title": "Circular 31/2022/TT-BTC, Gazette 527 + 528",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41009-1-2022527-52831-2022-tt-btc.pdf"
+    },
+    "eicn-04": {
+      "bytes": 1078838,
+      "hs8": 713,
+      "pages": 103,
+      "sha256": "a8274bfa21dc05fa58ffde7d4e6b98f4c8acd0152dcb7ee0ce6b1ca2a87b91b1",
+      "title": "Circular 31/2022/TT-BTC, Gazette 529 + 530",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41012-1-2022529-53031-2022-tt-btc.pdf"
+    },
+    "eicn-05": {
+      "bytes": 1047117,
+      "hs8": 509,
+      "pages": 95,
+      "sha256": "5319a91b6b53bd269e196fc9eeb2186625654222fcfab611824e1c8178f0df75",
+      "title": "Circular 31/2022/TT-BTC, Gazette 531 + 532",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41015-1-2022531-53231-2022-tt-btc.pdf"
+    },
+    "eicn-06": {
+      "bytes": 1064840,
+      "hs8": 626,
+      "pages": 95,
+      "sha256": "957374921980039db14d0593c24629931335992a4f8b124737f10c7efce1573c",
+      "title": "Circular 31/2022/TT-BTC, Gazette 533 + 534",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41018-1-2022533-53431-2022-tt-btc.pdf"
+    },
+    "eicn-07": {
+      "bytes": 1153257,
+      "hs8": 526,
+      "pages": 103,
+      "sha256": "d674f428fe651227730c7d7c42029e9ce6c24fdb5c4f39a03d3f4b61728fadae",
+      "title": "Circular 31/2022/TT-BTC, Gazette 535 + 536",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41021-1-2022535-53631-2022-tt-btc.pdf"
+    },
+    "eicn-08": {
+      "bytes": 1051354,
+      "hs8": 632,
+      "pages": 95,
+      "sha256": "86435e987fab3ecf3263692071e317d82cd19371963965d79f0373eda18d717b",
+      "title": "Circular 31/2022/TT-BTC, Gazette 537 + 538",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41024-1-2022537-53831-2022-tt-btc.pdf"
+    },
+    "eicn-09": {
+      "bytes": 1024976,
+      "hs8": 542,
+      "pages": 95,
+      "sha256": "e719eaf8dbfafc5bf826cf9031875a9fb4206288182dba06e64b855d0974935b",
+      "title": "Circular 31/2022/TT-BTC, Gazette 539 + 540",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41027-1-2022539-54031-2022-tt-btc.pdf"
+    },
+    "eicn-10": {
+      "bytes": 1024184,
+      "hs8": 444,
+      "pages": 95,
+      "sha256": "e26f166f1db2c8cac4d17a20fbc148ad431480be7327d52416b860557402bac1",
+      "title": "Circular 31/2022/TT-BTC, Gazette 541 + 542",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41030-1-2022541-54231-2022-tt-btc.pdf"
+    },
+    "eicn-11": {
+      "bytes": 994186,
+      "hs8": 517,
+      "pages": 95,
+      "sha256": "278524bab9d7a1a622a05f2ac5626bf4448bf3c53c105e677fee216ca4a1528a",
+      "title": "Circular 31/2022/TT-BTC, Gazette 543 + 544",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41035-1-2022543-54431-2022-tt-btc.pdf"
+    },
+    "eicn-12": {
+      "bytes": 1092165,
+      "hs8": 556,
+      "pages": 95,
+      "sha256": "246e97991276848114f81c0a9d79551ad3a78ec33ee6fa0b5f6f57e3084dab1c",
+      "title": "Circular 31/2022/TT-BTC, Gazette 545 + 546",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41038-1-2022545-54631-2022-tt-btc.pdf"
+    },
+    "eicn-13": {
+      "bytes": 1113731,
+      "hs8": 833,
+      "pages": 111,
+      "sha256": "992cf12a974cdb673f1accef6169274928c19a05da9c4e6b035f47bb6a2ea09a",
+      "title": "Circular 31/2022/TT-BTC, Gazette 547 + 548",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41041-1-2022547-54831-2022-tt-btc.pdf"
+    },
+    "eicn-14": {
+      "bytes": 1099623,
+      "hs8": 654,
+      "pages": 103,
+      "sha256": "4d2a30ed6e77d08c5805552b0b3b286b36854940d94b04ac8db5d5e10d881f23",
+      "title": "Circular 31/2022/TT-BTC, Gazette 549 + 550",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41044-1-2022549-55031-2022-tt-btc.pdf"
+    },
+    "eicn-15": {
+      "bytes": 1075251,
+      "hs8": 750,
+      "pages": 103,
+      "sha256": "22478ef571331d284fb1484adaa468562185a8643cd47808e7f807b30e8d4d25",
+      "title": "Circular 31/2022/TT-BTC, Gazette 551 + 552",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41047-1-2022551-55231-2022-tt-btc.pdf"
+    },
+    "eicn-16": {
+      "bytes": 1060372,
+      "hs8": 1066,
+      "pages": 103,
+      "sha256": "7eb6dfe9252f66c897566b83813549e8501f3d46eac7f0ad83df53777c580e08",
+      "title": "Circular 31/2022/TT-BTC, Gazette 553 + 554",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41050-1-2022553-55431-2022-tt-btc.pdf"
+    },
+    "eicn-17": {
+      "bytes": 1040506,
+      "hs8": 569,
+      "pages": 95,
+      "sha256": "2f3391876249b0100ffc08fe4f53a7376252298aeb19eb34147d453d75800b5e",
+      "title": "Circular 31/2022/TT-BTC, Gazette 555 + 556",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41053-1-2022555-55631-2022-tt-btc.pdf"
+    },
+    "eicn-18": {
+      "bytes": 649409,
+      "hs8": 204,
+      "pages": 75,
+      "sha256": "2c00a1c183113a85a152c0f182a290cc11ce36b29fb85ab704f4e0640fbccb2b",
+      "title": "Circular 31/2022/TT-BTC, Gazette 557 + 558",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/6/37431/41056-1-2022557-55831-2022-tt-btc.pdf"
+    },
+    "fta18": {
+      "bytes": 156718,
+      "pages": 2,
+      "sha256": "87e0e8e3047945bbb9b9549e64625185270885ba944f0a386d37529b13929ae2",
+      "title": "CEPA chapter 18, authentic texts",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/18.%20Cac%20dieu%20khoan%20cuoi%20cung%20-%20VN%20paper%20-%20clean.pdf"
+    },
+    "fta2": {
+      "bytes": 336804,
+      "pages": 8,
+      "sha256": "9f0dc12f0caf1025450386560c1b19e988922a44d809a4783611fecd31e43034",
+      "title": "CEPA chapter 2, trade in goods",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/2.%20Hang%20hoa-clean.pdf"
+    },
+    "fta2a": {
+      "bytes": 303873,
+      "pages": 6,
+      "sha256": "62c4dd99a6f9c94c5938791fcf4b4ae0bd3dc9555be791ce64165a4eb13ade6a",
+      "title": "CEPA Annex 2A, tariff notes",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/2.1.%20Hang%20hoa%20-%20Phu%20luc%202A-clean.pdf"
+    },
+    "fta2ab": {
+      "bytes": 19886483,
+      "pages": 673,
+      "sha256": "5335b380902ab0462668aaed0e32ddee056eb3009caa24db11a16d4c2c53099b",
+      "title": "CEPA Appendix 2A-b, Vietnam schedule",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/2.3.Tieu%20Phu%20luc%202A-b-%20Bieu%20cam%20ket%20thue%20cua%20VN.pdf"
+    },
+    "fta2b": {
+      "bytes": 115716,
+      "pages": 1,
+      "sha256": "278e323601d224b9dad08a00286126238734f220cc909521440f5a2125563add",
+      "title": "CEPA Annex 2B, Vietnamese measures",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/2.4.%20Hang%20hoa%20-%20Phu%20luc%202B%20-%20clean.pdf"
+    },
+    "fta3": {
+      "bytes": 420075,
+      "pages": 15,
+      "sha256": "cd921159e6fc3186c73feebe60793584efbf1a7405c90d8d616ca8f520649055",
+      "title": "CEPA chapter 3, rules of origin",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/3.%20QTXX%20-%20clean.pdf"
+    },
+    "fta3a": {
+      "bytes": 306433,
+      "pages": 11,
+      "sha256": "93f208440daf0bebdff4fd93c8f5afd81eb87504ce9d5faf96f3137d66439a79",
+      "title": "CEPA Annex 3A, product-specific rules",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/3.1.%20QTXX%20-%20Phu%20luc%203A%20-%20clean.pdf"
+    },
+    "fta3b": {
+      "bytes": 154236,
+      "pages": 4,
+      "sha256": "4cbef64906d59bdf42b54daa9b68c85737110292729331e9eeba89607e54c54e",
+      "title": "CEPA Annex 3B, certificate",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/3.2%20QTXX%20-%20Phu%20luc%203B%20-%20clean.pdf"
+    },
+    "fta3c": {
+      "bytes": 113865,
+      "pages": 1,
+      "sha256": "c1c61765341246bbc903d46464747e673fcb028c6c4ac951f69eaa9e862f4c14",
+      "title": "CEPA Annex 3C, approved exporter",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/3.3%20QTXX%20-%20Phu%20luc%203C%20-%20clean.pdf"
+    },
+    "fta3d": {
+      "bytes": 114564,
+      "pages": 1,
+      "sha256": "145411f9466da4e05a306fc609d00ff055121426763268bf0484168db8df11e4",
+      "title": "CEPA Annex 3D, other exporters",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/3.4%20QTXX%20-%20Phu%20luc%203D%20-%20clean.pdf"
+    },
+    "fta5": {
+      "bytes": 239893,
+      "pages": 6,
+      "sha256": "b927e2015f9107d72b26ea5239c19c940062a3e771312f4fe99473b1c2ad7919",
+      "title": "CEPA chapter 5, trade remedies",
+      "url": "https://fta.gov.vn/files/Hi%E1%BB%87p%20%C4%91%E1%BB%8Bnh%20CEPA%20%28TV%29/5.%20Phong%20ve%20thuong%20mai%20-%20clean.pdf"
+    },
+    "gaz24": {
+      "bytes": 1041517,
+      "pages": 31,
+      "sha256": "70e08591f5fe61466e312eefc1f0707ebf3743aaf984d35f86ab62fd74bce46c",
+      "title": "Circular 24/2026/TT-BCT, Gazette 281",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/5/21/469491-1779090405_v1_1779325478_signed.pdf"
+    },
+    "gaz49": {
+      "bytes": 1517123,
+      "pages": 33,
+      "sha256": "8488d19a7b5ea853f8068fce49370754d98fb0270d19b12b65230fe81df0bd05",
+      "title": "49/VBHN-BCT, Gazette 342",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/6/19/469723-1781856369_v1_1781864241_signed.pdf"
+    },
+    "gaz77": {
+      "bytes": 1143379,
+      "pages": 46,
+      "sha256": "b5f27a036ed1a4cb93ab040dfbb7ec6d287de670dc5fced39759baa8b5f909a6",
+      "title": "77/2026/VBHN-TT-BCT, Gazette 512",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/9/17/470484-1789639906_v1_1789640873_signed.pdf"
+    }
+  }
+}

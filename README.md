@@ -1,12 +1,46 @@
 # OriginBridge
 
+**[Open the WhatsApp agent](https://originbridge-web-production.up.railway.app/) · [العربية](https://originbridge-web-production.up.railway.app/?lang=ar) · [Find a supplier](https://originbridge-web-production.up.railway.app/suppliers) · [Check a shipment](https://originbridge-web-production.up.railway.app/desk) · [Review evidence](https://originbridge-web-production.up.railway.app/reviewer)**
+
+A Dubai factory has twelve days to get bottles for a shipment to Mumbai. OriginBridge checks which components can change, searches for suppliers, compares offers against the deadline and shows how a switch affects both the exporter and the buyer.
+
+## Try it in the browser
+
+1. Send **Demo serum**. The agent checks the shipment and starts researching replacement components.
+2. Send **Find suppliers for BOM-04**, then **Part 2** to focus on the lotion pump.
+3. Send **Vet 1** to see the product evidence and what remains uncertain. **Draft 1** prepares an unsent enquiry. **Supplier updates** reports changes.
+4. Return to the shipment to test a simulated quote. Change the deadline with **What if we had 9 days?** and compare the options. Use the [shipment desk](https://originbridge-web-production.up.railway.app/desk) to inspect the commercial terms and reviewer copies.
+
+**Use fictional or redacted information.** The server processes the exercise. The public demo sends no WhatsApp messages, contacts no listed companies and places no orders. Its sessions last up to 24 hours and can end when the service restarts. The two-phone exercise, voice models and private research controls require a separate local or restricted installation.
+
+## Release 3.2.0
+
+The original 20 suppliers remain available. Component searches cover all seven emirates and 20 corridors across the UAE and 24 partner countries. The 30 December 2026 edition includes 1,477 firms with current product listings, including 456 in the UAE. Fourteen of 389 source checks failed and retained dated evidence with warnings. The public service uses that packaged edition. A catalogue listing still needs confirmation of the actual product, identity, manufacturing origin, capacity, price and delivery date.
+
+[How sourcing works](docs/supplier-discovery.md) · [Coverage and limits](docs/shipment-coverage.md) · [Shipment examples](docs/shipment-assessment.md) · [Planning workbench](https://originbridge-web-production.up.railway.app/workspace) · [MCP tools](https://originbridge-web-production.up.railway.app/mcp) · [Run the test phones locally](docs/whatsapp.md) · [Feature history](docs/preservation-ledger.md) · [Release and recovery](docs/publication.md)
+
+| Follow the same decision | See how it works |
+| --- | --- |
+| Find a maker for one material and check the evidence | [Component-based supplier discovery](docs/supplier-discovery.md) |
+| Collect and compare terms | [Supplier talks](docs/negotiation.md) and [source documents](docs/supplier-evidence.md) |
+| Test what the buyer and the exporter each keep | [Pricing, letter of credit and investment](docs/commerce.md) |
+| Return to a product, renew evidence and model local manufacture | [Product passports](docs/products.md) and [commercial limits](docs/commerce.md) |
+| Challenge a signed edition or a particular lot | [Reviewer and correction loop](docs/review.md) and [split lots](docs/review-lots.md) |
+| Check a payment or a later adjustment | [Outcomes and supplier performance](docs/outcomes.md) |
+| Contribute specific fields to an institutional study | [Consent and disclosure controls](docs/industry.md) |
+| Check markets and the boundary of each answer | [Shipment coverage in 20 markets](docs/shipment-coverage.md), [customs values](docs/market-values.md) and [material trials](docs/material-values.md) |
+
+## Compare offers in the shipment desk
+
+The captioned film and pitch deck show the earlier desk workflow, still available at **Shipment desk**. Open the browser agent above to try component discovery and chat.
+
 **A Dubai factory has twelve days to source bottles for a shipment to Mumbai. The first supplier asks for eighteen.** OriginBridge reads the offer, proposes another supplier, and asks the exporter to approve the change. The exporter can start with a cost sheet, see who pays for the change and prepare two separate reviewer copies without sharing supplier prices.
 
-[Try the shipment](https://originbridge-web-production.up.railway.app/) · [العربية](https://originbridge-web-production.up.railway.app/?lang=ar) · [Watch the 1:55 captioned silent walkthrough](https://originbridge-web-production.up.railway.app/deck/#5) · [Read the evidence](docs/evidence.md) · [Download the sample workbook](cepa/static/OriginBridge-shipment.xlsx)
+[Try the shipment](https://originbridge-web-production.up.railway.app/desk) · [العربية](https://originbridge-web-production.up.railway.app/desk?lang=ar) · [Watch the 1:55 captioned silent walkthrough](https://originbridge-web-production.up.railway.app/deck/#5) · [Read the evidence](docs/evidence.md) · [Download the sample workbook](cepa/static/OriginBridge-shipment.xlsx)
 
-[![OriginBridge shows an 18-day offer, the 12-day limit and the next 10-day estimate. The request to B awaits fresh approval.](docs/decision.png)](https://originbridge-web-production.up.railway.app/)
+[![OriginBridge shows an 18-day offer, the 12-day limit and the next 10-day estimate. The request to B awaits fresh approval.](docs/decision.png)](https://originbridge-web-production.up.railway.app/desk)
 
-**Use fictional or redacted data.** This open-source simulation sends no requests, issues no certificates and files no claims. A qualified professional needs to confirm classification, origin, value, dates and applicable rates before anyone acts. The sample companies and replies are fictional.
+**Use fictional or redacted data.** The browser simulation has no outbound transport. A separate, explicitly configured integration is restricted to opted-in test handsets. Neither mode issues certificates or files claims. A qualified professional needs to confirm classification, origin, value, dates and applicable rates before anyone acts. The exercise replies are simulated. Public supplier listings do not imply participation or consent.
 
 ## Start before the shipping papers arrive
 
@@ -63,7 +97,7 @@ At the illustrated valuation and rates, the **importer** could avoid AED 143,000
 
 ## Evidence and limits
 
-The [source manifest](cepa/data/manifest.json) records versions, file digests and row counts. The India and Australia agreement snapshots contain 11,908 and 6,752 rows, including entries that need review. Only supported product rules and interpretable lines can be evaluated. The 24 other destination labels are research leads only. Rates are dated comparisons. Quotas, conditions, amendments, classification versions, local taxes and evidence still require checking.
+The [source manifest](cepa/data/manifest.json) records versions, file digests and row counts. The India and Australia agreement snapshots contain 11,908 and 6,752 rows, including entries that need review. Only supported product rules and interpretable lines can be evaluated. The other 18 original destinations now have national readers and materials screens. Six separately tracked agreements remain on the watchlist. Rates are dated comparisons. Quotas, conditions, amendments, classification versions, local taxes and evidence still require checking.
 
 The [45 internal examples](cepa/data/reference_cases.json) were [committed before the engine repair](https://github.com/CylentisAI/originbridge/commit/a8c32629b7d73f41df9b8e472f1d1e727126b918). The tool checks an intentionally wrong expectation too. A separate [42-example wording set](tests/data/quote_terms.json) records development probes for ambiguous supplier promises. [Question routing](results/routing-2026-12-28.json) and [timed journeys](results/journey-2026-12-28.json) are self-authored development measurements from the earlier release. Replaying one synthetic case 30 times cannot measure real-world accuracy or time saved by staff. [The field protocol](docs/evidence.md#trial) describes the independent work still needed.
 
@@ -79,14 +113,14 @@ python -m pip install -r requirements.txt
 python tools/launch.py --no-browser
 ```
 
-Open [the local desk](http://127.0.0.1:8911/), [presentation](http://127.0.0.1:8911/deck/), [API schema](http://127.0.0.1:8911/openapi.json) or [tool list](http://127.0.0.1:8911/mcp). Pass `--port 8912` to the launcher for a second instance. An alternative for a disposable container is below.
+Open [the local WhatsApp rehearsal](http://127.0.0.1:8911/), [shipment desk](http://127.0.0.1:8911/desk), [presentation](http://127.0.0.1:8911/deck/), [API schema](http://127.0.0.1:8911/openapi.json) or [tool list](http://127.0.0.1:8911/mcp). Pass `--port 8912` to the launcher for a second instance. An alternative for a disposable container is below.
 
 ```sh
 docker build -t originbridge .
 docker run --rm -p 127.0.0.1:8911:8080 originbridge
 ```
 
-**Data handling.** The default app runs without an API key. Use the [example configuration](.env.example) as a reference. The local launcher disables external intake. The optional inbound webhook requires separate credentials and never gives permission to send an order. Keep keys and real documents out of the repository and deployment archive.
+**Data handling.** The default app runs without an API key. Use the [example configuration](.env.example) as a reference. The local launcher disables external intake. [WhatsApp test transport](docs/whatsapp.md#transport-boundary) requires separate credentials, explicit mode and allowlists. There is no purchase or filing tool. Keep keys and real documents out of the repository and deployment archive.
 
 The simulation uses SQLite, a private browser cookie and a single app process. Anyone with the full verification link can inspect limited record metadata. Cases stop being accessible 24 hours from creation and expired rows are cleared on later writes. This is a logical expiry, without a secure-erasure guarantee. Delete a case from the desk to remove it sooner. Losing cookies, a restart or a new deployment may end access earlier. The optional trial saves feedback through the participant's browser. Normal case processing still reaches the server.
 

@@ -1,0 +1,65 @@
+{
+  "scope": "General tariff Appendix II, section I at 15 July 2023. Read on 29 December 2026 from the official Gazette page images. Match the code, PDF page and rate. A comparison still needs an unchanged line, no special treatment lead, a reviewed CEPA row and date support.",
+  "sheets": [
+    {
+      "id": "26-2023-03",
+      "page": 88,
+      "printed": {
+        "18069010": 13,
+        "18069030": 25,
+        "18069040": 25,
+        "18069090": 20
+      }
+    },
+    {
+      "id": "26-2023-05",
+      "page": 52,
+      "printed": {
+        "33041000": 20,
+        "33042000": 22,
+        "33043000": 22,
+        "33049100": 22,
+        "33049920": 10,
+        "33049930": 18,
+        "33049990": 18
+      }
+    },
+    {
+      "id": "26-2023-06",
+      "page": 33,
+      "printed": {
+        "39233020": 10,
+        "39233090": 15
+      }
+    },
+    {
+      "id": "26-2023-09",
+      "page": 86,
+      "printed": {
+        "76101010": 15,
+        "76101090": 15
+      }
+    },
+    {
+      "id": "26-2023-11",
+      "page": 10,
+      "printed": {
+        "84818083": 10,
+        "84818084": 5,
+        "84818093": 10,
+        "84818094": 10,
+        "84818095": 5,
+        "84818096": 5,
+        "84818097": 10,
+        "84818098": 10
+      }
+    },
+    {
+      "id": "26-2023-11",
+      "page": 11,
+      "printed": {
+        "84818099": 10
+      }
+    }
+  ]
+}

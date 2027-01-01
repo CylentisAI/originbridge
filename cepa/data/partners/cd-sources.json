@@ -1,0 +1,784 @@
+{
+  "annex_sha256": "0cf8f6bc1af837362545baf77cc8e0ab625427ce21098841b1d4f50be12f50d7",
+  "direction": "AE-CD",
+  "hs": 2022,
+  "rules": {
+    "0101-0106": {
+      "page": 299,
+      "route": "wo1"
+    },
+    "0201-0210": {
+      "page": 299,
+      "route": "wo1,2"
+    },
+    "0301-0309": {
+      "page": 299,
+      "route": "wo3"
+    },
+    "0401-0410": {
+      "page": 299,
+      "route": "wo4"
+    },
+    "0501-0511": {
+      "page": 299,
+      "route": "wo5"
+    },
+    "0601-0604": {
+      "page": 299,
+      "route": "wo6"
+    },
+    "0701-0714": {
+      "page": 300,
+      "route": "wo7"
+    },
+    "0801-0814": {
+      "page": 300,
+      "route": "wo8"
+    },
+    "0901": {
+      "page": 300,
+      "route": "coffee"
+    },
+    "0902": {
+      "page": 300,
+      "route": "subheading"
+    },
+    "1001-1008": {
+      "page": 300,
+      "route": "wo10"
+    },
+    "1201-1207": {
+      "page": 300,
+      "route": "wo12"
+    },
+    "1209-1214": {
+      "page": 300,
+      "route": "wo12"
+    },
+    "1401-1404": {
+      "page": 300,
+      "route": "wo14"
+    },
+    "1507-1508": {
+      "page": 300,
+      "route": "oil"
+    },
+    "1510-1515": {
+      "page": 300,
+      "route": "oil"
+    },
+    "1701": {
+      "page": 301,
+      "route": "sugar"
+    },
+    "2501-2530": {
+      "page": 301,
+      "route": "subheading"
+    },
+    "3.4": {
+      "page": 278,
+      "route": "general"
+    },
+    "6101-6117": {
+      "page": 301,
+      "route": "chapter"
+    },
+    "6201-6217": {
+      "page": 301,
+      "route": "chapter"
+    },
+    "6301-6308": {
+      "page": 301,
+      "route": "chapter"
+    },
+    "71": {
+      "page": 301,
+      "route": "chapter71"
+    },
+    "7106": {
+      "page": 301,
+      "route": "precious"
+    },
+    "7108": {
+      "page": 301,
+      "route": "precious"
+    },
+    "7110": {
+      "page": 301,
+      "route": "precious"
+    },
+    "8101-8113": {
+      "page": 302,
+      "route": "subheading"
+    },
+    "8401-8487": {
+      "page": 302,
+      "route": "joint"
+    },
+    "8501-8549": {
+      "page": 302,
+      "route": "joint"
+    },
+    "8709": {
+      "page": 302,
+      "route": "joint"
+    },
+    "8716": {
+      "page": 302,
+      "route": "joint"
+    },
+    "9001-9033": {
+      "page": 302,
+      "route": "joint"
+    },
+    "ex 0406": {
+      "page": 299,
+      "route": "cheese"
+    },
+    "ex 0904-0910": {
+      "page": 300,
+      "route": "spices"
+    },
+    "ex 7102": {
+      "page": 301,
+      "route": "stones"
+    },
+    "ex 7103": {
+      "page": 301,
+      "route": "stones"
+    },
+    "ex 7104": {
+      "page": 301,
+      "route": "stones"
+    }
+  },
+  "schema": 1,
+  "selectors": {
+    "0201": {
+      "except_inclusive": null,
+      "label": "Fresh or chilled beef under heading 0201, frozen also mentioned",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "0202": {
+      "except_inclusive": null,
+      "label": "Frozen beef",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "0203": {
+      "except_inclusive": null,
+      "label": "Fresh, chilled or frozen pig meat",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "0204": {
+      "except_inclusive": null,
+      "label": "Fresh, chilled or frozen sheep or goat meat",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "04072100": {
+      "except_inclusive": null,
+      "label": "Poultry eggs, species text unfinished",
+      "page": 36,
+      "pct": 20,
+      "problem": "description_conflict",
+      "scope": "line"
+    },
+    "09052000": {
+      "except_inclusive": null,
+      "label": "Vanilla powder",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "12081000": {
+      "except_inclusive": null,
+      "label": "Soya flour",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "15111000": {
+      "except_inclusive": null,
+      "label": "Crude palm oil",
+      "page": 35,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "17023010": {
+      "except_inclusive": null,
+      "label": "Glucose and syrup for the pharmaceutical industry",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "18050000": {
+      "except_inclusive": null,
+      "label": "Cocoa powder without added sugar or other sweeteners",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "19021100": {
+      "except_inclusive": null,
+      "label": "Uncooked, unstuffed, unprepared pasta with eggs",
+      "page": 35,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "19021900": {
+      "except_inclusive": null,
+      "label": "Other uncooked, unstuffed pasta",
+      "page": 35,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "25182000": {
+      "except_inclusive": null,
+      "label": "Uncalcined, unsintered dolomite",
+      "page": 35,
+      "pct": 5,
+      "problem": "description_conflict",
+      "scope": "line"
+    },
+    "25221000": {
+      "except_inclusive": null,
+      "label": "Quicklime",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "31023010": {
+      "except_inclusive": null,
+      "label": "Ammonium nitrate for agricultural use",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "31023090": {
+      "except_inclusive": null,
+      "label": "Ammonium nitrate for specified mining applications",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "33061000": {
+      "except_inclusive": null,
+      "label": "Dentifrices",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "34029011": {
+      "except_inclusive": null,
+      "label": "Other surfactant preparations for local industry",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "34029020": {
+      "except_inclusive": null,
+      "label": "Industrial degreasers and cleaners with specified ingredients",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "36021000": {
+      "except_inclusive": null,
+      "label": "Ammonium nitrate for mining",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "36022000": {
+      "except_inclusive": null,
+      "label": "Prepared explosives",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "3824": {
+      "except_inclusive": null,
+      "label": "Foundry binders and other chemical industry products and preparations",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "39191000": {
+      "except_inclusive": null,
+      "label": "Self-adhesive plastics in rolls up to 20 cm for local tape manufacture",
+      "page": 35,
+      "pct": 5,
+      "problem": "use_restriction",
+      "scope": "line"
+    },
+    "39233010": {
+      "except_inclusive": null,
+      "label": "Bottle preforms",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40111099": {
+      "except_inclusive": null,
+      "label": "Other passenger car tyres, unclear rubber wording",
+      "page": 36,
+      "pct": 10,
+      "problem": "description_conflict",
+      "scope": "line"
+    },
+    "40114011": {
+      "except_inclusive": null,
+      "label": "Other synthetic rubber motorcycle tyres",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40119991": {
+      "except_inclusive": null,
+      "label": "Other synthetic rubber tyres for tractors of heading 8709",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40119999": {
+      "except_inclusive": null,
+      "label": "Other tyres for tractors of heading 8709",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40121100": {
+      "except_inclusive": null,
+      "label": "Retreaded or used passenger car tyres",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40121200": {
+      "except_inclusive": null,
+      "label": "Retreaded or used bus or truck tyres",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40121300": {
+      "except_inclusive": null,
+      "label": "Retreaded or used aircraft tyres",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40121900": {
+      "except_inclusive": null,
+      "label": "Other retreaded or used tyres",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40122000": {
+      "except_inclusive": null,
+      "label": "Other used tyres",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "40129000": {
+      "except_inclusive": null,
+      "label": "Other rubber treads, bands and flaps",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "48030090": {
+      "except_inclusive": null,
+      "label": "Other specified household or sanitary paper",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "48031000": {
+      "except_inclusive": null,
+      "label": "Paper for hygienic paper manufacture",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "48191000": {
+      "except_inclusive": null,
+      "label": "Corrugated paper or board cartons",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "68091100": {
+      "except_inclusive": null,
+      "label": "Undecorated paper- or board-faced or reinforced panels and related goods",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "68091900": {
+      "except_inclusive": null,
+      "label": "Other boards, panels, tiles and similar articles",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "72082600": {
+      "except_inclusive": null,
+      "label": "Hot-rolled uncoated steel, at least 3 mm but under 4.75 mm",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72082700": {
+      "except_inclusive": null,
+      "label": "Hot-rolled uncoated steel, under 3 mm",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72083800": {
+      "except_inclusive": null,
+      "label": "Hot-rolled uncoated steel, at least 3 mm but under 4.75 mm",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72083900": {
+      "except_inclusive": null,
+      "label": "Hot-rolled uncoated steel, under 3 mm",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72091500": {
+      "except_inclusive": null,
+      "label": "Cold-rolled steel, inconsistent 3 mm boundary",
+      "page": 35,
+      "pct": 5,
+      "problem": "description_conflict",
+      "scope": "line"
+    },
+    "72091600": {
+      "except_inclusive": null,
+      "label": "Cold-rolled steel over 1 mm but under 3 mm",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72091700": {
+      "except_inclusive": null,
+      "label": "Cold-rolled steel, 0.5 mm to 1 mm",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72092600": {
+      "except_inclusive": null,
+      "label": "Cold-rolled steel over 1 mm but under 3 mm",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "72092700": {
+      "except_inclusive": null,
+      "label": "Cold-rolled steel, 0.5 mm to 1 mm",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "7210": {
+      "except_inclusive": [
+        "72109010",
+        "72109010"
+      ],
+      "label": "Plated or coated iron or non-alloy steel sheet except 72109010",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "72109010": {
+      "except_inclusive": null,
+      "label": "Coated or plated coiled steel for roofing sheets",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "72111400": {
+      "except_inclusive": null,
+      "label": "Uncoated steel under 600 mm wide and at least 4.75 mm thick",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "72111910": {
+      "except_inclusive": null,
+      "label": "Uncoated steel under 600 mm wide and under 4.75 mm thick",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "72142000": {
+      "except_inclusive": null,
+      "label": "Specified ribbed or twisted iron or non-alloy steel bars",
+      "page": 36,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "72162100": {
+      "except_inclusive": null,
+      "label": "L sections",
+      "page": 37,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "7306": {
+      "except_inclusive": [
+        "73061100",
+        "73062900"
+      ],
+      "label": "Other iron or steel tubes, pipes and hollow profiles except 73061100 through 73062900",
+      "page": 37,
+      "pct": 20,
+      "problem": null,
+      "scope": "heading"
+    },
+    "73079900": {
+      "except_inclusive": null,
+      "label": "Other fittings in cast iron, iron or steel",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "73170010": {
+      "except_inclusive": null,
+      "label": "Spikes and nails",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    },
+    "73261100": {
+      "except_inclusive": null,
+      "label": "Mill balls and similar articles",
+      "page": 37,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "73261900": {
+      "except_inclusive": null,
+      "label": "Other articles in this subheading",
+      "page": 37,
+      "pct": 20,
+      "problem": null,
+      "scope": "line"
+    },
+    "75021000": {
+      "except_inclusive": null,
+      "label": "Unalloyed nickel",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "76071900": {
+      "except_inclusive": null,
+      "label": "Other thin aluminium sheet or strip up to 0.2 mm excluding backing",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "78011000": {
+      "except_inclusive": null,
+      "label": "Refined lead",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "78019900": {
+      "except_inclusive": null,
+      "label": "Other unrefined lead in unwrought form",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "78020010": {
+      "except_inclusive": null,
+      "label": "Lead scrap",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "78020020": {
+      "except_inclusive": null,
+      "label": "Lead waste",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "79031000": {
+      "except_inclusive": null,
+      "label": "Zinc dust",
+      "page": 35,
+      "pct": 5,
+      "problem": null,
+      "scope": "line"
+    },
+    "96190010": {
+      "except_inclusive": null,
+      "label": "Sanitary towels",
+      "page": 36,
+      "pct": 10,
+      "problem": null,
+      "scope": "line"
+    }
+  },
+  "sources": {
+    "CD-DGDA-2022": {
+      "bytes": 67926,
+      "retrieved": "2026-12-29",
+      "sha256": "d916bab51a863a33cec6a585db55ca57d21dcff608566cee0b2f95468a72f714",
+      "title": "DGDA · HS 2022 tariff change",
+      "url": "https://douane.gouv.cd/dgda/tarif-des-droits-et-taxes-a-limportation-et-a-lexportation-aligne-sur-la-version-sh-2022/"
+    },
+    "CD-WTO-2026.pdf": {
+      "bytes": 916597,
+      "pages": 116,
+      "retrieved": "2026-12-29",
+      "sha256": "884adeabcb8651f95c5cceee60a3604fc5070ba09d5cffff4c5728270069e9d7",
+      "title": "WTO · WT/TPR/S/489 · DR Congo trade policy review",
+      "url": "https://www.wto.org/french/news_f/news_docs/S489_f.pdf"
+    },
+    "CD-budget2025rect.pdf": {
+      "bytes": 54130408,
+      "pages": 158,
+      "retrieved": "2026-12-29",
+      "sha256": "f5550e6eae855c868b8e449f78f3d5b4e337df543dcff3dbf3d5fa9428066d33",
+      "title": "DR Congo · amended Finance Act 25/044 of 28 June 2025",
+      "url": "https://www.budget.gouv.cd/wp-content/uploads/budget2025/budget2025_rect/lf_2025_recettes.pdf"
+    },
+    "CD-budget2026.pdf": {
+      "bytes": 13819458,
+      "pages": 250,
+      "retrieved": "2026-12-29",
+      "sha256": "6b1f0c92f07d6fda86a1e5178da3b3924e5a838e4b56e0dec1e3f953de63bd24",
+      "title": "DR Congo · Finance Act 25/060 of 29 December 2025, before correction",
+      "url": "https://www.budget.gouv.cd/wp-content/uploads/budget2026/lf_2026_recettes.pdf"
+    },
+    "CD-customs-focal": {
+      "bytes": 60729,
+      "retrieved": "2026-12-29",
+      "sha256": "101b8b6eda9515f16f67e4317795227948aa4ae2d77b12d6e149f6175e6b1820",
+      "title": "DGDA · tariff classification, origin and customs rulings",
+      "url": "https://douane.gouv.cd/dgda/services/direction-du-tarif-et-des-regles-dorigine/"
+    },
+    "CD-entry": {
+      "bytes": 203238,
+      "retrieved": "2026-12-29",
+      "sha256": "7098ad85781470bf52240d78aa0a71ba34e8a3bb641f6a6699c3f367034c01e9",
+      "title": "UAE Ministry of Foreign Trade · 30 October 2026 entry",
+      "url": "https://www.trade.gov.ae/en/UAE%20%E2%80%93%20Democratic%20Republic%20of%20the%20Congo"
+    },
+    "CD-lfr2026.pdf": {
+      "bytes": 72688605,
+      "pages": 158,
+      "retrieved": "2026-12-29",
+      "sha256": "8eea6caea4642c8fc2dd9e0e87acd460a6e91698071d89cb1c4642f9b8884127",
+      "title": "DR Congo · amended Finance Act 26/032 of 7 August 2026",
+      "url": "https://www.budget.gouv.cd/wp-content/uploads/budget2026/lfr_2026/lfr_2026_recettes.pdf"
+    },
+    "CD-measures": {
+      "bytes": 61979,
+      "retrieved": "2026-12-29",
+      "sha256": "e0efdc80c16b3cade5ae00217716f7b37fb6f20f3cdae9524015b8e322074c8f",
+      "title": "DR Congo Ministry of Foreign Trade · regional restrictions · 21 January 2026",
+      "url": "https://commerce.gouv.cd/detailsActualites.php?id=584"
+    },
+    "CD-ministry": {
+      "bytes": 61299,
+      "retrieved": "2026-12-29",
+      "sha256": "f02170e7fdf4892bda81eed7937706b9d6d8144347fb5a0d328d617ddf321863",
+      "title": "DR Congo Ministry of Foreign Trade · ratification law",
+      "url": "https://www.commerce.gouv.cd/detailsActualites.php?id=616"
+    },
+    "CD-products": {
+      "bytes": 62235,
+      "retrieved": "2026-12-29",
+      "sha256": "ecab97fcf6e2acbf1ba106ab54505159215e8e7c154dbb8f8e2b44ac7ddbc12a",
+      "title": "DGDA · authorisations and import prohibitions",
+      "url": "https://douane.gouv.cd/entreprises/commerce-international/produits-soumis-a-reglementation-particulieres-embargos/"
+    },
+    "CD.pdf": {
+      "bytes": 12639568,
+      "pages": 509,
+      "retrieved": "2026-12-29",
+      "sha256": "a560513911a15b10db58aaa47e4bf2cb5e0aa1a2debf7507f1a179dd8c7f9fb3",
+      "title": "UAE–DR Congo CEPA · English text and annexes",
+      "url": "https://www.trade.gov.ae/documents/d/guest/uae-drc_cepa_eng"
+    }
+  }
+}

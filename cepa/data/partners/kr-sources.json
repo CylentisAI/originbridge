@@ -1,0 +1,1274 @@
+{
+  "direction": "AE-KR",
+  "matched": 11133,
+  "quotas": [
+    {
+      "annex": 1,
+      "codes": {
+        "271111": [
+          1
+        ],
+        "271121": [
+          1
+        ]
+      },
+      "start": "2026-01-01",
+      "through": "2026-03-31"
+    },
+    {
+      "annex": 2,
+      "codes": {
+        "040811": [
+          1
+        ],
+        "040819": [
+          1
+        ],
+        "040891": [
+          1
+        ],
+        "040899": [
+          1
+        ],
+        "081110": [
+          2
+        ],
+        "081190": [
+          2
+        ],
+        "151219": [
+          3
+        ],
+        "180310": [
+          3
+        ],
+        "180400": [
+          3
+        ],
+        "180500": [
+          3
+        ],
+        "200820": [
+          3
+        ],
+        "200830": [
+          3
+        ],
+        "200897": [
+          3
+        ],
+        "200899": [
+          4
+        ],
+        "200979": [
+          4
+        ],
+        "270900": [
+          4
+        ],
+        "271112": [
+          5
+        ],
+        "271113": [
+          6
+        ],
+        "350211": [
+          2
+        ],
+        "350219": [
+          2
+        ]
+      },
+      "start": "2026-01-01",
+      "through": "2026-06-30"
+    },
+    {
+      "annex": 3,
+      "codes": {
+        "030192": [
+          1
+        ],
+        "040410": [
+          1
+        ],
+        "071410": [
+          2
+        ],
+        "090111": [
+          3
+        ],
+        "090112": [
+          3
+        ],
+        "100390": [
+          3
+        ],
+        "100590": [
+          3
+        ],
+        "110813": [
+          3
+        ],
+        "120190": [
+          4
+        ],
+        "121490": [
+          4
+        ],
+        "170191": [
+          5
+        ],
+        "170199": [
+          5
+        ],
+        "180100": [
+          5
+        ],
+        "210111": [
+          5
+        ],
+        "220710": [
+          6
+        ],
+        "230230": [
+          6
+        ],
+        "230320": [
+          7
+        ],
+        "230400": [
+          7
+        ],
+        "230800": [
+          4
+        ],
+        "230990": [
+          7
+        ],
+        "252921": [
+          7
+        ],
+        "262099": [
+          8
+        ],
+        "270900": [
+          8
+        ],
+        "282520": [
+          10
+        ],
+        "282550": [
+          10
+        ],
+        "282741": [
+          10
+        ],
+        "283325": [
+          10
+        ],
+        "283691": [
+          27
+        ],
+        "290930": [
+          11
+        ],
+        "290950": [
+          11
+        ],
+        "291479": [
+          11
+        ],
+        "291539": [
+          12
+        ],
+        "291619": [
+          12
+        ],
+        "291620": [
+          13
+        ],
+        "291631": [
+          13
+        ],
+        "291830": [
+          13
+        ],
+        "291899": [
+          14
+        ],
+        "291990": [
+          14
+        ],
+        "292011": [
+          15
+        ],
+        "292019": [
+          15
+        ],
+        "292029": [
+          15
+        ],
+        "292090": [
+          15
+        ],
+        "292142": [
+          16
+        ],
+        "292143": [
+          16
+        ],
+        "292149": [
+          16
+        ],
+        "292250": [
+          16
+        ],
+        "292412": [
+          17
+        ],
+        "292419": [
+          17
+        ],
+        "292421": [
+          17
+        ],
+        "292425": [
+          17
+        ],
+        "292429": [
+          17
+        ],
+        "292519": [
+          18
+        ],
+        "292529": [
+          18
+        ],
+        "292690": [
+          18
+        ],
+        "292800": [
+          18
+        ],
+        "293020": [
+          19
+        ],
+        "293030": [
+          19
+        ],
+        "293090": [
+          19
+        ],
+        "293149": [
+          19
+        ],
+        "293154": [
+          20
+        ],
+        "293159": [
+          20
+        ],
+        "293190": [
+          20
+        ],
+        "293219": [
+          20
+        ],
+        "293220": [
+          20
+        ],
+        "293299": [
+          21
+        ],
+        "293311": [
+          21
+        ],
+        "293319": [
+          21
+        ],
+        "293329": [
+          21
+        ],
+        "293339": [
+          22
+        ],
+        "293349": [
+          22
+        ],
+        "293359": [
+          22
+        ],
+        "293369": [
+          23
+        ],
+        "293379": [
+          23
+        ],
+        "293399": [
+          23
+        ],
+        "293410": [
+          24
+        ],
+        "293420": [
+          24
+        ],
+        "293499": [
+          24
+        ],
+        "293590": [
+          24
+        ],
+        "294120": [
+          24
+        ],
+        "294130": [
+          25
+        ],
+        "294190": [
+          25
+        ],
+        "310210": [
+          27
+        ],
+        "310530": [
+          28
+        ],
+        "320411": [
+          28
+        ],
+        "320611": [
+          29
+        ],
+        "340242": [
+          25
+        ],
+        "350510": [
+          3
+        ],
+        "350520": [
+          4
+        ],
+        "380110": [
+          29
+        ],
+        "380891": [
+          26
+        ],
+        "380892": [
+          26
+        ],
+        "380893": [
+          26
+        ],
+        "381512": [
+          29
+        ],
+        "382499": [
+          26,
+          29
+        ],
+        "390110": [
+          30
+        ],
+        "390120": [
+          30
+        ],
+        "390140": [
+          30
+        ],
+        "392119": [
+          30
+        ],
+        "410411": [
+          31
+        ],
+        "410419": [
+          31
+        ],
+        "410441": [
+          31
+        ],
+        "410449": [
+          31
+        ],
+        "500200": [
+          31
+        ],
+        "680421": [
+          32
+        ],
+        "681513": [
+          32
+        ],
+        "700600": [
+          33
+        ],
+        "701963": [
+          33
+        ],
+        "702000": [
+          33
+        ],
+        "711011": [
+          34
+        ],
+        "711292": [
+          34
+        ],
+        "711299": [
+          34
+        ],
+        "720221": [
+          35
+        ],
+        "720241": [
+          35
+        ],
+        "720249": [
+          35
+        ],
+        "720260": [
+          35
+        ],
+        "720293": [
+          35
+        ],
+        "732690": [
+          35
+        ],
+        "741011": [
+          36
+        ],
+        "750210": [
+          36
+        ],
+        "760612": [
+          36
+        ],
+        "800700": [
+          37
+        ],
+        "810820": [
+          37
+        ],
+        "810830": [
+          37
+        ],
+        "845530": [
+          37
+        ],
+        "850511": [
+          37
+        ],
+        "850790": [
+          38
+        ],
+        "851419": [
+          38
+        ],
+        "853649": [
+          39
+        ],
+        "854590": [
+          39
+        ],
+        "854914": [
+          40
+        ],
+        "854919": [
+          40
+        ],
+        "854931": [
+          40
+        ],
+        "854939": [
+          40
+        ],
+        "854991": [
+          41
+        ],
+        "854999": [
+          41
+        ]
+      },
+      "start": "2026-01-01",
+      "through": "2026-12-31"
+    },
+    {
+      "annex": 5,
+      "codes": {
+        "040811": [
+          1
+        ],
+        "040819": [
+          1
+        ],
+        "040891": [
+          1
+        ],
+        "040899": [
+          2
+        ],
+        "081190": [
+          2
+        ],
+        "151219": [
+          3
+        ],
+        "170260": [
+          3
+        ],
+        "180310": [
+          3
+        ],
+        "180400": [
+          3
+        ],
+        "180500": [
+          3
+        ],
+        "190190": [
+          4
+        ],
+        "200820": [
+          5
+        ],
+        "200897": [
+          5
+        ],
+        "200899": [
+          5
+        ],
+        "200929": [
+          5
+        ],
+        "200931": [
+          6
+        ],
+        "200939": [
+          6
+        ],
+        "200949": [
+          6
+        ],
+        "200979": [
+          6
+        ],
+        "200989": [
+          6
+        ],
+        "230660": [
+          7
+        ],
+        "270900": [
+          7
+        ],
+        "271111": [
+          8
+        ],
+        "271112": [
+          8
+        ],
+        "271113": [
+          8
+        ],
+        "271121": [
+          8
+        ],
+        "350211": [
+          2
+        ],
+        "350219": [
+          2
+        ]
+      },
+      "start": "2026-07-01",
+      "through": "2026-12-31"
+    },
+    {
+      "annex": 7,
+      "codes": {
+        "080390": [
+          1
+        ],
+        "080430": [
+          1
+        ],
+        "080450": [
+          1
+        ]
+      },
+      "start": "2026-02-12",
+      "through": "2026-06-30"
+    },
+    {
+      "annex": 8,
+      "codes": {
+        "030354": [
+          2
+        ]
+      },
+      "start": "2026-02-12",
+      "through": "2026-12-31"
+    },
+    {
+      "annex": 9,
+      "codes": {
+        "020712": [
+          1
+        ],
+        "020714": [
+          1
+        ],
+        "160232": [
+          1
+        ]
+      },
+      "start": "2026-05-29",
+      "through": "2026-07-31"
+    },
+    {
+      "annex": 10,
+      "codes": {
+        "020329": [
+          1
+        ]
+      },
+      "start": "2026-05-29",
+      "through": "2026-12-31"
+    },
+    {
+      "annex": 11,
+      "codes": {
+        "080390": [
+          1
+        ],
+        "080430": [
+          1
+        ],
+        "080450": [
+          1
+        ]
+      },
+      "start": "2026-07-01",
+      "through": "2026-08-15"
+    }
+  ],
+  "rules": {
+    "01": [
+      "wo",
+      572,
+      26,
+      7
+    ],
+    "02": [
+      "wo",
+      572,
+      26,
+      7
+    ],
+    "03": [
+      "wo",
+      572,
+      26,
+      7
+    ],
+    "04": [
+      "wo",
+      572,
+      26,
+      7
+    ],
+    "05": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "06": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "07": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "08": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "09": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "0901": [
+      "ctsh",
+      572,
+      26,
+      8
+    ],
+    "10": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "11": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "1101": [
+      "cc_except_rice",
+      572,
+      26,
+      8
+    ],
+    "110311": [
+      "cc_except_rice",
+      572,
+      26,
+      8
+    ],
+    "110412": [
+      "cc_except_rice",
+      572,
+      26,
+      8
+    ],
+    "12": [
+      "wo",
+      572,
+      26,
+      8
+    ],
+    "13": [
+      "cth_except_ginseng",
+      573,
+      27,
+      8
+    ],
+    "1301": [
+      "wo",
+      573,
+      27,
+      8
+    ],
+    "14": [
+      "wo",
+      573,
+      27,
+      8
+    ],
+    "15": [
+      "cth",
+      573,
+      27,
+      8
+    ],
+    "1507": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1508": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1510": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1511": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1512": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1513": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1514": [
+      "ctsh",
+      573,
+      27,
+      8
+    ],
+    "1515": [
+      "ctsh",
+      573,
+      27,
+      9
+    ],
+    "1601": [
+      "cc_or_qvc",
+      574,
+      27,
+      9
+    ],
+    "1603": [
+      "cc_or_qvc",
+      574,
+      27,
+      9
+    ],
+    "1604": [
+      "cc_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "1605": [
+      "cc_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "1701": [
+      "cc_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "170199": [
+      "ctsh",
+      574,
+      28,
+      9
+    ],
+    "1702": [
+      "cc_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "1703": [
+      "cc_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "190110": [
+      "milk_exception",
+      574,
+      28,
+      9
+    ],
+    "20": [
+      "cc_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "200899": [
+      "laver_exception",
+      574,
+      28,
+      9
+    ],
+    "210690": [
+      "cc_except_ginseng_or_qvc",
+      574,
+      28,
+      9
+    ],
+    "2201": [
+      "wo",
+      575,
+      28,
+      9
+    ],
+    "220299": [
+      "cc_except_ginseng_or_qvc",
+      575,
+      28,
+      9
+    ],
+    "2401": [
+      "wo",
+      575,
+      28,
+      9
+    ],
+    "25": [
+      "ctsh_or_qvc",
+      575,
+      28,
+      10
+    ],
+    "2501": [
+      "wo",
+      575,
+      28,
+      10
+    ],
+    "2710": [
+      "petroleum",
+      575,
+      29,
+      10
+    ],
+    "28": [
+      "ctsh_or_qvc",
+      575,
+      29,
+      10
+    ],
+    "30": [
+      "ctsh_or_qvc",
+      575,
+      29,
+      10
+    ],
+    "31": [
+      "ctsh_or_qvc",
+      575,
+      29,
+      10
+    ],
+    "32": [
+      "ctsh_or_qvc30",
+      576,
+      29,
+      10
+    ],
+    "33": [
+      "ctsh_or_qvc",
+      576,
+      29,
+      10
+    ],
+    "34": [
+      "ctsh_or_qvc",
+      576,
+      29,
+      10
+    ],
+    "35": [
+      "ctsh_or_qvc",
+      576,
+      29,
+      10
+    ],
+    "36": [
+      "ctsh_or_qvc",
+      576,
+      29,
+      10
+    ],
+    "37": [
+      "ctsh_or_qvc",
+      576,
+      29,
+      10
+    ],
+    "38": [
+      "ctsh_or_qvc",
+      576,
+      30,
+      10
+    ],
+    "3825": [
+      "wo",
+      576,
+      30,
+      10
+    ],
+    "4001": [
+      "wo",
+      576,
+      30,
+      10
+    ],
+    "5001": [
+      "wo",
+      576,
+      30,
+      11
+    ],
+    "5002": [
+      "wo",
+      576,
+      30,
+      11
+    ],
+    "5003": [
+      "wo",
+      577,
+      30,
+      11
+    ],
+    "71": [
+      "ctsh_or_qvc",
+      577,
+      30,
+      11
+    ],
+    "710110": [
+      "wo",
+      577,
+      30,
+      11
+    ],
+    "7106": [
+      "precious",
+      577,
+      30,
+      11
+    ],
+    "7108": [
+      "precious",
+      577,
+      30,
+      11
+    ],
+    "7110": [
+      "precious",
+      577,
+      30,
+      11
+    ],
+    "81": [
+      "ctsh_or_qvc",
+      577,
+      30,
+      11
+    ],
+    "84": [
+      "parts",
+      577,
+      30,
+      11
+    ],
+    "85": [
+      "parts",
+      577,
+      30,
+      11
+    ],
+    "87": [
+      "parts",
+      577,
+      31,
+      11
+    ],
+    "90": [
+      "parts",
+      577,
+      31,
+      11
+    ],
+    "94": [
+      "parts",
+      577,
+      31,
+      11
+    ]
+  },
+  "schema": 1,
+  "sources": {
+    "KR-71-1.pdf": {
+      "bytes": 51019,
+      "pages": 1,
+      "sha256": "d17f6460a97669b56e25324881587eadbb1775d86817d8f54383e23d48c05111",
+      "title": "Korea · Article 71 duty reductions · Annex 1 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193679&bylClsCd=110201"
+    },
+    "KR-71-10.pdf": {
+      "bytes": 64071,
+      "pages": 1,
+      "sha256": "730f928969640c03c23e502a3e662493eb9136cd4ea98843b6c240a33ed888bb",
+      "title": "Korea · Article 71 duty reductions · Annex 10 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193841&bylClsCd=110201"
+    },
+    "KR-71-11.pdf": {
+      "bytes": 73115,
+      "pages": 1,
+      "sha256": "767d5f59ab31d4d7f6d476287c84147b2d09dd3a9e5faead081eb7f4d4a87342",
+      "title": "Korea · Article 71 duty reductions · Annex 11 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193847&bylClsCd=110201"
+    },
+    "KR-71-2.pdf": {
+      "bytes": 165598,
+      "pages": 6,
+      "sha256": "710eb772a1fd40225175e07e0ddb029fea64b4061b6122c951cba0b1c121a85c",
+      "title": "Korea · Article 71 duty reductions · Annex 2 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193685&bylClsCd=110201"
+    },
+    "KR-71-3.pdf": {
+      "bytes": 511581,
+      "pages": 41,
+      "sha256": "8a0c0e87e87ebfe839f61e5520783da141fa6b5fba0ed5bb12049198b245ea54",
+      "title": "Korea · Article 71 duty reductions · Annex 3 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193701&bylClsCd=110201"
+    },
+    "KR-71-5.pdf": {
+      "bytes": 226394,
+      "pages": 8,
+      "sha256": "4cb7d2bc564092d649b41e43eff1a58e6ce3952e78c5e2988309196d9540d6c5",
+      "title": "Korea · Article 71 duty reductions · Annex 5 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193793&bylClsCd=110201"
+    },
+    "KR-71-7.pdf": {
+      "bytes": 73076,
+      "pages": 1,
+      "sha256": "67890ee27230f73ea2939a3f1d64b9389faace1e6f84aec72b33d7e8906531cc",
+      "title": "Korea · Article 71 duty reductions · Annex 7 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193819&bylClsCd=110201"
+    },
+    "KR-71-8.pdf": {
+      "bytes": 132727,
+      "pages": 2,
+      "sha256": "6ec67b977d8a16532f0b6c09560a34dcc4f3aad4d788f6efdff406e29e036830",
+      "title": "Korea · Article 71 duty reductions · Annex 8 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193825&bylClsCd=110201"
+    },
+    "KR-71-9.pdf": {
+      "bytes": 94430,
+      "pages": 2,
+      "sha256": "851cbf992db8425a602823c2a016e113843d8822f8216ed3680dfc98405f92e6",
+      "title": "Korea · Article 71 duty reductions · Annex 9 · 2026",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=166193833&bylClsCd=110201"
+    },
+    "KR-HSK.xlsx": {
+      "bytes": 1419595,
+      "credit": "Korea Customs Service",
+      "license": "https://www.kogl.or.kr/info/licenseType1.do",
+      "sha256": "020661f75ac044be0eec049013b074be77ca8fb6d13f8283666f1f3e594054e5",
+      "title": "Korea Customs Service · HS codes 20260101 · KOGL Type 1",
+      "url": "https://www.data.go.kr/data/15049722/fileData.do"
+    },
+    "KR-a.pdf": {
+      "bytes": 1660018,
+      "pages": 234,
+      "sha256": "4f31d4f0c7e5af4b75b20fc864e75565d748e04d0f4945bf5cbbb0a77b8d7d6f",
+      "title": "Annex 2-A-1 · Korean concessions on UAE goods · HSK 2022",
+      "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/eng/2.1.%20KOREA%20SCHEDULE%20OF%20TARIFF%20COMMITMENTS_Eng.pdf"
+    },
+    "KR-apta": {
+      "bytes": 107764,
+      "sha256": "820bdb7725403fbc18534c92bfc7de386b2bcd9798bc80cc80f2fe7b12bc8f84",
+      "title": "WTO RTA database · APTA participating states",
+      "url": "https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=140"
+    },
+    "KR-art50-July.txt": {
+      "bytes": 1932,
+      "format": "visible legal text extract",
+      "sha256": "6a326cac88e3c500db29a089bcf8dfa1182dea2dbdf254d411a44e45ac61a613",
+      "title": "Korean Customs Act · Article 50 · 1 July 2026 edition",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancNo=21208&ancYd=20251223&efYd=20260701&lsiSeq=280363"
+    },
+    "KR-art50-May.txt": {
+      "bytes": 1932,
+      "format": "visible legal text extract",
+      "sha256": "454befe4eeb7c90db78ac14e59f1cc6c92057feec1a904f5ce4ba5f03bd71de5",
+      "title": "Korean Customs Act · Article 50 · 1 April 2026 edition",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20260401&lsiSeq=280363&urlMode=lsInfoP"
+    },
+    "KR-article5-current.txt": {
+      "bytes": 794,
+      "format": "visible legal text extract",
+      "sha256": "784c87ea55b36e0ed780fd8a0f2ec2b5cf7d7b72da2faf7bdcfbb0694b3a7d86",
+      "title": "Korea FTA Customs Act · Article 5 · priority",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=010097"
+    },
+    "KR-current.txt": {
+      "bytes": 11925,
+      "format": "visible legal text extract",
+      "sha256": "9358bd54031ea16b8fa4bd8ab3a4029ee43b8f157b7c46a39410ee108a633c18",
+      "title": "Korea FTA Customs Decree 36017 · Article 2(24) · 1 May 2026",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=010175"
+    },
+    "KR-entry.html": {
+      "bytes": 68442,
+      "sha256": "9a5d02d9fd047cd5f3d76b0c43762ed0e31f327867b515e5722b2e0953eb7ea4",
+      "title": "Korea Customs Service · entry into force · 1 May 2026",
+      "url": "https://www.customs.go.kr/ftaportalkor/na/ntt/selectNttInfo.do?bbsId=1483&mi=3556&nttSn=10161043&nttSnUrl=68282c5c6a7e2261e47e322e12c75c65"
+    },
+    "KR-fta-17-9.pdf": {
+      "bytes": 48689,
+      "pages": 1,
+      "sha256": "10830bdb4f5b174dbec536ee50b005095a5a064111b311fc5924c240e0259014",
+      "title": "Korea FTA Customs Decree · Annex 17-9 · statutory workbook link",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=160442717&gubun="
+    },
+    "KR-fta-17-9.xlsx": {
+      "bytes": 1141944,
+      "sha256": "cc9875ccfbb22615d6d1452c540433709e8294d0e4c3cbf2f096c69a794f79c7",
+      "title": "Korea FTA Customs Decree · Annex 17-9 · Korean duties on UAE goods",
+      "url": "https://www.law.go.kr/BYL/grtFile/law0101752026010636017KC_001709E.xlsx"
+    },
+    "KR-law-50": {
+      "bytes": 19862,
+      "sha256": "cd4418e4527cc4286098de39f048ecca685f5e71f034d8698516c90eec1b9a15",
+      "title": "Korean Customs Act · Article 50 · 2 October 2026 edition",
+      "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1026599107"
+    },
+    "KR-operations.pdf": {
+      "bytes": 2294998,
+      "pages": 38,
+      "sha256": "62adf6ae9005c034a6886f17d66a3e49eedd1e145abdf3c378da7ecf0fa5d189",
+      "title": "Korea Customs Service · CEPA operating guidance · 10 April 2026",
+      "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=fa48bd2f482e8eefc189f7b1104332d5"
+    },
+    "KR-ordinary.xlsx": {
+      "bytes": 22425953,
+      "credit": "Korea Customs Service",
+      "license": "https://www.kogl.or.kr/info/licenseType1.do",
+      "sha256": "be4450bab5dad09a6b8278371f3c078e54ac899aa098212bd09124bfd46407c4",
+      "title": "Korea Customs Service · Tariffs by commodity code 20260211 · KOGL Type 1",
+      "url": "https://www.data.go.kr/data/15051179/fileData.do"
+    },
+    "KR-origin-en.pdf": {
+      "bytes": 879328,
+      "pages": 34,
+      "sha256": "8acfbb367fc1366e820b2c9e10d1acbeb884eb02eeecaff2134f248615d7c827",
+      "title": "Chapter 3 and Annex 3-A · English",
+      "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/eng/3.%20RULES%20OF%20ORIGIN_Eng.pdf"
+    },
+    "KR-origin-law.pdf": {
+      "bytes": 333705,
+      "pages": 11,
+      "sha256": "c6f7f23f8a10199c99ca6c341bb5c1ced27189b9fd109dc5640d3e5c85ec64f9",
+      "title": "Korea FTA Customs Rule · Article 4(24) · Annex 15-10 · origin",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=164044777"
+    },
+    "KR-priority": {
+      "bytes": 6174,
+      "sha256": "f7e599213d424915e3848c4528e9937fccc680245d79ed62669568045fc8eeba",
+      "title": "Korea Customs Service · UNI-PASS · tariff priorities",
+      "url": "https://unipass.customs.go.kr/clip/hsinfosrch/openULS0201009Q.do"
+    },
+    "KR.pdf": {
+      "bytes": 6039050,
+      "pages": 858,
+      "sha256": "279ab6d9af1377dacf91b35d1394c9c00d8c805f8d2b26e8c324305c3d26e3a2",
+      "title": "Republic of Korea–UAE CEPA · English · trade in goods and origin",
+      "url": "https://fta.motir.go.kr/webmodule/_PSD_FTA/ucp/full_agreement_Eng.pdf"
+    }
+  }
+}

@@ -39,7 +39,7 @@ async function check() {
     const close = () => page.keyboard.press('Escape')
     const word = async re => assert.match(await page.innerText('#decision'),re)
     const go = async (params = '',p=page) => {
-      await p.goto('/'+params)
+      await p.goto('/desk'+params)
       await p.waitForSelector('#decision')
       await p.evaluate(()=>document.fonts.ready)
     }
@@ -87,7 +87,10 @@ async function check() {
     await close()
     await act('edit')
     await render('editor')
-    await page.locator('#edit details summary').first().click()
+    await page.locator('#edit details:has([name=parts_heading]) > summary').click()
+    assert.ok(await page.isVisible('#edit [name=parts_heading]'))
+    await page.locator('#edit details:has([name="2-switch"]) > summary').click()
+    assert.ok(await page.isVisible('#edit [name="2-switch"]'))
     assert.ok(await page.isChecked('#edit [name="2-verified"]'))
     await page.check('#edit [name="2-switch"]')
     await page.fill('#edit [name="2-origin"]','IN')

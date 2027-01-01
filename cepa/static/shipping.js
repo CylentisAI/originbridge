@@ -93,7 +93,10 @@ export function documentForm(c,value) {
   const declarationFields=['consignee_name','declared_net_weight_kg','declared_origin_country']
   const optional=['doc_issue_date','doc_expiry_date','doc_hs_code','doc_incoterm','doc_net_weight_kg']
     .filter(x=>!row?.required.includes(x)&&(x!=='doc_net_weight_kg'||base[x]!=null))
-  const citations=kind==='commercial_invoice'?['doc_issuer_name','doc_issue_date','doc_origin_country','doc_consignee','doc_hs_code']:[]
+  const citations=kind==='shipment'?[]:[...new Set([
+    ...(kind==='commercial_invoice'?['doc_issuer_name','doc_issue_date','doc_origin_country']:[]),
+    ...(row?.required||[]),...optional.filter(k=>base[k]!=null)
+  ])]
   const required=[...(row?.required||[])].sort((a,b)=>Number(requests.has(b))-Number(requests.has(a)))
   const pending=c.doc_audit.discrepancies.filter(x=>x.doc_ids.includes(base.doc_id))
   return [title,h`<p>${t('Use redacted practice data. Save partial fields as you go. Each update rechecks the shipment and any offer.',
@@ -113,7 +116,8 @@ export function documentForm(c,value) {
         ${required.map(k=>field(k))}
         ${optional.filter(k=>(kind!=='commercial_invoice'||k!=='doc_issue_date')&&base[k]!=null).map(k=>field(k))}
       </div>
-      ${citations.length>0&&details(t('Invoice spans several pages','فاتورة من عدة صفحات'),h`
+      ${citations.length>0&&details(kind==='commercial_invoice'?t('Invoice spans several pages','فاتورة من عدة صفحات'):
+        t('Document spans several pages','مستند من عدة صفحات'),h`
         <p>${t('Use page numbers here only where a field is on a different page.','أدخل رقم الصفحة هنا فقط إذا كان الحقل في صفحة مختلفة.')}</p>
         <div class="grid">${citations.map(key=>h`<label>${labels()[key]}
           <input type="number" min="1" max="9999" name="page-${key}" inputmode="numeric"
@@ -135,7 +139,7 @@ export function documentPayload(form) {
   for(const [k,val] of new FormData(form)) {
     const raw=val.trim()
     if(!raw) continue
-    const value=form.elements.namedItem(k).type==='number'?Number(raw):k.endsWith('_country')?raw.toUpperCase():raw
+    const value=globalThis.OriginBridgeNumbers.is(form.elements.namedItem(k))?Number(raw):k.endsWith('_country')?raw.toUpperCase():raw
     if(k.startsWith('page-')) (item.field_pages??={})[k.slice(5)]=value
     else if(k==='consignee_name'||k.startsWith('declared_')) body[k]=value
     else item[k]=value
@@ -146,6 +150,18 @@ export function documentPayload(form) {
     body.changes=[item]
   }
   return body
+}
+
+export function invoiceReview(c) {
+  const status=c.doc_audit?.invoice_basis?.status
+  const confirmed=status==='confirmed'
+  if(!c.case_id||(!confirmed&&(!['needed','stale'].includes(status)||
+      !['SCREEN_COMPLETE','AWAITING_DOCUMENTS','AWAITING_FINAL_APPROVAL'].includes(c.state))))return ''
+  return h`<div class="actions">
+    <a class="btn" href="/operations?tab=margin&lang=${t('en','ar')}&case=${encodeURIComponent(c.case_id)}#invoice-basis">
+      ${confirmed?t('Review invoice reconciliation','راجع مطابقة الفاتورة'):t('Reconcile invoice to FOB','طابق الفاتورة مع قيمة فوب')}
+    </a>
+  </div>`
 }
 
 export function prepare(c) {
@@ -162,6 +178,7 @@ export function prepare(c) {
       t('Add the remaining evidence to this case. OriginBridge will check the dates and quote again before you approve.',
         'أضف الأدلة المتبقية إلى الملف. سيعاد التحقق من التواريخ والعرض قبل الاعتماد.')}</p>
     ${c.sample_fields_available&&h`<div class="actions">${button('complete-sample',t('Add sample documents','إضافة مستندات تجريبية'),'btn primary','docs')}</div>`}
+    ${invoiceReview(c)}
     ${checklist(c)}
     ${button('panel',t('Inspect checks','تفاصيل الفحوص'),'inline','list','docs')}
   </div>`

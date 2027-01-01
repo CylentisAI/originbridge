@@ -25,7 +25,9 @@ def test_mcp_initialize_and_tools_list():
     assert "optimize_local_swap" in tool_names
     assert "find_uae_suppliers" in tool_names
     assert "draft_bilingual_rfq" in tool_names
-    assert "sign_openorigin_dossier" not in tool_names
+    assert "sign_openorigin_dossier" in tool_names
+    assert len(set(tool_names)) == 11
+    assert [t["name"] for t in r_list.json()["result"]["tools"] if not t["annotations"]["readOnlyHint"]] == ["sign_openorigin_dossier"]
     assert "inspect_schedule" in tool_names
     assert "verify_openorigin_receipt" in tool_names
 

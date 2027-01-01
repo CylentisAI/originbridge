@@ -23,7 +23,7 @@ FIXTURES = Path(__file__).parent / "data" / "reference_cases.json"
 def _observe(topic, query):
     if topic == "schedule":
         result = lookup_tariff_8digit("UAE-" + query["market"], query["hs"], date.fromisoformat(query["on"]))
-        return {"serial": result.serial, "page": result.page, "base": result.mfn_bcd_pct,
+        return {"serial": result.serial, "page": result.page, "base": result.annex_base_pct,
                 "pref": result.preferential_pct, "modality": result.modality}, result.source_url
     if topic == "origin_rule":
         _, rule = lookup_psr("UAE-" + query["market"], query["hs"])

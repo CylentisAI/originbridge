@@ -1,0 +1,2015 @@
+{
+  "direction": "AE to ID",
+  "investigation": [
+    "39023090"
+  ],
+  "kbli": {
+    "11040": {
+      "pages": [
+        20
+      ],
+      "serial": 1
+    },
+    "11051": {
+      "pages": [
+        20
+      ],
+      "serial": 2
+    },
+    "13930": {
+      "pages": [
+        20,
+        21
+      ],
+      "serial": 3
+    },
+    "20131": {
+      "pages": [
+        21
+      ],
+      "serial": 4
+    },
+    "20221": {
+      "pages": [
+        21
+      ],
+      "serial": 5
+    },
+    "20301": {
+      "pages": [
+        21
+      ],
+      "serial": 6
+    },
+    "22210": {
+      "pages": [
+        21
+      ],
+      "serial": 7
+    },
+    "22220": {
+      "pages": [
+        21
+      ],
+      "serial": 8
+    },
+    "22230": {
+      "pages": [
+        21
+      ],
+      "serial": 9
+    },
+    "22291": {
+      "pages": [
+        21
+      ],
+      "serial": 10
+    },
+    "22292": {
+      "pages": [
+        21,
+        22
+      ],
+      "serial": 11
+    },
+    "22293": {
+      "pages": [
+        22
+      ],
+      "serial": 12
+    },
+    "22299": {
+      "pages": [
+        22
+      ],
+      "serial": 13
+    },
+    "24103": {
+      "pages": [
+        22
+      ],
+      "serial": 14
+    },
+    "25111": {
+      "pages": [
+        23
+      ],
+      "serial": 15
+    },
+    "25952": {
+      "pages": [
+        23
+      ],
+      "serial": 16
+    },
+    "26410": {
+      "pages": [
+        23
+      ],
+      "serial": 17
+    },
+    "26490": {
+      "pages": [
+        23
+      ],
+      "serial": 18
+    },
+    "26601": {
+      "pages": [
+        23
+      ],
+      "serial": 19
+    },
+    "26602": {
+      "pages": [
+        23,
+        24
+      ],
+      "serial": 20
+    },
+    "27202": {
+      "pages": [
+        24
+      ],
+      "serial": 21
+    },
+    "27310": {
+      "pages": [
+        24
+      ],
+      "serial": 22
+    },
+    "27320": {
+      "pages": [
+        24
+      ],
+      "serial": 23
+    },
+    "27403": {
+      "pages": [
+        24
+      ],
+      "serial": 24
+    },
+    "28210": {
+      "pages": [
+        24
+      ],
+      "serial": 25
+    },
+    "29300": {
+      "pages": [
+        24
+      ],
+      "serial": 26
+    },
+    "30912": {
+      "pages": [
+        25
+      ],
+      "serial": 27
+    },
+    "31003": {
+      "pages": [
+        25
+      ],
+      "serial": 28
+    },
+    "32401": {
+      "pages": [
+        25
+      ],
+      "serial": 29
+    },
+    "32402": {
+      "pages": [
+        25
+      ],
+      "serial": 30
+    },
+    "32501": {
+      "pages": [
+        25
+      ],
+      "serial": 31
+    },
+    "32502": {
+      "pages": [
+        25
+      ],
+      "serial": 32
+    },
+    "32503": {
+      "pages": [
+        25,
+        26
+      ],
+      "serial": 33
+    },
+    "32509": {
+      "pages": [
+        26
+      ],
+      "serial": 34
+    }
+  },
+  "optical_exceptions": {
+    "10905b": [
+      [
+        3,
+        1,
+        [
+          1,
+          11
+        ]
+      ],
+      [
+        10,
+        0,
+        [
+          0,
+          10
+        ]
+      ]
+    ],
+    "10906b": [
+      [
+        10,
+        0,
+        [
+          0,
+          10
+        ]
+      ]
+    ],
+    "10907a": [
+      [
+        0,
+        4.3,
+        [
+          4.3,
+          14.3
+        ]
+      ],
+      [
+        1,
+        3.6,
+        [
+          3.6,
+          13.6
+        ]
+      ],
+      [
+        4,
+        1.4,
+        [
+          1.4,
+          11.4
+        ]
+      ],
+      [
+        5,
+        0.7,
+        [
+          0.7,
+          10.7
+        ]
+      ],
+      [
+        6,
+        0,
+        [
+          0,
+          10
+        ]
+      ],
+      [
+        8,
+        0,
+        [
+          0,
+          10
+        ]
+      ],
+      [
+        9,
+        0,
+        [
+          0,
+          10
+        ]
+      ]
+    ],
+    "11160a": [
+      [
+        5,
+        0.7,
+        []
+      ],
+      [
+        6,
+        0,
+        []
+      ]
+    ],
+    "11160b": [
+      [
+        2,
+        5,
+        [
+          5,
+          15
+        ]
+      ],
+      [
+        5,
+        5,
+        [
+          2,
+          5
+        ]
+      ],
+      [
+        6,
+        5,
+        [
+          3,
+          5
+        ]
+      ]
+    ],
+    "3222a": [
+      [
+        1,
+        3,
+        []
+      ],
+      [
+        5,
+        0,
+        []
+      ]
+    ],
+    "3223a": [
+      [
+        1,
+        3,
+        []
+      ]
+    ],
+    "3300b": [
+      [
+        8,
+        0,
+        [
+          0,
+          6
+        ]
+      ]
+    ],
+    "8269a": [
+      [
+        3,
+        6.4,
+        []
+      ],
+      [
+        4,
+        4.3,
+        []
+      ]
+    ],
+    "8277a": [
+      [
+        5,
+        2.1,
+        []
+      ]
+    ],
+    "8279b": [
+      [
+        7,
+        0,
+        [
+          0,
+          6
+        ]
+      ]
+    ],
+    "8451c": [
+      [
+        9,
+        0,
+        [
+          0,
+          10
+        ]
+      ],
+      [
+        10,
+        0,
+        [
+          0,
+          10
+        ]
+      ]
+    ],
+    "8579a": [
+      [
+        7,
+        0,
+        []
+      ]
+    ],
+    "8579b": [
+      [
+        9,
+        0,
+        []
+      ]
+    ]
+  },
+  "periods": [
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+    "2032",
+    "2033+"
+  ],
+  "plastics": [
+    "39011012",
+    "39011019",
+    "39011092",
+    "39011099",
+    "39012000",
+    "39013000",
+    "39014000",
+    "39019040",
+    "39019090",
+    "39021030",
+    "39021040",
+    "39021090",
+    "39022000",
+    "39023030",
+    "39023090",
+    "39029010",
+    "39029090",
+    "39031110",
+    "39031190",
+    "39031910",
+    "39031920",
+    "39031990",
+    "39032040",
+    "39032050",
+    "39032090",
+    "39033040",
+    "39033050",
+    "39033060",
+    "39033090",
+    "39039030",
+    "39039091",
+    "39039099",
+    "39041010",
+    "39042110",
+    "39042210",
+    "39042220",
+    "39051200",
+    "39051910",
+    "39052100",
+    "39052900",
+    "39061010",
+    "39061090",
+    "39071000",
+    "39072910",
+    "39073020",
+    "39073090",
+    "39074000",
+    "39075010",
+    "39076100",
+    "39077000",
+    "39079190",
+    "39079940",
+    "39079950",
+    "39079960",
+    "39079990",
+    "39089000"
+  ],
+  "quota_sha256": "869e78b4aeadd02620021d6821229e8d5557ce0f221927f9b83b2d9594cc4694",
+  "schedule_sha256": "bee9635f055354fe500e387a1461ab05252a9604c693590a7d2b574b784172d7",
+  "schema": 1,
+  "source_date": "2026-12-29",
+  "sources": {
+    "consultation": {
+      "file": "jcm-20260808.html",
+      "pages": null,
+      "retrieved": "2026-12-29",
+      "sha256": "3d7909ecddd81dcbc65952e0ce0270aa455608b387a4f26ad02a258c4c23b871",
+      "title": "Indonesia · Trade ministry · Implementation talks, 8 Aug 2026",
+      "url": "https://www.kemendag.go.id/index.php/berita/siaran-pers/bertemu-menteri-perdagangan-uea-mendag-busan-bahas-optimalisasi-pemanfaatan-iuae-cepa"
+    },
+    "effective": {
+      "file": "id-pmk-68-tahun-2026.html",
+      "pages": null,
+      "retrieved": "2026-12-29",
+      "sha256": "2f382c19d4f99c4f0f06ef1862399fbcb253f1c2ecbbab9c0c00d879b9816821",
+      "title": "Indonesia · PMK 68/2026 · Effective date",
+      "url": "https://jdih.kemenkeu.go.id/dok/pmk-68-tahun-2026"
+    },
+    "filing": {
+      "file": "pmk35.pdf",
+      "pages": 16,
+      "retrieved": "2026-12-29",
+      "sha256": "e0a8583ff0271969721142083de89ff6af6ff312dddbb0a67a5adb1a3807c166",
+      "title": "Indonesia · PMK 35/2023 · Origin document filing",
+      "url": "https://jdih.kemenkeu.go.id/api/download/b5462fd0-fd59-4244-b752-fa4ce471370e/2023pmkeuangan035.pdf"
+    },
+    "industry": {
+      "file": "permenperin22.pdf",
+      "pages": 26,
+      "retrieved": "2026-12-29",
+      "sha256": "0a79075233b848f3231c24fb452b9f7867759b9e0ee5b4bbe661d1a9ee53658f",
+      "title": "Indonesia · Permenperin 22/2023 · Plastics quotas",
+      "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/permenperin-no.-22-tahun-2023-tentang-pemanfaatan-trq-iuae-cepa.pdf"
+    },
+    "kadi": {
+      "file": "kadi-pp.html",
+      "pages": null,
+      "retrieved": "2026-12-29",
+      "sha256": "147b81879213a22e8494da2250ddf8ffe9ae0ed3b7b9f8e6b82846aa8e49f9b5",
+      "title": "Indonesia · KADI · PP copolymer investigation",
+      "url": "https://kadi.kemendag.go.id/penyelidikan-berjalan/ppcopolymer"
+    },
+    "origin": {
+      "file": "ID-Rules.pdf",
+      "pages": 41,
+      "retrieved": "2026-12-29",
+      "sha256": "1fed6b23de1505d9ddfc1cb08c22e0420de07b01dda7dff3595a3fbc1782440f",
+      "title": "Indonesia · PMK 88/2023",
+      "url": "https://jdih.kemenkeu.go.id/api/download/2e1419b5-2419-4629-a7d8-47900e7c065a/2023pmkeuangan088.pdf"
+    },
+    "schedule": {
+      "file": "ID.pdf",
+      "pages": 498,
+      "retrieved": "2026-12-29",
+      "sha256": "c12e0bdec9a059f38896fd88ecd8489a4f112a1f3b63d45d69bd33e64bb80c04",
+      "title": "Indonesia · PMK 87/2023",
+      "url": "https://jdih.kemenkeu.go.id/api/download/4c80abfe-9780-4cc5-a8ad-631b880a7187/2023pmkeuangan087.pdf"
+    },
+    "temporary": {
+      "file": "id-pmk-68-tahun-2026.pdf",
+      "pages": 4,
+      "retrieved": "2026-12-29",
+      "sha256": "5a60d7b21f8ee936a675b1a6e97e589bda321d9cf9ab1b6eb5a684a50d6c69e7",
+      "title": "Indonesia · PMK 68/2026 · Temporary ordinary duty",
+      "url": "https://jdih.kemenkeu.go.id/api/download/ad3eaf94-d53c-46c7-98c4-dddd0cc4c2d6/2026pmkeuangan068.pdf"
+    },
+    "trade": {
+      "file": "permendag29.pdf",
+      "pages": 13,
+      "retrieved": "2026-12-29",
+      "sha256": "3d888fc350b32e3f321600e8c375f2b86c20600d6bb2df8a73a82eb6025c1690",
+      "title": "Indonesia · Permendag 29/2023 · Trade ministry quotas",
+      "url": "https://ftasupportcenter.kemendag.go.id/cfind/source/files/iuae/permendag-no.-29-tahun-2023-tentang-penerapan-trq-iuae-cepa.pdf"
+    }
+  },
+  "splits": {
+    "30041020": {
+      "alternatives": [
+        {
+          "description": [
+            "Ointment",
+            "مرهم"
+          ],
+          "page": 117,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "2788a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 117,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "2788b"
+        }
+      ],
+      "page": 117,
+      "serial": 2788
+    },
+    "38085911": {
+      "alternatives": [
+        {
+          "description": [
+            "Aerosol containing a substance listed in 3222a. Check the full list and excluded three-ingredient mixture.",
+            "عبوة رذاذ تحتوي على مادة مدرجة في 3222a. راجع القائمة كاملة واستثناء الخليط الثلاثي."
+          ],
+          "page": 138,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3222a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 138,
+          "rates": [
+            8,
+            6,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3222b"
+        }
+      ],
+      "page": 138,
+      "serial": 3222
+    },
+    "38085919": {
+      "alternatives": [
+        {
+          "description": [
+            "Contains trichlorfon or carbofuran. Excludes the three-ingredient mixture specified in 3223a.",
+            "يحتوي على ترايكلورفون أو كاربوفوران. يُستثنى الخليط الثلاثي المحدد في 3223a."
+          ],
+          "page": 139,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3223a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 139,
+          "rates": [
+            8,
+            6,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3223b"
+        }
+      ],
+      "page": 138,
+      "serial": 3223
+    },
+    "38221200": {
+      "alternatives": [
+        {
+          "description": [
+            "Plastic plates, sheets, film, foil or strip carrying diagnostic or lab reagents. Excludes immunological products.",
+            "ألواح أو صفائح أو أغشية أو رقائق أو أشرطة بلاستيكية مشبعة أو مطلية بكواشف تشخيصية أو مخبرية، باستثناء المنتجات المناعية."
+          ],
+          "page": 142,
+          "rates": [
+            8,
+            6,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3300a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 142,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3300b"
+        }
+      ],
+      "page": 142,
+      "serial": 3300
+    },
+    "38221900": {
+      "alternatives": [
+        {
+          "description": [
+            "Plastic plates, sheets, film, foil or strip carrying diagnostic or lab reagents. Excludes immunological products.",
+            "ألواح أو صفائح أو أغشية أو رقائق أو أشرطة بلاستيكية مشبعة أو مطلية بكواشف تشخيصية أو مخبرية، باستثناء المنتجات المناعية."
+          ],
+          "page": 142,
+          "rates": [
+            8,
+            6,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3302a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 142,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "3302b"
+        }
+      ],
+      "page": 142,
+      "serial": 3302
+    },
+    "84193310": {
+      "alternatives": [
+        {
+          "description": [
+            "Dryer for farm produce",
+            "مجفف للمنتجات الزراعية"
+          ],
+          "page": 331,
+          "rates": [
+            6,
+            4.5,
+            3,
+            1.5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "7735a"
+        },
+        {
+          "description": [
+            "Dryer for wood, paper pulp, paper or board",
+            "مجفف للخشب أو لب الورق أو الورق أو الورق المقوى"
+          ],
+          "page": 331,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "7735b"
+        }
+      ],
+      "page": 331,
+      "serial": 7735
+    },
+    "84451200": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 346,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8101a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 346,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8101b"
+        }
+      ],
+      "page": 346,
+      "serial": 8101
+    },
+    "84451300": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 346,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8102a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 346,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8102b"
+        }
+      ],
+      "page": 346,
+      "serial": 8102
+    },
+    "84622290": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 353,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8252a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 353,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8252b"
+        }
+      ],
+      "page": 353,
+      "serial": 8252
+    },
+    "84622900": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 354,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8257a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 354,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8257b"
+        }
+      ],
+      "page": 354,
+      "serial": 8257
+    },
+    "84625100": {
+      "alternatives": [
+        {
+          "description": [
+            "Machine for bending, folding, straightening or flattening",
+            "آلة للثني أو الطي أو التقويم أو التسطيح"
+          ],
+          "page": 354,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8264a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 354,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8264b"
+        }
+      ],
+      "page": 354,
+      "serial": 8264
+    },
+    "84625900": {
+      "alternatives": [
+        {
+          "description": [
+            "Non-electric machine for bending, folding, straightening or flattening",
+            "آلة غير كهربائية للثني أو الطي أو التقويم أو التسطيح"
+          ],
+          "page": 354,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8265a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 354,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8265b"
+        }
+      ],
+      "page": 354,
+      "serial": 8265
+    },
+    "84626199": {
+      "alternatives": [
+        {
+          "description": [
+            "Non-electric machine for bending, folding, straightening or flattening",
+            "آلة غير كهربائية للثني أو الطي أو التقويم أو التسطيح"
+          ],
+          "page": 354,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8269a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 354,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8269b"
+        }
+      ],
+      "page": 354,
+      "serial": 8269
+    },
+    "84626990": {
+      "alternatives": [
+        {
+          "description": [
+            "Non-electric machine for bending, folding, straightening or flattening",
+            "آلة غير كهربائية للثني أو الطي أو التقويم أو التسطيح"
+          ],
+          "page": 355,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8277a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 355,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8277b"
+        }
+      ],
+      "page": 355,
+      "serial": 8277
+    },
+    "84629090": {
+      "alternatives": [
+        {
+          "description": [
+            "Non-electric machine for bending, folding, straightening or flattening",
+            "آلة غير كهربائية للثني أو الطي أو التقويم أو التسطيح"
+          ],
+          "page": 355,
+          "rates": [
+            12.9,
+            10.7,
+            8.6,
+            6.4,
+            4.3,
+            2.1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8279a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 355,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8279b"
+        }
+      ],
+      "page": 355,
+      "serial": 8279
+    },
+    "84798300": {
+      "alternatives": [
+        {
+          "description": [
+            "Metal treatment, including winding electrical wire into coils",
+            "معالجة المعادن، بما فيها لف الأسلاك الكهربائية"
+          ],
+          "page": 363,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8451a"
+        },
+        {
+          "description": [
+            "Other electric presses",
+            "المكابس الكهربائية الأخرى"
+          ],
+          "page": 363,
+          "rates": [
+            4.8,
+            3.6,
+            2.4,
+            1.2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8451b"
+        },
+        {
+          "description": [
+            "Other non-electric presses",
+            "المكابس الأخرى غير الكهربائية"
+          ],
+          "page": 363,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8451c"
+        }
+      ],
+      "page": 363,
+      "serial": 8451
+    },
+    "84858000": {
+      "alternatives": [
+        {
+          "description": [
+            "Deposits paper pulp, paper or board",
+            "ترسيب لب الورق أو الورق أو الورق المقوى"
+          ],
+          "page": 369,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8579a"
+        },
+        {
+          "description": [
+            "Deposits wood, cork, bone, hard rubber, hard plastic or comparable hard material",
+            "ترسيب الخشب أو الفلين أو العظم أو المطاط الصلب أو البلاستيك الصلب أو مادة صلبة مماثلة"
+          ],
+          "page": 369,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8579b"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 369,
+          "rates": [
+            4.8,
+            3.6,
+            2.4,
+            1.2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8579c"
+        }
+      ],
+      "page": 369,
+      "serial": 8579
+    },
+    "84859090": {
+      "alternatives": [
+        {
+          "description": [
+            "Parts for subheading 8485.30.10",
+            "أجزاء الآلات الداخلة في البند 8485.30.10"
+          ],
+          "page": 369,
+          "rates": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8581a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 369,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "8581b"
+        }
+      ],
+      "page": 369,
+      "serial": 8581
+    },
+    "85480000": {
+      "alternatives": [
+        {
+          "description": [
+            "Printed circuit assemblies, including those for connecting external equipment",
+            "تجميعات الدوائر المطبوعة، بما فيها المخصصة للتوصيلات الخارجية"
+          ],
+          "page": 413,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "9523a"
+        },
+        {
+          "description": [
+            "Remaining goods under this entry",
+            "السلع الأخرى ضمن هذا البند"
+          ],
+          "page": 413,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "9523b"
+        }
+      ],
+      "page": 413,
+      "serial": 9523
+    },
+    "90261050": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 466,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10905a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 466,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10905b"
+        }
+      ],
+      "page": 466,
+      "serial": 10905
+    },
+    "90261090": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 466,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10906a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 466,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10906b"
+        }
+      ],
+      "page": 466,
+      "serial": 10906
+    },
+    "90262050": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 466,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10907a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 466,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10907b"
+        }
+      ],
+      "page": 466,
+      "serial": 10907
+    },
+    "90273000": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 467,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10913a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 467,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10913b"
+        }
+      ],
+      "page": 467,
+      "serial": 10913
+    },
+    "90311000": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 469,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10955a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 469,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10955b"
+        }
+      ],
+      "page": 469,
+      "serial": 10955
+    },
+    "90312000": {
+      "alternatives": [
+        {
+          "description": [
+            "Electrically powered",
+            "يعمل بالكهرباء"
+          ],
+          "page": 469,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10956a"
+        },
+        {
+          "description": [
+            "Without electric power",
+            "لا يعمل بالكهرباء"
+          ],
+          "page": 469,
+          "rates": [
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "10956b"
+        }
+      ],
+      "page": 469,
+      "serial": 10956
+    },
+    "94054140": {
+      "alternatives": [
+        {
+          "description": [
+            "Lighting for public spaces or roads",
+            "إنارة الأماكن العامة أو الطرق"
+          ],
+          "page": 478,
+          "rates": [
+            4.3,
+            3.6,
+            2.9,
+            2.1,
+            1.4,
+            0.7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "serial": "11160a"
+        },
+        {
+          "description": [
+            "Other outdoor lighting",
+            "الإنارة الخارجية الأخرى"
+          ],
+          "page": 478,
+          "rates": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            3.5
+          ],
+          "serial": "11160b"
+        }
+      ],
+      "page": 478,
+      "serial": 11160
+    }
+  },
+  "temporary": [
+    "39011012",
+    "39011019",
+    "39011099",
+    "39021030",
+    "39021090",
+    "39023030"
+  ],
+  "trade": {
+    "32071000": {
+      "page": 9,
+      "serial": 1
+    },
+    "57032100": {
+      "page": 9,
+      "serial": 2
+    },
+    "57032990": {
+      "page": 9,
+      "serial": 3
+    },
+    "57039092": {
+      "page": 9,
+      "serial": 4
+    },
+    "57039099": {
+      "page": 9,
+      "serial": 5
+    },
+    "68132090": {
+      "page": 10,
+      "serial": 6
+    },
+    "69072211": {
+      "page": 10,
+      "serial": 7
+    },
+    "69073019": {
+      "page": 10,
+      "serial": 8
+    },
+    "69109000": {
+      "page": 10,
+      "serial": 9
+    },
+    "69119000": {
+      "page": 10,
+      "serial": 10
+    },
+    "69139090": {
+      "page": 10,
+      "serial": 11
+    },
+    "70099100": {
+      "page": 10,
+      "serial": 12
+    },
+    "70109091": {
+      "page": 10,
+      "serial": 13
+    },
+    "70169000": {
+      "page": 11,
+      "serial": 14
+    },
+    "73063099": {
+      "page": 11,
+      "serial": 15
+    },
+    "73102199": {
+      "page": 11,
+      "serial": 16
+    },
+    "73102999": {
+      "page": 11,
+      "serial": 17
+    },
+    "73141400": {
+      "page": 11,
+      "serial": 18
+    },
+    "73151290": {
+      "page": 11,
+      "serial": 19
+    },
+    "73158990": {
+      "page": 11,
+      "serial": 20
+    },
+    "73181910": {
+      "page": 11,
+      "serial": 21
+    },
+    "73182390": {
+      "page": 11,
+      "serial": 22
+    },
+    "76061190": {
+      "page": 11,
+      "serial": 23
+    },
+    "84145930": {
+      "page": 12,
+      "serial": 24
+    },
+    "85094000": {
+      "page": 12,
+      "serial": 25
+    },
+    "85182190": {
+      "page": 12,
+      "serial": 26
+    },
+    "85185090": {
+      "page": 12,
+      "serial": 27
+    },
+    "85287111": {
+      "page": 12,
+      "serial": 28
+    },
+    "94052190": {
+      "page": 13,
+      "serial": 29
+    },
+    "94052990": {
+      "page": 13,
+      "serial": 30
+    },
+    "94054190": {
+      "page": 13,
+      "serial": 31
+    },
+    "94054290": {
+      "page": 13,
+      "serial": 32
+    },
+    "94054990": {
+      "page": 13,
+      "serial": 33
+    }
+  }
+}
